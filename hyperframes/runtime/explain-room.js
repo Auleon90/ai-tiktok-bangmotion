@@ -85,6 +85,48 @@
     return { glow, bulb };
   }
 
+  E.card = function (B, c) {
+    {
+      const top = c.top ?? 330, W = 940, x0 = 70;
+      const dim = el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#050812', opacity: 0 }, B.layer);
+      const g = el('g', {}, B.layer), shadow = el('rect', { x: x0 + 12, y: top + 16, width: W, height: 10, rx: 30, fill: 'rgba(0,0,0,.45)' }, g),
+        box = el('rect', { x: x0, y: top, width: W, height: 10, rx: 30, fill: '#fffaf0', stroke: K.ink, 'stroke-width': 8 }, g);
+      let y = top + 70; const T = (s, o) => { const t = el('text', { x: o.x ?? 540, y, 'text-anchor': o.anchor || 'middle', 'font-family': o.font || 'Fredoka', 'font-weight': o.w || 700, 'font-size': o.size, fill: o.fill || K.ink, 'letter-spacing': o.ls || 0, direction: o.rtl ? 'rtl' : 'ltr' }, o.p || g); t.textContent = s; return t; };
+      if (c.eyebrow) { T(c.eyebrow, { size: 30, fill: '#e8553d', ls: 2 }); y += 70; }
+      if (c.arabic) { y += (c.arabicSize || 70) * .55; c.arabic.split('|').forEach(ln => { y += 18; T(ln.trim(), { size: c.arabicSize || 70, font: 'Amiri', fill: '#a8740f', rtl: true }); y += (c.arabicSize || 70) * 1.25; }); y += 4; }
+      let strikeY0 = y, strikeY1 = y;
+      if (c.text) { strikeY0 = y - 10; wrap(c.text, c.wrap || 30).forEach(ln => { T(ln, { size: c.size || 50, w: 500 }); y += (c.size || 50) * 1.22; }); strikeY1 = y - (c.size || 50) * 1.22; }
+      const items = (c.items || []).map((it, k) => { const ig = el('g', { opacity: 0 }, g), yy = y + 10;
+        el('circle', { cx: 140, cy: yy - 14, r: 32, fill: '#e8553d' }, ig); const n = el('text', { x: 140, y: yy, 'text-anchor': 'middle', 'font-family': 'Fredoka', 'font-weight': 700, 'font-size': 38, fill: '#fff' }, ig); n.textContent = k + 1;
+        wrap(it, 30).forEach((ln, j) => { const t = el('text', { x: 196, y: yy + j * 50, 'font-family': 'Fredoka', 'font-weight': 500, 'font-size': 42, fill: K.ink }, ig); t.textContent = ln; y = yy + j * 50; });
+        y += 82; return ig; });
+      if (c.ref) { y += 12; T('— ' + c.ref, { size: 38, fill: '#6b717b' }); y += 40; }
+      let note = null; if (c.note) { y += 20; note = T(c.note, { size: 38, fill: '#d62f1d' }); note.setAttribute('opacity', 0); y += 30; }
+      const h = y - top + 30; box.setAttribute('height', h); shadow.setAttribute('height', h);
+      let strike = null, stamp = null;
+      if (c.strike != null) { strike = el('path', { d: `M110 ${(strikeY0 + strikeY1) / 2 - 10} L970 ${(strikeY0 + strikeY1) / 2 + 6}`, fill: 'none', stroke: '#d62f1d', 'stroke-width': 12, 'stroke-linecap': 'round' }, g);
+        const L = 900; strike.style.strokeDasharray = L; strike.style.strokeDashoffset = L;
+        if (c.stamp) { stamp = el('g', { opacity: 0 }, g); const sx = 760, sy = top + h - 40;
+          el('rect', { x: sx - 190, y: sy - 46, width: 380, height: 92, rx: 12, fill: 'none', stroke: '#d62f1d', 'stroke-width': 8, transform: `rotate(-8 ${sx} ${sy})` }, stamp);
+          const t = el('text', { x: sx, y: sy + 16, 'text-anchor': 'middle', 'font-family': 'Jakarta', 'font-weight': 800, 'font-size': 46, fill: '#d62f1d', transform: `rotate(-8 ${sx} ${sy})` }, stamp); t.textContent = c.stamp; } }
+      let badge = null; if (c.badge) { const b = c.badge, bx = b.x ?? 540, by = top + h + (b.dy ?? -10), col = b.color || '#2fb36b'; badge = el('g', { opacity: 0 }, g);
+        el('rect', { x: bx - b.text.length * 16 - 40, y: by - 50, width: b.text.length * 32 + 80, height: 100, rx: 14, fill: '#fffaf0', stroke: col, 'stroke-width': 9, transform: `rotate(-6 ${bx} ${by})` }, badge);
+        const bt = el('text', { x: bx, y: by + 18, 'text-anchor': 'middle', 'font-family': 'Jakarta', 'font-weight': 800, 'font-size': 52, fill: col, transform: `rotate(-6 ${bx} ${by})` }, badge); bt.textContent = b.text; }
+      const CARD = { c, g, dim, items, strike, stamp, note, badge, top, h };
+      CARD.update = lt => { const d = B.d;
+        { const c = CARD.c, ta = (c.at || 0) * d, a = (c.at ? clamp((lt - ta) / .4) : 1) * (c.out != null ? 1 - clamp((lt - c.out * d) / .4) : 1);
+        CARD.g.setAttribute('opacity', a); CARD.g.setAttribute('transform', `translate(540 ${CARD.top + CARD.h / 2}) scale(${.92 + .08 * a}) translate(-540 ${-(CARD.top + CARD.h / 2)})`);
+        CARD.dim.setAttribute('opacity', a * (c.dim ?? .4));
+        CARD.items.forEach((ig, k) => ig.setAttribute('opacity', clamp((lt - ((c.items_at || [])[k] ?? (.08 + k * .22)) * d) / .35)));
+        if (CARD.strike) { const s = clamp((lt - c.strike * d) / .5); CARD.strike.style.strokeDashoffset = 900 * (1 - s); if (CARD.stamp) { const u = clamp((lt - c.strike * d - .5) / .2); CARD.stamp.setAttribute('opacity', u); } }
+        if (CARD.note) CARD.note.setAttribute('opacity', (c.note_at === 0 ? 1 : clamp((lt - (c.note_at ?? .3) * d) / .3)) * 1); }
+        if (CARD.badge) { const u = clamp((lt - c.badge.at * d) / .25); CARD.badge.setAttribute('opacity', u); CARD.badge.setAttribute('transform', `translate(${c.badge.x ?? 540} ${CARD.top + CARD.h + (c.badge.dy ?? -10)}) scale(${1.6 - .6 * u}) translate(${-(c.badge.x ?? 540)} ${-(CARD.top + CARD.h + (c.badge.dy ?? -10))})`); }
+      };
+      return CARD;
+    }
+  };
+
+
   E.presets.room = function (B, sp) {
     const i = B.i, d = B.d;
     const cam = el('g', {}, B.layer), H = house(cam, i);
@@ -155,33 +197,8 @@
     // ---- labels (world space, counter-scaled)
     const labs = (sp.labels || []).map(l => { const ln = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 4, opacity: 0 }, cam); const g = pill(cam, l.text, l.bg || K.ink); return { l, ln, g }; });
 
-    // ---- screen-space card (text scenes)
-    let CARD = null;
-    if (sp.card) {
-      const c = sp.card, top = c.top ?? 330, W = 940, x0 = 70;
-      const dim = el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#050812', opacity: 0 }, B.layer);
-      const g = el('g', {}, B.layer), shadow = el('rect', { x: x0 + 12, y: top + 16, width: W, height: 10, rx: 30, fill: 'rgba(0,0,0,.45)' }, g),
-        box = el('rect', { x: x0, y: top, width: W, height: 10, rx: 30, fill: '#fffaf0', stroke: K.ink, 'stroke-width': 8 }, g);
-      let y = top + 70; const T = (s, o) => { const t = el('text', { x: o.x ?? 540, y, 'text-anchor': o.anchor || 'middle', 'font-family': o.font || 'Fredoka', 'font-weight': o.w || 700, 'font-size': o.size, fill: o.fill || K.ink, 'letter-spacing': o.ls || 0, direction: o.rtl ? 'rtl' : 'ltr' }, o.p || g); t.textContent = s; return t; };
-      if (c.eyebrow) { T(c.eyebrow, { size: 30, fill: '#e8553d', ls: 2 }); y += 70; }
-      if (c.arabic) { y += (c.arabicSize || 70) * .55; c.arabic.split('|').forEach(ln => { y += 18; T(ln.trim(), { size: c.arabicSize || 70, font: 'Amiri', fill: '#a8740f', rtl: true }); y += (c.arabicSize || 70) * 1.25; }); y += 4; }
-      let strikeY0 = y, strikeY1 = y;
-      if (c.text) { strikeY0 = y - 10; wrap(c.text, c.wrap || 30).forEach(ln => { T(ln, { size: c.size || 50, w: 500 }); y += (c.size || 50) * 1.22; }); strikeY1 = y - (c.size || 50) * 1.22; }
-      const items = (c.items || []).map((it, k) => { const ig = el('g', { opacity: 0 }, g), yy = y + 10;
-        el('circle', { cx: 140, cy: yy - 14, r: 32, fill: '#e8553d' }, ig); const n = el('text', { x: 140, y: yy, 'text-anchor': 'middle', 'font-family': 'Fredoka', 'font-weight': 700, 'font-size': 38, fill: '#fff' }, ig); n.textContent = k + 1;
-        wrap(it, 30).forEach((ln, j) => { const t = el('text', { x: 196, y: yy + j * 50, 'font-family': 'Fredoka', 'font-weight': 500, 'font-size': 42, fill: K.ink }, ig); t.textContent = ln; y = yy + j * 50; });
-        y += 82; return ig; });
-      if (c.ref) { y += 12; T('— ' + c.ref, { size: 38, fill: '#6b717b' }); y += 40; }
-      let note = null; if (c.note) { y += 20; note = T(c.note, { size: 38, fill: '#d62f1d' }); note.setAttribute('opacity', 0); y += 30; }
-      const h = y - top + 30; box.setAttribute('height', h); shadow.setAttribute('height', h);
-      let strike = null, stamp = null;
-      if (c.strike != null) { strike = el('path', { d: `M110 ${(strikeY0 + strikeY1) / 2 - 10} L970 ${(strikeY0 + strikeY1) / 2 + 6}`, fill: 'none', stroke: '#d62f1d', 'stroke-width': 12, 'stroke-linecap': 'round' }, g);
-        const L = 900; strike.style.strokeDasharray = L; strike.style.strokeDashoffset = L;
-        if (c.stamp) { stamp = el('g', { opacity: 0 }, g); const sx = 760, sy = top + h - 40;
-          el('rect', { x: sx - 190, y: sy - 46, width: 380, height: 92, rx: 12, fill: 'none', stroke: '#d62f1d', 'stroke-width': 8, transform: `rotate(-8 ${sx} ${sy})` }, stamp);
-          const t = el('text', { x: sx, y: sy + 16, 'text-anchor': 'middle', 'font-family': 'Jakarta', 'font-weight': 800, 'font-size': 46, fill: '#d62f1d', transform: `rotate(-8 ${sx} ${sy})` }, stamp); t.textContent = c.stamp; } }
-      CARD = { c, g, dim, items, strike, stamp, note, top, h };
-    }
+    // ---- screen-space card (text scenes) — shared helper E.card (also used by preset rain)
+    const CARD = sp.card ? E.card(B, sp.card) : null;
 
     const st = sp.plugged === false ? 0 : 1;
     B.update(lt => {
@@ -230,13 +247,7 @@
       labs.forEach(({ l, ln, g }) => { const a = clamp((lt - (l.at || 0) * d) / .3) * (l.out != null ? 1 - clamp((lt - l.out * d) / .3) : 1);
         g.setAttribute('opacity', a); g.setAttribute('transform', `translate(${l.x} ${l.y}) scale(${(1 / z).toFixed(4)})`);
         if (l.tx != null) { ln.setAttribute('d', `M${l.x} ${l.y} L${l.tx} ${l.ty}`); ln.setAttribute('stroke-width', 4 / z); ln.setAttribute('opacity', a); } });
-      // card
-      if (CARD) { const c = CARD.c, ta = (c.at || 0) * d, a = (c.at ? clamp((lt - ta) / .4) : 1) * (c.out != null ? 1 - clamp((lt - c.out * d) / .4) : 1);
-        CARD.g.setAttribute('opacity', a); CARD.g.setAttribute('transform', `translate(540 ${CARD.top + CARD.h / 2}) scale(${.92 + .08 * a}) translate(-540 ${-(CARD.top + CARD.h / 2)})`);
-        CARD.dim.setAttribute('opacity', a * (c.dim ?? .4));
-        CARD.items.forEach((ig, k) => ig.setAttribute('opacity', clamp((lt - ((c.items_at || [])[k] ?? (.08 + k * .22)) * d) / .35)));
-        if (CARD.strike) { const s = clamp((lt - c.strike * d) / .5); CARD.strike.style.strokeDashoffset = 900 * (1 - s); if (CARD.stamp) { const u = clamp((lt - c.strike * d - .5) / .2); CARD.stamp.setAttribute('opacity', u); } }
-        if (CARD.note) CARD.note.setAttribute('opacity', (c.note_at === 0 ? 1 : clamp((lt - (c.note_at ?? .3) * d) / .3)) * 1); }
+      if (CARD) CARD.update(lt);
     });
   };
 })();

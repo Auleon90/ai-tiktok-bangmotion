@@ -1,0 +1,349 @@
+{
+ "title": "Ayat yang Sering Salah Dipahami #2 — An-Nur 26",
+ "series": "Ayat yang Sering Salah Dipahami",
+ "part": 2,
+ "style": "bang:kartun-cutaway",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "scenes": [
+  {
+   "id": 1,
+   "type": "diagram",
+   "eyebrow": "AYAT YANG SERING SALAH DIPAHAMI · PART 2",
+   "thumbnail": {
+    "title": "AYAT PEMBELA\nJADI ALAT MENUDUH",
+    "highlight": "MENUDUH",
+    "subtitle": "QS. An-Nur: 26",
+    "visual": "kaligrafi emas الطَّيِّبَاتُ لِلطَّيِّبِينَ di tengah, satu jari siluet menunjuk ke arahnya"
+   },
+   "arabic": "وَالطَّيِّبَاتُ لِلطَّيِّبِينَ",
+   "title": "AYAT PEMBELA JADI ALAT MENUDUH",
+   "subtitle": "QS. An-Nur: 26",
+   "vo": "Ayat ini turun untuk membela seorang perempuan dari fitnah. Hari ini, ayat yang sama dipakai untuk menuduh orang lain.",
+   "sfx_hint": "hit judul",
+   "gap_after_ms": 500,
+   "headline": "AYAT PEMBELA JADI ALAT *MENUDUH*",
+   "diagram": {
+    "preset": "rain",
+    "cam": [
+     [
+      0,
+      560,
+      870,
+      1
+     ],
+     [
+      1,
+      560,
+      860,
+      1.03
+     ]
+    ],
+    "point": "up",
+    "card": {
+     "top": 420,
+     "dim": 0.3,
+     "eyebrow": "AYAT YANG SERING SALAH DIPAHAMI · 2",
+     "arabic": "وَالطَّيِّبَاتُ لِلطَّيِّبِينَ",
+     "arabicSize": 88,
+     "ref": "QS. An-Nur: 26"
+    }
+   }
+  },
+  {
+   "id": 2,
+   "type": "diagram",
+   "eyebrow": "1/3 · YANG BIASA KITA DENGAR",
+   "text": "\"Pasangannya begitu, berarti dia juga begitu. Kan jodoh cerminan diri.\"",
+   "source": "komentar netizen",
+   "vo": "Kamu pasti pernah dengar. Ada yang suaminya kasar, lalu orang bilang: ya pantas, jodoh itu cerminan diri. Ada yang belum menikah, lalu dibilang: perbaiki diri dulu, nanti jodohmu baik. Dalilnya selalu satu: An-Nur dua puluh enam.",
+   "sfx_hint": "notifikasi komentar bertubi-tubi, stempel 'KURANG TEPAT'",
+   "gap_after_ms": 600,
+   "diagram": {
+    "preset": "rain",
+    "cam": [
+     [
+      0,
+      560,
+      960,
+      1.05
+     ]
+    ],
+    "phone": {
+     "eyebrow": "1/3 · YANG BIASA KITA DENGAR",
+     "comments": [
+      "Ya pantas suaminya kasar, jodoh itu cerminan diri.",
+      "Perbaiki diri dulu, nanti jodohmu baik.",
+      "Kan sudah jelas di An-Nur 26.",
+      "Pasangannya begitu, berarti dia juga begitu."
+     ],
+     "at": [
+      0.08,
+      0.3,
+      0.62,
+      0.78
+     ],
+     "strike": 0.86,
+     "stamp": "KURANG TEPAT"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "type": "diagram",
+   "eyebrow": "2/3 · KAPAN AYAT INI TURUN",
+   "arabic": "الْخَبِيثَاتُ لِلْخَبِيثِينَ وَالْخَبِيثُونَ لِلْخَبِيثَاتِ ۖ وَالطَّيِّبَاتُ لِلطَّيِّبِينَ وَالطَّيِّبُونَ لِلطَّيِّبَاتِ ۚ أُولَٰئِكَ مُبَرَّءُونَ مِمَّا يَقُولُونَ",
+   "translation": "Yang keji untuk yang keji, yang baik untuk yang baik. Mereka itu bersih dari apa yang dituduhkan orang.",
+   "ref": "QS. An-Nur: 26",
+   "vo": "Ayat ini adalah penutup rangkaian ayat yang turun setelah peristiwa haditsul ifki: fitnah keji terhadap Aisyah, istri Rasulullah. Coba lihat kalimat terakhirnya: mereka itu bersih dari apa yang dituduhkan. Ayat ini adalah vonis bebas, bukan vonis bersalah.",
+   "gap_after_ms": 600,
+   "diagram": {
+    "preset": "rain",
+    "cam": [
+     [
+      0,
+      560,
+      960,
+      1.05
+     ]
+    ],
+    "point": "A",
+    "card": {
+     "top": 290,
+     "dim": 0.45,
+     "eyebrow": "2/3 · KAPAN AYAT INI TURUN",
+     "arabic": "الْخَبِيثَاتُ لِلْخَبِيثِينَ وَالْخَبِيثُونَ لِلْخَبِيثَاتِ|وَالطَّيِّبَاتُ لِلطَّيِّبِينَ وَالطَّيِّبُونَ لِلطَّيِّبَاتِ|أُولَٰئِكَ مُبَرَّءُونَ مِمَّا يَقُولُونَ",
+     "arabicSize": 44,
+     "text": "Yang keji untuk yang keji, yang baik untuk yang baik. Mereka itu bersih dari apa yang dituduhkan orang.",
+     "size": 42,
+     "wrap": 36,
+     "ref": "QS. An-Nur: 26",
+     "badge": {
+      "text": "VONIS BEBAS",
+      "at": 0.62,
+      "x": 760,
+      "dy": 40
+     }
+    }
+   }
+  },
+  {
+   "id": 4,
+   "type": "diagram",
+   "eyebrow": "TAFSIR SAHABAT",
+   "text": "\"Al-khabitsat min al-qaul\": perkataan yang keji untuk laki-laki yang keji.",
+   "source": "Ibnu Abbas, dinukil Tafsir Ibnu Katsir · dipilih Ibnu Jarir Ath-Thabari",
+   "vo": "Ibnu Katsir menukil tafsir Ibnu Abbas: al-khabitsat di sini adalah perkataan yang keji, dan perkataan keji itu pantasnya milik orang yang keji. Ibnu Jarir Ath-Thabari memilih tafsir ini. Artinya, tuduhan kaum munafik itu lebih pantas melekat pada diri mereka sendiri, sedangkan Aisyah lebih pantas bersih darinya. Tapi ayat ini juga bukan alat untuk mencap setiap orang yang berkomentar buruk sebagai orang keji. Ia pengingat untuk memeriksa lisan kita sendiri.",
+   "gap_after_ms": 600,
+   "diagram": {
+    "preset": "rain",
+    "cam": [
+     [
+      0,
+      520,
+      1060,
+      1.3
+     ]
+    ],
+    "point": "A",
+    "cover": 0.8,
+    "words": {
+     "at": 0.42,
+     "list": [
+      "KEJI!",
+      "FITNAH!",
+      "PANTAS!"
+     ]
+    },
+    "card": {
+     "top": 250,
+     "dim": 0.15,
+     "eyebrow": "TAFSIR SAHABAT",
+     "text": "\"Al-khabitsat min al-qaul\": perkataan yang keji untuk laki-laki yang keji.",
+     "size": 40,
+     "wrap": 38,
+     "ref": "Ibnu Abbas · Tafsir Ibnu Katsir"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "type": "diagram",
+   "eyebrow": "ANALOGI",
+   "headline": "Payung yang diberikan untuk melindungi,\ndipakai untuk memukul.",
+   "visual": "hujan deras berupa huruf-huruf tuduhan jatuh ke siluet perempuan tanpa wajah; sebuah payung emas (bertuliskan An-Nur 26) terbuka melindunginya; lalu siluet lain merebut payung itu, melipatnya, dan memakainya untuk memukul orang lain yang kehujanan",
+   "vo": "Bayangkan payung yang diberikan untuk melindungi orang dari hujan fitnah. Lalu ada yang melipat payung itu, dan memakainya untuk memukul orang lain yang sedang kehujanan.",
+   "sfx_hint": "hujan, payung terbuka, pukulan tumpul",
+   "gap_after_ms": 700,
+   "diagram": {
+    "preset": "rain",
+    "cam": [
+     [
+      0,
+      600,
+      1000,
+      1.3
+     ],
+     [
+      0.3,
+      600,
+      1000,
+      1.3
+     ],
+     [
+      0.5,
+      720,
+      1020,
+      1.35
+     ],
+     [
+      1,
+      720,
+      1020,
+      1.35
+     ]
+    ],
+    "rain": 1,
+    "umb": {
+     "give": 0.03,
+     "take": 0.34,
+     "hit": 0.57
+    },
+    "labels": [
+     {
+      "text": "PAYUNG UNTUK MELINDUNGI",
+      "x": 560,
+      "y": 640,
+      "at": 0.08,
+      "out": 0.33,
+      "bg": "#a8740f"
+     },
+     {
+      "text": "…DIPAKAI UNTUK MEMUKUL",
+      "x": 700,
+      "y": 640,
+      "at": 0.57,
+      "bg": "#d62f1d"
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "type": "diagram",
+   "eyebrow": "3/3 · BUKTI DI AL-QUR'AN SENDIRI",
+   "headline": "Kalau jodoh pasti cerminan diri…",
+   "items": [
+    "Istri Nabi Nuh & Nabi Luth: tidak beriman, padahal suaminya nabi (At-Tahrim 10)",
+    "Asiyah: perempuan mulia, padahal suaminya Firaun (At-Tahrim 11)",
+    "Nasihat \"perbaiki diri\" itu baik, yang keliru: menjadikannya vonis"
+   ],
+   "vo": "Dan Al-Qur'an sendiri membantah cara pakai itu. Istri Nabi Nuh dan istri Nabi Luth tidak beriman, padahal suami mereka nabi. Asiyah adalah perempuan beriman, padahal suaminya Firaun. Menasihati orang untuk memperbaiki diri itu baik. Yang keliru adalah menjadikannya vonis: pasangan dan status menikah bukan rapor kesalehan seseorang.",
+   "gap_after_ms": 600,
+   "diagram": {
+    "preset": "rain",
+    "cam": [
+     [
+      0,
+      560,
+      960,
+      1.05
+     ]
+    ],
+    "rain": 0.5,
+    "state": "after",
+    "rapor": {
+     "at": 0.55,
+     "strike": 0.8
+    },
+    "card": {
+     "top": 240,
+     "dim": 0.55,
+     "eyebrow": "3/3 · BUKTI DI AL-QUR'AN SENDIRI",
+     "text": "Kalau jodoh pasti cerminan diri…",
+     "size": 44,
+     "items": [
+      "Istri Nabi Nuh & Nabi Luth: tidak beriman, padahal suaminya nabi (At-Tahrim 10)",
+      "Asiyah: perempuan mulia, padahal suaminya Firaun (At-Tahrim 11)",
+      "Nasihat \"perbaiki diri\" itu baik, yang keliru: menjadikannya vonis"
+     ],
+     "items_at": [
+      0.12,
+      0.36,
+      0.62
+     ]
+    }
+   }
+  },
+  {
+   "id": 7,
+   "type": "diagram",
+   "eyebrow": "PENUTUP",
+   "vo": "Allah melarang kita merendahkan orang lain, dan melarang kita berprasangka serta mencari-cari kesalahan mereka. Jadi saat melihat rumah tangga orang yang retak, atau orang yang belum menikah, jaga lisanmu dan doakan dia. Bisa jadi yang sedang diuji bukan cuma dirinya, tapi juga lisan kita. Part tiga: ayat yang sering dipakai buat pamer. Mau?",
+   "sfx_hint": "ding penutup",
+   "gap_after_ms": 800,
+   "arabic": "لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ ۝ اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ وَلَا تَجَسَّسُوا",
+   "translation": "Janganlah suatu kaum merendahkan kaum yang lain… Jauhilah banyak prasangka, dan jangan mencari-cari kesalahan orang lain.",
+   "ref": "QS. Al-Hujurat: 11–12",
+   "diagram": {
+    "preset": "rain",
+    "cam": [
+     [
+      0,
+      560,
+      960,
+      1.05
+     ],
+     [
+      0.5,
+      560,
+      960,
+      1.05
+     ],
+     [
+      1,
+      600,
+      980,
+      1.1
+     ]
+    ],
+    "rain": 0.8,
+    "state": "after",
+    "regive": 0.56,
+    "card": {
+     "top": 300,
+     "dim": 0.5,
+     "eyebrow": "PENUTUP",
+     "arabic": "لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ|اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ وَلَا تَجَسَّسُوا",
+     "arabicSize": 52,
+     "text": "Janganlah suatu kaum merendahkan kaum yang lain… Jauhilah banyak prasangka, dan jangan mencari-cari kesalahan orang lain.",
+     "size": 42,
+     "wrap": 36,
+     "ref": "QS. Al-Hujurat: 11–12",
+     "out": 0.48
+    },
+    "labels": [
+     {
+      "text": "JAGA LISAN · DOAKAN",
+      "x": 600,
+      "y": 520,
+      "at": 0.64,
+      "bg": "#2fb36b"
+     },
+     {
+      "text": "PART 3: AD-DUHA 11 →",
+      "x": 600,
+      "y": 1340,
+      "at": 0.86,
+      "bg": "#e8553d"
+     }
+    ]
+   }
+  }
+ ],
+ "caption": "[Hook] Ayat ini turun untuk membela, bukan untuk menuduh.\n\n[Penjelasan] An-Nur 26 adalah penutup ayat-ayat yang membebaskan Aisyah dari fitnah (haditsul ifki), dan kalimat terakhirnya berbunyi \"mereka bersih dari apa yang dituduhkan\". Ibnu Katsir menukil tafsir Ibnu Abbas: al-khabitsat adalah perkataan keji, yang pantasnya milik orang keji, dan Ibnu Jarir Ath-Thabari memilih tafsir ini. Al-Qur'an sendiri mencontohkan istri Nabi Nuh dan Luth, serta Asiyah istri Firaun: pasangan bukan rapor yang bisa dibaca orang lain.\n\nBisa jadi yang sedang diuji bukan cuma dia, tapi juga lisan kita.\n\n[CTA] Pernah dihakimi karena pasangan atau karena belum menikah? Tulis \"PERNAH\" di komentar, dan kirim video ini ke orang yang paling sering bilang \"jodoh cerminan diri\".\n\n📚 Sumber:\n• QS. An-Nur: 11–26 — rangkaian ayat haditsul ifki, \"mereka bersih dari apa yang dituduhkan\"\n• Tafsir Ibnu Katsir, QS. An-Nur: 26 — tafsir Ibnu Abbas (al-khabitsat = perkataan keji), dipilih Ibnu Jarir Ath-Thabari; tafsir lain dari Abdurrahman bin Zaid bin Aslam (perempuan keji untuk laki-laki keji)\n• QS. At-Tahrim: 10–11 — istri Nabi Nuh & Luth; Asiyah istri Firaun\n• HR. Bukhari 4750, Muslim 2770 — kisah haditsul ifki\n• QS. Al-Hujurat: 11–12 — larangan merendahkan, berprasangka buruk, dan mencari-cari kesalahan orang lain\n\n#ayatsalahdipahami #annur26 #jodoh #reminderislam #katakatakehidupan #creatorsearchinsights #videofypシ゚",
+ "qa_allow": [
+  "content_overlap"
+ ]
+}
