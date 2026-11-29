@@ -85,3 +85,14 @@ Tayangan hampir semuanya dari FYP; pencarian baru ±2K dari 682K → ruang tumbu
    Hindari "islamic fyp" (pencarian global anjlok ±260K → ±0 sejak 19 Nov) dan "Qoutes/motivationquotes" (umum, bukan Islami).
 5. Rumus terbaik: kalimat kehidupan yang relatable → dibedah dengan ayat + hadits + analogi sehari-hari (pola Insyirah) → CTA satu kata.
 6. Perbarui bagian ini setiap pemilik mengirim screenshot analitik baru.
+
+**Update data Metricool + Supermetrics (29 Nov 2026)**
+- Pengikut 1.015 (10 Nov) → 4.093 (28 Nov), ±4×. Lonjakan harian: 21 Nov +579, 22 Nov +1.002, 23 Nov +488, 25 Nov +367, 28 Nov +553.
+- Video teratas (views · durasi · rata-rata tonton · selesai): Insyirah "bersama" 393,8K · 48 s · 20,4 s · 6,2% (9,7K share);
+  titik terendah 195,6K · 63 s · 20,6 s · 9,7%; Al-Baqarah 286 "wus'aha" 115,7K · 104 s · 42,9 s · 7,1%; nikmat diambil 62K · 47 s · 15,9 s;
+  "Dia rajin ibadah" 25K · 207 s · **80,3 s**; balasan komentar Nabi Yunus 13,7K; "hidup lagi berat" 9,2K · 140 s · 65,5 s · 13,1%.
+- Pola menang: hook keresahan ("Pernah merasa…", "Katanya…") → satu ayat yang dibalik maknanya → share tinggi (±2–2,5% dari views).
+  Pola kalah (±250–450 views, tonton 9–12 s): fakta sains murni (petrichor, hiu, besi), motivasi umum "lo/gue", CTA "tulis AAMIIN" generik.
+- Durasi bukan penghambat: video 104–207 s ditonton 43–80 s. Video pendek 29–31 s (analogi) tetap ±250–440 views. Yang menentukan = hook + topik.
+- Saran AI Pelatih Kreator TikTok "20–35 s" belum didukung data akun ini → uji A/B, jangan dijadikan aturan.
+
