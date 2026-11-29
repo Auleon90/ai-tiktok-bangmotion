@@ -1,0 +1,412 @@
+{
+ "title": "Ayat yang Sering Salah Dipahami #1 — Ar-Ra'd 11",
+ "series": "Ayat yang Sering Salah Dipahami",
+ "part": 1,
+ "style": "bang:kartun-cutaway",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "scenes": [
+  {
+   "id": 1,
+   "type": "diagram",
+   "eyebrow": "AYAT YANG SERING SALAH DIPAHAMI · PART 1",
+   "thumbnail": {
+    "title": "AYAT INI\nSERING DIPELINTIR",
+    "highlight": "DIPELINTIR",
+    "subtitle": "QS. Ar-Ra'd: 11",
+    "visual": "kaligrafi emas إِنَّ اللَّهَ لَا يُغَيِّرُ di tengah, dicoret garis merah tipis pada kata 'nasib'"
+   },
+   "arabic": "إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ",
+   "title": "AYAT INI SERING DIPELINTIR",
+   "subtitle": "QS. Ar-Ra'd: 11",
+   "vo": "Ayat ini dipasang di poster motivasi, dipakai seminar sukses. Tapi kata yang paling sering diucapkan, nasib, tidak ada di dalam ayatnya.",
+   "sfx_hint": "hit judul",
+   "gap_after_ms": 500,
+   "headline": "AYAT INI SERING *DIPELINTIR*",
+   "diagram": {
+    "preset": "room",
+    "cam": [
+     [
+      0,
+      560,
+      900,
+      1
+     ],
+     [
+      1,
+      560,
+      880,
+      1.04
+     ]
+    ],
+    "card": {
+     "top": 420,
+     "dim": 0.35,
+     "eyebrow": "AYAT YANG SERING SALAH DIPAHAMI · 1",
+     "arabic": "إِنَّ اللَّهَ لَا يُغَيِّرُ|مَا بِقَوْمٍ",
+     "arabicSize": 84,
+     "ref": "QS. Ar-Ra'd: 11",
+     "note": "kata \"nasib\" tidak ada di ayat ini",
+     "note_at": 0
+    }
+   }
+  },
+  {
+   "id": 2,
+   "type": "diagram",
+   "eyebrow": "1/3 · YANG BIASA KITA DENGAR",
+   "text": "\"Allah tidak akan mengubah nasibmu, sebelum kamu sendiri berusaha.\"",
+   "source": "poster motivasi",
+   "vo": "Versi populernya begini: Allah tidak akan mengubah nasibmu, sebelum kamu berusaha. Kedengarannya benar. Tapi kalau berhenti di situ, kamu bisa mengira hidupmu cuma soal kerja keras, dan Allah hanya menunggu di garis finis.",
+   "sfx_hint": "kertas, stempel 'KURANG TEPAT'",
+   "gap_after_ms": 600,
+   "diagram": {
+    "preset": "room",
+    "cam": [
+     [
+      0,
+      560,
+      900,
+      1
+     ]
+    ],
+    "card": {
+     "top": 330,
+     "at": 0,
+     "eyebrow": "1/3 · YANG BIASA KITA DENGAR",
+     "text": "\"Allah tidak akan mengubah nasibmu, sebelum kamu sendiri berusaha.\"  — poster motivasi",
+     "strike": 0.45,
+     "stamp": "KURANG TEPAT"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "type": "diagram",
+   "eyebrow": "2/3 · YANG SEBENARNYA TERTULIS",
+   "arabic": "إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ",
+   "translation": "Sesungguhnya Allah tidak mengubah keadaan suatu kaum sampai mereka mengubah apa yang ada pada diri mereka.",
+   "ref": "QS. Ar-Ra'd: 11",
+   "vo": "Yang tertulis: Allah tidak mengubah apa yang ada pada suatu kaum, sampai mereka mengubah apa yang ada di dalam diri mereka. Bukan nasib. Bukan usaha di luar. Tapi yang di dalam: iman, ketaatan, dan dosa.",
+   "gap_after_ms": 600,
+   "diagram": {
+    "preset": "room",
+    "cam": [
+     [
+      0,
+      560,
+      900,
+      1
+     ]
+    ],
+    "card": {
+     "top": 300,
+     "eyebrow": "2/3 · YANG SEBENARNYA TERTULIS",
+     "arabic": "إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ|حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ",
+     "arabicSize": 58,
+     "text": "Sesungguhnya Allah tidak mengubah keadaan suatu kaum sampai mereka mengubah apa yang ada pada diri mereka.",
+     "size": 44,
+     "wrap": 34,
+     "ref": "QS. Ar-Ra'd: 11",
+     "note": "bukan \"nasib\" · tapi apa yang ada DI DALAM DIRI",
+     "note_at": 0.55
+    }
+   }
+  },
+  {
+   "id": 4,
+   "type": "diagram",
+   "eyebrow": "AYAT KEMBARANNYA",
+   "arabic": "ذَٰلِكَ بِأَنَّ اللَّهَ لَمْ يَكُ مُغَيِّرًا نِّعْمَةً أَنْعَمَهَا عَلَىٰ قَوْمٍ",
+   "translation": "...Allah tidak akan mengubah suatu nikmat yang telah Dia anugerahkan kepada suatu kaum, hingga mereka mengubah apa yang ada pada diri mereka.",
+   "ref": "QS. Al-Anfal: 53",
+   "vo": "Ayat kembarannya di Al-Anfal lima puluh tiga menjelaskan maksudnya: yang dibicarakan adalah nikmat. Para mufassir, seperti Ibnu Katsir dan As-Sa'di, menjelaskan: nikmat tidak dicabut dari suatu kaum, sampai mereka sendiri menggantinya dengan maksiat.",
+   "gap_after_ms": 500,
+   "diagram": {
+    "preset": "room",
+    "cam": [
+     [
+      0,
+      560,
+      900,
+      1
+     ]
+    ],
+    "card": {
+     "top": 300,
+     "eyebrow": "AYAT KEMBARANNYA",
+     "arabic": "لَمْ يَكُ مُغَيِّرًا نِّعْمَةً|أَنْعَمَهَا عَلَىٰ قَوْمٍ",
+     "arabicSize": 62,
+     "text": "...Allah tidak akan mengubah suatu nikmat yang telah Dia anugerahkan kepada suatu kaum, hingga mereka mengubah apa yang ada pada diri mereka.",
+     "size": 42,
+     "wrap": 36,
+     "ref": "QS. Al-Anfal: 53",
+     "note": "yang dibicarakan: NIKMAT",
+     "note_at": 0.3
+    }
+   }
+  },
+  {
+   "id": 5,
+   "type": "diagram",
+   "eyebrow": "ANALOGI",
+   "vo": "Bayangkan lampu di kamarmu. Listriknya bukan kamu yang membuat.",
+   "gap_after_ms": 200,
+   "diagram": {
+    "preset": "room",
+    "cam": [
+     [
+      0,
+      240,
+      880,
+      0.6
+     ],
+     [
+      0.25,
+      240,
+      880,
+      0.6
+     ],
+     [
+      1,
+      560,
+      900,
+      1
+     ]
+    ],
+    "labels": [
+     {
+      "text": "LISTRIK PLN",
+      "x": -400,
+      "y": 250,
+      "at": 0.1,
+      "out": 0.7
+     },
+     {
+      "text": "KAMARMU",
+      "x": 560,
+      "y": 470,
+      "at": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "type": "diagram",
+   "vo": "Kamu tidak bisa menyalakannya dengan berteriak. Tapi kamu bisa mencabut stekernya sendiri.",
+   "gap_after_ms": 300,
+   "sfx_hint": "klik steker, dengung lampu mati lalu menyala",
+   "diagram": {
+    "preset": "room",
+    "cam": [
+     [
+      0,
+      560,
+      900,
+      1
+     ],
+     [
+      0.35,
+      740,
+      1100,
+      2.0
+     ],
+     [
+      1,
+      740,
+      1110,
+      2.05
+     ]
+    ],
+    "xray": {
+     "at": 0.2
+    },
+    "unplug": 0.8,
+    "labels": [
+     {
+      "text": "KABEL DI DALAM DINDING",
+      "x": 752,
+      "y": 760,
+      "at": 0.42,
+      "out": 0.75,
+      "bg": "#8b4a1c"
+     },
+     {
+      "text": "KONTAK",
+      "x": 900,
+      "y": 1300,
+      "tx": 812,
+      "ty": 1210,
+      "at": 0.55,
+      "out": 0.78
+     }
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "type": "diagram",
+   "vo": "Begitu nikmat: mengalir dari Allah, dan yang sering memutusnya adalah dosa kita sendiri.",
+   "gap_after_ms": 600,
+   "diagram": {
+    "preset": "room",
+    "plugged": false,
+    "xray": {
+     "at": 0
+    },
+    "cam": [
+     [
+      0,
+      740,
+      1110,
+      2.05
+     ],
+     [
+      0.35,
+      600,
+      1000,
+      1.15
+     ],
+     [
+      1,
+      600,
+      990,
+      1.12
+     ]
+    ],
+    "labels": [
+     {
+      "text": "NIKMAT TETAP MENGALIR",
+      "x": 600,
+      "y": 760,
+      "tx": 740,
+      "ty": 880,
+      "at": 0.35,
+      "bg": "#a8740f"
+     },
+     {
+      "text": "DIPUTUS DI SINI",
+      "x": 640,
+      "y": 1360,
+      "tx": 700,
+      "ty": 1230,
+      "at": 0.6,
+      "bg": "#d62f1d"
+     }
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "type": "diagram",
+   "eyebrow": "3/3 · YANG SERING TERLEWAT",
+   "headline": "Dua kalimat yang mengapit ayat ini",
+   "items": [
+    "Sebelumnya: ada malaikat yang bergantian menjagamu, depan dan belakang",
+    "Sesudahnya: jika Allah menghendaki keburukan, tak ada yang bisa menolaknya",
+    "Artinya: hidupmu dijaga Allah, bukan hasil kerjamu semata"
+   ],
+   "vo": "Dan yang paling jarang dibaca: tepat sebelum kalimat itu, Allah menyebut ada malaikat yang bergantian menjagamu, dari depan dan dari belakang. Tepat sesudahnya: jika Allah menghendaki keburukan, tak ada yang bisa menolaknya. Ayat ini bukan tentang kamu yang berkuasa atas hidupmu. Ini tentang kamu yang dijaga, dan diberi pilihan untuk tetap menjaga dirimu.",
+   "gap_after_ms": 600,
+   "diagram": {
+    "preset": "room",
+    "plugged": false,
+    "xray": {
+     "at": 0
+    },
+    "cam": [
+     [
+      0,
+      600,
+      990,
+      1.12
+     ]
+    ],
+    "card": {
+     "top": 300,
+     "eyebrow": "3/3 · YANG SERING TERLEWAT",
+     "text": "Dua kalimat yang mengapit ayat ini",
+     "size": 46,
+     "items": [
+      "Sebelumnya: ada malaikat yang bergantian menjagamu, depan dan belakang",
+      "Sesudahnya: jika Allah menghendaki keburukan, tak ada yang bisa menolaknya",
+      "Artinya: hidupmu dijaga Allah, bukan hasil kerjamu semata"
+     ],
+     "items_at": [
+      0.12,
+      0.42,
+      0.72
+     ],
+     "dim": 0.5
+    }
+   }
+  },
+  {
+   "id": 9,
+   "type": "diagram",
+   "eyebrow": "PENUTUP",
+   "text": "\"Allah tidak melihat rupa dan harta kalian, tetapi melihat hati dan amal kalian.\"",
+   "source": "HR. Muslim 2564",
+   "vo": "Rasulullah bersabda: Allah tidak melihat rupa dan harta kalian, tetapi melihat hati dan amal kalian. Jadi kalau keadaanmu ingin berubah, mulailah dari yang Allah lihat. Satu dosa yang kamu tinggalkan malam ini. Part dua: ayat yang sering dipakai untuk menghakimi jodoh orang. Mau?",
+   "sfx_hint": "ding penutup",
+   "gap_after_ms": 800,
+   "diagram": {
+    "preset": "room",
+    "plugged": false,
+    "xray": {
+     "at": 0
+    },
+    "replug": 0.6,
+    "cam": [
+     [
+      0,
+      600,
+      990,
+      1.12
+     ],
+     [
+      0.5,
+      560,
+      950,
+      1.05
+     ],
+     [
+      1,
+      560,
+      950,
+      1.05
+     ]
+    ],
+    "card": {
+     "top": 300,
+     "eyebrow": "PENUTUP",
+     "text": "\"Allah tidak melihat rupa dan harta kalian, tetapi melihat hati dan amal kalian.\"",
+     "size": 46,
+     "wrap": 30,
+     "ref": "HR. Muslim 2564",
+     "out": 0.48,
+     "dim": 0.5
+    },
+    "labels": [
+     {
+      "text": "MULAI DARI SATU DOSA YANG DITINGGALKAN",
+      "x": 560,
+      "y": 560,
+      "at": 0.62,
+      "bg": "#2fb36b"
+     },
+     {
+      "text": "PART 2: AN-NUR 26 →",
+      "x": 560,
+      "y": 1330,
+      "at": 0.82,
+      "bg": "#e8553d"
+     }
+    ]
+   }
+  }
+ ],
+ "caption": "[Hook] Kata \"nasib\" yang sering kita dengar ternyata tidak ada di Ar-Ra'd 11.\n\n[Penjelasan] Yang Allah sebut adalah \"mā bi anfusihim\", apa yang ada di dalam diri. Ayat kembarannya, Al-Anfal 53, menjelaskan bahwa ini tentang NIKMAT yang tidak dicabut sampai kita sendiri menggantinya dengan maksiat. Dan tepat sebelumnya, Allah menyebut malaikat yang bergantian menjagamu. Jadi ayat ini bukan seminar sukses, tapi pengingat untuk menjaga hati.\n\n[CTA] Satu kebiasaan apa yang kamu rasa sedang \"mencabut steker\" nikmatmu? Tulis satu kata di komentar, simpan videonya, dan tulis \"PART 2\" kalau mau lanjut.\n\n📚 Sumber:\n• QS. Ar-Ra'd: 11 — Allah tidak mengubah keadaan suatu kaum sampai mereka mengubah diri mereka; malaikat penjaga (mu'aqqibāt)\n• QS. Al-Anfal: 53 — nikmat tidak diubah sampai kaum itu mengubah diri mereka\n• Tafsir Ibnu Katsir, QS. Ar-Ra'd: 11 & Al-Anfal: 53\n• Tafsir As-Sa'di (Taisir Al-Karim Ar-Rahman), QS. Ar-Ra'd: 11\n• HR. Muslim 2564 — Allah melihat hati dan amal, bukan rupa dan harta\n\n#ayatsalahdipahami #arrad11 #reminderislam #motivasiislami #katakatakehidupan #creatorsearchinsights #videofypシ゚"
+}
