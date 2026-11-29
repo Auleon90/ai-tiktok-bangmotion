@@ -10,6 +10,8 @@ Lemo-Opuscar demo films, MIT). The kit is built in output/lemo/, checked for 9:1
 rendered frame by frame (window.render(t)) and muxed with the mixed audio.
 
 Storyboard format: see .claude/skills/bang-motion/SKILL.md.
+Source audio (no TTS): top-level "source_audio": {"path": "<clip.mp4|wav>", "words": "<words.json>"} keeps a source clip's own
+voice/music and length; words.json = {"words": [{text, start_ms, end_ms}]}; each scene sets "start_ms" (scene 1 = 0).
 Each scene needs "vo" (spoken text). Optional per scene: "pad_before_ms", "gap_after_ms".
 Top level optional: "theme" {..colors}, "ambience": "auto" (default) | "none" | room/wind/rain/sea/night/fire/space
 (scripts/ambience.py; a scene may set its own "ambience"), "ambience_level" (0.35 = 35% of the VO).
@@ -146,10 +148,29 @@ def main():
         if "image_style" not in sb:
             sb["image_style"] = kits[slug]["image_style"]
 
-    print("STEP  voiceover")
+    src = sb.get("source_audio")   # owner request 2026-11-29: keep a source clip's own voice/music, re-do only the visuals
+    if src:
+        print("STEP  voiceover (source audio, no TTS)")
+        src_path = os.path.join(ROOT, src["path"]) if not os.path.isabs(src["path"]) else src["path"]
+        sw = json.load(open(os.path.join(ROOT, src["words"]) if not os.path.isabs(src["words"]) else src["words"]))["words"]
+        src_ms = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src_path]).strip()) * 1000
+        words = [{"text": w["text"], "startFrame": ms2f(w["start_ms"]), "endFrame": ms2f(w["end_ms"])} for w in sw]
+        starts = [s.get("start_ms", 0) for s in sb["scenes"]] + [src_ms]
+        scenes = []
+        for i, s in enumerate(sb["scenes"]):
+            visual = {k: v for k, v in s.items() if k not in ("vo", "pad_before_ms", "gap_after_ms", "image")}
+            scenes.append({**visual, "startFrame": ms2f(starts[i]), "durationFrames": ms2f(starts[i + 1]) - ms2f(starts[i]),
+                           "vo_ms": starts[i + 1] - starts[i]})
+            print(f"  scene {s['id']:>2} {s['type']:<9} {(starts[i + 1] - starts[i])/1000:5.2f}s")
+        total_ms = src_ms
+        total_frames = ms2f(total_ms)
+        voice_wav = os.path.join(OUT, "voice.wav")
+        run(["ffmpeg", "-y", "-i", src_path, "-vn", "-ac", "2", "-ar", "44100", voice_wav])
     cursor = 0
-    segs, scenes, words = [], [], []
-    for s in sb["scenes"]:
+    segs = [] if not src else None
+    if not src:
+        scenes, words = [], []
+    for s in (sb["scenes"] if not src else []):
         mp3, meta = tts_cached(s["vo"], sb.get("voice", ""))
         pad = s.get("pad_before_ms", 0)
         gap = s.get("gap_after_ms", DEFAULT_GAP)
@@ -164,21 +185,23 @@ def main():
         scenes.append({**visual, "startFrame": ms2f(cursor), "durationFrames": ms2f(dur), "vo_ms": meta["duration_ms"]})
         print(f"  scene {s['id']:>2} {s['type']:<9} {dur/1000:5.2f}s")
         cursor += dur
-    # fix rounding so scenes are contiguous
-    for a, b in zip(scenes, scenes[1:]):
-        a["durationFrames"] = b["startFrame"] - a["startFrame"]
-    total_ms = cursor + TAIL_MS
-    scenes[-1]["durationFrames"] = ms2f(total_ms) - scenes[-1]["startFrame"]
-    total_frames = ms2f(total_ms)
+    if not src:
+        # fix rounding so scenes are contiguous
+        for a, b in zip(scenes, scenes[1:]):
+            a["durationFrames"] = b["startFrame"] - a["startFrame"]
+        total_ms = cursor + TAIL_MS
+        scenes[-1]["durationFrames"] = ms2f(total_ms) - scenes[-1]["startFrame"]
+        total_frames = ms2f(total_ms)
 
     print("STEP  audio mix")
     voice_wav = os.path.join(OUT, "voice.wav")
-    inputs, filt = [], []
-    for i, (mp3, start) in enumerate(segs):
-        inputs += ["-i", mp3]
-        filt.append(f"[{i}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={int(start)}|{int(start)}[v{i}]")
-    filt.append("".join(f"[v{i}]" for i in range(len(segs))) + f"amix=inputs={len(segs)}:normalize=0,apad=whole_dur={total_ms/1000}[vo]")
-    run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[vo]", "-t", str(total_ms / 1000), voice_wav])
+    if not src:
+        inputs, filt = [], []
+        for i, (mp3, start) in enumerate(segs):
+            inputs += ["-i", mp3]
+            filt.append(f"[{i}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={int(start)}|{int(start)}[v{i}]")
+        filt.append("".join(f"[v{i}]" for i in range(len(segs))) + f"amix=inputs={len(segs)}:normalize=0,apad=whole_dur={total_ms/1000}[vo]")
+        run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[vo]", "-t", str(total_ms / 1000), voice_wav])
 
     final_audio = os.path.join(REMOTION, "public", "audio.mp3")
     os.makedirs(os.path.dirname(final_audio), exist_ok=True)
@@ -213,7 +236,7 @@ def main():
         if vo_lufs is None or m is None: return pre * BED_RATIO
         return pre * 10 ** ((vo_lufs + 20 * math.log10(BED_RATIO) - m) / 20)
     ins, chains, bed = ["-i", voice_wav], [], []
-    chains.append("[0:a]aformat=sample_rates=48000:channel_layouts=stereo,acompressor=threshold=0.1:ratio=3:attack=5:release=120,asplit=2[vo][key]")
+    chains.append("[0:a]aformat=sample_rates=48000:channel_layouts=stereo" + ("" if src else ",acompressor=threshold=0.1:ratio=3:attack=5:release=120") + ",asplit=2[vo][key]")
     n = 1
     # ambience bed (scripts/ambience.py): "auto" by default — one toneless texture per scene from its words, crossfaded
     sys.path.insert(0, os.path.join(ROOT, "scripts")); import ambience as AMB

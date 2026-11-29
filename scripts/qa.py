@@ -37,6 +37,8 @@ def qa_vo_full(sb_path):
     """-> (report text, blocking issues). Blocking = a word skipped/merged (count mismatch) or VO missing."""
     blocking = []
     sb = json.load(open(sb_path))
+    if sb.get("source_audio"):   # voice/music taken from a source clip: no TTS to check
+        return f"### Voice-over\n- ✅ source audio ({sb['source_audio'].get('path')}), no TTS — word timings from {sb['source_audio'].get('words')}", blocking
     voice = sb.get("voice") or os.environ.get("CARTESIA_VOICE_ID", "")
     lines, issues = [], 0
     for s in sb["scenes"]:

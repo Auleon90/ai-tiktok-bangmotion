@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="id">
+<!-- "Benang Hati" — custom HyperFrames page for "Mencintai Allah atau Pemberian-Nya?" (source audio, visuals re-made).
+     One Canvas 2D drawn as a pure function of timeline time (seek-exact, seeded, no Date/Math.random).
+     Motif: a faceless silhouette with a heart-compass; every gift ties a golden thread to the heart and pulls the needle down;
+     a withheld gift snaps the threads and the needle swings back up to the light.  Placeholder: __TOTAL_S__ -->
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="assets/bm/bm.css" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/bm/bm.js"></script>
+<style>
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0c1d}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.bm-captions{top:1340px!important;left:60px!important;right:60px!important}
+.bm-line{font-size:66px!important;font-weight:800!important;letter-spacing:.5px}
+.bm-word{-webkit-text-stroke:9px rgba(6,5,16,.92)!important;text-shadow:0 6px 22px rgba(0,0,0,.7)!important}
+</style></head><body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="__TOTAL_S__" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/audio.mp3" data-start="0" data-duration="__TOTAL_S__"></audio>
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="caps" class="bm-captions"></div>
+</div>
+<script>
+(function () {
+  const P = window.PROPS, T = P.totalMs / 1000, W = 1080, H = 1920;
+  const cv = document.getElementById('cv'), X = cv.getContext('2d');
+  const tl = gsap.timeline({ paused: true });
+  // ---------- helpers
+  const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ss = (a, b, t) => { const x = cl((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const eo = x => 1 - Math.pow(1 - cl(x), 3);
+  const back = x => { x = cl(x); const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const elastic = x => x <= 0 ? 0 : x >= 1 ? 1 : Math.pow(2, -8 * x) * Math.sin((x * 9 - .75) * 2 * Math.PI / 3) + 1;
+  const mix = (c1, c2, k) => { const a = hex(c1), b = hex(c2); return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], k))).join(',')})`; };
+  const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const R = BM.rng(29);
+  const sc = id => P.scenes.find(s => s.id === id) || {};
+  const S = id => (sc(id).startMs || 0) / 1000;
+  const GOLD = '#f3c46b', CREAM = '#f6efe2', ROSE = '#ff6f61', INK = '#06050f', SKY = '#cfe3ff';
+  // timings (s) taken from the source clip's words (storyboard start_ms / at_ms)
+  const S2 = S(2), S3 = S(3), S4 = S(4), S5 = S(5), S6 = S(6);
+  const G = (sc(2).gifts || []).map(g => ({ ...g, at: g.at_ms / 1000, tie: g.tie_ms / 1000 }));
+  const CK = (sc(5).items || []).map(i => ({ ...i, at: i.at_ms / 1000 }));
+
+  // ---------- layout
+  const HX = 540, HY = 880;                     // heart / compass centre on the chest
+  const LAND = [[215, 1095], [345, 1205], [800, 1185]];      // where the first boxes land (scene 1)
+  const GPOS = [[235, 985], [820, 1010], [330, 1175]];       // house, car, child
+  // scene 3 pile: small boxes that rain down around the feet
+  const PILE = []; { const r = BM.rng(7); for (let i = 0; i < 14; i++) { let x; do { x = 175 + r() * 740; } while (Math.abs(x - 540) < 90); PILE.push({ x, y: 1150 + r() * 100, s: 46 + r() * 34, rot: (r() - .5) * .5, at: S3 + .15 + i * 0.24 + r() * .1, col: [GOLD, ROSE, '#7fd1c7'][i % 3] }); } }
+  PILE.sort((a, b) => a.y - b.y);
+
+  // ---------- static layers
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const bg = mk(W, H); { const g = bg.getContext('2d');
+    let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#090a1c'); gr.addColorStop(.42, '#15132f'); gr.addColorStop(.66, '#2a1834'); gr.addColorStop(.72, '#120d1f'); gr.addColorStop(1, '#07060f');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    const r = BM.rng(3); for (let i = 0; i < 260; i++) { const y = r() * 1150, a = .15 + r() * .55 * (1 - y / 1300); g.fillStyle = `rgba(255,240,215,${a})`; g.beginPath(); g.arc(r() * W, y, r() < .93 ? .9 + r() * 1.2 : 2.2, 0, 7); g.fill(); }
+    // far dunes + ground
+    g.fillStyle = '#1b1428'; g.beginPath(); g.moveTo(0, 1205); g.bezierCurveTo(260, 1150, 420, 1235, 640, 1195); g.bezierCurveTo(820, 1165, 960, 1215, W, 1180); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+    gr = g.createLinearGradient(0, 1240, 0, H); gr.addColorStop(0, '#0e0a18'); gr.addColorStop(1, '#040308');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(0, 1262); g.bezierCurveTo(300, 1240, 760, 1240, W, 1262); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+    g.strokeStyle = 'rgba(243,196,107,.22)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 1262); g.bezierCurveTo(300, 1240, 760, 1240, W, 1262); g.stroke();
+  }
+  const vig = mk(W, H); { const g = vig.getContext('2d'); const gr = g.createRadialGradient(540, 860, 300, 540, 900, 1250); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.78)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  const grains = [0, 1, 2].map(k => { const c = mk(540, 960), g = c.getContext('2d'), d = g.createImageData(540, 960), r = BM.rng(100 + k);
+    for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; });
+  const FL = mk(720, 760), FX = FL.getContext('2d'); const FO = [180, 540];   // figure layer (offset in frame)
+
+  // ---------- state as functions of t
+  function seq(t, v0, steps) { let v = v0; for (const s of steps) { if (t <= s.t) break; const k = (s.e || eo)(cl((t - s.t) / s.d)); v = lerp(v, s.v, k); } return v; }
+  const needle = t => {
+    const torn = 18 + 42 * Math.sin(t * 4.2) * (1 - ss(1.8, 2.9, t));          // frame 0: torn between light and gift
+    let a = seq(t, torn, [{ t: 2.7, v: -72, d: .8 }, { t: 5.7, v: -40, d: .9, e: back }, { t: G[0].tie, v: -8, d: .7, e: back }, { t: G[1].tie, v: 28, d: .7, e: back },
+      { t: G[2].tie, v: 52, d: .7, e: back }, { t: S3 + 4.1, v: 72, d: 1.4 }, { t: S3 + 6.5, v: 90, d: .5, e: back }, { t: S4 + 4.35, v: -90, d: 1.5, e: elastic }]);
+    if (t > S3 + 6.5 && t < S4 + 4.3) a += Math.sin(t * 22) * 1.5;               // strained
+    if (t > S4 + 6) a += Math.sin(t * 1.7) * 3;
+    return a * Math.PI / 180;
+  };
+  const light = t => seq(t, 1, [{ t: S2, v: .85, d: 3 }, { t: S3 + 1, v: .32, d: 6 }, { t: S4 + 4.35, v: 1.25, d: 1.2 }, { t: S5 + 3.5, v: 1.4, d: 1 }]);
+  const pull = t => ss(S3 + 6.1, S3 + 7.5, t) * (1 - ss(S4 + 4.3, S4 + 5.5, t));    // heart pulled down toward the gifts
+  const lean = t => pull(t) * .22 - ss(S4 + 4.4, S4 + 5.6, t) * .12 * (1 - ss(S5, S5 + .6, t)) + ss(CK[0] ? CK[0].at : 99, (CK[0] ? CK[0].at : 99) + .5, t) * .3 * (1 - ss(CK[2] ? CK[2].at - .3 : 99, CK[2] ? CK[2].at + .4 : 99, t)) - ss(CK[2] ? CK[2].at : 99, (CK[2] ? CK[2].at : 99) + .6, t) * .14;
+  const dimG = t => ss(S4 + 6.2, S4 + 7.2, t);                                    // "bukan mencintai itu": gifts lose their shine
+  const goneG = t => ss(S5 - .1, S5 + .5, t);
+  const heartPos = t => [HX, HY + pull(t) * 22];
+  const beat = t => { let b = 0; for (const tt of [5.7, ...G.map(g => g.tie), S3 + 6.5, S4 + 4.4, ...CK.map(c => c.at + .2), S6 + .2]) { const d = t - tt; if (d > 0 && d < .6) b = Math.max(b, Math.sin(d / .6 * Math.PI)); } return b; };
+
+  // boxes of scene 1 → gifts of scene 2 (each box flies to its spot and opens into the gift)
+  function giftState(i, t) {
+    const d0 = 2.85 + i * .55, land = LAND[i], g = G[i], pos = GPOS[i];
+    if (t < d0) return null;
+    const kd = eo((t - d0) / 1.1); let x = lerp(540 + (i - 1) * 120, land[0], kd), y = lerp(-80, land[1], kd);
+    y += Math.sin(t * 2 + i) * 4 * ss(d0 + 1.1, d0 + 1.6, t);
+    const fly = ss(g.at - .05, g.at + .45, t); x = lerp(x, pos[0], fly); y = lerp(y, pos[1], fly) - Math.sin(fly * Math.PI) * 120;
+    const open = eo((t - g.at - .35) / .5);
+    return { x, y, open: t > g.at + .35 ? open : 0, kd };
+  }
+
+  // ---------- drawing primitives
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function box(x, y, s, rot, col, lid, alpha = 1) {
+    X.save(); X.translate(x, y); X.rotate(rot); X.globalAlpha *= alpha;
+    X.shadowColor = col; X.shadowBlur = 26;
+    const gr = X.createLinearGradient(0, -s / 2, 0, s / 2); gr.addColorStop(0, '#2c2140'); gr.addColorStop(1, '#140f22');
+    X.fillStyle = gr; rr(X, -s / 2, -s / 2 + s * .18, s, s * .82, s * .08); X.fill(); X.shadowBlur = 0;
+    X.strokeStyle = col; X.lineWidth = Math.max(2.5, s * .05); X.stroke();
+    X.fillStyle = col; X.fillRect(-s * .07, -s / 2 + s * .18, s * .14, s * .82);
+    X.save(); X.translate(0, -s / 2 + s * .18 - lid * s * .9); X.rotate(-lid * .9);
+    X.fillStyle = '#241a36'; rr(X, -s * .56, -s * .16, s * 1.12, s * .2, s * .05); X.fill(); X.stroke();
+    X.fillStyle = col; X.fillRect(-s * .07, -s * .16, s * .14, s * .2);
+    X.lineWidth = Math.max(2.5, s * .05); X.beginPath(); X.ellipse(-s * .16, -s * .26, s * .15, s * .09, -.4, 0, 7); X.stroke(); X.beginPath(); X.ellipse(s * .16, -s * .26, s * .15, s * .09, .4, 0, 7); X.stroke();
+    X.restore(); X.restore();
+  }
+  function glow(x, y, r, col, a) { const gr = X.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col.replace(')', `,${a})`).replace('rgb', 'rgba')); gr.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = gr; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); }
+  function icon(kind, x, y, s, col, k) {      // gold line icons that pop out of the box (k = 0..1 reveal)
+    X.save(); X.translate(x, y); X.scale(s * back(k), s * back(k)); X.globalAlpha *= cl(k * 3);
+    X.strokeStyle = col; X.fillStyle = col; X.lineWidth = 6; X.lineJoin = 'round'; X.lineCap = 'round'; X.shadowColor = col; X.shadowBlur = 18;
+    if (kind === 'rumah') { X.beginPath(); X.moveTo(-62, -2); X.lineTo(0, -58); X.lineTo(62, -2); X.moveTo(-48, -12); X.lineTo(-48, 52); X.lineTo(48, 52); X.lineTo(48, -12); X.stroke();
+      X.strokeRect(-14, 14, 28, 38); X.strokeRect(20, -2, 18, 18); X.beginPath(); X.moveTo(30, -36); X.lineTo(30, -56); X.lineTo(44, -56); X.lineTo(44, -24); X.stroke(); }
+    else if (kind === 'mobil') { X.beginPath(); X.moveTo(-74, 22); X.lineTo(-74, 0); X.quadraticCurveTo(-70, -10, -50, -12); X.lineTo(-30, -38); X.lineTo(26, -38); X.lineTo(48, -12); X.quadraticCurveTo(74, -8, 76, 6); X.lineTo(76, 22); X.closePath(); X.stroke();
+      X.beginPath(); X.moveTo(-24, -32); X.lineTo(-38, -12); X.lineTo(40, -12); X.lineTo(22, -32); X.closePath(); X.moveTo(0, -32); X.lineTo(0, -12); X.stroke();
+      for (const wx of [-42, 44]) { X.fillStyle = '#140f22'; X.beginPath(); X.arc(wx, 24, 17, 0, 7); X.fill(); X.stroke(); X.beginPath(); X.arc(wx, 24, 5, 0, 7); X.fillStyle = col; X.fill(); } }
+    else if (kind === 'anak') { X.shadowBlur = 22; X.fillStyle = '#0d0a18'; X.beginPath(); X.arc(0, -40, 22, 0, 7); X.fill(); X.stroke();
+      X.beginPath(); X.moveTo(-26, 50); X.quadraticCurveTo(-30, -6, -12, -14); X.lineTo(12, -14); X.quadraticCurveTo(30, -6, 26, 50); X.closePath(); X.fill(); X.stroke();
+      X.beginPath(); X.moveTo(18, -6); X.quadraticCurveTo(40, -12, 46, -38); X.stroke(); }
+    X.restore();
+  }
+  function pill(txt, x, y, col, a, size = 28, fill = 'rgba(10,8,22,.86)') {
+    if (a <= 0) return; X.save(); X.globalAlpha *= a; X.font = `800 ${size}px Inter`; X.letterSpacing = '5px';
+    const w = X.measureText(txt).width + 44, h = size + 26; rr(X, x - w / 2, y - h / 2, w, h, h / 2); X.fillStyle = fill; X.fill(); X.strokeStyle = col; X.lineWidth = 2.5; X.stroke();
+    X.fillStyle = col; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(txt, x + 2, y + 2); X.letterSpacing = '0px'; X.restore();
+  }
+  function thread(x0, y0, x1, y1, o) {          // o: {p draw-in, sag, col, w, conv:[cx,cy,k], snap:0..1}
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + o.sag; let cx = mx, cy = my;
+    if (o.conv) { cx = lerp(mx, o.conv[0], o.conv[2]); cy = lerp(my, o.conv[1], o.conv[2]); }
+    const pt = u => [(1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * cx + u * u * x1, (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * cy + u * u * y1];
+    X.save(); X.strokeStyle = o.col; X.lineWidth = o.w; X.lineCap = 'round'; X.shadowColor = o.col; X.shadowBlur = 16; X.globalAlpha *= o.a ?? 1;
+    const N = 36, sn = o.snap || 0;
+    if (sn <= 0) { X.beginPath(); for (let i = 0; i <= N * o.p; i++) { const [x, y] = pt(i / N); i ? X.lineTo(x, y) : X.moveTo(x, y); } X.stroke(); }
+    else {   // snapped: two halves recoil and droop, then fade
+      X.globalAlpha *= 1 - cl((sn - .35) / .65);
+      for (const side of [0, 1]) { X.beginPath();
+        for (let i = 0; i <= N / 2; i++) { const u = side ? 1 - i / N : i / N; let [x, y] = pt(u); const f = (i / (N / 2)); const toward = side ? [x1, y1] : [x0, y0];
+          x = lerp(x, toward[0], eo(sn) * f * .55); y = lerp(y, toward[1], eo(sn) * f * .55) + f * f * 140 * sn; i ? X.lineTo(x, y) : X.moveTo(x, y); }
+        X.stroke(); }
+      const [sx, sy] = pt(.5), r = BM.rng(Math.round(x1 * 7 + y1)); X.fillStyle = '#ffe2a8';
+      for (let i = 0; i < 12; i++) { const an = r() * 6.28, v = 60 + r() * 160, k = eo(sn * 1.6); X.globalAlpha = (1 - cl(sn * 1.4)) * .95; X.beginPath(); X.arc(sx + Math.cos(an) * v * k, sy + Math.sin(an) * v * k + 60 * k * k, 3.2, 0, 7); X.fill(); }
+    }
+    X.restore(); return pt;
+  }
+
+  // ---------- faceless silhouette (drawn into FL then composited with a rim light from above)
+  function figure(t) {
+    const g = FX, ox = FO[0], oy = FO[1]; g.setTransform(1, 0, 0, 1, -ox, -oy); g.clearRect(ox, oy, FL.width, FL.height);
+    g.fillStyle = '#000'; g.strokeStyle = '#000'; g.lineCap = 'round'; g.lineJoin = 'round';
+    const ln = lean(t), hp = heartPos(t);
+    // legs + robe
+    g.beginPath(); g.moveTo(468, 1000); g.lineTo(445, 1262); g.lineTo(520, 1262); g.lineTo(540, 1080); g.lineTo(560, 1262); g.lineTo(635, 1262); g.lineTo(612, 1000); g.fill();
+    // torso
+    g.beginPath(); g.moveTo(440, 806); g.quadraticCurveTo(540, 770, 640, 806); g.quadraticCurveTo(668, 830, 650, 900); g.lineTo(620, 1030); g.lineTo(460, 1030); g.lineTo(430, 900); g.quadraticCurveTo(412, 830, 440, 806); g.fill();
+    // arms: 0 = hands raised in du'a, open wide for tawakal, hands on the chest for tunduk
+    const ck = CK.length ? CK : [{ at: 999 }, { at: 999 }, { at: 999 }];
+    const bow = ss(ck[0].at, ck[0].at + .5, t) * (1 - ss(ck[1].at - .2, ck[1].at + .4, t));
+    const wide = ss(ck[1].at - .1, ck[1].at + .5, t) * (1 - ss(ck[2].at + .2, ck[2].at + .9, t));
+    g.lineWidth = 40;
+    for (const sd of [-1, 1]) { const shx = 540 + sd * 92, shy = 820;
+      let ex = 540 + sd * 150, ey = 935, hx = 540 + sd * 172, hy = 830;            // du'a: palms up beside the chest
+      ex = lerp(ex, 540 + sd * 190, wide); ey = lerp(ey, 900, wide); hx = lerp(hx, 540 + sd * 265, wide); hy = lerp(hy, 840, wide);
+      ex = lerp(ex, 540 + sd * 120, bow); ey = lerp(ey, 960, bow); hx = lerp(hx, 540 + sd * 95, bow); hy = lerp(hy, 1000, bow);
+      g.beginPath(); g.moveTo(shx, shy); g.quadraticCurveTo(ex + sd * 8, ey, ex, ey); g.lineTo(hx, hy); g.stroke();
+      g.beginPath(); g.ellipse(hx + sd * 6, hy - 8, 24, 16, sd * .5, 0, 7); g.fill(); }
+    // neck + head (tilt: + looks down, − looks up)
+    g.save(); g.translate(540, 790); g.rotate(0); const tilt = ln; g.translate(0, tilt * 10);
+    g.fillRect(-26, -40, 52, 46); g.beginPath(); g.ellipse(0, -92 + tilt * 70, 58, 66 - Math.max(0, tilt) * 18, 0, 0, 7); g.fill(); g.restore();
+    // composite: rim (gold, offset up) → dark body → glow
+    const L = light(t);
+    X.save(); X.globalAlpha = .55 + .35 * Math.min(1, L); X.filter = 'none';
+    X.shadowColor = `rgba(255,205,120,${.45 * Math.min(1.2, L)})`; X.shadowBlur = 34; X.shadowOffsetY = -6;
+    X.drawImage(FL, ox, oy - 3); X.restore();
+  }
+  const tint = mk(720, 760);
+  function figureTint() { const g = tint.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(FL, 0, 0); g.globalCompositeOperation = 'source-in'; const gr = g.createLinearGradient(0, 0, 0, 760); gr.addColorStop(0, '#120f22'); gr.addColorStop(1, '#07060d'); g.fillStyle = gr; g.fillRect(0, 0, 720, 760); g.globalCompositeOperation = 'source-over'; }
+
+  // heart-compass on the chest
+  function compass(t) {
+    const [x, y] = heartPos(t), a = needle(t), b = beat(t), L = light(t);
+    X.save(); X.translate(x, y);
+    glow(0, 0, 150 + b * 50, 'rgb(255,111,97)', .32 + b * .3);
+    X.strokeStyle = 'rgba(243,196,107,.9)'; X.lineWidth = 3; X.beginPath(); X.arc(0, 0, 70, 0, 7); X.stroke();
+    X.lineWidth = 2; for (let i = 0; i < 24; i++) { const an = i / 24 * 6.283, r0 = i % 6 ? 62 : 56; X.beginPath(); X.moveTo(Math.cos(an) * r0, Math.sin(an) * r0); X.lineTo(Math.cos(an) * 68, Math.sin(an) * 68); X.stroke(); }
+    // marks: light above, gift below
+    X.fillStyle = `rgba(255,236,190,${.6 + .4 * Math.min(1, L)})`; X.beginPath(); for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4 - Math.PI / 2, r0 = i % 2 ? 6 : 15; X.lineTo(Math.cos(an) * r0, -88 + Math.sin(an) * r0); } X.fill();
+    X.strokeStyle = ROSE; X.lineWidth = 2.5; X.strokeRect(-9, 80, 18, 14); X.beginPath(); X.moveTo(0, 80); X.lineTo(0, 94); X.stroke();
+    // heart
+    const s = 1 + b * .28; X.save(); X.scale(s, s); X.fillStyle = ROSE; X.shadowColor = ROSE; X.shadowBlur = 30;
+    X.beginPath(); X.moveTo(0, 16); X.bezierCurveTo(-30, -4, -20, -30, 0, -16); X.bezierCurveTo(20, -30, 30, -4, 0, 16); X.fill(); X.restore();
+    // needle
+    X.rotate(a + Math.PI / 2); X.shadowColor = GOLD; X.shadowBlur = 14; X.fillStyle = GOLD;
+    X.beginPath(); X.moveTo(0, -60); X.lineTo(8, -18); X.lineTo(0, -10); X.lineTo(-8, -18); X.closePath(); X.fill();
+    X.fillStyle = 'rgba(243,196,107,.35)'; X.beginPath(); X.moveTo(0, 46); X.lineTo(6, 20); X.lineTo(-6, 20); X.closePath(); X.fill();
+    X.restore();
+  }
+
+  // ---------- text
+  function words(str) { const out = []; let hl = false; for (const raw of str.split(' ')) { let w = raw; if (w.startsWith('*')) { hl = true; w = w.slice(1); } const end = w.endsWith('*') || w.endsWith('*?') || w.endsWith('*,'); const ww = w.replace('*', ''); out.push({ w: ww, hl }); if (end) hl = false; } return out; }
+  function headline(str, y, t, t0, t1, o = {}) {
+    if (t < t0 - .01 || t > t1 + .45) return;
+    const size = o.size || 74, col = o.col || CREAM, hc = o.hc || GOLD, maxW = o.maxW || 930;
+    X.save(); X.font = `900 ${size}px Inter`; X.textBaseline = 'alphabetic'; X.shadowColor = 'rgba(0,0,0,.85)'; X.shadowBlur = 24;
+    const ws = words(o.upper === false ? str : str.toUpperCase()), sp = size * .28; const lines = [[]]; let lw = 0;
+    for (const w of ws) { const m = X.measureText(w.w).width; if (lw + m > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ ...w, m }); lw += m + sp; }
+    let k = 0; const fadeOut = 1 - ss(t1, t1 + .4, t);
+    lines.forEach((ln, li) => { const tw = ln.reduce((a, w) => a + w.m, 0) + sp * (ln.length - 1); let x = 540 - tw / 2; const yy = y + li * size * 1.12;
+      for (const w of ln) { const p = t0 <= 0 ? 1 : eo((t - t0 - k * .06) / .45); X.globalAlpha = cl(p * 1.4) * fadeOut; X.fillStyle = w.hl ? hc : col;
+        X.fillText(w.w, x, yy + (1 - p) * 40); x += w.m + sp; k++; } });
+    X.restore();
+  }
+  function para(str, y, t, t0, t1, o = {}) {
+    if (t < t0 || t > t1 + .4) return; const a = ss(t0, t0 + .5, t) * (1 - ss(t1, t1 + .4, t));
+    X.save(); X.globalAlpha = a; X.font = o.font || '600 36px Inter'; X.fillStyle = o.col || CREAM; X.textAlign = 'center'; X.shadowColor = 'rgba(0,0,0,.9)'; X.shadowBlur = 16;
+    if (o.rtl) X.direction = 'rtl'; X.fillText(str, 540, y + (1 - eo((t - t0) / .5)) * 20); X.restore();
+  }
+
+  // ---------- the frame
+  function draw(t) {
+    X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.filter = 'none'; X.drawImage(bg, 0, 0);
+    const L = light(t);
+    // light from above: beams + motes
+    X.save(); X.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 7; i++) { const sw = Math.sin(t * .35 + i * 1.7) * .05, an = (i - 3) * .13 + sw, len = 1500;
+      const gr = X.createLinearGradient(540, -120, 540 + Math.sin(an) * len, -120 + Math.cos(an) * len); gr.addColorStop(0, `rgba(255,214,140,${.16 * L})`); gr.addColorStop(1, 'rgba(255,214,140,0)');
+      X.fillStyle = gr; X.beginPath(); X.moveTo(540, -120); X.lineTo(540 + Math.sin(an - .045) * len, -120 + Math.cos(an - .045) * len); X.lineTo(540 + Math.sin(an + .045) * len, -120 + Math.cos(an + .045) * len); X.fill(); }
+    glow(540, -60, 520, 'rgb(255,220,150)', .5 * Math.min(1.2, L));
+    for (let i = 0; i < 70; i++) { const r = BM.rng(500 + i), x0 = 180 + r() * 720, sp = 12 + r() * 26, y = ((r() * 1300 + t * sp) % 1300), x = x0 + Math.sin(t * .6 + i) * 18;
+      X.fillStyle = `rgba(255,228,170,${(.25 + r() * .5) * Math.min(1, L) * (1 - y / 1400)})`; X.beginPath(); X.arc(x, y, 1.3 + r() * 1.8, 0, 7); X.fill(); }
+    X.restore();
+    // camera push per scene (world only, text stays fixed)
+    const z = 1 + .035 * ss(0, S2, t) - .02 * ss(S2, S2 + 1, t) + .04 * ss(S3, S4, t) - .05 * ss(S4 + 4.3, S4 + 5.8, t) + .02 * ss(S5, T, t);
+    X.save(); X.setTransform(z, 0, 0, z, (1 - z) * 540, (1 - z) * 980);
+    const hp = heartPos(t), dg = dimG(t), gone = goneG(t);
+    // scene 4 → 6: light column falls on the heart ("mencintai Allah")
+    const col = ss(S4 + 4.3, S4 + 5.3, t);
+    if (col > 0) { X.save(); X.globalCompositeOperation = 'lighter'; const gr = X.createLinearGradient(0, 0, 0, hp[1]); gr.addColorStop(0, `rgba(255,226,160,${.0})`); gr.addColorStop(.3, `rgba(255,226,160,${.22 * col})`); gr.addColorStop(1, `rgba(255,226,160,${.38 * col})`);
+      X.fillStyle = gr; X.beginPath(); X.moveTo(540 - 40, -50); X.lineTo(540 + 40, -50); X.lineTo(hp[0] + 120 * eo(col), hp[1]); X.lineTo(hp[0] - 120 * eo(col), hp[1]); X.fill(); X.restore(); }
+    if (t > S5 - .1) { const pos = [[215, 600], [540, 470], [865, 600]];
+      CK.forEach((c, i) => { const k = eo((t - c.at) / .5); if (k <= 0) return; const out = 1 - ss(S6 - .2, S6 + .4, t);
+        thread(hp[0], hp[1], pos[i][0], pos[i][1] + 60, { p: eo((t - c.at) / .6), sag: -40, col: '#ffe9c2', w: 2.5, a: k * out * .8 }); }); }
+    figure(t); figureTint(); X.drawImage(tint, FO[0], FO[1]);
+    // threads + gifts
+    const conv = [540, 1080, ss(S3 + 4.1, S3 + 5.6, t)];
+    const snapAt = (x) => S4 + 3.0 + Math.abs(x - 540) / 540 * .9;
+    const tieCol = (i, t2) => mix(GOLD, ROSE, ss(t2, t2 + .5, t));
+    for (let i = 0; i < 3; i++) { const gs = giftState(i, t); if (!gs) continue; const g = G[i], tieT = 5.7 + i * .28;
+      const sn = cl((t - snapAt(gs.x)) / 1.0); const p = eo((t - tieT) / .8);
+      if (t > tieT && gone < 1) thread(hp[0], hp[1], gs.x, gs.y - 20, { p, sag: lerp(150, 40, ss(g.tie, g.tie + .6, t)), col: tieCol(i, g.tie), w: 3 + 3 * ss(g.tie, g.tie + .5, t), conv, snap: t > snapAt(gs.x) ? sn : 0, a: 1 - gone }); }
+    PILE.forEach((b, i) => { if (t < b.at + .55 || gone >= 1) return; const sn = cl((t - snapAt(b.x)) / 1.0);
+      thread(hp[0], hp[1], b.x, b.y - b.s * .3, { p: eo((t - b.at - .55) / .5), sag: 70, col: mix(GOLD, ROSE, ss(S3 + 6.4, S3 + 7.2, t)), w: 2.5, conv, snap: t > snapAt(b.x) ? sn : 0, a: 1 - gone }); });
+    compass(t);
+    for (let i = 0; i < 3; i++) { const gs = giftState(i, t); if (!gs) continue; const g = G[i];
+      X.save(); X.globalAlpha = (1 - dg * .72) * (1 - gone);
+      if (gs.open > 0) { glow(gs.x, gs.y, 150, mix(GOLD, '#8a8696', dg), .28 * (1 - dg)); icon(g.icon, gs.x, gs.y - 6, i === 2 ? 1.25 : 1.1, mix(i === 2 ? '#ffd9a0' : GOLD, '#8a8696', dg), gs.open); pill(g.label, gs.x, gs.y + 100, mix(GOLD, '#8a8696', dg), gs.open, 24); }
+      if (gs.open < 1) box(gs.x, gs.y, 86, Math.sin(t * 1.3 + i) * .06, GOLD, gs.open, 1 - cl((gs.open - .6) / .4));
+      X.restore(); }
+    PILE.forEach(b => { if (t < b.at) return; const k = eo((t - b.at) / .55); const y = lerp(-100, b.y, k) - Math.abs(Math.sin(k * Math.PI)) * 0; X.save(); X.globalAlpha = (1 - dg * .72) * (1 - gone);
+      box(b.x, y, b.s, b.rot * k, mix(b.col, '#8a8696', dg), 0); X.restore(); });
+    // scene 4: the withheld gift, stopped in the light
+    const hb = sc(4).startMs !== undefined && t > S4 + .2 && t < S5 + .7;
+    if (hb) { const k = back((t - S4 - .2) / 1.3), y = lerp(-120, 520, k), out = ss(S5, S5 + .7, t);
+      X.save(); X.globalAlpha = 1 - out; X.globalCompositeOperation = 'lighter'; glow(540, y, 230, 'rgb(255,226,160)', .45); X.restore();
+      X.save(); X.globalAlpha = 1 - out; X.strokeStyle = 'rgba(255,236,190,.5)'; X.lineWidth = 2; X.setLineDash([10, 12]); X.lineDashOffset = -t * 30;
+      X.beginPath(); X.arc(540, y, 88 + Math.sin(t * 3) * 4, 0, 7); X.stroke(); X.setLineDash([]);
+      box(540, y - out * 300, 100, Math.sin(t * 1.2) * .05, '#ffe2a8', 0); X.restore();
+      pill('DITAHAN', 750, y, '#ffe2a8', ss(S4 + 1.2, S4 + 1.7, t) * (1 - out), 26); }
+    // scene 5: three checks where the gifts were (above the figure)
+    if (t > S5 - .1) { const pos = [[215, 600], [540, 470], [865, 600]];
+      CK.forEach((c, i) => { const k = eo((t - c.at) / .5); if (k <= 0) return; const [x, y] = pos[i], out = 1 - ss(S6 - .2, S6 + .4, t);
+        X.save(); X.globalAlpha = k * out; glow(x, y, 120, 'rgb(255,226,160)', .35);
+        X.beginPath(); X.arc(x, y, 64, 0, 7); X.fillStyle = 'rgba(10,8,22,.82)'; X.fill(); X.lineWidth = 4; X.strokeStyle = GOLD; X.stroke();
+        X.strokeStyle = '#ffe9c2'; X.lineWidth = 9; X.lineCap = 'round'; X.shadowColor = GOLD; X.shadowBlur = 14; const d = eo((t - c.at - .15) / .45);
+        X.beginPath(); X.moveTo(x - 28, y + 2); const mx = x - 8, my = y + 22, ex = x + 30, ey = y - 22; if (d < .4) X.lineTo(lerp(x - 28, mx, d / .4), lerp(y + 2, my, d / .4)); else { X.lineTo(mx, my); X.lineTo(lerp(mx, ex, (d - .4) / .6), lerp(my, ey, (d - .4) / .6)); } X.stroke();
+        X.restore();
+        pill(c.text.replace('Masih ', '').toUpperCase().replace('?', '') + '?', x, y + 112, GOLD, k * out, 25); }); }
+    X.restore();   // camera
+
+    // ---------- text layer
+    const L1 = .0;
+    // hook / thumbnail (frame 0 complete)
+    if (t < 3.2) { const o = 1 - ss(2.55, 3.0, t);
+      X.save(); X.globalAlpha = o; pill('RENUNGAN', 540, 236, GOLD, 1, 24);
+      X.font = '900 96px Inter'; X.textAlign = 'center'; X.shadowColor = 'rgba(0,0,0,.9)'; X.shadowBlur = 30;
+      X.fillStyle = CREAM; X.fillText('MENCINTAI ALLAH', 540, 400); X.fillStyle = GOLD; X.font = '900 88px Inter'; X.fillText('ATAU PEMBERIAN-NYA?', 540, 500);
+      X.font = 'italic 400 40px "Playfair Display"'; X.fillStyle = 'rgba(246,239,226,.9)'; X.fillText('Jawabannya ada di doa yang ditahan', 540, 572); X.restore(); }
+    headline('Minta, lalu *dikasih*', 360, t, 2.85, 5.45);
+    headline('Kita jadi *mencintai* pemberiannya', 330, t, 5.62, S2 - .3);
+    pill('MINTA → DIKASIH → CINTA', 540, 236, GOLD, ss(S2, S2 + .4, t) * (1 - ss(S3 - .3, S3, t)), 24);
+    G.forEach((g, i) => headline(`Minta ${g.label.toLowerCase()} → *cinta ${g.label.toLowerCase()}*`, 380, t, g.at, (G[i + 1] ? G[i + 1].at : S3) - .3, { size: 70 }));
+    pill('KALAU SEMUA DIKASIH…', 540, 236, ROSE, ss(S3, S3 + .4, t) * (1 - ss(S4 - .3, S4, t)), 24);
+    headline('Cinta kita *pindah*', 360, t, S3 + .1, S3 + 6.3, { hc: ROSE });
+    headline('Terpusat pada *pemberian*', 360, t, S3 + 6.4, S4 - .3, { hc: ROSE });
+    para('“…dan rumah yang kamu sukai, lebih kamu cintai daripada Allah…”', 525, t, S3 + 4.0, S4 - .3, { font: 'italic 400 34px "Playfair Display"' });
+    para('QS. At-Taubah: 24', 572, t, S3 + 4.2, S4 - .3, { font: '800 26px Inter', col: GOLD });
+    pill('TAPI…', 540, 236, '#ffe2a8', ss(S4, S4 + .3, t) * (1 - ss(S5 - .3, S5, t)), 24);
+    headline('Kalau ada yang *ditahan*', 345, t, S4 + .15, S4 + 2.85, { size: 72, hc: '#ffe2a8' });
+    headline('Allah sedang *mendidik* kita', 330, t, S4 + 2.95, S4 + 4.2, { size: 72, hc: '#ffe2a8' });
+    headline('Supaya kita mencintai *Allah*', 330, t, S4 + 4.3, S4 + 6.15, { size: 72, hc: '#ffe2a8' });
+    headline('*Bukan* mencintai pemberian-Nya', 330, t, S4 + 6.2, S5 - .3, { size: 70, hc: '#ffe2a8' });
+    pill('CEK HATIMU', 540, 236, GOLD, ss(S5, S5 + .3, t) * (1 - ss(S6 - .3, S6, t)), 24);
+    headline('Masih nggak kita…', 350, t, S5 + .1, S6 - .3, { size: 66 });
+    headline('Saat yang kita *inginkan*', 300, t, S6 + .05, T, { size: 62, maxW: 1000 });
+    headline('*tidak* diberikan?', 378, t, S6 + 1.9, T, { size: 62, hc: ROSE });
+    para('وَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيْـًۭٔا وَهُوَ خَيْرٌۭ لَّكُمْ', 488, t, S6 + .5, T, { font: '700 58px Amiri', col: GOLD, rtl: true });
+    para('“Boleh jadi kamu membenci sesuatu, padahal itu baik bagimu.”', 548, t, S6 + .8, T, { font: 'italic 400 32px "Playfair Display"' });
+    para('QS. Al-Baqarah: 216', 590, t, S6 + 1.0, T, { font: '800 26px Inter', col: GOLD });
+
+    // grain + vignette
+    X.save(); X.globalAlpha = .055; X.globalCompositeOperation = 'overlay'; X.drawImage(grains[Math.floor(t * 30) % 3], 0, 0, W, H); X.restore();
+    X.drawImage(vig, 0, 0);
+  }
+
+  const drv = { t: 0, at(v) { if (v === undefined) return this.t; this.t = v; draw(v); } };
+  tl.fromTo(drv, { at: 0 }, { at: T, duration: T, ease: 'none' }, 0);
+  draw(0);
+  if (P.words) BM.captions(tl, document.getElementById('caps'), P.words, { accent: GOLD, text: CREAM, maxWords: 3 });
+  window.__timelines = window.__timelines || {}; window.__timelines["root"] = tl;
+  Promise.all(['900 40px Inter', '800 40px Inter', '600 40px Inter', '700 40px Amiri', 'italic 400 40px "Playfair Display"'].map(f => document.fonts.load(f, 'Aa وَ'))).catch(() => {}).then(() => tl.progress(tl.progress()));
+})();
+</script></body></html>

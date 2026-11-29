@@ -1,0 +1,113 @@
+{
+ "title": "Mencintai Allah atau Pemberian-Nya?",
+ "source_audio": {
+  "path": "output/source/source.mp4",
+  "words": "output/source/words.json",
+  "note": "contoh: klip sumber milik pemilik tidak di-commit; letakkan klip & words.json di output/source/"
+ },
+ "music": "none",
+ "ambience": "none",
+ "sfx": false,
+ "style": "benang-hati (halaman HF custom: output/hf_index.html)",
+ "motif": "Satu siluet tanpa wajah dengan hati bercahaya. Dari hati keluar JARUM (seperti kompas) yang awalnya menunjuk ke cahaya di langit. Setiap pemberian datang, BENANG emas mengikat hati ke pemberian itu dan jarum ikut berbelok ke bawah. Saat satu permintaan ditahan, benang-benang mengendur dan jarum berayun kembali ke atas.",
+ "caption": "[Hook] Kamu mencintai Allah, atau cuma mencintai pemberian-Nya?\n\n[Penjelasan] Ujiannya bukan saat doa dikabulkan, tapi saat doa ditahan. Di situ ketahuan: kita sujud karena rindu pada-Nya, atau karena menunggu \"paket\" berikutnya. Dan ditahan bukan berarti ditolak: setiap doa pasti dibalas, entah disegerakan, disimpan untuk akhirat, atau diganti dengan keburukan yang dijauhkan.\n\n[CTA] Doa apa yang sampai hari ini belum dijawab? Tulis satu kata saja di komentar, lalu kirim video ini ke orang yang hampir menyerah berdoa.\n\n📚 Sumber:\n• QS. At-Taubah: 24 — anak, harta, rumah yang kamu sukai lebih kamu cintai daripada Allah\n• QS. Al-Baqarah: 216 — boleh jadi kamu membenci sesuatu padahal itu baik bagimu\n• HR. Ahmad no. 11133, sahih (Al-Albani, Shahih At-Targhib 1633) — setiap doa dibalas dengan salah satu dari tiga\n\n#reminderislam #motivasiislami #katakatakehidupan #doa #husnuzan #creatorsearchinsights #videofypシ゚",
+ "scenes": [
+  {
+   "id": 1,
+   "type": "custom",
+   "beat": "hook",
+   "start_ms": 0,
+   "thumbnail": {
+    "title": "MENCINTAI ALLAH\nATAU PEMBERIAN-NYA?",
+    "highlight": "PEMBERIAN-NYA?",
+    "subtitle": "Jawabannya ada di doa yang ditahan",
+    "visual": "siluet tanpa wajah, kompas hati bercahaya di dada, jarum bergetar antara cahaya langit & kotak hadiah"
+   },
+   "headline": "Kita mencintai *pemberiannya*",
+   "vo": "Kalau kita minta sesuatu sama Allah, terus dikasih terus sama Allah, kita akan mencintai pemberian-pemberian itu."
+  },
+  {
+   "id": 2,
+   "type": "custom",
+   "beat": "gifts",
+   "start_ms": 9400,
+   "headline": "Minta → dikasih → *cinta*",
+   "gifts": [
+    {
+     "icon": "rumah",
+     "label": "RUMAH",
+     "at_ms": 9500,
+     "tie_ms": 11830
+    },
+    {
+     "icon": "mobil",
+     "label": "MOBIL",
+     "at_ms": 13530,
+     "tie_ms": 15170
+    },
+    {
+     "icon": "anak",
+     "label": "ANAK",
+     "at_ms": 16470,
+     "tie_ms": 17530
+    }
+   ],
+   "vo": "Kita minta rumah, dikasih rumah, kita jadi cinta sama rumah. Kita minta mobil, dikasih mobil, kita jadi cinta mobil. Kita minta anak, dikasih anak, kita jadi cinta anak."
+  },
+  {
+   "id": 3,
+   "type": "custom",
+   "beat": "drift",
+   "start_ms": 19000,
+   "headline": "Cinta *pindah* ke pemberian",
+   "ayat": {
+    "translation": "…dan rumah yang kamu sukai, lebih kamu cintai daripada Allah…",
+    "ref": "QS. At-Taubah: 24"
+   },
+   "vo": "Kalau semua permintaan kita kepada Allah dikasih, kita akan memusatkan cinta kita kepada pemberian."
+  },
+  {
+   "id": 4,
+   "type": "custom",
+   "beat": "withheld",
+   "start_ms": 27600,
+   "headline": "Ditahan, supaya kita *dididik*",
+   "vo": "Tapi kalau ada yang ditahan oleh Allah, Allah ingin didik kita supaya kita mencintai Allah, bukan mencintai itu."
+  },
+  {
+   "id": 5,
+   "type": "custom",
+   "beat": "check",
+   "start_ms": 35350,
+   "headline": "Saat doa *ditahan*, cek hatimu",
+   "items": [
+    {
+     "text": "Masih tunduk?",
+     "at_ms": 35570
+    },
+    {
+     "text": "Masih tawakal?",
+     "at_ms": 37400
+    },
+    {
+     "text": "Masih husnuzan?",
+     "at_ms": 38800
+    }
+   ],
+   "vo": "Masih nggak kita tunduk, masih nggak kita tawakal, masih nggak kita husnuzan kepada Allah"
+  },
+  {
+   "id": 6,
+   "type": "custom",
+   "beat": "end",
+   "start_ms": 41350,
+   "headline": "Cintai *Sang Pemberi*",
+   "ayat": {
+    "arabic": "وَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيْـًۭٔا وَهُوَ خَيْرٌۭ لَّكُمْ",
+    "translation": "Boleh jadi kamu membenci sesuatu, padahal itu baik bagimu.",
+    "ref": "QS. Al-Baqarah: 216"
+   },
+   "vo": "pada saat yang kita inginkan itu tidak diberikan oleh Allah."
+  }
+ ]
+}

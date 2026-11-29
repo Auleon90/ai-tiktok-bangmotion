@@ -112,6 +112,19 @@ Format: 25–45 s, 4–6 scenes, ONE visual parable told mostly by faceless code
 fact) at the END. Ideas and visuals are yours to invent (the reference video is only an example); every analogy must be backed by a
 verifiable source listed in the caption "📚 Sumber:" block. Example: `examples/dua-lubang.analogi.storyboard.json`.
 
+## Motion-graphic version of a source clip (owner request, 2026-11-29)
+
+When the owner sends a video and asks to keep its voice/music/duration and only re-make the visuals ("durasi dan VO/musik pakai
+video sumber"): no Cartesia, no storyboard VO rewrite. (1) Copy the clip to `output/source/source.mp4`; read its burned-in subtitles
+from a contact sheet (`ffmpeg -vf fps=1,scale=270:-1,tile=8x4`) and time each subtitle line by its on/off frames (white text with a dark
+outline in the subtitle band). (2) Write `output/source/words.json` (`{"words":[{text,start_ms,end_ms}]}`, words spread inside each
+line by length). (3) Storyboard top-level `"source_audio": {"path", "words"}`, `"sfx": false` (the clip already has its sound),
+scenes with `"start_ms"` on sentence boundaries; `vo` = the transcript (for the record). `produce.py` then uses the clip's audio as is
+(no compression, mastered to −14 LUFS), skips TTS and the VO QA. (4) Visuals: any engine; a fully custom HyperFrames canvas page is
+the most flexible (example: `examples/benang-hati.source.storyboard.json` + `examples/benang-hati.hf.html`, motif "benang hati").
+Still check pages by seeking the timeline and saving `canvas.toDataURL()` (Playwright screenshots of HF pages can hang on the
+audio element). Caption rules, thumbnail frame 0 and watermark still apply; never name the source's speaker in the caption.
+
 ## Storyboard format (shared by all modes)
 
 ```json
