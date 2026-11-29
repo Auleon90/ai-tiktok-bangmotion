@@ -37,6 +37,14 @@ def qa_vo_full(sb_path):
     """-> (report text, blocking issues). Blocking = a word skipped/merged (count mismatch) or VO missing."""
     blocking = []
     sb = json.load(open(sb_path))
+    if sb.get("source_audio"):   # remake mode: the voice is the source video's own audio; check the scenes cover the transcript exactly
+        f = sb["source_audio"]["words"]
+        ws = json.load(open(f if os.path.isabs(f) else os.path.join(ROOT, f)))["words"]
+        script = [w for s in sb["scenes"] for w in tokens(s["vo"])]
+        if script != [w["text"] for w in ws]:
+            blocking.append(f"source_audio: scene vo ({len(script)} words) does not match the transcript ({len(ws)} words)")
+        return (f"### Voice-over (source audio, {len(ws)} transcript words)\n- {'✅ scenes match the transcript' if not blocking else '❌ ' + blocking[0]}"
+                "\n- pronunciation/words: from the source video, not generated"), blocking
     voice = sb.get("voice") or os.environ.get("CARTESIA_VOICE_ID", "")
     lines, issues = [], 0
     for s in sb["scenes"]:

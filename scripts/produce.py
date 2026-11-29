@@ -146,6 +146,55 @@ def main():
         if "image_style" not in sb:
             sb["image_style"] = kits[slug]["image_style"]
 
+    src = sb.get("source_audio")
+    if src:
+        scenes, words, total_ms, voice_wav = source_timeline(sb, src, engine)
+        total_frames = ms2f(total_ms)
+    else:
+        scenes, words, total_ms, voice_wav, total_frames = tts_timeline(sb, engine)
+    mix_and_render(sb, sb_path, out_mp4, engine, opts, flags, kit, scenes, words, total_ms, total_frames, voice_wav, bool(src))
+
+
+def source_timeline(sb, src, engine):
+    """Remake mode: the soundtrack is the audio of a source video (its voice + music, untouched) and the word timestamps come from a
+    transcript file ({"duration_ms", "words": [{text, start_ms, end_ms}]}, e.g. Cartesia STT ink-whisper). Each scene's "vo" must be the
+    next words of that transcript in order: the scene starts just before its first word, so the pictures follow the original speech."""
+    p = lambda f: f if os.path.isabs(f) else os.path.join(ROOT, f)
+    meta = json.load(open(p(src["words"])))
+    ws = meta["words"]
+    print(f"STEP  source audio ({os.path.relpath(p(src['file']), ROOT)}, {len(ws)} words) — no TTS")
+    voice_wav = os.path.join(OUT, "voice.wav")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", p(src["file"]), "-vn", "-ac", "2", "-ar", "44100", voice_wav])
+    total_ms = meta.get("duration_ms") or round(float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voice_wav])) * 1000)
+    scenes, words, i, prev_end = [], [], 0, 0
+    for s in sb["scenes"]:
+        n = len([w for w in s["vo"].split() if re.search(r"\w", w)])
+        chunk = ws[i:i + n]
+        if len(chunk) != n:
+            sys.exit(f"scene {s['id']}: vo has {n} words but only {len(chunk)} transcript words are left")
+        bad = [(a, b["text"]) for a, b in zip(s["vo"].split(), chunk) if a != b["text"]]
+        if bad:
+            sys.exit(f"scene {s['id']}: vo does not match the transcript at {bad[:3]} — copy the transcript words exactly")
+        start = 0 if i == 0 else max(prev_end, chunk[0]["start_ms"] - 300)
+        i += n
+        prev_end = chunk[-1]["end_ms"]
+        for w in chunk:
+            words.append({"text": w["text"], "startFrame": ms2f(w["start_ms"]), "endFrame": ms2f(w["end_ms"])})
+        visual = {k: v for k, v in s.items() if k not in ("vo", "pad_before_ms", "gap_after_ms", "image")}
+        if s.get("image") and engine != "manim":
+            visual["imageSrc"] = image_cached(s["image"], sb.get("image_style", DEFAULT_IMAGE_STYLE))
+        scenes.append({**visual, "startFrame": ms2f(start), "vo_ms": chunk[-1]["end_ms"] - chunk[0]["start_ms"]})
+    if i != len(ws):
+        sys.exit(f"the scenes use {i} of {len(ws)} transcript words: every word must belong to a scene")
+    for a, b in zip(scenes, scenes[1:]):
+        a["durationFrames"] = b["startFrame"] - a["startFrame"]
+    scenes[-1]["durationFrames"] = ms2f(total_ms) - scenes[-1]["startFrame"]
+    for s, sc in zip(sb["scenes"], scenes):
+        print(f"  scene {s['id']:>2} {s['type']:<9} {sc['startFrame']/FPS:6.2f}s +{sc['durationFrames']/FPS:5.2f}s")
+    return scenes, words, total_ms, voice_wav
+
+
+def tts_timeline(sb, engine):
     print("STEP  voiceover")
     cursor = 0
     segs, scenes, words = [], [], []
@@ -179,7 +228,10 @@ def main():
         filt.append(f"[{i}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={int(start)}|{int(start)}[v{i}]")
     filt.append("".join(f"[v{i}]" for i in range(len(segs))) + f"amix=inputs={len(segs)}:normalize=0,apad=whole_dur={total_ms/1000}[vo]")
     run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[vo]", "-t", str(total_ms / 1000), voice_wav])
+    return scenes, words, total_ms, voice_wav, total_frames
 
+
+def mix_and_render(sb, sb_path, out_mp4, engine, opts, flags, kit, scenes, words, total_ms, total_frames, voice_wav, source=False):
     final_audio = os.path.join(REMOTION, "public", "audio.mp3")
     os.makedirs(os.path.dirname(final_audio), exist_ok=True)
     dur = total_ms / 1000
@@ -213,7 +265,9 @@ def main():
         if vo_lufs is None or m is None: return pre * BED_RATIO
         return pre * 10 ** ((vo_lufs + 20 * math.log10(BED_RATIO) - m) / 20)
     ins, chains, bed = ["-i", voice_wav], [], []
-    chains.append("[0:a]aformat=sample_rates=48000:channel_layouts=stereo,acompressor=threshold=0.1:ratio=3:attack=5:release=120,asplit=2[vo][key]")
+    # a source soundtrack (voice + its own music) is already mixed: keep it as it is, only the final loudnorm applies
+    comp = "" if source else ",acompressor=threshold=0.1:ratio=3:attack=5:release=120"
+    chains.append(f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo{comp},asplit=2[vo][key]")
     n = 1
     # ambience bed (scripts/ambience.py): "auto" by default — one toneless texture per scene from its words, crossfaded
     sys.path.insert(0, os.path.join(ROOT, "scripts")); import ambience as AMB

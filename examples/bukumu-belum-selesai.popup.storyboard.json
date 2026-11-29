@@ -1,0 +1,156 @@
+{
+ "title": "Bukumu Belum Selesai",
+ "style": "paper-popup",
+ "source_audio": {
+  "file": "output/source/source.mp4",
+  "words": "output/source/words.json",
+  "credit": "YT Nikita Willy Official"
+ },
+ "music": "none",
+ "ambience": "none",
+ "sfx": false,
+ "scenes": [
+  {
+   "id": 1,
+   "type": "custom",
+   "code": "custom/kitab.js",
+   "vo": "Allah menulis kehidupan kita itu lengkap Kadang kita tergesa-gesa menghakimi Allah",
+   "thumbnail": {
+    "judul": [
+     "BUKUMU",
+     "BELUM SELESAI"
+    ],
+    "subjudul": "jangan hakimi takdir-Nya dulu",
+    "visual": "kitab raksasa terbuka di langit malam, qalam cahaya sedang menulis"
+   },
+   "headline": "Bukumu|belum selesai",
+   "sub": "jangan hakimi takdir-Nya dulu",
+   "spread": "night"
+  },
+  {
+   "id": 2,
+   "type": "custom",
+   "code": "custom/tanya.js",
+   "vo": "Merasa Allah gak adil Atau kita tergoda untuk su'uzan kepada Allah",
+   "bubbles": [
+    {
+     "text": "Allah nggak adil?",
+     "word": "adil"
+    },
+    {
+     "text": "Su'uzan…",
+     "word": "su'uzan"
+    }
+   ],
+   "spread": "desert"
+  },
+  {
+   "id": 3,
+   "type": "custom",
+   "code": "custom/kota.js",
+   "vo": "Kok ini terjadi pada aku? Kok Allah membiarkan saudara-saudaraku di Gaza?",
+   "bubbles": [
+    {
+     "text": "Kok aku?",
+     "word": "aku?"
+    },
+    {
+     "text": "Kok Gaza?",
+     "word": "Gaza?"
+    }
+   ],
+   "spread": "night",
+   "props": false
+  },
+  {
+   "id": 4,
+   "type": "custom",
+   "code": "custom/halaman.js",
+   "vo": "Karena kita hanya mengambil satu part Dari apa yang sudah Allah tulis dengan lengkap tadi",
+   "label": "yang kita lihat",
+   "headline": "1 halaman",
+   "sub": "dari kitab yang ditulis lengkap",
+   "spread": "sketch"
+  },
+  {
+   "id": 5,
+   "type": "custom",
+   "code": "custom/editor.js",
+   "vo": "Jadi Allah adalah penulis kehidupan kita Lalu kita coba-coba jadi editornya, itu letih, itu meresahkan, biarin dong Allah tulis itu karena Dia adalah penulis terbaik skenario alam kehidupan ini.",
+   "tag1": "PENULIS",
+   "tag2": "editor?",
+   "hadith": {
+    "text": "Allah menulis takdir seluruh makhluk 50.000 tahun sebelum menciptakan langit dan bumi.",
+    "ref": "HR. Muslim no. 2653",
+    "word": "biarin"
+   },
+   "spread": "market"
+  },
+  {
+   "id": 6,
+   "type": "custom",
+   "code": "custom/pembatas.js",
+   "vo": "Nah sebagai hamba, karena bukunya belum selesai kita baca, maka kita jangan menghakimi, tunggu selesai dulu.",
+   "headline": "Tunggu selesai dulu",
+   "progress": 0.31,
+   "spread": "meadow"
+  },
+  {
+   "id": 7,
+   "type": "ayat",
+   "vo": "Itu tingkat keyakinan kita kepada Allah Artinya seluruh yang Allah takdirkan dalam hidup ini adalah kebaikan Allah dalam kehidupan",
+   "arabic": "وَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيْـًۭٔا وَهُوَ خَيْرٌۭ لَّكُمْ",
+   "translation": "Boleh jadi kamu membenci sesuatu, padahal itu amat baik bagimu.",
+   "ref": "QS. Al-Baqarah: 216",
+   "spread": "night"
+  },
+  {
+   "id": 8,
+   "type": "custom",
+   "code": "custom/surat.js",
+   "vo": "Tapi kita tidak harus selalu paham Bahasa kasih Allah kepada kita itu Bahasa kasih Allah kepada kita itu tidak harus kita pahami pada hari ini juga",
+   "headline": "Bahasa kasih-Nya",
+   "reveal": "…ternyata ini kebaikan untukmu",
+   "today": "HARI INI",
+   "later": "NANTI",
+   "spread": "desert"
+  },
+  {
+   "id": 9,
+   "type": "custom",
+   "code": "custom/perahu.js",
+   "vo": "Dari kisah Nabi Musa dan Nabi Khidir kan kita belajar. Ada hal-hal yang baru kita pahami satu tahun lagi, lima tahun lagi, minggu depan.",
+   "headline": "Perahu yang dilubangi",
+   "sub": "justru selamat dari raja perampas",
+   "ref": "QS. Al-Kahf: 71 & 79",
+   "tags": [
+    {
+     "text": "1 tahun lagi",
+     "word": "satu"
+    },
+    {
+     "text": "5 tahun lagi",
+     "word": "lima"
+    },
+    {
+     "text": "minggu depan",
+     "word": "minggu"
+    }
+   ],
+   "spread": "sea",
+   "props": false
+  },
+  {
+   "id": 10,
+   "type": "custom",
+   "code": "custom/kitab.js",
+   "phase": "akhir",
+   "vo": "Ada yang gak bisa kita pahami sampai kita mati.",
+   "headline": "Bukumu|belum selesai",
+   "sub": "…bersambung di akhirat",
+   "cta": "Kirim ke yang sedang bertanya \"kenapa aku?\"",
+   "spread": "night"
+  }
+ ],
+ "caption": "Kalau hidupmu sebuah buku, kamu baru membaca satu halamannya.\n\nAllah menulis takdir seluruh makhluk 50.000 tahun sebelum langit dan bumi diciptakan. Perahu yang dilubangi Nabi Khidir tampak seperti musibah, padahal itulah yang membuatnya lolos dari raja perampas. Yang hari ini terasa tidak adil, bisa jadi baru terbaca maknanya bertahun-tahun lagi.\n\nHalaman mana dalam hidupmu yang dulu kamu protes, tapi sekarang kamu syukuri? Tulis di komentar, lalu kirim video ini ke orang yang sedang bertanya \"kenapa harus aku?\".\n\n📚 Sumber:\n• QS. Al-Baqarah: 216 — boleh jadi kamu membenci sesuatu padahal itu baik bagimu\n• QS. Al-Kahf: 60–82 (ayat 68, 71, 79) — Nabi Musa & Nabi Khidir, perahu yang dilubangi\n• HR. Muslim no. 2653 — takdir ditulis 50.000 tahun sebelum langit & bumi\n• Audio: potongan podcast YT Nikita Willy Official\n\n#takdirallah #husnudzon #renunganislami #kisahnabimusa #creatorsearchinsights #videofypシ゚"
+}

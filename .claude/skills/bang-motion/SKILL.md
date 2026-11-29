@@ -112,6 +112,25 @@ Format: 25–45 s, 4–6 scenes, ONE visual parable told mostly by faceless code
 fact) at the END. Ideas and visuals are yours to invent (the reference video is only an example); every analogy must be backed by a
 verifiable source listed in the caption "📚 Sumber:" block. Example: `examples/dua-lubang.analogi.storyboard.json`.
 
+## Remake of a source video (keep its audio, owner request 2026-11-29)
+
+When the user uploads a video and asks to turn it into motion graphics "with the duration and VO/music of the source", do NOT
+re-voice it: the soundtrack is the source's own audio (voice + its music, untouched; only the final −14 LUFS loudnorm) and the
+pictures follow its speech.
+1. Copy the upload to `output/source/source.mp4`; look at a contact sheet of it (`ffmpeg ... fps=1/3,tile`) to read the topic and the
+   credit line ("Source: YT …"). Transcribe with Cartesia STT (`POST https://api.cartesia.ai/stt`, multipart `file`, `model=ink-whisper`,
+   `language=id`, `timestamp_granularities[]=word`; the proxy adds the key) and write `output/source/words.json`
+   = `{"duration_ms", "words": [{text, start_ms, end_ms}]}`: merge "-gesa"-style split tokens into the previous word, fix spelling
+   (su'uzan, saudara-saudaraku, paham…). Gemini is not usable for this (the key is blocked for generativelanguage).
+2. Storyboard top level: `"source_audio": {"file": "output/source/source.mp4", "words": "output/source/words.json", "credit": "<channel>"}`,
+   `"music": "none", "ambience": "none", "sfx": false` (unless the user wants SFX on top). Each scene's `vo` = the next transcript words,
+   copied exactly (punctuation included); `produce.py` checks the match, starts each scene 0.3 s before its first word and ends the
+   video at the source's length. No TTS, no Cartesia voice.
+3. On-screen text may add dalil that the speaker did not say (ayat, hadith) — list them in the caption sources, plus the audio credit
+   as the channel name (not the preacher's name). Everything else (thumbnail frame 0, watermark, QA, caption rules) is unchanged.
+Example: `examples/bukumu-belum-selesai.popup.storyboard.json` + `examples/custom/bukumu/` (paper-popup custom scenes: book of life
+written by a quill, faceless cut-paper figure, balance, broken city, letter, holed boat; copy the folder to `output/custom/`).
+
 ## Storyboard format (shared by all modes)
 
 ```json

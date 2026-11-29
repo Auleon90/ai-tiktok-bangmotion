@@ -115,15 +115,17 @@ function lens(g) {
 function draw(g, t) {
   const { s, i } = at(t), lt = t - s.t0, name = spreadOf(s), P = SPREADS[name], img = IMG[s.i];
   const fold = s.i < SC.length - 1 ? seg(t, s.t1 - .55, s.t1 - .15) : 0;   // pieces fold down before the page turns
-  const pop = k => clamp(back(seg(lt, .15 + k * .07, .65 + k * .07), 1.9)) * (1 - ss(fold));
-  room(g, t); book(g, name, s.i === 0 ? ss(seg(lt, 0, .9)) : 1);
+  // thumbnail rule (frame 00:00:00 must be cover-ready): a scene with "thumbnail" starts with the book open and every piece standing
+  const ready = !!s.thumbnail, lh = ready ? lt + 5 : lt;
+  const pop = k => (ready ? 1 : clamp(back(seg(lt, .15 + k * .07, .65 + k * .07), 1.9))) * (1 - ss(fold));
+  room(g, t); book(g, name, s.i === 0 && !ready ? ss(seg(lt, 0, .9)) : 1);
   // hanging sky pieces: clouds (day) or moon + stars (night), sun on a stick rising from behind the hills (a pull-tab)
   const skyTop = BK.top;
-  if (P.moon) { hang(g, .2, lt, 860, skyTop + 120, 160, 160, (g, w) => { const m = A.moon(.03); g.drawImage(m.c, -w / 2, 0, w, w); }); }
-  else { hang(g, .25, lt, 170, skyTop + 70, 200, 110, (g, w, h) => { const c = cloudArt(); g.drawImage(c.c, -w / 2, 0, w, h); }); hang(g, .4, lt, 930, skyTop + 150, 170, 94, (g, w, h) => { const c = cloudArt(); g.drawImage(c.c, -w / 2, 0, w, h); }, { dir: -1 }); }
-  if (P.sun) { const u = eo(seg(lt, .5, 1.4)) * (1 - ss(fold)), sun = sunArt(); const k = F * .7; g.drawImage(sun.c, 860 - sun.c.width * k / 2, BK.gut + 20 - sun.c.height * k * u * .85, sun.c.width * k, sun.c.height * k); }
+  if (P.moon) { hang(g, .2, lh, 860, skyTop + 120, 160, 160, (g, w) => { const m = A.moon(.03); g.drawImage(m.c, -w / 2, 0, w, w); }); }
+  else { hang(g, .25, lh, 170, skyTop + 70, 200, 110, (g, w, h) => { const c = cloudArt(); g.drawImage(c.c, -w / 2, 0, w, h); }); hang(g, .4, lh, 930, skyTop + 150, 170, 94, (g, w, h) => { const c = cloudArt(); g.drawImage(c.c, -w / 2, 0, w, h); }, { dir: -1 }); }
+  if (P.sun) { const u = eo(seg(lh, .5, 1.4)) * (1 - ss(fold)), sun = sunArt(); const k = F * .7; g.drawImage(sun.c, 860 - sun.c.width * k / 2, BK.gut + 20 - sun.c.height * k * u * .85, sun.c.width * k, sun.c.height * k); }
   // cards on the ground page, back to front
-  const L = props(name).slice().sort((a, b) => a.y - b.y);
+  const L = s.props === false ? [] : props(name).slice().sort((a, b) => a.y - b.y);   // "props": false = a custom scene builds its own set
   L.forEach((p, k) => card(g, p.it, p.x, p.y, pop(k), 1, Math.sin(t * 1.3 + k) * .012));
   // the content of this spread
   content(g, t, s, lt, img, fold);
@@ -225,9 +227,9 @@ function content(g, t, s, lt, img, fold) {
 function subs(g, t) {   // narration subtitles in the demo's look
   const c = capAt(t); if (!c) return;
   const o = { family: 'Fredoka', weight: 700 }, words = c.words.slice(0, c.active + 1).join(' '), full = c.words.join(' ');
-  const f = fit(g, full, 900, 200, { ...o, size: 66, min: 38, maxLines: 2, lh: 1.15 });
+  const f = fit(g, full, 860, 200, { ...o, size: 66, min: 38, maxLines: 2, lh: 1.15 });   // 100–960: clear of TikTok's right rail (CAP band)
   g.save(); g.shadowColor = 'rgba(30,16,6,.55)'; g.shadowBlur = 14; g.shadowOffsetY = 5;
-  block(g, 'caption', words, { x: 90, y: 1350, w: 900, h: 200 }, { ...o, size: f.size, min: f.size, lh: 1.15, align: 'center', valign: 'top', color: '#fff3dc', stroke: BROWN, strokeW: f.size * .22, cap: true, layer: 9 });
+  block(g, 'caption', words, { x: 100, y: 1350, w: 860, h: 200 }, { ...o, size: f.size, min: f.size, lh: 1.15, align: 'center', valign: 'top', color: '#fff3dc', stroke: BROWN, strokeW: f.size * .22, cap: true, layer: 9 });
   g.restore();
 }
 await boot({ fonts: [['Lilita', 'fonts/lemo/lilita-400.woff2'], ['Lilita One', 'fonts/lemo/lilita-400.woff2'], ['Fredoka', 'fonts/lemo/fredoka-500.woff2', '500'], ['Fredoka', 'fonts/lemo/fredoka-700.woff2', '700'],
