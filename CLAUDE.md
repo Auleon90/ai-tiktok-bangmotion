@@ -98,6 +98,11 @@ daftar part (ayat, storyboard, preset, status) dan janji part berikutnya. Seri a
 `content/seri-ayat-salah-dipahami.md`. Saat diminta "lanjut part N", baca file seri dulu; setelah part selesai, perbarui tabelnya,
 commit, dan push ke `main`. Dalil & tafsir di seri ini wajib dicek ke sumber, bukan asumsi.
 
+**Model untuk render (aturan pemilik, 2026-11-30):** pekerjaan render (storyboard yang sudah di-approve → visual/preset → QA → `final.mp4`)
+WAJIB dikerjakan oleh model Opus tertinggi yang tersedia dengan effort tinggi (`high` atau lebih). Sebelum mulai render, cek model sesi
+(`get_session`: `session_context.model` / `last_served_model`) dan effort-nya; bila bukan Opus tertinggi atau effort di bawah `high`,
+JANGAN render — beri tahu pemilik dan minta ganti dulu (`/model`, `/effort high`). Subagent/sesi turunan yang ikut merender juga wajib Opus + effort `high`.
+
 **Perubahan aturan (aturan pemilik, 2026-11-24):** setiap aturan baru dari pemilik langsung di-commit dan di-push ke `main`.
 
 **Gaya explainer, bukan gaya tempel (aturan pemilik, 2026-11-21):** video yang menjelaskan makna/perumpamaan/cara kerja memakai gaya explainer yang digambar (Bang `ukiran-tembaga` = gaya khas pemilik untuk ayat kauniyah/penciptaan/alam/sains detail (2026-11-24), `papan-tulis`, `infografik-flat`, `sketsa-diagram`, `kartun-cutaway`, Lemo `stick-explainer`), bukan jendela 3D/foto yang ditempel di kartu. Detail di SKILL.md.
