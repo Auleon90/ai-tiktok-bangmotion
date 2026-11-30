@@ -1,0 +1,39 @@
+# Seri: "Ayat yang Sering Salah Dipahami"
+
+Seri berpart (aturan pemilik, 2026-11-30: **konten berseri wajib diingat**). Setiap sesi baru yang diminta "lanjut part N"
+WAJIB membaca file ini dulu, lalu memperbaruinya setelah part baru selesai (tambah baris di tabel + commit + push ke `main`).
+
+## Format tetap
+- Mode storyboard: **standar** (bukan mode analogi). Gaya render: **21 Kartun Cutaway** (`hyperframes/bang/kartun-cutaway.hf.html`),
+  dunia malam yang sama (rumah, jalan, siluet tanpa wajah) supaya seri terasa satu dunia.
+- Scene 1 = thumbnail: judul 2 baris "AYAT INI …" dengan satu kata kunci berwarna + kaligrafi kunci di kartu + label
+  `AYAT YANG SERING SALAH DIPAHAMI · N`.
+- Struktur: hook (anggapan populer yang keliru) → 1/3 "yang biasa kita dengar" (dicoret, cap KURANG TEPAT) → 2/3 ayat lengkap +
+  konteks/asbabun nuzul → tafsir ulama (sumber dicek) → ANALOGI visual (adegan digambar, jelas, maks. 2 karakter bila ada aksi) →
+  3/3 bukti dari Al-Qur'an/hadis sendiri → penutup (ayat/hadis sikap yang benar) + pancingan "Part N+1: … Mau?".
+- Durasi ±110–135 s (data akun: video 104–207 s ditonton 43–80 s; yang menentukan hook + topik).
+- Caption: [Hook]/[Penjelasan]/[CTA] + blok 📚 Sumber + `#ayatsalahdipahami` + `#creatorsearchinsights #videofypシ゚`.
+
+## Aturan isi (pelajaran dari part 1–2)
+1. **Dalil & tafsir wajib dicek ke sumber, bukan asumsi** (pemilik, 2026-11-30). Sebut kitabnya (mis. Tafsir Ibnu Katsir) dan
+   tafsir pembanding bila ada; jangan menyederhanakan sampai keliru (contoh: An-Nur 26 punya dua tafsir, Ibnu Abbas = perkataan keji,
+   Abdurrahman bin Zaid bin Aslam = perempuan keji; Ath-Thabari memilih yang pertama). Tandai yang belum terverifikasi.
+2. Jangan membalik kesalahan: koreksi tafsir tidak boleh berubah jadi alat mencap orang lain (lihat VO scene 4 part 2).
+3. Bedakan nasihat yang benar dari vonis ("perbaiki diri" itu baik; yang salah menjadikannya vonis).
+4. Adegan analogi harus bisa dipahami tanpa VO: aksi sebab-akibat terlihat (jejak lintasan, benturan, pantulan), sedikit karakter.
+5. Pemilik boleh mengirim tanggapan ChatGPT/sumber lain: nilai isinya, pakai yang benar, tempatkan di scene yang tepat.
+
+## Daftar part
+| Part | Ayat | Judul / hook | Storyboard | Preset visual | Status |
+|---|---|---|---|---|---|
+| 1 | QS. Ar-Ra'd 11 (+ Al-Anfal 53) | "Ayat ini sering dipelintir" — kata "nasib" tidak ada | `examples/arrad11.cutaway-room.storyboard.json` | `room` (listrik, stopkontak, x-ray dinding) | dirender 29 Nov 2026 |
+| 2 | QS. An-Nur 26 (+ At-Tahrim 10–11, Al-Hujurat 11–12) | "Ayat pembela jadi alat menuduh" | `examples/annur26.cutaway-rain.storyboard.json` | `rain` (hujan tuduhan, payung, ponsel, rapor) | dirender 30 Nov 2026 |
+| 3 | QS. Ad-Duha 11 "wa ammā bi ni'mati rabbika fa ḥaddits" | "Ayat yang sering dipakai buat pamer" (dijanjikan di akhir part 2) | — | — | **berikutnya** |
+
+## Bank ide part berikutnya (cek tafsir dulu sebelum dipakai)
+- QS. Al-Baqarah 216 — "boleh jadi kamu membenci sesuatu" dipakai untuk memaksa orang menerima kezaliman
+- QS. Al-Baqarah 286 — sudah jadi video tunggal (115K views); jangan diulang, boleh dirujuk
+- QS. Al-Insyirah 5–6 — sudah jadi video tunggal (393K views); jangan diulang
+- QS. An-Nisa 3 — poligami dipakai tanpa syarat adil
+- QS. Al-Ahzab 33 — "wa qarna fī buyūtikunna" dipakai untuk melarang perempuan keluar sama sekali
+- QS. Al-Kafirun 6 — "lakum dīnukum" dipakai untuk menolak semua nasihat
