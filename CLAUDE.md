@@ -105,6 +105,13 @@ JANGAN render — beri tahu pemilik dan minta ganti dulu (`/model`, `/effort hig
 
 **Perubahan aturan (aturan pemilik, 2026-11-24):** setiap aturan baru dari pemilik langsung di-commit dan di-push ke `main`.
 
+**Visual dinamis, bukan template statis (aturan pemilik, 2026-11-30):** gaya apa pun yang dipilih (mis. Kartun Panggung) tidak boleh
+berhenti di tampilan template bawaan (papan teks + figur diam). Setiap video dibuat dengan kreativitas sendiri supaya penonton betah,
+dengan kekayaan gerak setara Paper Pop-up Book: lapisan/parallax yang muncul dan terlipat, adegan yang DIPERAGAKAN sesuai narasi
+(siluet tanpa wajah bertindak: mencuri, berdoa, menimbang, dsb.), properti per scene yang bergerak mengikuti kata VO, transisi yang
+hidup (lipat/balik halaman/pop-up), teks menyatu dengan dunianya. Tulis halaman/scene custom per video di `output/` (jangan menambal
+runtime untuk satu video); palet & bahasa visual gaya tetap dijaga. Berlaku untuk semua video berikutnya.
+
 **Gaya explainer, bukan gaya tempel (aturan pemilik, 2026-11-21):** video yang menjelaskan makna/perumpamaan/cara kerja memakai gaya explainer yang digambar (Bang `ukiran-tembaga` = gaya khas pemilik untuk ayat kauniyah/penciptaan/alam/sains detail (2026-11-24), `papan-tulis`, `infografik-flat`, `sketsa-diagram`, `kartun-cutaway`, Lemo `stick-explainer`), bukan jendela 3D/foto yang ditempel di kartu. Detail di SKILL.md.
 
 **Audio @valsyz7 (aturan pemilik, 2026-11-22): TANPA musik dan TANPA ambience** — selalu `"music": "none", "ambience": "none", "sfx": true`:

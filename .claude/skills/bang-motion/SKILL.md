@@ -83,6 +83,11 @@ shares drive reach (hit: 1,123 shares) and come from loss/"ini aku" reflections,
   journal/book) used in the video; show it in the storyboard caption too.
   one spelling of the handle or none; no names of other people/preachers, no "Upload Method" lines, no repeated #fyp.
 - **Audio (owner rule, 2026-11-20): NO background music** — always `"music": "none"`, keep ambience (`"ambience": "wind"`) + SFX. Applies to every future video unless the owner asks for music.
+- **Dynamic visuals, never the bare template (owner rule, 2026-11-30):** whatever style is chosen (e.g. Kartun Panggung), do not ship
+  the stock template look (text board + idle figures). Build each video creatively so viewers stay, with motion as rich as Paper Pop-up
+  Book: layers/parallax that pop up and fold, the story ACTED OUT by faceless silhouettes per the VO (stealing, praying, weighing…),
+  per-scene props that move on the VO's words, lively transitions (fold / page turn / pop-up), text living inside the world. Write a
+  per-video page/custom scenes in `output/` (do not patch the shared runtime for one video); keep the style's palette and visual language.
 - **Explainer, not "gaya tempel" (owner rule, 2026-11-21):** when the video explains a meaning, an analogy (perumpamaan) or a
   "kenapa/cara kerja", use an explainer style where the idea is DRAWN and moves: Bang `ukiran-tembaga` (owner's signature style since 2026-11-24:
   ayat kauniyah, penciptaan, alam, hewan, tumbuhan, sains detail), `papan-tulis`, `infografik-flat`,
