@@ -1,19 +1,20 @@
 /* explain-rain.js — preset "rain" for the kartun-cutaway page (EXPLAIN runtime, full-frame 1080×1920).
    A night street (same night world as preset "room"): A = a faceless woman in a long dress and khimar, B = a faceless man (the accuser),
-   C = another faceless passer-by. Rain made of accusation words falls; a gold umbrella ("AN-NUR 26") is given from above to shelter A;
-   B takes it, folds it and swings it at C. Speech-bubble words fly from B like a boomerang and stick back on B. Plus a screen-space phone
+   Rain made of accusation words falls; a gold umbrella ("AN-NUR 26") is given from above to shelter A; B snatches it, folds it and
+   hits A with it. Thrown accusation bubbles fly from B, hit a gold shield in front of A (the verse's acquittal), bounce back along a
+   dotted trail and stick on B's own chest. Plus a screen-space phone
    full of comments and a "rapor" sheet that gets crossed out. All motion = f(scene time) (HyperFrames-safe). Original design.
 
    Scene field "diagram": {preset:"rain",
      cam:[[f,x,y,z],...]      world point at screen (540,860); wide street = [0,560,960,1.05]
      rain:0..1                intensity (words + streaks)
      point:"up"|"A"|null      B's arm: up (toward the card), at A, or down;  cover:f  B covers his mouth and bows
-     umb:{give:f, take:f, hit:f}   umbrella story;  state:"after" = after the story (B holds the folded umbrella);  regive:f  a new umbrella over C
-     words:{at:f, list:[..]}  boomerang bubbles from B's mouth that come back and stick on B
+     umb:{give:f, take:f, hit:f}   umbrella story (A and B only);  state:"after" = after it (B holds the folded umbrella, A hurt);  regive:f  a new umbrella over A
+     words:{at:[f,..], list:[..], shield:f, back:{text,at}, clean:{text,at}}  thrown bubbles → shield → back onto B (one start per word)
      phone:{comments:[..], at:[..], strike:f, stamp:"..", eyebrow:".."}   screen-space phone
      rapor:{at:f, strike:f}   screen-space report sheet that gets an X
      labels:[{text,x,y,at,out?,bg?}]  world-space pills;  card:{...} shared card (E.card) }
-   World: ground y 1250; A x 330, B x 700 (moves), C x 930; umbrella canopy ~95 above its origin, shaft 150 below. */
+   World: ground y 1250; A x 330, B x 700 (moves); umbrella canopy ~95 above its origin, shaft 150 below. */
 (function () {
   const E = window.EXPLAIN, U = E.util, { clamp, lerp } = U;
   const el = (tag, a, p) => E.el(tag, a, p);
@@ -80,9 +81,14 @@
     const keys = sp.cam || [[0, 560, 960, 1.05]];
     const camAt = f => { if (f <= keys[0][0]) return keys[0]; for (let k = 1; k < keys.length; k++) if (f <= keys[k][0]) { const a = keys[k - 1], b = keys[k], u = ease((f - a[0]) / (b[0] - a[0] || 1)); return [f, lerp(a[1], b[1], u), lerp(a[2], b[2], u), lerp(a[3], b[3], u)]; } return keys[keys.length - 1]; };
     const AX = 330, CX = 930;
-    woman(cam, AX);
-    const Bm = man(cam, K.sil), Cm = man(cam, K.silC);
+    const Wg = woman(cam, AX);
+    const Bm = man(cam, K.sil);
+    // shield (the verse's acquittal) in front of A
+    const SH = el('g', { opacity: 0 }, cam);
+    el('path', { d: `M${AX + 70} 860 Q${AX + 150} 1050 ${AX + 70} 1240`, fill: 'rgba(233,178,58,.18)', stroke: K.gold, 'stroke-width': 12, 'stroke-linecap': 'round' }, SH);
+    el('path', { d: `M${AX + 70} 860 Q${AX + 150} 1050 ${AX + 70} 1240 L${AX + 30} 1240 Q${AX + 100} 1050 ${AX + 30} 860 Z`, fill: 'rgba(255,224,102,.22)' }, SH);
     const Ua = umbrella(cam), Uc = umbrella(cam);
+    const sparks = [0, 1, 2, 3].map(() => { const g = el('g', { opacity: 0 }, cam); el('path', { d: 'M' + U.star(0, 0, 40, 14, 8).map(p => p.join(' ')).join(' L') + 'Z', fill: '#fff3a8', stroke: K.gold, 'stroke-width': 4 }, g); return g; });
     const pow = el('g', { opacity: 0 }, cam); el('path', { d: 'M' + U.star(0, 0, 54, 22, 9).map(p => p.join(' ')).join(' L') + 'Z', fill: '#ffe066', stroke: K.ink, 'stroke-width': 5 }, pow); T(pow, 0, 12, 'BUK!', { size: 30, font: 'Jakarta', w: 800 });
     // rain
     const R = E.rng(21 + i), drops = [], streaks = [];
@@ -90,9 +96,11 @@
     for (let k = 0; k < 22; k++) drops.push({ t: T(rainG, 0, 0, WORDS[k % WORDS.length], { size: 26 + (k % 3) * 6, fill: K.rain }), x: -60 + R() * 1240, ph: R(), sp: 260 + R() * 160 });
     for (let k = 0; k < 70; k++) streaks.push({ l: el('path', { stroke: K.rain, 'stroke-width': 3, opacity: .5 }, rainG), x: -60 + R() * 1240, ph: R(), sp: 700 + R() * 300 });
     // words boomerang
-    const W = sp.words ? sp.words.list.map((w, k) => { const g = el('g', { opacity: 0 }, cam), wd = w.length * 22 + 44;
-      el('rect', { x: -wd / 2, y: -30, width: wd, height: 60, rx: 18, fill: '#fff', stroke: K.red, 'stroke-width': 5 }, g); el('path', { d: 'M8 28 L22 50 L28 28 Z', fill: '#fff', stroke: K.red, 'stroke-width': 4 }, g);
-      T(g, 0, 12, w, { size: 34, fill: K.red, font: 'Jakarta', w: 800 }); return { g, k }; }) : [];
+    const W = sp.words ? sp.words.list.map((w, k) => { const trail = [], tg = el('g', {}, cam);
+      for (let q = 0; q < 28; q++) trail.push(el('circle', { r: 5, fill: q < 14 ? '#ff8a7a' : '#ffe066', opacity: 0 }, tg));
+      const g = el('g', { opacity: 0 }, cam), wd = w.length * 26 + 50;
+      el('rect', { x: -wd / 2, y: -36, width: wd, height: 72, rx: 20, fill: '#fff', stroke: K.red, 'stroke-width': 6 }, g);
+      T(g, 0, 14, w, { size: 40, fill: K.red, font: 'Jakarta', w: 800 }); return { g, k, trail }; }) : [];
     // labels
     const labs = (sp.labels || []).map(l => ({ l, g: pill(cam, l.text, l.bg || K.ink) }));
     // screen-space phone
@@ -131,46 +139,60 @@
     B.update(lt => {
       const f = clamp(lt / d), [, cx, cy, z] = camAt(f);
       cam.setAttribute('transform', `translate(${(540 - cx * z).toFixed(2)} ${(860 - cy * z).toFixed(2)}) scale(${z.toFixed(4)})`);
-      // ---- umbrella story → B position/pose, umbrella transform
-      let bx = 700, walk = 0, uaX = AX, uaY = 880, uaOpen = 1, uaRot = 0, uaA = 0, hold = null, cLean = 0, powA = 0;
+      // ---- umbrella story (A and B only): give → B snatches → folds → hits A
+      let bx = 700, walk = 0, uaX = AX, uaY = 880, uaOpen = 1, uaRot = 0, uaA = 0, hold = false, hurt = 0, powA = 0;
       const gv = um.give != null ? um.give * d : null, tk = um.take != null ? um.take * d : null, ht = um.hit != null ? um.hit * d : null;
       if (gv != null) { const u = clamp((lt - gv) / 1.1); uaA = u > 0 ? 1 : 0; uaY = lerp(250, 880, ease(clamp(u / .7))); uaOpen = ease(clamp((u - .65) / .35)); }
-      if (tk != null) { const w1 = clamp((lt - tk + 1.2) / 1.2), fold = clamp((lt - tk) / .45), w2 = clamp((lt - tk - .55) / 1.1);
-        bx = lerp(lerp(700, 470, ease(w1)), 780, ease(w2)); walk = (w1 > 0 && w1 < 1) || (w2 > 0 && w2 < 1) ? lt * 9 : 0;
-        if (lt >= tk) { uaOpen = 1 - ease(fold); hold = true; } }
-      if (after) { uaA = 1; bx = 780; uaOpen = 0; hold = true; }
-      if (hold) { uaX = bx - 46; uaY = 940; }
-      let point = sp.point || null;
-      if (ht != null && lt >= ht - .4) { const s1 = clamp((lt - ht) / .3), s2 = clamp((lt - ht - 1.3) / .6); uaRot = 80 * ease(s1) * (1 - ease(s2)); cLean = .4 * clamp((lt - ht - .2) / .25) * (1 - clamp((lt - ht - 2.2) / .8)); powA = clamp((lt - ht - .22) / .1) * (1 - clamp((lt - ht - 1.3) / .3)); }
-      if (hold) { uaX = bx + 30; uaY = 900; }
+      if (tk != null) { const w1 = clamp((lt - tk + 1.3) / 1.3); bx = lerp(700, 470, ease(w1)); walk = w1 > 0 && w1 < 1 ? lt * 9 : 0;
+        const tug = clamp((lt - tk) / .35), fold = clamp((lt - tk - .3) / .5);
+        if (lt >= tk) { hold = true; uaOpen = 1 - ease(fold); uaX = lerp(AX, bx - 30, ease(tug)); uaY = lerp(880, 900, ease(tug)); uaRot = 18 * Math.sin(Math.PI * tug); } }
+      if (after) { uaA = 1; bx = 470; uaOpen = 0; hold = true; uaX = bx - 30; uaY = 900; hurt = sp.regive != null ? 1 - ease(clamp((lt - sp.regive * d - .9) / .5)) : 1; }
+      if (ht != null) { const up = clamp((lt - ht + .55) / .4), sw = clamp((lt - ht) / .18), back = clamp((lt - ht - 1.4) / .6);
+        uaRot = lerp(lerp(uaRot, 30, ease(up)), -56, ease(sw)) * (1 - back) + 0 * back;
+        hurt = Math.max(hurt, ease(clamp((lt - ht - .1) / .25)));
+        powA = clamp((lt - ht - .1) / .08) * (1 - clamp((lt - ht - 1.1) / .3)); }
       setUmb(Ua, uaX, uaY, uaOpen, uaRot, uaA);
-      pow.setAttribute('opacity', powA); pow.setAttribute('transform', `translate(${CX - 40} 990) scale(${.7 + powA * .5})`);
-      // regive over C
-      let ucOpen = 0, ucA = 0; if (sp.regive != null) { const u = clamp((lt - sp.regive * d) / 1.1); ucA = u > 0 ? 1 : 0; setUmb(Uc, CX, lerp(250, 880, ease(clamp(u / .7))), ease(clamp((u - .65) / .35)), 0, ucA); ucOpen = ease(clamp((u - .65) / .35)); } else setUmb(Uc, CX, 880, 0, 0, 0);
+      pow.setAttribute('opacity', powA); pow.setAttribute('transform', `translate(${AX + 10} 950) scale(${.7 + powA * .5})`);
+      // A recoils (leans away from B, crouches) while hurt
+      Wg.setAttribute('transform', `rotate(${(-13 * hurt).toFixed(2)} ${AX - 60} 1250) translate(0 ${(hurt * 18).toFixed(1)})`);
+      // regive: a new umbrella over A
+      let ucOpen = 0, ucA = 0; if (sp.regive != null) { const u = clamp((lt - sp.regive * d) / 1.1); ucA = u > 0 ? 1 : 0; ucOpen = ease(clamp((u - .65) / .35)); setUmb(Uc, AX, lerp(250, 880, ease(clamp(u / .7))), ucOpen, 0, ucA); } else setUmb(Uc, AX, 880, 0, 0, 0);
       // ---- B pose
       const cov = sp.cover != null ? ease(clamp((lt - sp.cover * d) / .5)) : 0;
-      let hand = null, elbow = null; const shx = bx - 18;
-      if (hold) { elbow = [bx + 10, 1110]; hand = [bx + 30, 1052]; }
+      let hand = null, elbow = null, lean = 0; const shx = bx - 18;
+      let point = sp.point || null;
+      if (hold) { elbow = [bx - 20, 1110]; hand = [bx - 30, 1052]; }
       else if (point === 'A') { elbow = [shx - 60, 1060]; hand = [shx - 120, 1046]; }
       else if (point === 'up') { elbow = [shx - 40, 1020]; hand = [shx - 70, 960]; }
+      // throwing arm + recoil when a bubble comes back
+      if (sp.words) { (sp.words.at || []).forEach((f0, k) => { const t0 = f0 * d, wnd = clamp((lt - t0 + .35) / .35), thr = clamp((lt - t0) / .2);
+          if (lt > t0 - .35 && lt < t0 + .5) { hand = [lerp(bx + 40, bx - 120, ease(thr)), lerp(940, 1030, ease(thr))]; elbow = [lerp(bx + 30, bx - 60, ease(thr)), lerp(1040, 1050, ease(thr))]; }
+          const hitBack = t0 + 2.0; lean += .22 * clamp((lt - hitBack) / .12) * (1 - clamp((lt - hitBack - .25) / .5)); }); }
       if (cov > 0) { const h0 = hand || [shx - 4, 1170], e0 = elbow || [shx - 6, 1130]; hand = [lerp(h0[0], bx - 30, cov), lerp(h0[1], 1010, cov)]; elbow = [lerp(e0[0], bx - 46, cov), lerp(e0[1], 1100, cov)]; }
-      poseMan(Bm, bx, { walk, bow: cov, hand, elbow });
-      poseMan(Cm, CX, { lean: cLean, bow: ucOpen ? 0 : (sp.rain ? .6 : 0) });
-      // pointing fingertip
+      poseMan(Bm, bx, { walk, bow: cov, hand, elbow, lean });
       // ---- rain (blocked under an open umbrella)
       const inten = sp.rain || 0, shelters = [];
-      if (uaA && uaOpen > .6 && !hold) shelters.push([uaX, uaY]); if (ucA && ucOpen > .6) shelters.push([CX, 880]);
+      if (uaA && uaOpen > .6 && !hold) shelters.push([uaX, uaY]); if (ucA && ucOpen > .6) shelters.push([AX, 880]);
       const blocked = (x, y) => shelters.some(([sx, sy]) => Math.abs(x - sx) < 135 && y > sy - 70);
       drops.forEach((p, k) => { const H = 1000, y = 240 + ((lt * p.sp + p.ph * H) % H), x = p.x - (y - 240) * .12, show = k < inten * drops.length && !blocked(x, y);
         p.t.setAttribute('x', x.toFixed(1)); p.t.setAttribute('y', y.toFixed(1)); p.t.setAttribute('opacity', show ? .85 * clamp((1250 - y) / 60) : 0); });
       streaks.forEach((s, k) => { const H = 1000, y = 240 + ((lt * s.sp + s.ph * H) % H), x = s.x - (y - 240) * .12, show = k < inten * streaks.length && !blocked(x, y);
         s.l.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)} l-5 38`); s.l.setAttribute('opacity', show ? .5 : 0); });
-      // ---- words: B → toward A → back, stick on B
-      if (sp.words) { const t0 = sp.words.at * d; W.forEach(({ g, k }) => { const u = clamp((lt - t0 - k * .55) / 1.7), s = Math.sin(Math.PI * u), stick = u >= 1;
-        const sx = bx - 40, sy = 960, tx = AX + 110, ty = 900 - k * 40;
-        let x = lerp(sx, tx, s), y = lerp(sy, ty, s) - Math.sin(Math.PI * u) * 60 * (u > .5 ? -1 : 1);
-        if (stick) { x = bx - 30 + ((k % 2) ? 34 : -34); y = 1080 + k * 34; }
-        g.setAttribute('opacity', u > 0 ? 1 : 0); g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${stick ? .62 : 1}) rotate(${stick ? (k % 2 ? 8 : -8) : 0})`); }); }
+      // ---- words: thrown from B → hit the shield in front of A → bounce back along a dotted trail → stick on B's chest
+      if (sp.words) { const ws = sp.words, shA = ws.shield != null ? ease(clamp((lt - ws.shield * d) / .4)) : 0;
+        SH.setAttribute('opacity', shA * (.85 + .15 * Math.sin(lt * 5)));
+        const q = (a, c, b, u) => [(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]];
+        W.forEach(({ g, k, trail }) => { const t0 = (ws.at || [])[k] * d, out = clamp((lt - t0 - .1) / .9), bk = clamp((lt - t0 - 1.1) / .9), stick = lt >= t0 + 2.0;
+          const S0 = [bx - 70, 960], HIT = [AX + 112, 930 + k * 50], C1 = [(S0[0] + HIT[0]) / 2, 820 + k * 20], SL = [bx + (k % 2 ? 14 : -14), 1070 + k * 52], C2 = [(HIT[0] + SL[0]) / 2, 1150 + k * 30];
+          let p, sc = 1;
+          if (lt < t0 + 1.0) p = q(S0, C1, HIT, ease(out)); else if (!stick) p = q(HIT, C2, SL, ease(bk)); else { p = SL; sc = .78; }
+          const vis = lt >= t0 + .05 ? 1 : 0;
+          g.setAttribute('opacity', vis); g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${sc}) rotate(${stick ? (k % 2 ? 7 : -7) : 0})`);
+          const fade = 1 - clamp((lt - t0 - 3.4) / .8);
+          trail.forEach((c, j) => { const leg = j < 14, u = (j % 14 + .5) / 14, pt = leg ? q(S0, C1, HIT, u) : q(HIT, C2, SL, u), seen = leg ? ease(out) >= u : ease(bk) >= u;
+            c.setAttribute('cx', pt[0].toFixed(1)); c.setAttribute('cy', pt[1].toFixed(1)); c.setAttribute('opacity', vis && seen ? .9 * fade : 0); });
+          const spk = sparks[k % 4], sa = clamp((lt - t0 - 1.0) / .08) * (1 - clamp((lt - t0 - 1.25) / .3));
+          spk.setAttribute('opacity', sa); spk.setAttribute('transform', `translate(${HIT[0] - 10} ${HIT[1]}) scale(${.8 + sa * .6})`); }); }
       // ---- labels
       labs.forEach(({ l, g }) => { const a = clamp((lt - (l.at || 0) * d) / .3) * (l.out != null ? 1 - clamp((lt - l.out * d) / .3) : 1); g.setAttribute('opacity', a); g.setAttribute('transform', `translate(${l.x} ${l.y}) scale(${(1 / z).toFixed(4)})`); });
       // ---- phone
