@@ -369,8 +369,6 @@ const ACTS = {
       const cu = pop(e, 1.3, .5, 1.8); if (cu > 0) { tag(g, 540, 850, 860, 150, '#fff1c2', -.02, cu); if (cu > .6) K.block(g, 'cta', 'Kirim ke yang lagi pusing mikirin hal di luar kendalinya', { x: 150, y: 790, w: 790, h: 120 }, T(c, { size: 50, min: 32, align: 'center', valign: 'middle', color: RED })); }
       woman(g, { x: 230, y: GROUND + 10, S: 260, dir: 1, ...WA, armF: [Math.PI - .5, Math.PI - .35], armB: [Math.PI - .7, Math.PI - .5] }, t);
       woman(g, { x: 850, y: GROUND + 10, S: 260, dir: -1, ...WB, armF: [Math.PI - .5, Math.PI - .35], armB: [Math.PI - .7, Math.PI - .5] }, t);
-      // loop: the storm cloud of the opening slides back in during the last moments
-      const lp = K.ss(K.seg(lt, c.d - .7, c.d)); if (lp > 0) { storm(g, lp * .6); drawCloud(g, CL.storm, 540, K.lerp(-300, 700, lp), 640); }
     }
   },
 };
