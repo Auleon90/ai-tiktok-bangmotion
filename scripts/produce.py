@@ -11,10 +11,13 @@ rendered frame by frame (window.render(t)) and muxed with the mixed audio.
 
 Storyboard format: see .claude/skills/bang-motion/SKILL.md.
 Each scene needs "vo" (spoken text). Optional per scene: "pad_before_ms", "gap_after_ms".
+VO from a source recording instead of TTS: top-level "vo_source" + per-scene "vo_clip" (see scripts/vo_source.py).
 Top level optional: "theme" {..colors}, "ambience": "auto" (default) | "none" | room/wind/rain/sea/night/fire/space
 (scripts/ambience.py; a scene may set its own "ambience"), "ambience_level" (0.35 = 35% of the VO).
 """
 import hashlib, json, math, os, re, shutil, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -150,9 +153,13 @@ def main():
     cursor = 0
     segs, scenes, words = [], [], []
     for s in sb["scenes"]:
-        mp3, meta = tts_cached(s["vo"], sb.get("voice", ""))
+        if s.get("vo_clip"):   # VO cut from a source recording (scripts/vo_source.py) instead of Cartesia
+            from vo_source import clip_cached
+            mp3, meta = clip_cached(sb, s, VO_DIR)
+        else:
+            mp3, meta = tts_cached(s["vo"], sb.get("voice", ""))
         pad = s.get("pad_before_ms", 0)
-        gap = s.get("gap_after_ms", DEFAULT_GAP)
+        gap = s.get("gap_after_ms", 0 if s.get("vo_clip") else DEFAULT_GAP)
         vo_start = cursor + pad
         segs.append((mp3, vo_start))
         for w in meta["words"]:

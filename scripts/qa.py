@@ -42,6 +42,10 @@ def qa_vo_full(sb_path):
     for s in sb["scenes"]:
         cfg = "|".join(os.environ.get(k, "") for k in ("CARTESIA_MODEL", "CARTESIA_EMOTION", "CARTESIA_SPEED", "CARTESIA_VOLUME"))
         h = hashlib.sha1(f"{voice}|{s['vo']}{('|' + cfg) if cfg.strip('|') else ''}".encode()).hexdigest()[:16]
+        if s.get("vo_clip"):   # VO cut from a source recording (scripts/vo_source.py)
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from vo_source import clip_hash
+            h = clip_hash(sb, s)
         side = os.path.join(OUT, "vo", f"{h}.words.json")
         mp3 = os.path.join(OUT, "vo", f"{h}.mp3")
         if not os.path.exists(side):
