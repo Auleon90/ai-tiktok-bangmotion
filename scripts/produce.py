@@ -147,6 +147,9 @@ def main():
             sb["image_style"] = kits[slug]["image_style"]
 
     print("STEP  voiceover")
+    if sb.get("vo_source"):   # voice of a source video instead of TTS (scripts/vo_source.py fills the VO cache)
+        sys.path.insert(0, os.path.join(ROOT, "scripts")); import vo_source
+        vo_source.slice_sb(sb_path)
     cursor = 0
     segs, scenes, words = [], [], []
     for s in sb["scenes"]:

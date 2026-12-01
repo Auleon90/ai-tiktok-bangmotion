@@ -1,0 +1,185 @@
+{
+ "title": "Bedakan Urusanmu dan Urusan Allah",
+ "vo_source": {
+  "audio": "output/src/vo.wav",
+  "words": "output/src/stt.json"
+ },
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "style": "paper-popup",
+ "caption": "Kamu capek mikirin hal yang sebenarnya bukan urusanmu?\n\nHujan, hasil, kapan rezeki datang — itu wilayah Allah (QS. Luqman: 34; QS. Yunus: 31). Wilayah kita cuma satu: ikhtiar yang bisa dikerjakan sekarang, seperti mengangkat jemuran. Dan saat hujan turun, ganti \"aduh\" dengan doa Nabi ﷺ: Allahumma shayyiban nafi'a.\n\nTulis di komentar satu hal yang selama ini kamu pusingkan padahal itu urusan Allah — lalu kirim video ini ke orang yang lagi overthinking.\n\n📚 Sumber:\n• QS. Luqman: 34 — Allah yang menurunkan hujan\n• QS. Yunus: 31 — \"siapa yang mengatur segala urusan? … Allah\"\n• HR. Bukhari no. 1032 — doa saat hujan \"Allahumma shayyiban nafi'a\"\n• HR. Tirmidzi no. 2517 (hasan) — \"ikatlah untamu, lalu bertawakallah\"\n\n#nasihatislami #reminderislam #tauhid #tawakal #katakatakehidupan #creatorsearchinsights #videofypシ゚",
+ "scenes": [
+  {
+   "id": 1,
+   "vo_range": [
+    0.3,
+    5.08
+   ],
+   "gap_after_ms": 0,
+   "vo": "Kita kalau mau campur tangan urusan Allah, kita bakal pusing.",
+   "thumbnail": {
+    "title": [
+     "KAMU PUSING KARENA",
+     "NGURUS *URUSAN ALLAH*"
+    ],
+    "subtitle": "Bedakan urusanmu & urusan Allah",
+    "visual": "siluet tanpa wajah menahan awan hujan raksasa dengan dua tangan, coretan spiral pusing di atas kepala"
+   },
+   "screen": "KAMU PUSING KARENA NGURUS URUSAN ALLAH",
+   "visual": "Frame 0 sudah utuh: siluet mendorong awan hujan raksasa ke atas, kakinya goyah; spiral pusing berputar di kepala. Di 'pusing' spiral membesar, awan menekan turun.",
+   "type": "custom",
+   "code": "custom/jemuran.js",
+   "act": "hook",
+   "spread": "sketch"
+  },
+  {
+   "id": 2,
+   "vo_range": [
+    5.08,
+    11.96
+   ],
+   "gap_after_ms": 0,
+   "vo": "Misalnya begini, ibu-ibu habis jemur pakaian,",
+   "screen": "MISALNYA BEGINI…",
+   "visual": "Halaman rumah kampung pop-up, matahari cerah. Dua siluet ibu (berkerudung, tanpa wajah) menjepit baju di tali; baju-baju muncul satu per satu mengikuti kata 'jemur pakaian', tali melengkung, angin meniup baju.",
+   "type": "custom",
+   "code": "custom/jemuran.js",
+   "act": "jemur",
+   "spread": "meadow"
+  },
+  {
+   "id": 3,
+   "vo_range": [
+    11.96,
+    15.56
+   ],
+   "gap_after_ms": 0,
+   "vo": "pakaiannya itu baru mau kering, tiba-tiba hujan.",
+   "screen": "BARU MAU KERING… 🌧",
+   "visual": "Meter 'kering' naik 20% → 90% (uap tipis naik dari baju). Di 'tiba-tiba' langit menggelap, awan hitam menghantam masuk dari atas; di 'hujan' kilat + hujan deras, meter jatuh ke 0%.",
+   "sfx": [
+    {
+     "name": "thunder",
+     "at": 0.78
+    },
+    {
+     "name": "rain",
+     "at": 0.82
+    }
+   ],
+   "type": "custom",
+   "code": "custom/jemuran.js",
+   "act": "kering",
+   "spread": "meadow"
+  },
+  {
+   "id": 4,
+   "vo_range": [
+    15.56,
+    23.26
+   ],
+   "gap_after_ms": 0,
+   "vo": "Mereka lagi asik ngobrol, mereka tuh pada susah bilang, aduh hujan lagi, jemuran mau kering lagi itu.",
+   "screen": "\"ADUH, HUJAN LAGI!\"",
+   "visual": "Dua siluet berdiri di teras sambil ngobrol (gerak tangan), balon teks: 'Aduh, hujan lagi!' lalu 'Padahal mau kering…'. Awan badai kecil muncul di atas kepala mereka. Di belakang, baju di tali makin basah dan menetes — mereka tidak bergerak.",
+   "type": "custom",
+   "code": "custom/jemuran.js",
+   "act": "ngobrol",
+   "spread": "sketch"
+  },
+  {
+   "id": 5,
+   "vo_range": [
+    23.26,
+    26.44
+   ],
+   "gap_after_ms": 0,
+   "vo": "Kenapa mereka susah? Mereka mengatur urusan Allah.",
+   "screen": "KENAPA MEREKA SUSAH?",
+   "visual": "Tanda tanya besar jatuh (pop). Lalu adegan lucu: kedua siluet menarik tali ke awan, mencoba menggeser awan seperti tirai — awan tidak bergerak sedikit pun. Label kecil di awan: 'URUSAN ALLAH'.",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 0.05
+    }
+   ],
+   "type": "custom",
+   "code": "custom/jemuran.js",
+   "act": "kenapa",
+   "spread": "sketch"
+  },
+  {
+   "id": 6,
+   "vo_range": [
+    26.44,
+    29.3
+   ],
+   "gap_after_ms": 0,
+   "vo": "Nurunin hujan itu urusan Allah bukan urusan kalian.",
+   "screen": "وَيُنَزِّلُ الْغَيْثَ — Dialah yang menurunkan hujan (QS. Luqman: 34)",
+   "visual": "Kamera naik ke langit; teks Arab emas tergambar di langit hujan (bayangan lembut, tanpa kotak gelap) diapit dua garis emas, terjemahan di bawahnya.",
+   "type": "custom",
+   "code": "custom/jemuran.js",
+   "act": "ayat",
+   "spread": "sketch"
+  },
+  {
+   "id": 7,
+   "vo_range": [
+    29.3,
+    34.88
+   ],
+   "gap_after_ms": 0,
+   "vo": "Urusan mereka ringan banget. Ngangkat jemuran. Cuma itu lah.",
+   "screen": "URUSANMU: ANGKAT JEMURAN ✓",
+   "visual": "Siluet berlari ke tali, baju diangkat satu per satu ke keranjang (mengikuti 'ngangkat jemuran'), tali kosong, keranjang aman di bawah atap; centang besar. Catatan kecil: 'Ikat untamu, lalu tawakal — HR. Tirmidzi 2517'.",
+   "sfx": [
+    {
+     "name": "cloth",
+     "at": 0.45
+    }
+   ],
+   "type": "custom",
+   "code": "custom/jemuran.js",
+   "act": "angkat",
+   "spread": "sketch"
+  },
+  {
+   "id": 8,
+   "vo_range": [
+    34.88,
+    38.44
+   ],
+   "gap_after_ms": 0,
+   "vo": "Nah kita tuh sering gak tau mana wilayah kita mana wilayah Allah.",
+   "screen": "WILAYAHMU vs WILAYAH ALLAH",
+   "visual": "Dua lingkaran membelah layar. Kiri kecil 'WILAYAHMU': angkat jemuran · usaha · doa · sabar. Kanan besar 'WILAYAH ALLAH': hujan · hasil · rezeki datang kapan · takdir. Ikon-ikon terbang dan jatuh ke lingkaran yang benar mengikuti kata 'wilayah kita' / 'wilayah Allah'.",
+   "type": "custom",
+   "code": "custom/jemuran.js",
+   "act": "wilayah",
+   "spread": "meadow"
+  },
+  {
+   "id": 9,
+   "vo_range": [
+    38.44,
+    41.0
+   ],
+   "gap_after_ms": 4000,
+   "vo": "Tauhid itu mengatur itu.",
+   "screen": "TAUHID — وَمَن يُدَبِّرُ الْأَمْرَ ۚ فَسَيَقُولُونَ اللَّهُ (QS. Yunus: 31)",
+   "visual": "Kata 'TAUHID' tergambar sebagai garis pemisah emas di antara dua lingkaran. Penutup (3 detik tanpa VO): hujan reda jadi gerimis lembut; teks 'Hujan turun? Jangan bilang aduh. Ucapkan: اللَّهُمَّ صَيِّبًا نَافِعًا (HR. Bukhari 1032)' + 'Kirim ke yang lagi pusing mikirin hal di luar kendalinya'. Awan terakhir menyambung ke awan scene 1 (loop).",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.6
+    }
+   ],
+   "type": "custom",
+   "code": "custom/jemuran.js",
+   "act": "tauhid",
+   "spread": "meadow"
+  }
+ ]
+}
