@@ -1,0 +1,51 @@
+{
+  "title": "Kalau Allah Tak Membebani di Luar Kemampuan",
+  "style": "stick-explainer",
+  "music": "none",
+  "ambience": "none",
+  "sfx": true,
+  "caption": "Allah tak membebani di luar kemampuan, lalu kenapa ada yang menyerah? (caption lengkap: output/caption.txt)",
+  "scenes": [
+    {
+      "id": 1, "type": "custom", "code": "custom/taklif.js", "beat": "hook",
+      "thumbnail": { "judul": ["AL-QUR'AN", "BOHONG?"], "subjudul": "Kalau Allah tak membebani di luar kemampuan…", "visual": "siluet stick figure duduk menunduk di bawah awan coretan + mushaf terbuka bertanda tanya merah" },
+      "vo": "Allah berfirman, Dia tidak membebani seseorang melainkan sesuai kesanggupannya. Lalu kenapa masih ada orang yang depresi sampai menyerah pada hidupnya? Apakah ayat ini keliru? Pertanyaan ini serius. Jawabannya juga harus jujur.",
+      "sfx": [{ "name": "boom", "at": 0.02, "gain": 0.6 }]
+    },
+    {
+      "id": 2, "type": "custom", "code": "custom/taklif.js", "beat": "konteks",
+      "vo": "Ayat ini ada di surah Al-Baqarah, ayat dua ratus delapan puluh enam. Dua ayat sebelumnya menyebut, Allah akan menghisab apa yang ada di dalam hati. Para sahabat merasa sangat berat, lalu turunlah ayat ini. Jadi konteks utamanya adalah taklif: tuntutan Allah, dan pertanggungjawaban kita, dalam seluruh hidup, bukan hanya ibadah. Shalat sesuai kemampuan: tak kuat berdiri, duduk. Nafkah pun sesuai kemampuan: Allah tidak membebani seseorang, melainkan sesuai apa yang Allah berikan kepadanya. Wus'aha artinya kemampuan yang sanggup ditanggung.",
+      "sfx": [{ "name": "page_turn", "at": 0.03 }, { "name": "pop", "at": 0.47, "gain": 0.6 }, { "name": "ding", "at": 0.93, "gain": 0.5 }]
+    },
+    {
+      "id": 3, "type": "custom", "code": "custom/taklif.js", "beat": "sakit",
+      "vo": "Bedakan dua hal. Jatuh sakit, ditinggal orang tercinta, atau mengalami depresi, bukanlah dosa. Nabi bahkan bersabda, sakit dan kesusahan yang menimpa seorang muslim menjadi penghapus dosanya. Yang kelak dimintai pertanggungjawaban adalah pilihan dan tindakan kita, sebatas kemampuan yang masih kita miliki.",
+      "sfx": [{ "name": "pop", "at": 0.08, "gain": 0.6 }, { "name": "pop", "at": 0.16, "gain": 0.6 }, { "name": "pop", "at": 0.24, "gain": 0.6 }]
+    },
+    {
+      "id": 4, "type": "custom", "code": "custom/taklif.js", "beat": "guru",
+      "vo": "Bayangkan guru yang adil. Muridnya demam tinggi di hari ujian. Guru itu tidak akan menilainya sama dengan murid yang sehat. Ia memperhitungkan kondisinya. Dan Allah jauh lebih adil, dan jauh lebih tahu isi hati hamba-Nya, daripada guru mana pun.",
+      "sfx": [{ "name": "page_turn", "at": 0.05 }, { "name": "wood_hit", "at": 0.58, "gain": 0.8 }]
+    },
+    {
+      "id": 5, "type": "custom", "code": "custom/taklif.js", "beat": "depresi",
+      "vo": "Depresi bukan sekadar sedih, atau kurang iman. Ia gangguan kesehatan yang bisa memengaruhi perasaan, cara berpikir, perilaku, sampai kemampuan menjalani hidup sehari-hari. Ia bisa berat, dan ia bisa diobati. Nabi bersabda, berobatlah, karena Allah tidak menurunkan penyakit, kecuali menurunkan obatnya.",
+      "sfx": [{ "name": "heartbeat", "at": 0.25, "gain": 0.45 }, { "name": "ding", "at": 0.62, "gain": 0.5 }]
+    },
+    {
+      "id": 6, "type": "custom", "code": "custom/taklif.js", "beat": "pena",
+      "vo": "Nabi juga bersabda, pena diangkat dari orang yang hilang akalnya, sampai ia sadar. Tapi depresi tidak otomatis menghilangkan akal. Seberapa jauh seseorang bertanggung jawab, hanya Allah yang benar-benar tahu. Bunuh diri tetap dilarang dalam Islam. Namun untuk mereka yang sudah pergi, kita tidak memvonis. Kita mendoakan.",
+      "sfx": [{ "name": "swoosh", "at": 0.1, "gain": 0.7 }]
+    },
+    {
+      "id": 7, "type": "custom", "code": "custom/taklif.js", "beat": "janji",
+      "vo": "Jadi, kenapa ada yang sampai menyerah? Karena ayat ini bukan janji bahwa tak seorang pun akan sakit, atau merasa remuk. Ayat ini janji keadilan: Allah tidak menuntut di luar kemampuan. Dan ujung ayat yang sama mengajarkan doa: ya Tuhan kami, jangan pikulkan kepada kami apa yang tak sanggup kami pikul. Al-Qur'an tidak berpura-pura kita selalu kuat. Ia mengajari kita meminta tolong.",
+      "sfx": [{ "name": "boom", "at": 0.02, "gain": 0.45 }, { "name": "ding", "at": 0.5, "gain": 0.5 }]
+    },
+    {
+      "id": 8, "type": "custom", "code": "custom/taklif.js", "beat": "cta",
+      "vo": "Kalau hari ini kamu merasa tidak kuat, itu bukan tanda imanmu gagal. Itu tanda kamu butuh ditemani. Bicaralah pada orang yang kamu percaya, atau tenaga profesional. Informasi layanannya ada di caption. Dan kirimkan video ini, kepada seseorang yang sedang berjuang.",
+      "sfx": [{ "name": "magic", "at": 0.45, "gain": 0.45 }]
+    }
+  ]
+}
