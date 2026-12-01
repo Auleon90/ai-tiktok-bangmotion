@@ -117,6 +117,21 @@ Format: 25–45 s, 4–6 scenes, ONE visual parable told mostly by faceless code
 fact) at the END. Ideas and visuals are yours to invent (the reference video is only an example); every analogy must be backed by a
 verifiable source listed in the caption "📚 Sumber:" block. Example: `examples/dua-lubang.analogi.storyboard.json`.
 
+## VO from a source video (owner request, 2026-12-01: "gunakan VO dari video sumber")
+
+When the owner sends a video (podcast clip, kajian) and wants a motion-graphic version with ITS voice instead of Cartesia:
+1. Audio: `ffmpeg -i <video> -vn -ac 1 -ar 44100 output/source/vo_source.wav`.
+2. Transcript with word timestamps, local and free: faster-whisper "small" (pip `faster-whisper` in a scratch venv; Hugging Face is
+   blocked here, the CTranslate2 weights come from npm `@skillninja/shortmovie-telop-model-p0..p3`: `npm pack` the 4 parts, concatenate
+   `model.bin.part0..3`, check `model.sha256`; pass audio as a numpy array, `language="id"`, `word_timestamps=True`). Correct it by hand
+   into `output/source/vo_words.json` (`[{"text","s","e"}]`): spelling (rezeki, ikhtiar, Fir'aun), punctuation, merged hyphen words,
+   "Aku" capitalised when Allah speaks. Gemini/Cloudflare are not used for this.
+3. Storyboard: top-level `"vo_source": {"audio": ..., "words": ...}`, each scene `"vo_clip": [start_s, end_s]` cut in a pause, and `"vo"` =
+   exactly the transcript words in that slice (checked; they become the captions). Slices may be reordered (e.g. the strongest line as a
+   cold-open hook) but never edited mid-sentence; gaps of silence between slices may be dropped. Clip scenes default to 0 pad/gap.
+   `scripts/vo_source.py` cuts them into `output/vo/` in the TTS format, so mix, captions, QA and every engine work unchanged.
+4. Credit the speaker in the caption ("🎙️ VO: <nama>") when the owner names them. Example: "Jangan Menuhankan Sebab" (VO Ustadz Fariz BQ).
+
 ## Storyboard format (shared by all modes)
 
 ```json
