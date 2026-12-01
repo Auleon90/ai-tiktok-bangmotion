@@ -1,0 +1,702 @@
+{
+ "title": "Ayat yang Sering Salah Dipahami #3 — Ad-Duha 11",
+ "series": "Ayat yang Sering Salah Dipahami",
+ "part": 3,
+ "style": "bang:kartun-cutaway",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "scenes": [
+  {
+   "id": 1,
+   "eyebrow": "AYAT YANG SERING SALAH DIPAHAMI · PART 3",
+   "thumbnail": {
+    "title": "AYAT INI DIPAKAI\nBUAT PAMER",
+    "highlight": "PAMER",
+    "subtitle": "QS. Ad-Duha: 11",
+    "visual": "kaligrafi emas فَحَدِّثْ di kartu, kilatan blitz ponsel siluet di belakangnya"
+   },
+   "arabic": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+   "vo": "Pamer mobil baru, captionnya: wa amma bi nikmati robbika fahaddits. Seolah pamer itu perintah Allah. Benarkah ayat ini izin untuk pamer?",
+   "sfx_hint": "blitz kamera, hit judul",
+   "type": "diagram",
+   "headline": "AYAT INI DIPAKAI BUAT *PAMER*",
+   "title": "AYAT INI DIPAKAI BUAT PAMER",
+   "subtitle": "QS. Ad-Duha: 11",
+   "diagram": {
+    "preset": "lamp",
+    "cam": [
+     [
+      0,
+      560,
+      870,
+      1
+     ],
+     [
+      1,
+      560,
+      860,
+      1.04
+     ]
+    ],
+    "cast": {
+     "A": false,
+     "B": 560
+    },
+    "lanterns": false,
+    "selfie": {
+     "flash": [
+      0,
+      0.05,
+      0.44,
+      0.62,
+      0.91
+     ]
+    },
+    "card": {
+     "top": 420,
+     "dim": 0.3,
+     "eyebrow": "AYAT YANG SERING SALAH DIPAHAMI · 3",
+     "arabic": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+     "arabicSize": 78,
+     "ref": "QS. Ad-Duha: 11"
+    },
+    "labels": [
+     {
+      "text": "PAMER = PERINTAH ALLAH?",
+      "x": 560,
+      "y": 900,
+      "at": 0.6,
+      "bg": "#d62f1d"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "camera",
+     "at": 0.0
+    },
+    {
+     "name": "camera",
+     "at": 0.44
+    },
+    {
+     "name": "camera",
+     "at": 0.62
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "eyebrow": "1/3 · YANG BIASA KITA DENGAR",
+   "phone_comments": [
+    "Alhamdulillah, rezeki anak soleh 🚗 #fahaddits",
+    "Bukan pamer, cuma menjalankan Ad-Duha 11",
+    "Ceritakan nikmatmu, kata Allah",
+    "Liburan ke-3 tahun ini, syukuri nikmat 🙏"
+   ],
+   "stamp": "KURANG TEPAT",
+   "vo": "Kamu pasti sering lihat. Foto mobil baru, tiket liburan, saldo rekening, lalu ditutup ayat ini. Kalau ditegur, jawabannya: aku kan cuma menjalankan perintah, ceritakan nikmat Tuhanmu.",
+   "sfx_hint": "notifikasi bertubi-tubi, stempel",
+   "type": "diagram",
+   "diagram": {
+    "preset": "lamp",
+    "cam": [
+     [
+      0,
+      560,
+      960,
+      1.05
+     ]
+    ],
+    "cast": {
+     "A": false,
+     "B": false
+    },
+    "lanterns": false,
+    "phone": {
+     "eyebrow": "1/3 · YANG BIASA KITA DENGAR",
+     "comments": [
+      "Alhamdulillah, rezeki anak soleh 🚗 #fahaddits",
+      "Bukan pamer, cuma menjalankan Ad-Duha 11",
+      "Ceritakan nikmatmu, kata Allah",
+      "Liburan ke-3 tahun ini, syukuri nikmat 🙏"
+     ],
+     "at": [
+      0.11,
+      0.22,
+      0.32,
+      0.43
+     ],
+     "strike": 0.8,
+     "stamp": "KURANG TEPAT"
+    }
+   },
+   "sfx": [
+    {
+     "name": "notify",
+     "at": 0.11
+    },
+    {
+     "name": "notify",
+     "at": 0.22
+    },
+    {
+     "name": "notify",
+     "at": 0.32
+    },
+    {
+     "name": "notify",
+     "at": 0.43
+    },
+    {
+     "name": "impact",
+     "at": 0.86
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "eyebrow": "2/3 · KAPAN AYAT INI TURUN",
+   "arabic": "أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ · وَوَجَدَكَ ضَالًّا فَهَدَىٰ · وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ",
+   "ref": "QS. Ad-Duha: 6–11",
+   "visual": "tiga pasang kartu berjodoh: yatim → jangan sewenang-wenang pada anak yatim; bingung → jangan hardik yang meminta; kekurangan → ceritakan nikmat",
+   "vo": "Surah ini turun saat wahyu sempat terhenti, dan orang musyrik mengejek: Muhammad sudah ditinggalkan Tuhannya. Allah menghibur beliau dengan tiga pengingat: dulu engkau yatim, lalu Aku lindungi. Dulu engkau bingung, lalu Aku beri petunjuk. Dulu engkau kekurangan, lalu Aku cukupkan. Lalu tiga perintah yang berpasangan: jangan sewenang-wenang pada anak yatim, jangan menghardik orang yang meminta, dan nikmat Tuhanmu, ceritakanlah. Perhatikan: yang diceritakan adalah nikmat Tuhanmu, bukan prestasimu.",
+   "sfx_hint": "kartu berbalik ×3",
+   "type": "diagram",
+   "diagram": {
+    "preset": "lamp",
+    "cam": [
+     [
+      0,
+      700,
+      960,
+      1.0
+     ],
+     [
+      0.28,
+      720,
+      960,
+      1.05
+     ]
+    ],
+    "cast": {
+     "A": false,
+     "B": false
+    },
+    "lanterns": false,
+    "taunt": {
+     "at": 0.07,
+     "out": 0.28,
+     "text": "\"DITINGGALKAN TUHANNYA!\""
+    },
+    "pairs": {
+     "head": "QS. AD-DUHA: 6–11",
+     "at": [
+      0.31,
+      0.4,
+      0.5,
+      0.66,
+      0.74,
+      0.81
+     ],
+     "hl": 0.87,
+     "rows": [
+      [
+       "YATIM → Aku lindungi (6)",
+       "فَلَا تَقْهَرْ",
+       "Jangan zalimi anak yatim (9)"
+      ],
+      [
+       "BINGUNG → Aku beri petunjuk (7)",
+       "فَلَا تَنْهَرْ",
+       "Jangan hardik peminta (10)"
+      ],
+      [
+       "KEKURANGAN → Aku cukupkan (8)",
+       "فَحَدِّثْ",
+       "Ceritakan nikmat Tuhanmu (11)"
+      ]
+     ],
+     "note": {
+      "text": "NIKMAT TUHANMU, BUKAN PRESTASIMU",
+      "at": 0.93
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "page_turn",
+     "at": 0.31
+    },
+    {
+     "name": "page_turn",
+     "at": 0.4
+    },
+    {
+     "name": "page_turn",
+     "at": 0.5
+    },
+    {
+     "name": "page_turn",
+     "at": 0.66
+    },
+    {
+     "name": "page_turn",
+     "at": 0.74
+    },
+    {
+     "name": "page_turn",
+     "at": 0.81
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "eyebrow": "TAFSIR ULAMA",
+   "text": "Mujahid: nikmat di sini adalah kenabian & Al-Qur'an — sampaikan. Ibnu Katsir: sebagaimana engkau dulu kekurangan lalu dicukupkan, syukurilah dan sebut-sebutlah nikmat itu.",
+   "source": "Tafsir Ibnu Katsir, QS. Ad-Duha: 11 (menukil Mujahid & Ibnu Ishaq)",
+   "vo": "Mujahid, murid Ibnu Abbas, menafsirkan nikmat di ayat ini sebagai kenabian dan Al-Qur'an: sampaikan kepada manusia. Ibnu Katsir menambahkan: sebagaimana engkau dulu kekurangan lalu Allah cukupkan, maka syukurilah dan sebut-sebutlah nikmat itu. Jadi tahadduts bin nikmah memang ada: menyebut nikmat sebagai syukur. Tapi kuncinya ada di arah ceritanya. Syukur menunjuk kepada Pemberi. Pamer menunjuk kepada diri sendiri.",
+   "type": "diagram",
+   "diagram": {
+    "preset": "lamp",
+    "cam": [
+     [
+      0,
+      560,
+      900,
+      1
+     ],
+     [
+      0.6,
+      560,
+      900,
+      1
+     ],
+     [
+      0.67,
+      540,
+      880,
+      0.96
+     ]
+    ],
+    "cast": {
+     "A": 300,
+     "B": 780
+    },
+    "aimOn": true,
+    "raiseOn": true,
+    "card": {
+     "top": 300,
+     "dim": 0.55,
+     "eyebrow": "TAFSIR ULAMA",
+     "arabic": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+     "arabicSize": 62,
+     "items": [
+      "Mujahid: nikmat = kenabian & Al-Qur'an. Sampaikan!",
+      "Ibnu Katsir: syukuri & sebut-sebutlah nikmat itu"
+     ],
+     "items_at": [
+      0.03,
+      0.32
+     ],
+     "ref": "Tafsir Ibnu Katsir, QS. Ad-Duha: 11",
+     "out": 0.61
+    },
+    "arrows": {
+     "up": 0.84,
+     "back": 0.92
+    },
+    "labels": [
+     {
+      "text": "MENYEBUT NIKMAT = SYUKUR",
+      "x": 540,
+      "y": 560,
+      "at": 0.66,
+      "out": 0.83,
+      "bg": "#2fb36b"
+     },
+     {
+      "text": "PEMBERI ↑",
+      "x": 420,
+      "y": 420,
+      "at": 0.87,
+      "bg": "#a8740f"
+     },
+     {
+      "text": "DIRIKU",
+      "x": 800,
+      "y": 700,
+      "at": 0.95,
+      "bg": "#d62f1d"
+     }
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "eyebrow": "ANALOGI",
+   "headline": "Lampu yang diberikan untuk menerangi jalan,\ndiangkat ke wajah sendiri.",
+   "visual": "jalan gelap di dunia malam cutaway; siluet A menerima lentera emas, mengarahkannya ke jalan berlubang sehingga siluet tetangga bisa lewat (berkas cahaya ke tanah, jejak langkah tetangga). Siluet B menerima lentera sama, mengangkatnya ke wajahnya sendiri dan berputar memamerkan; cahayanya menyilaukan, tetangga menutup mata dan tersandung lubang. Label: MENERANGI vs MENYILAUKAN",
+   "vo": "Bayangkan dua orang sama-sama diberi lentera. Yang pertama mengarahkannya ke jalan, sehingga tetangganya bisa lewat tanpa tersandung. Yang kedua mengangkat lentera itu ke wajahnya sendiri, supaya semua orang melihat betapa terangnya dia. Lenteranya sama. Yang berbeda: cahayanya diarahkan ke mana.",
+   "sfx_hint": "korek api/lentera menyala, langkah, tersandung",
+   "type": "diagram",
+   "diagram": {
+    "preset": "lamp",
+    "cast": {
+     "A": 200,
+     "B": 780
+    },
+    "give": 0.02,
+    "aim": 0.17,
+    "walk1": [
+     0.24,
+     0.44
+    ],
+    "raise": 0.47,
+    "walk2": [
+     0.54,
+     0.75
+    ],
+    "trip": 0.73,
+    "cam": [
+     [
+      0,
+      560,
+      960,
+      1.0
+     ],
+     [
+      0.14,
+      560,
+      960,
+      1.0
+     ],
+     [
+      0.2,
+      360,
+      1000,
+      1.22
+     ],
+     [
+      0.43,
+      380,
+      1000,
+      1.22
+     ],
+     [
+      0.5,
+      820,
+      1000,
+      1.2
+     ],
+     [
+      0.75,
+      840,
+      1000,
+      1.2
+     ],
+     [
+      0.81,
+      560,
+      960,
+      0.98
+     ]
+    ],
+    "labels": [
+     {
+      "text": "MENERANGI",
+      "x": 300,
+      "y": 720,
+      "at": 0.3,
+      "out": 0.45,
+      "bg": "#a8740f"
+     },
+     {
+      "text": "MENYILAUKAN",
+      "x": 840,
+      "y": 700,
+      "at": 0.6,
+      "out": 0.75,
+      "bg": "#d62f1d"
+     },
+     {
+      "text": "MENERANGI",
+      "x": 250,
+      "y": 760,
+      "at": 0.82,
+      "bg": "#a8740f"
+     },
+     {
+      "text": "MENYILAUKAN",
+      "x": 850,
+      "y": 760,
+      "at": 0.82,
+      "bg": "#d62f1d"
+     },
+     {
+      "text": "LENTERANYA SAMA",
+      "x": 560,
+      "y": 500,
+      "at": 0.8,
+      "bg": "#1c232e"
+     },
+     {
+      "text": "ARAHNYA YANG BEDA",
+      "x": 560,
+      "y": 600,
+      "at": 0.87,
+      "bg": "#e8553d"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "magic",
+     "at": 0.06
+    },
+    {
+     "name": "footsteps",
+     "at": 0.25
+    },
+    {
+     "name": "swoosh",
+     "at": 0.48
+    },
+    {
+     "name": "impact",
+     "at": 0.74
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "eyebrow": "3/3 · BUKTI DARI AL-QUR'AN & HADIS",
+   "items": [
+    "Nabi Sulaiman: \"Ini termasuk karunia Tuhanku, untuk mengujiku: aku bersyukur atau kufur\" (An-Naml 40)",
+    "Qarun: \"Aku diberi harta ini karena ilmu yang ada padaku\" — lalu keluar memamerkan perhiasannya (Al-Qashash 78–79)",
+    "\"Siapa yang memperdengarkan amalnya, Allah akan memperdengarkan aibnya\" (Bukhari 6499, Muslim 2987)"
+   ],
+   "visual": "dua timbangan/siluet berdampingan: Sulaiman (cahaya naik ke atas) vs Qarun (tenggelam ke tanah, Al-Qashash 81)",
+   "vo": "Al-Qur'an memberi dua contoh yang sama-sama kaya. Nabi Sulaiman melihat singgasana Ratu Saba hadir di depannya, lalu berkata: ini termasuk karunia Tuhanku, untuk mengujiku, apakah aku bersyukur atau kufur. Qarun berkata: aku diberi harta ini karena ilmu yang ada padaku, lalu keluar ke tengah kaumnya dengan segala perhiasannya. Yang satu menyebut Pemberinya, yang satu menyebut dirinya, dan ia ditenggelamkan bersama hartanya. Rasulullah juga mengingatkan: siapa yang memperdengarkan amalnya supaya dipuji, Allah akan memperdengarkan aibnya.",
+   "sfx_hint": "gemuruh tanah amblas",
+   "type": "diagram",
+   "diagram": {
+    "preset": "lamp",
+    "cast": {
+     "A": false,
+     "B": false
+    },
+    "lanterns": false,
+    "throne": 0.08,
+    "qarun": 0.4,
+    "boast": 0.43,
+    "sink": 0.72,
+    "cam": [
+     [
+      0,
+      560,
+      960,
+      1.0
+     ],
+     [
+      0.1,
+      560,
+      960,
+      1.0
+     ],
+     [
+      0.14,
+      340,
+      980,
+      1.18
+     ],
+     [
+      0.37,
+      340,
+      980,
+      1.18
+     ],
+     [
+      0.44,
+      560,
+      960,
+      1.0
+     ],
+     [
+      0.5,
+      760,
+      990,
+      1.12
+     ],
+     [
+      0.7,
+      760,
+      990,
+      1.12
+     ],
+     [
+      0.76,
+      560,
+      960,
+      1.0
+     ]
+    ],
+    "labels": [
+     {
+      "text": "\"KARUNIA TUHANKU\" · AN-NAML 40",
+      "x": 300,
+      "y": 760,
+      "at": 0.25,
+      "out": 0.4,
+      "bg": "#a8740f"
+     },
+     {
+      "text": "AL-QASHASH 78–81",
+      "x": 790,
+      "y": 650,
+      "at": 0.46,
+      "out": 0.6,
+      "bg": "#d62f1d"
+     },
+     {
+      "text": "MENYEBUT PEMBERI",
+      "x": 300,
+      "y": 700,
+      "at": 0.63,
+      "bg": "#2fb36b",
+      "out": 0.77
+     },
+     {
+      "text": "MENYEBUT DIRINYA",
+      "x": 790,
+      "y": 620,
+      "at": 0.69,
+      "bg": "#d62f1d",
+      "out": 0.77
+     }
+    ],
+    "card": {
+     "top": 380,
+     "dim": 0.55,
+     "at": 0.79,
+     "eyebrow": "PERINGATAN RASULULLAH ﷺ",
+     "text": "\"Siapa yang memperdengarkan amalnya, Allah akan memperdengarkan aibnya.\"",
+     "size": 46,
+     "wrap": 32,
+     "ref": "HR. Bukhari 6499 · Muslim 2987"
+    }
+   },
+   "sfx": [
+    {
+     "name": "magic",
+     "at": 0.1
+    },
+    {
+     "name": "coin",
+     "at": 0.45
+    },
+    {
+     "name": "earthquake",
+     "at": 0.72
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "eyebrow": "PENUTUP",
+   "text": "\"Jika kamu bersyukur, pasti Aku tambahkan nikmat kepadamu.\"",
+   "source": "QS. Ibrahim: 7",
+   "vo": "Allah berfirman: jika kamu bersyukur, pasti Aku tambah nikmatmu. Jadi ceritakanlah nikmat, tapi tanyakan dulu: setelah mendengar ceritaku, orang lebih ingat kepada Allah, atau lebih ingat kepadaku? Kalau yang mendengar jadi bersyukur dan tertolong, itulah fahaddits. Kalau yang mendengar jadi minder dan iri, mungkin lentera itu sedang kita angkat ke wajah sendiri. Part empat: ayat yang sering dipakai untuk menolak semua nasihat. Lakum dinukum waliyadin. Mau?",
+   "labels": [
+    "MENERANGI, BUKAN MENYILAUKAN",
+    "PART 4: AL-KAFIRUN 6 →"
+   ],
+   "arabic": "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ",
+   "type": "diagram",
+   "diagram": {
+    "preset": "lamp",
+    "cast": {
+     "A": 200,
+     "B": 780
+    },
+    "aimOn": true,
+    "walk1": [
+     0.42,
+     0.56
+    ],
+    "raise": 0.64,
+    "cam": [
+     [
+      0,
+      560,
+      960,
+      1.0
+     ]
+    ],
+    "card": {
+     "top": 330,
+     "dim": 0.55,
+     "eyebrow": "PENUTUP",
+     "arabic": "لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ",
+     "arabicSize": 78,
+     "text": "\"Jika kamu bersyukur, pasti Aku tambahkan nikmat kepadamu.\"",
+     "size": 44,
+     "wrap": 34,
+     "ref": "QS. Ibrahim: 7",
+     "out": 0.25
+    },
+    "labels": [
+     {
+      "text": "ORANG INGAT ALLAH, ATAU AKU?",
+      "x": 540,
+      "y": 560,
+      "at": 0.27,
+      "out": 0.42,
+      "bg": "#1c232e"
+     },
+     {
+      "text": "INILAH FAHADDITS",
+      "x": 300,
+      "y": 720,
+      "at": 0.51,
+      "bg": "#2fb36b"
+     },
+     {
+      "text": "MENYILAUKAN?",
+      "x": 830,
+      "y": 720,
+      "at": 0.66,
+      "bg": "#d62f1d"
+     },
+     {
+      "text": "MENERANGI, BUKAN MENYILAUKAN",
+      "x": 540,
+      "y": 520,
+      "at": 0.73,
+      "bg": "#a8740f"
+     },
+     {
+      "text": "PART 4: AL-KAFIRUN 6 →",
+      "x": 600,
+      "y": 1340,
+      "at": 0.86,
+      "bg": "#e8553d"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "magic",
+     "at": 0.26
+    }
+   ]
+  }
+ ],
+ "caption": "[Hook] Pamer mobil baru, captionnya Ad-Duha 11. Yakin itu maksud ayatnya?\n\n[Penjelasan] Ad-Duha turun saat wahyu terhenti dan Nabi ﷺ diejek \"ditinggalkan Tuhannya\". Ayat 11 berpasangan dengan ayat 8: dulu engkau kekurangan lalu Aku cukupkan, maka sebut-sebutlah nikmat itu sebagai syukur. Mujahid menafsirkan nikmat di sini sebagai kenabian dan Al-Qur'an yang harus disampaikan. Bedanya syukur dan pamer ada di arah ceritanya: syukur menunjuk Pemberi (Sulaiman, An-Naml 40), pamer menunjuk diri sendiri (Qarun, Al-Qashash 78).\n\nLenteranya sama. Yang beda, cahayanya diarahkan ke mana.\n\n[CTA] Sebelum posting nikmat berikutnya, tanya diri: orang jadi ingat Allah atau ingat aku? Tulis \"ALLAH\" di komentar kalau kamu mau mulai, dan simpan video ini untuk dibuka sebelum upload.\n\n📚 Sumber:\n• QS. Ad-Duha: 1–11 — tiga nikmat (yatim, bingung, kekurangan) dan tiga perintah berpasangan\n• HR. Bukhari 4950, Muslim 1797 (Jundub bin Sufyan) — sebab turun: wahyu terhenti, diejek ditinggalkan Tuhannya\n• Tafsir Ibnu Katsir, QS. Ad-Duha: 11 — Mujahid: nikmat = kenabian (riwayat lain: Al-Qur'an); Ibnu Ishaq: sebut dan dakwahkan nikmat itu\n• QS. An-Naml: 40 — Sulaiman: \"ini karunia Tuhanku untuk mengujiku\"\n• QS. Al-Qashash: 76–81 — Qarun: \"karena ilmu padaku\", pamer perhiasan, ditenggelamkan\n• QS. Ibrahim: 7 — jika bersyukur, Aku tambah nikmatmu\n• HR. Bukhari 6499, Muslim 2987 — siapa memperdengarkan amalnya, Allah perdengarkan aibnya\n\n#ayatsalahdipahami #adduha #syukur #reminderislam #katakatakehidupan #creatorsearchinsights #videofypシ゚",
+ "duration_target_s": 120,
+ "dalil_check": "2026-12-01: HR Ahmad 18449 (tahadduts bin ni'mah syukr) DIBUANG — sanad dhaif (Ibnu Katsir, Syu'aib Al-Arnauth); diganti QS Ibrahim 7. Mujahid=nubuwwah terkonfirmasi di Tafsir Ibnu Katsir. Bukhari 6499/Muslim 2987 (Jundub) terkonfirmasi.",
+ "qa_allow": [
+  "content_overlap"
+ ]
+}

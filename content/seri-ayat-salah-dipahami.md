@@ -21,14 +21,17 @@ WAJIB membaca file ini dulu, lalu memperbaruinya setelah part baru selesai (tamb
 2. Jangan membalik kesalahan: koreksi tafsir tidak boleh berubah jadi alat mencap orang lain (lihat VO scene 4 part 2).
 3. Bedakan nasihat yang benar dari vonis ("perbaiki diri" itu baik; yang salah menjadikannya vonis).
 4. Adegan analogi harus bisa dipahami tanpa VO: aksi sebab-akibat terlihat (jejak lintasan, benturan, pantulan), sedikit karakter.
-5. Pemilik boleh mengirim tanggapan ChatGPT/sumber lain: nilai isinya, pakai yang benar, tempatkan di scene yang tepat.
+5. Hadis populer belum tentu sahih: "at-tahadduts bi ni'matillah syukr" (HR. Ahmad 18449) DIBUANG di part 3 karena sanadnya dhaif
+   (Ibnu Katsir, Syu'aib Al-Arnauth); cek derajat setiap hadis di dorar.net sebelum dipakai. Ganti dengan ayat bila ragu.
+6. Pemilik boleh mengirim tanggapan ChatGPT/sumber lain: nilai isinya, pakai yang benar, tempatkan di scene yang tepat.
 
 ## Daftar part
 | Part | Ayat | Judul / hook | Storyboard | Preset visual | Status |
 |---|---|---|---|---|---|
 | 1 | QS. Ar-Ra'd 11 (+ Al-Anfal 53) | "Ayat ini sering dipelintir" — kata "nasib" tidak ada | `examples/arrad11.cutaway-room.storyboard.json` | `room` (listrik, stopkontak, x-ray dinding) | dirender 29 Nov 2026 |
 | 2 | QS. An-Nur 26 (+ At-Tahrim 10–11, Al-Hujurat 11–12) | "Ayat pembela jadi alat menuduh" | `examples/annur26.cutaway-rain.storyboard.json` | `rain` (hujan tuduhan, payung, ponsel, rapor) | dirender 30 Nov 2026 |
-| 3 | QS. Ad-Duha 11 "wa ammā bi ni'mati rabbika fa ḥaddits" | "Ayat yang sering dipakai buat pamer" (dijanjikan di akhir part 2) | — | — | **berikutnya** |
+| 3 | QS. Ad-Duha 11 (+ Ad-Duha 6–10, An-Naml 40, Al-Qashash 76–81, Ibrahim 7) | "Ayat ini dipakai buat pamer" — syukur menunjuk Pemberi, pamer menunjuk diri | `examples/adduha11.cutaway-lamp.storyboard.json` | `lamp` (lentera menerangi vs menyilaukan, kartu berpasangan 6–8↔9–11, singgasana vs Qarun amblas) | dirender 1 Des 2026 (180 s) |
+| 4 | QS. Al-Kafirun 6 "lakum dīnukum wa liya dīn" | "Ayat yang sering dipakai untuk menolak semua nasihat" (dijanjikan di akhir part 3) | — | — | **berikutnya** |
 
 ## Bank ide part berikutnya (cek tafsir dulu sebelum dipakai)
 - QS. Al-Baqarah 216 — "boleh jadi kamu membenci sesuatu" dipakai untuk memaksa orang menerima kezaliman
@@ -36,4 +39,3 @@ WAJIB membaca file ini dulu, lalu memperbaruinya setelah part baru selesai (tamb
 - QS. Al-Insyirah 5–6 — sudah jadi video tunggal (393K views); jangan diulang
 - QS. An-Nisa 3 — poligami dipakai tanpa syarat adil
 - QS. Al-Ahzab 33 — "wa qarna fī buyūtikunna" dipakai untuk melarang perempuan keluar sama sekali
-- QS. Al-Kafirun 6 — "lakum dīnukum" dipakai untuk menolak semua nasihat
