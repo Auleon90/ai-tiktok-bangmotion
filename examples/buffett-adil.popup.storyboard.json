@@ -1,0 +1,243 @@
+{
+ "title": "Buffett berderma 99%, lalu masuk neraka? — Islam menjawab",
+ "format": "balasan komentar / isu viral",
+ "style": "paper-popup",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "duration_target_s": 95,
+ "scenes": [
+  {
+   "type": "custom",
+   "code": "custom/bf-buffett-adil.js",
+   "part": "hook",
+   "spread": "night",
+   "vo": "Warren Buffett tutup usia. Hampir semua hartanya ia sumbangkan. Lalu ada yang bertanya: kalau orang sebaik ini masuk neraka karena salah pilih agama, apa Tuhan masih adil? Jawabannya: tetap adil. Kita jawab satu per satu, mulai dari kata salah pilih.",
+   "sfx": [
+    {
+     "name": "notify",
+     "at": 0.08
+    },
+    {
+     "name": "pop",
+     "at": 0.3
+    }
+   ],
+   "thumbnail": {
+    "title": "BERDERMA 99% HARTA,\nTETAP MASUK NERAKA?",
+    "highlight": "NERAKA?",
+    "subtitle": "Menjawab komentar saat Warren Buffett tutup usia",
+    "visual": "timbangan kapur besar: tumpukan koin di satu piring, tanda tanya di piring lain"
+   },
+   "reply_comment": "Jika Tuhan beneran ada, bayangkan orang seperti ini masuk neraka karena salah pilih agama. Masihkah Maha Adil?",
+   "id": 1
+  },
+  {
+   "type": "custom",
+   "code": "custom/bf-buffett-adil.js",
+   "part": "pilih",
+   "spread": "meadow",
+   "vo": "Pertama, soal salah pilih agama. Ini bukan seperti salah pilih menu. Allah berfirman: sesungguhnya agama yang diterima di sisi Allah hanyalah Islam. Maka hukumnya tegas: orang kafir yang kebenaran Islam sudah sampai kepadanya, lalu mati tanpa beriman, tempatnya neraka. Nabi bersabda: tidaklah seorang Yahudi atau Nasrani mendengar tentangku, lalu mati tanpa beriman kepada ajaranku, kecuali ia termasuk penghuni neraka.",
+   "sfx": [
+    {
+     "name": "page_turn",
+     "at": 0.02
+    },
+    {
+     "name": "swoosh",
+     "at": 0.2
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.5
+    }
+   ],
+   "eyebrow": "1/3 · SALAH PILIH?",
+   "arabic": "إِنَّ الدِّينَ عِندَ اللَّهِ الْإِسْلَامُ",
+   "id": 2
+  },
+  {
+   "type": "custom",
+   "code": "custom/bf-buffett-adil.js",
+   "part": "kecuali",
+   "spread": "sea",
+   "vo": "Yang dikecualikan hanya orang yang benar-benar belum sampai kepadanya kebenaran Islam: tidak pernah mendengar Islam, atau hanya mendengar gambaran Islam yang keliru. Urusannya diserahkan kepada Allah, karena Allah berfirman: Kami tidak akan mengazab, sebelum mengutus seorang rasul. Lalu kapan kebenaran dianggap sudah sampai? Ketika ajaran Islam yang benar sudah ia dengar, dan ia mampu memahaminya. Ia tidak bisa beralasan: saya belum yakin.",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.05
+    },
+    {
+     "name": "ding",
+     "at": 0.45
+    }
+   ],
+   "eyebrow": "PENGECUALIAN",
+   "arabic": "وَمَا كُنَّا مُعَذِّبِينَ حَتَّىٰ نَبْعَثَ رَسُولًا",
+   "id": 3
+  },
+  {
+   "type": "custom",
+   "code": "custom/bf-buffett-adil.js",
+   "part": "seragam",
+   "spread": "market",
+   "vo": "Contohnya begini. Guru mengumumkan: besok wajib pakai seragam putih. Murid yang sakit dan tidak diberi tahu, tidak adil kalau dihukum. Tapi murid yang mendengar dengan jelas, lalu cuek, sengaja menolak, wajar kalau dihukum. Jadi yang dihukum bukan karena salah pilih, tapi karena kebenaran sudah sampai, lalu ia berpaling.",
+   "sfx": [
+    {
+     "name": "bell",
+     "at": 0.08
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.8
+    }
+   ],
+   "eyebrow": "CONTOHNYA",
+   "id": 4
+  },
+  {
+   "type": "custom",
+   "code": "custom/bf-buffett-adil.js",
+   "part": "asr",
+   "spread": "desert",
+   "vo": "Lalu bagi orang yang kebenaran sudah sampai kepadanya, aturannya tegas. Allah bersumpah demi masa: semua manusia rugi, kecuali yang beriman dan beramal saleh. Iman dulu, baru amal. Gampangnya begini. Iman itu angka satu. Amal itu angka nol di belakangnya. Satu, nol, nol, nol: jadi sejuta. Tapi kalau angka satunya tidak ada, sebanyak apa pun nolnya, di akhirat nilainya tetap nol. Ini tidak bisa ditawar.",
+   "sfx": [
+    {
+     "name": "clock_tick",
+     "at": 0.05
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.92
+    }
+   ],
+   "eyebrow": "2/3 · ATURANNYA TEGAS",
+   "arabic": "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ",
+   "id": 5
+  },
+  {
+   "type": "custom",
+   "code": "custom/bf-buffett-adil.js",
+   "part": "dunia",
+   "spread": "meadow",
+   "vo": "Nol di akhirat, bukan berarti kebaikannya diabaikan. Allah tetap membalasnya, tapi di dunia. Allah berfirman dalam surat Hud: siapa yang menginginkan dunia dan perhiasannya, Kami penuhi balasan amal mereka di dunia, tanpa dikurangi. Tapi di akhirat, tidak ada bagian untuk mereka. Dalam Tafsir Ibnu Katsir, Qatadah menjelaskan: siapa yang niat dan tujuannya hanya dunia, Allah balas kebaikannya di dunia. Nabi juga bersabda: orang kafir merasakan balasan kebaikannya di dunia. Namanya harum, ia dihormati, dikenang sebagai dermawan.",
+   "sfx": [
+    {
+     "name": "coin",
+     "at": 0.7
+    },
+    {
+     "name": "coin",
+     "at": 0.8
+    },
+    {
+     "name": "coin",
+     "at": 0.9
+    }
+   ],
+   "eyebrow": "3/3 · KEBAIKANNYA KE MANA?",
+   "arabic": "مَن كَانَ يُرِيدُ الْحَيَاةَ الدُّنْيَا وَزِينَتَهَا نُوَفِّ إِلَيْهِمْ أَعْمَالَهُمْ فِيهَا",
+   "id": 6
+  },
+  {
+   "type": "custom",
+   "code": "custom/bf-buffett-adil.js",
+   "part": "riya",
+   "spread": "market",
+   "vo": "Aturan ini berlaku juga untuk orang Islam. Nabi menceritakan orang yang diadili pertama kali di hari kiamat. Salah satunya orang kaya yang banyak berinfak. Allah berfirman: kamu berinfak supaya disebut dermawan, dan itu sudah dikatakan orang. Pujian itulah yang ia kejar, dan pujian itu sudah ia dapat di dunia.",
+   "sfx": [
+    {
+     "name": "camera",
+     "at": 0.55
+    },
+    {
+     "name": "swoosh",
+     "at": 0.85
+    }
+   ],
+   "eyebrow": "BAHKAN UNTUK MUSLIM",
+   "id": 7
+  },
+  {
+   "type": "custom",
+   "code": "custom/bf-buffett-adil.js",
+   "part": "batas",
+   "spread": "sketch",
+   "vo": "Jadi hukumnya jelas: tahu kebenaran lalu menolaknya, amal tidak menyelamatkan di akhirat. Jadi apakah Buffett masuk neraka? Itu bukan urusan kita. Hanya Allah yang tahu apakah Islam sampai kepadanya dengan benar, dan bagaimana akhir hidupnya.",
+   "sfx": [
+    {
+     "name": "wood_hit",
+     "at": 0.15
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.6
+    }
+   ],
+   "eyebrow": "TEGAS, TAPI TAHU BATAS",
+   "id": 8
+  },
+  {
+   "type": "custom",
+   "code": "custom/bf-buffett-adil.js",
+   "part": "kita",
+   "spread": "night",
+   "vo": "Sebenarnya, pertanyaan itu bukan untuk Buffett tapi untuk kita. Kita sudah punya angka satunya. Sudah berapa nol yang kita tambahkan?",
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.1
+    },
+    {
+     "name": "ding",
+     "at": 0.75
+    }
+   ],
+   "id": 9,
+   "gap_after_ms": 1100
+  },
+  {
+   "type": "custom",
+   "code": "custom/bf-buffett-adil.js",
+   "part": "cta",
+   "spread": "night",
+   "vo": "Tulis di komentar: sudah berapa nolmu tahun ini? Kirim ke temanmu yang pernah menanyakan hal ini.",
+   "sfx": [
+    {
+     "name": "typing",
+     "at": 0.15
+    },
+    {
+     "name": "swoosh",
+     "at": 0.7
+    }
+   ],
+   "id": 10,
+   "gap_after_ms": 700
+  }
+ ],
+ "caption": {
+  "hook": "Berderma 99% hartanya, tapi masuk neraka? Masihkah Tuhan adil?",
+  "penjelasan": "Islam tegas: agama yang diterima di sisi Allah hanyalah Islam (Ali 'Imran 19), dan yang kebenarannya sudah sampai lalu menolak, tempatnya neraka (HR. Muslim 153). Pengecualian hanya bagi yang benar-benar belum sampai (Al-Isra 15). Iman itu angka 1, amal angka 0 di belakangnya. Tanpa angka 1, semua nol tetap nol (Al-'Asr). Kebaikan tanpa iman tetap dibalas, tapi lunas di dunia (Hud 15–16).",
+  "cta": "Kita sudah punya angka 1-nya. Tulis di komentar: sudah berapa nolmu tahun ini? Kirim ke teman yang pernah menanyakan ini.",
+  "sumber": [
+   "• QS. Al-'Asr: 1–3",
+   "• QS. Ali 'Imran: 19 — agama yang diterima di sisi Allah hanyalah Islam",
+   "• QS. Ali 'Imran: 85",
+   "• QS. Hud: 15–16 — yang menghendaki dunia dibalas penuh di dunia",
+   "• Tafsir Ibnu Katsir QS. Hud 15–16 — penjelasan Qatadah & Mujahid",
+   "• QS. Asy-Syura: 20",
+   "• QS. An-Nisa: 40",
+   "• QS. Ar-Rum: 30 — fitrah",
+   "• QS. Al-Isra: 15",
+   "• HR. Muslim 153 (dari Abu Hurairah) — Yahudi/Nasrani yang mendengar tentang Nabi ﷺ lalu mati tanpa beriman",
+   "• Al-Ghazali, Faishal at-Tafriqah — yang belum mendengar Islam atau hanya mendengar gambaran keliru dimaafkan",
+   "• HR. Muslim 2808 (dari Anas) — kebaikan orang kafir dibalas di dunia",
+   "• HR. Muslim 1905 (dari Abu Hurairah) — tiga orang pertama diadili, termasuk yang berinfak agar disebut dermawan",
+   "• Berita: CNBC & Washington Post, 1 Des 2026 — Warren Buffett tutup usia di umur 96, ikrar donasi >99% harta"
+  ],
+  "hashtags": "#warrenbuffett #islammenjawab #keadilantuhan #reminderislam #nasihatislami #creatorsearchinsights #videofypシ゚"
+ },
+ "dalil_checked": "2026-12-02 (cek ulang pra-render): ayat via quran.com; HR. Muslim 153/1905/2808 via sunnah.com; Tafsir Ibnu Katsir Hud 15 (Qatadah, Mujahid); Al-Ghazali Faishal at-Tafriqah. Dihapus: HR. Ahmad 16301 (sanad diperselisihkan), riwayat Ibnu Abbas via al-'Aufi (lemah), rujukan Ibnu Taimiyah/Ibnul Qayyim (teks belum terverifikasi).",
+ "style_note": "kreativitas bebas, halaman/scene custom per video (output/custom/), bukan template bawaan; palet & bahasa visual pop-up tetap"
+}
