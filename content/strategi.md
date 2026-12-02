@@ -86,6 +86,14 @@ Tayangan hampir semuanya dari FYP; pencarian baru ±2K dari 682K → ruang tumbu
 5. Rumus terbaik: kalimat kehidupan yang relatable → dibedah dengan ayat + hadits + analogi sehari-hari (pola Insyirah) → CTA satu kata.
 6. Perbarui bagian ini setiap pemilik mengirim screenshot analitik baru.
 
+**Update data Metricool + Supermetrics (2 Des 2026)** — 112 video (Metricool), retensi dari Supermetrics `TIKBA`
+- Teratas: Insyirah "bersama" 408,6K · 48 s · tonton 14,2 s · selesai 6,2% (9,97K share); titik terendah 206K · 63 s · 20,6 s · 9,7%;
+  Al-Baqarah 286 "wus'aha" 205K · 104 s · 45,2 s · 7,7%; pagi/Duha 166,6K · 60 s · 32,4 s · **17,5%** (selesai tertinggi akun);
+  Ar-Ra'd 11 (seri #1) 70K · 122 s · 45,6 s; "Dia rajin ibadah" 31K · 207 s · 71,4 s; Ad-Duha 11 (seri #3) 15K · 180 s · 43,6 s · 4,9%.
+- Seri "Ayat yang Sering Salah Dipahami": part 1 kuat, part 2 (An-Nur 26) hanya 2,1K, part 3 (180 s) 15K/1 hari → durasi 180 s menahan completion.
+- Pola tetap: hook keresahan / pertanyaan menohok → satu ayat yang diluruskan → CTA satu kata. Kalah: sains murni, motivasi "lo/gue", mikro drama (±300–600).
+- Percobaan baru: isu viral + balas komentar (Warren Buffett, 2 Des) — pantau apakah kata kunci berita membawa trafik pencarian.
+
 **Update data Metricool + Supermetrics (29 Nov 2026)**
 - Pengikut 1.015 (10 Nov) → 4.093 (28 Nov), ±4×. Lonjakan harian: 21 Nov +579, 22 Nov +1.002, 23 Nov +488, 25 Nov +367, 28 Nov +553.
 - Video teratas (views · durasi · rata-rata tonton · selesai): Insyirah "bersama" 393,8K · 48 s · 20,4 s · 6,2% (9,7K share);
