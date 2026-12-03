@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<!--
+  "B-roll Sinematik" — per-video HyperFrames page for the Nabi Yusuf video (storyboard style "custom:broll-sinematik").
+  B-roll = FLUX stills (no people) moved like footage: camera push/fall/pan/crane per shot, dust, light shafts, grain, amber-teal grade.
+  Animation = code-drawn scenes (dream sky, well cutaway, coins, prison bars + tally, timelines, ayat typography, embroidery flip).
+  Faceless silhouettes only; Nabi Yusuf = silhouette with light over the head. Pure function of timeline time (HyperFrames contract).
+  Needs output/img/grain.png (film grain plate, generated once):
+    python3 -c "from PIL import Image; Image.effect_noise((1280,2240),64).convert('L').save('output/img/grain.png')"
+  Render: python3 scripts/produce.py examples/yusuf-broll.storyboard.json output/final.mp4 --engine=hyperframes --html=examples/yusuf-broll.hf.html
+  Lessons: never place a tween before 0 s (GSAP shifts the whole paused timeline; the tl Proxy below clamps it);
+  scene 1 is visible via inline style (tl.set at 0 does not fire on seek(0)); W() matches whole words first ("dia" ≠ "diangkat").
+-->
+<link rel="stylesheet" href="assets/bm/bm.css" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/bm/bm.js"></script>
+<style>
+  @font-face { font-family:"Cinzel"; font-weight:600; src:url("assets/fonts/lemo/cinzel-600.woff2") format("woff2"); }
+  @font-face { font-family:"Caveat"; font-weight:700; src:url("assets/fonts/lemo/caveat-700.woff2") format("woff2"); }
+  @font-face { font-family:"Cormorant"; font-weight:500; font-style:italic; src:url("assets/fonts/lemo/cormorant-500i.woff2") format("woff2"); }
+  :root { --gold:#e9b552; --gold2:#ffd98a; --text:#f6efe2; --muted:#c9b79a; --ink:#07080d; }
+  html, body { margin:0; background:#000; }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--ink); color:var(--text); font-family:"Inter","Amiri",sans-serif; }
+  .layer { position:absolute; inset:0; }
+  .scene { position:absolute; inset:0; opacity:0; overflow:hidden; }
+  .cam { position:absolute; left:-420px; top:0; width:1920px; height:1920px; }
+  .cam img { position:absolute; inset:0; width:1920px; height:1920px; }
+  .cam svg { position:absolute; inset:0; }
+  .shade { position:absolute; inset:0; pointer-events:none; }
+  .abs { position:absolute; }
+  .center { left:60px; right:60px; text-align:center; }
+  .eyebrow { position:absolute; top:236px; left:50%; transform:translateX(-50%); white-space:nowrap; font-family:"Inter"; font-weight:800; font-size:28px; letter-spacing:8px; color:var(--gold); padding:10px 26px; border:2px solid rgba(233,181,82,.8); border-radius:40px; background:rgba(0,0,0,.45); }
+  .chap { position:absolute; left:0; right:0; top:690px; text-align:center; z-index:30; }
+  .chap .n { font-family:"Cinzel"; font-size:46px; letter-spacing:14px; color:var(--gold); }
+  .chap .t { font-family:"Cinzel"; font-size:150px; letter-spacing:18px; color:var(--text); text-shadow:0 10px 60px rgba(0,0,0,.95),0 0 4px #000; line-height:1.05; }
+  .chap .rule { width:420px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:18px auto; }
+  .arabic { font-family:"Amiri",serif; font-weight:700; direction:rtl; color:var(--gold2); text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 40px rgba(233,181,82,.45),0 8px 30px rgba(0,0,0,.9); line-height:1.7; }
+  .tr { font-family:"Cormorant",serif; font-style:italic; font-size:52px; line-height:1.25; color:var(--text); text-shadow:0 4px 20px rgba(0,0,0,.95),0 0 3px #000; }
+  .ref { font-family:"Inter"; font-weight:800; font-size:30px; letter-spacing:6px; color:var(--muted); text-shadow:0 2px 10px #000; }
+  .big { font-family:"Inter"; font-weight:900; text-transform:uppercase; letter-spacing:-1px; line-height:1.02; text-shadow:0 8px 40px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9); }
+  .gold { color:var(--gold); }
+  .serif { font-family:"Playfair Display",serif; }
+  .w { display:inline-block; margin-right:.26em; }
+  #grade { background:linear-gradient(180deg,rgba(0,70,80,.22) 0%,rgba(0,0,0,0) 45%,rgba(140,70,10,.16) 100%); mix-blend-mode:soft-light; z-index:40; pointer-events:none; }
+  #grainwrap { position:absolute; inset:0; overflow:hidden; z-index:41; pointer-events:none; mix-blend-mode:overlay; opacity:.16; }
+  #grain { position:absolute; left:0; top:0; width:1280px; height:2240px; }
+  #vignette { background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 48%,rgba(0,0,0,.78) 100%); z-index:42; pointer-events:none; }
+  .leak { position:absolute; inset:0; z-index:43; pointer-events:none; mix-blend-mode:screen; opacity:0;
+    background:radial-gradient(circle at 85% 20%,rgba(255,170,70,.85),rgba(255,120,40,.25) 30%,rgba(0,0,0,0) 60%),radial-gradient(circle at 10% 80%,rgba(255,200,120,.5),rgba(0,0,0,0) 45%); }
+  .bm-captions { z-index:50; }
+  .bm-line { font-size:72px; }
+  .bm-word { -webkit-text-stroke:10px rgba(0,0,0,.9); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="__TOTAL_S__" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/audio.mp3" data-start="0" data-duration="__TOTAL_S__"></audio>
+  <div id="scenes" class="layer"></div>
+  <div id="grade" class="layer"></div>
+  <div id="grainwrap"><img id="grain" src="assets/img/grain.png" /></div>
+  <div id="vignette" class="layer"></div>
+  <div id="leaks" class="layer" style="z-index:43"></div>
+  <div id="caps" class="bm-captions"></div>
+</div>
+<script>
+(function () {
+  const P = window.PROPS, T = P.totalMs / 1000;
+  const tl0 = gsap.timeline({ paused: true });
+  const tl = new Proxy(tl0, { get(o, k) { const f = o[k]; if (typeof f !== "function") return f;
+    if (["to", "from", "fromTo", "set"].includes(k)) return (...args) => { const n = k === "fromTo" ? 3 : 2; if (typeof args[n] === "number" && args[n] < 0) args[n] = 0; return f.apply(o, args); };
+    return f.bind(o); } });
+  const R = BM.rng(1912);
+  const SC = {}; P.scenes.forEach((s) => (SC[s.id] = s));
+  const A = (id) => SC[id].startMs / 1000, D = (id) => SC[id].durationMs / 1000;
+  const norm = (t) => t.toLowerCase().replace(/[^a-z0-9-]/g, "");
+  // absolute time (s) of the n-th word in scene `id` that starts with `word`
+  const W = (id, word, n = 0) => {
+    const a = SC[id].startMs, b = a + SC[id].durationMs;
+    const inS = P.words.filter((w) => w.startMs >= a && w.startMs < b);
+    let ws = inS.filter((w) => norm(w.text) === word);
+    if (!ws.length) ws = inS.filter((w) => norm(w.text).startsWith(word));
+    const w = ws[Math.min(n, ws.length - 1)];
+    return w ? w.startMs / 1000 : a / 1000;
+  };
+  const h = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; };
+  const host = document.getElementById("scenes");
+  const add = (el, html) => el.appendChild(h(html));
+  const fadeUp = (el, t, d = 0.7, dy = 34) => tl.fromTo(el, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: d, ease: "expo.out" }, t);
+  const fadeIn = (el, t, d = 0.6) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+  const out = (el, t, d = 0.5) => tl.to(el, { opacity: 0, duration: d, ease: "power2.in" }, t);
+  const draw = (p, t, d) => { p.setAttribute("pathLength", 1); p.setAttribute("stroke-dasharray", 1);
+    tl.fromTo(p, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: "power2.inOut" }, t); };
+  const split = (t) => t.split(" ").map((w) => (w.startsWith("*") ? `<span class="w gold">${w.replace(/\*/g, "")}</span>` : `<span class="w">${w}</span>`)).join("");
+  const wordsIn = (el, t, step = 0.09) => el.querySelectorAll(".w").forEach((w, i) =>
+    tl.fromTo(w, { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, t + i * step));
+
+  // ---------- scene shell: fades + light leak on each cut (scene 1 is fully visible at frame 0: thumbnail) ----------
+  const shell = (s, i) => {
+    const el = host.appendChild(h(`<div class="scene" id="sc${s.id}"${i === 0 ? ' style="opacity:1"' : ""}></div>`));
+    const a = A(s.id), d = D(s.id), last = i === P.scenes.length - 1;
+    if (i > 0) tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, a);
+    if (!last) tl.to(el, { opacity: 0, duration: 0.4, ease: "power2.in" }, a + d - 0.2);
+    if (i > 0) {
+      const lk = document.getElementById("leaks").appendChild(h(`<div class="leak"></div>`));
+      tl.fromTo(lk, { opacity: 0 }, { opacity: 0.75, duration: 0.18, ease: "power2.out" }, Math.max(0, a - 0.12));
+      tl.to(lk, { opacity: 0, duration: 0.55, ease: "power2.in" }, a + 0.08);
+    }
+    return { el, a, d };
+  };
+  // b-roll plate: FLUX still in a 1920² camera rig (picture coords: u,v * 1920), overlay svg in the same coords
+  const broll = (el, s, from, to, ease = "none", origin = "960px 960px") => {
+    const cam = add(el, `<div class="cam"><div class="inner" style="position:absolute;inset:0"><img src="assets/${s.imageSrc}" /><svg width="1920" height="1920" viewBox="0 0 1920 1920"></svg></div></div>`);
+    tl.set(cam, { transformOrigin: origin }, 0);
+    tl.fromTo(cam, from, { ...to, duration: D(s.id) + 0.6, ease }, Math.max(0, A(s.id) - 0.2));
+    return { cam, inner: cam.querySelector(".inner"), svg: cam.querySelector("svg") };
+  };
+  const shade = (el, css) => add(el, `<div class="shade" style="background:${css}"></div>`);
+  const eyebrow = (el, s, t) => { const eb = add(el, `<div class="eyebrow">${s.eyebrow}</div>`); tl.fromTo(eb, { clipPath: "inset(0 50% 0 50%)" }, { clipPath: "inset(0 0% 0 0%)", duration: 0.6, ease: "expo.out" }, t); return eb; };
+  // dust motes drifting in the light (deterministic, finite repeats)
+  const dust = (el, a, d, n = 36, box = [0, 0, 1080, 1300], col = "255,225,170") => {
+    for (let k = 0; k < n; k++) {
+      const r = 1.5 + R() * 4, x = box[0] + R() * box[2], y = box[1] + R() * box[3];
+      const m = add(el, `<div class="abs" style="left:${x}px;top:${y}px;width:${r * 2}px;height:${r * 2}px;border-radius:50%;background:radial-gradient(circle,rgba(${col},.9),rgba(${col},0) 70%)"></div>`);
+      tl.fromTo(m, { x: 0, y: 0, opacity: 0.15 + R() * 0.5 }, { x: (R() - 0.5) * 120, y: -60 - R() * 140, duration: d + 0.6, ease: "none" }, Math.max(0, a - 0.2));
+      const cyc = 0.8 + R() * 1.4;
+      tl.to(m, { opacity: 0.05, duration: cyc, yoyo: true, repeat: Math.max(1, Math.floor(d / cyc)), ease: "sine.inOut" }, a + R());
+    }
+  };
+  // chapter card ("1/3 · SUMUR"): big Cinzel title, then shrinks away
+  const chapter = (el, t, n, title) => {
+    const c = add(el, `<div class="chap"><div class="n">${n}</div><div class="rule"></div><div class="t">${title}</div><div class="rule"></div></div>`);
+    tl.fromTo(c, { opacity: 0, scale: 1.25, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, t);
+    tl.to(c, { opacity: 0, scale: 0.85, y: -120, duration: 0.6, ease: "power2.in" }, t + 1.9);
+    return c;
+  };
+  // ayat block: Arabic sweep + translation + ref
+  const ayat = (el, top, ar, tr, ref, t, t2, size = 76) => {
+    const b = add(el, `<div class="abs center" style="top:${top}px"><div class="arabic" style="font-size:${size}px">${ar}</div>
+      <div style="width:360px;height:2px;margin:8px auto 18px;background:linear-gradient(90deg,transparent,var(--gold),transparent)" class="rl"></div>
+      <div class="tr">“${tr}”</div><div class="ref" style="margin-top:18px">${ref}</div></div>`);
+    tl.fromTo(b.querySelector(".arabic"), { clipPath: "inset(0 0 0 100%)", opacity: 1 }, { clipPath: "inset(0 0 0 0%)", duration: 1.3, ease: "power2.inOut" }, t);
+    tl.fromTo(b.querySelector(".rl"), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "expo.out" }, t + 0.6);
+    fadeUp(b.querySelector(".tr"), t2); fadeUp(b.querySelector(".ref"), t2 + 0.4);
+    return b;
+  };
+  // faceless silhouette (child / adult), optional prophet light
+  const figure = (x, y, s = 1, prophet = false, fill = "#06060a") => `
+    <g transform="translate(${x} ${y}) scale(${s})">
+      ${prophet ? `<circle cx="0" cy="-262" r="46" fill="url(#halo)"/>` : ""}
+      <circle cx="0" cy="-196" r="31" fill="${fill}"/>
+      <path d="M-15,-166 Q-44,-156 -50,-96 L-58,0 L58,0 L50,-96 Q44,-156 15,-166 Z" fill="${fill}"/>
+    </g>`;
+  const star4 = (x, y, R0 = 24, r0 = 6, fill = "#ffd98a") => `<path d="M${x},${y - R0} L${x + r0},${y - r0} L${x + R0},${y} L${x + r0},${y + r0} L${x},${y + R0} L${x - r0},${y + r0} L${x - R0},${y} L${x - r0},${y - r0} Z" fill="${fill}"/>`;
+  const HALO = `<radialGradient id="halo"><stop offset="0%" stop-color="#fff6d8" stop-opacity="1"/><stop offset="45%" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="100%" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>`;
+
+  const S = {};
+
+  // ===== 1 · HOOK / THUMBNAIL: POV from the bottom of the well =====
+  S[1] = (s, el, a, d) => {
+    broll(el, s, { scale: 1.08, rotation: 0, y: 40 }, { scale: 1.42, rotation: 5, y: 120 }, "power1.in", "940px 560px");
+    shade(el, "linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 24%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.85) 52%,rgba(0,0,0,.9) 100%)");
+    dust(el, a, d, 40, [80, 200, 920, 1000]);
+    const th = add(el, `<div class="abs center" style="top:850px">
+      <div class="big" style="font-size:124px">DOAMU TIDAK</div>
+      <div class="big gold" style="font-size:150px;margin-top:-4px">DITOLAK.</div>
+      <div class="big" style="font-size:74px;margin-top:10px">KAMU SEDANG <span class="gold">DISUSUN</span></div>
+      <div style="font-family:'Cinzel';font-size:34px;letter-spacing:8px;color:var(--muted);margin-top:18px;text-shadow:0 2px 12px #000">KISAH NABI YUSUF · QS. YUSUF</div></div>`);
+    tl.fromTo(th, { scale: 1 }, { scale: 1.035, duration: 5.6, ease: "sine.inOut" }, 0);
+    // heartbeat: the frame tightens twice
+    const vg = add(el, `<div class="shade" style="background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 35%,rgba(0,0,0,.9) 100%);opacity:0"></div>`);
+    [0, 0.42].forEach((o) => { tl.to(vg, { opacity: 0.9, duration: 0.1 }, W(1, "sekarang") + o); tl.to(vg, { opacity: 0.25, duration: 0.3 }, W(1, "sekarang") + o + 0.1); });
+    tl.to(th, { opacity: 0, y: 60, filter: "blur(10px)", duration: 0.6, ease: "power2.in" }, W(1, "sekarang") - 0.1);
+    const here = add(el, `<div class="abs center big" style="top:960px;font-size:96px">kamu, <span class="gold">di sini.</span></div>`);
+    fadeUp(here, W(1, "bayangkan"), 0.6);
+  };
+
+  // ===== 2 · THE DREAM (animation) =====
+  S[2] = (s, el, a, d) => {
+    const lights = [];
+    for (let k = 0; k < 11; k++) { const f = k / 10; lights.push([140 + f * 800, 430 + Math.sin(f * Math.PI) * -150 + 120]); }
+    let starsBg = ""; for (let k = 0; k < 130; k++) starsBg += `<circle cx="${R() * 1080}" cy="${R() * 1150}" r="${0.6 + R() * 1.8}" fill="#fff" opacity="${0.2 + R() * 0.6}"/>`;
+    const svg = add(el, `<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>${HALO}
+        <linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050816"/><stop offset=".55" stop-color="#141339"/><stop offset=".8" stop-color="#3b2341"/><stop offset="1" stop-color="#1a0f18"/></linearGradient>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffcf6a"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+        <mask id="moonM"><rect x="-200" y="-200" width="400" height="400" fill="#000"/><circle cx="0" cy="0" r="58" fill="#fff"/><circle cx="26" cy="-14" r="52" fill="#000"/></mask></defs>
+      <rect width="1080" height="1920" fill="url(#nsky)"/>
+      <g id="world2">
+        <g class="sbg">${starsBg}</g>
+        <g class="cel">
+          <g class="sun"><circle cx="0" cy="0" r="150" fill="url(#sunG)"/><circle cx="0" cy="0" r="58" fill="#ffe08f"/></g>
+          <g class="moon"><circle cx="0" cy="0" r="120" fill="url(#halo)" opacity=".35"/><circle cx="0" cy="0" r="58" fill="#f4ead2" mask="url(#moonM)"/></g>
+          ${lights.map((p) => `<g class="st"><circle cx="0" cy="0" r="34" fill="url(#halo)" opacity=".7"/>${star4(0, 0)}</g>`).join("")}
+        </g>
+        <path d="M-40,1330 Q200,1215 420,1240 Q540,1225 660,1240 Q880,1210 1120,1330 L1120,1920 L-40,1920 Z" fill="#0a0710"/>
+        <path d="M-40,1420 Q300,1330 600,1380 Q850,1420 1120,1360 L1120,1920 L-40,1920 Z" fill="#050409"/>
+        ${figure(540, 1236, 0.95, true)}
+        <ellipse class="wellm" cx="540" cy="1262" rx="40" ry="10" fill="#000" opacity="0"/>
+      </g></svg>`);
+    const cel = svg.querySelectorAll(".st"), sun = svg.querySelector(".sun"), moon = svg.querySelector(".moon");
+    tl.set(sun, { attr: { transform: "translate(250 560)" } }, 0); tl.set(moon, { attr: { transform: "translate(830 560)" } }, 0);
+    cel.forEach((g, k) => { tl.set(g, { attr: { transform: `translate(${lights[k][0]} ${lights[k][1]})` } }, 0);
+      tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "back.out(3)" }, W(2, "sebelas") + k * 0.07); });
+    fadeIn(sun, W(2, "matahari"), 0.6); fadeIn(moon, W(2, "bulan"), 0.6);
+    svg.querySelectorAll(".sbg circle").forEach((c, k) => { if (k % 3 === 0) tl.to(c, { opacity: 0.1, duration: 0.9, yoyo: true, repeat: 9, ease: "sine.inOut" }, a + R() * 2); });
+    // "sujud": every light sinks toward the boy and bows
+    const bow = W(2, "sujud");
+    const celG = svg.querySelector(".cel");
+    tl.to(celG, { y: 260, duration: 1.6, ease: "power2.inOut", svgOrigin: "540 1000" }, bow - 0.1);
+    tl.to(celG, { scaleX: 0.86, scaleY: 0.8, duration: 1.6, ease: "power2.inOut", svgOrigin: "540 1000" }, bow - 0.1);
+    cel.forEach((g, k) => tl.to(g, { rotation: k < 5 ? 25 : k > 5 ? -25 : 0, svgOrigin: `${lights[k][0]} ${lights[k][1]}`, duration: 0.8, ease: "power2.out" }, bow + 0.6));
+    const hl = add(el, `<div class="abs center" style="top:330px"><div class="big" style="font-size:64px;letter-spacing:2px">11 bintang · <span class="gold">matahari</span> · bulan</div></div>`);
+    fadeUp(hl, W(2, "sebelas") + 0.2);
+    out(hl, W(2, "namanya") - 0.2, 0.4);
+    const nm = add(el, `<div class="abs center" style="top:330px"><div style="font-family:'Cinzel';font-size:120px;letter-spacing:22px;color:var(--gold2);text-shadow:0 0 40px rgba(255,200,100,.5),0 6px 30px #000">YUSUF</div></div>`);
+    fadeUp(nm, W(2, "yusuf"), 0.8);
+    out(nm, W(2, "tapi") + 0.2, 0.4);
+    eyebrow(el, s, a + 0.1);
+    // dive into the well: a black mouth opens at the boy's feet and swallows the frame
+    const world = svg.querySelector("#world2");
+    tl.to(svg.querySelector(".wellm"), { opacity: 1, duration: 0.4 }, W(2, "dimulai"));
+    tl.to(svg.querySelector(".wellm"), { attr: { rx: 120, ry: 34 }, duration: 0.8, ease: "power2.in" }, W(2, "dimulai"));
+    tl.to(world, { scale: 26, svgOrigin: "540 1262", duration: 1.25, ease: "power3.in" }, W(2, "dari") );
+  };
+
+  // ===== 3 · 1/3 SUMUR: falling into the well (b-roll) =====
+  S[3] = (s, el, a, d) => {
+    const { cam, inner, svg } = broll(el, s, { scale: 1.0, rotation: 0 }, { scale: 1.12, rotation: -2 }, "none", "1130px 230px");
+    // the fall: start deep in the sky circle and drop away from it, with a shake
+    tl.set(inner, { transformOrigin: "1130px 230px" }, 0);
+    tl.fromTo(inner, { scale: 2.1, rotation: 14 }, { scale: 1, rotation: 0, duration: 2.4, ease: "expo.out" }, a);
+    for (let k = 0; k < 10; k++) tl.to(cam, { x: (R() - 0.5) * 34, y: (R() - 0.5) * 34, duration: 0.07, ease: "none" }, a + 0.9 + k * 0.07);
+    tl.to(cam, { x: 0, y: 0, duration: 0.2 }, a + 1.6);
+    // brothers' faceless heads at the rim, leaving
+    svg.innerHTML += `<g class="heads" opacity=".95">${[[1010, 410, -1], [1135, 440, 0], [1265, 405, 1]].map(([x, y, dir]) =>
+      `<g class="hd" data-dir="${dir}"><ellipse cx="${x}" cy="${y - 20}" rx="80" ry="40" fill="#050404"/><circle cx="${x}" cy="${y - 62}" r="40" fill="#050404"/></g>`).join("")}</g>
+      <polygon class="beam" points="1010,240 1260,240 1500,1920 760,1920" fill="url(#beamG)" opacity="0"/>
+      <defs><linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a6" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3a6" stop-opacity="0"/></linearGradient></defs>`;
+    svg.querySelectorAll(".hd").forEach((g, k) => tl.to(g, { x: (+g.dataset.dir || 0.2) * 260, y: -130, opacity: 0, duration: 0.9, ease: "power2.in" }, W(3, "sendirian") - 0.6 + k * 0.15));
+    const dark = shade(el, "#000"); tl.fromTo(dark, { opacity: 0.1 }, { opacity: 0.55, duration: 1.2 }, W(3, "gelap"));
+    tl.to(dark, { opacity: 0.35, duration: 1.2 }, W(3, "allah"));
+    tl.to(svg.querySelector(".beam"), { opacity: 1, duration: 1.4, ease: "power2.out" }, W(3, "allah"));
+    shade(el, "linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,rgba(0,0,0,.8) 70%,rgba(0,0,0,.9) 100%)");
+    // falling drops
+    for (let k = 0; k < 14; k++) { const x = 300 + R() * 520, dr = add(el, `<div class="abs" style="left:${x}px;top:-40px;width:3px;height:${18 + R() * 20}px;border-radius:2px;background:linear-gradient(rgba(200,230,255,0),rgba(220,240,255,.8))"></div>`);
+      tl.fromTo(dr, { y: 0, opacity: 0.8 }, { y: 1400 + R() * 300, duration: 0.9 + R() * 0.5, ease: "power2.in" }, a + 2.4 + R() * (d - 3)); }
+    chapter(el, a + 0.15, "1 / 3", "SUMUR");
+    eyebrow(el, s, a + 2.2);
+    ayat(el, 640, s.arabic, s.translation, s.ref, W(3, "mewahyukan"), W(3, "suatu"), 82);
+    dust(el, W(3, "allah"), d - 7, 26, [340, 200, 420, 1000]);
+  };
+
+  // ===== 4 · KAFILAH: caravan b-roll + well cutaway (bucket down, Yusuf up) =====
+  S[4] = (s, el, a, d) => {
+    broll(el, s, { scale: 1.06, x: 60 }, { scale: 1.16, x: -70 }, "none", "1150px 950px");
+    shade(el, "linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 58%,rgba(0,0,0,.78) 70%,rgba(0,0,0,.9) 100%)");
+    dust(el, a, d, 40, [0, 500, 1080, 700], "255,200,130");
+    eyebrow(el, s, a + 0.1);
+    // cutaway: the shaft of the well, seen from the side
+    const cut = add(el, `<div class="abs" style="inset:0;opacity:0">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>${HALO}
+        <linearGradient id="shaftG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1c"/><stop offset=".5" stop-color="#16100b"/><stop offset="1" stop-color="#050403"/></linearGradient>
+        <pattern id="stones" width="120" height="70" patternUnits="userSpaceOnUse"><rect width="120" height="70" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="4"/><path d="M60,0 L60,35 M0,35 L120,35" stroke="#000" stroke-opacity=".45" stroke-width="4"/></pattern>
+        <radialGradient id="topL" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffd38a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></radialGradient></defs>
+        <rect width="1080" height="1920" fill="#030202"/>
+        <rect x="250" y="0" width="580" height="1320" fill="url(#shaftG)"/>
+        <rect x="250" y="0" width="580" height="1320" fill="url(#stones)"/>
+        <rect class="topl" x="250" y="0" width="580" height="1320" fill="url(#topL)" opacity=".5"/>
+        <rect x="200" y="0" width="50" height="1320" fill="#120c08"/><rect x="830" y="0" width="50" height="1320" fill="#120c08"/>
+        <ellipse class="water" cx="540" cy="1250" rx="290" ry="40" fill="#0d2430"/>
+        <ellipse class="rip1" cx="540" cy="1250" rx="20" ry="5" fill="none" stroke="#9cd2e8" stroke-width="3" opacity="0"/>
+        <ellipse class="rip2" cx="540" cy="1250" rx="20" ry="5" fill="none" stroke="#9cd2e8" stroke-width="2" opacity="0"/>
+        <g class="rig"><line x1="540" y1="-1400" x2="540" y2="0" stroke="#c9a46a" stroke-width="6"/>
+          <path d="M490,0 L590,0 L575,70 L505,70 Z" fill="#6b4524" stroke="#2b1a0c" stroke-width="5"/><path d="M490,0 Q540,-50 590,0" fill="none" stroke="#2b1a0c" stroke-width="5"/>
+          <g class="boy" opacity="0">${figure(540, 300, 0.95, true)}</g></g>
+      </svg></div>`);
+    const rig = cut.querySelector(".rig"), boy = cut.querySelector(".boy");
+    const t0 = W(4, "mereka"), tW = W(4, "air"), tUp = W(4, "yang"), tEnd = W(4, "sumur") - 0.1;
+    fadeIn(cut, t0 - 0.2, 0.4);
+    tl.fromTo(rig, { y: -200 }, { y: 1100, duration: tW - t0 + 0.1, ease: "power2.inOut" }, t0);
+    tl.fromTo(cut.querySelector(".rip1"), { opacity: 0.9, attr: { rx: 20, ry: 5 } }, { opacity: 0, attr: { rx: 260, ry: 34 }, duration: 1.2, ease: "power2.out" }, tW + 0.05);
+    tl.fromTo(cut.querySelector(".rip2"), { opacity: 0.7, attr: { rx: 20, ry: 5 } }, { opacity: 0, attr: { rx: 200, ry: 26 }, duration: 1.2, ease: "power2.out" }, tW + 0.3);
+    tl.set(boy, { opacity: 1 }, tUp - 0.15);
+    tl.set(rig, { y: 760 }, tUp - 0.15);
+    tl.to(rig, { y: -1300, duration: tEnd - tUp + 0.2, ease: "power2.in" }, tUp);
+    tl.to(cut.querySelector(".topl"), { opacity: 1, duration: tEnd - tUp }, tUp);
+    const l1 = add(cut, `<div class="abs center big" style="top:300px;font-size:76px">Yang ditimba: <span style="color:#9cd2e8">air.</span></div>`);
+    const l2 = add(cut, `<div class="abs center big" style="top:400px;font-size:76px">Yang naik: <span class="gold">Yusuf.</span></div>`);
+    fadeUp(l1, tW - 0.1); fadeUp(l2, W(4, "naik"));
+    out(cut, tEnd, 0.4);
+    // back on the caravan: "Sumur itu jalan" — a dotted road drawn from the well to the caravan
+    const road = add(el, `<svg class="abs" style="inset:0" width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M980,1250 C820,1180 760,1050 600,980 S330,930 230,900" fill="none" stroke="#ffd98a" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 22" opacity=".95"/></svg>`);
+    const rp = road.querySelector("path");
+    tl.fromTo(rp, { attr: { "stroke-dashoffset": 900 }, opacity: 0 }, { attr: { "stroke-dashoffset": 0 }, opacity: 1, duration: 1.6, ease: "power2.out" }, W(4, "sumur", 1) - 0.2);
+    const tx = add(el, `<div class="abs center big" style="top:330px;font-size:80px">Sumur itu bukan akhir.<br/>Sumur itu <span class="gold">jalan.</span></div>`);
+    fadeUp(tx, W(4, "sumur"), 0.7);
+  };
+
+  // ===== 5 · 2/3 DIJUAL: market b-roll + coins + ayat 21 =====
+  S[5] = (s, el, a, d) => {
+    broll(el, s, { scale: 1.02 }, { scale: 1.24 }, "none", "960px 1100px");
+    const dim = shade(el, "linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.25) 22%,rgba(0,0,0,.62) 32%,rgba(0,0,0,.62) 50%,rgba(0,0,0,.85) 66%,rgba(0,0,0,.92) 100%)");
+    dust(el, a, d, 40, [100, 300, 880, 900]);
+    chapter(el, a + 0.15, "2 / 3", "DIJUAL");
+    eyebrow(el, s, a + 2.2);
+    // coins: drawn by code, dropped one by one into a stack
+    const coins = add(el, `<svg class="abs" style="inset:0" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+      <linearGradient id="silv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2f0"/><stop offset=".45" stop-color="#a9a9a4"/><stop offset="1" stop-color="#e3e1da"/></linearGradient></defs>
+      ${[0, 1, 2, 3, 4].map((k) => `<g class="cn"><path d="M-74,0 L-74,16 A74,22 0 0 0 74,16 L74,0" fill="#77756e"/><ellipse cx="0" cy="0" rx="74" ry="22" fill="url(#silv)" stroke="#5c5a54" stroke-width="3"/><ellipse cx="0" cy="0" rx="52" ry="14" fill="none" stroke="#8d8b84" stroke-width="2"/></g>`).join("")}
+    </svg>`);
+    const t0 = W(5, "cuma") - 0.2;
+    coins.querySelectorAll(".cn").forEach((g, k) => {
+      const x = 540 + [0, 10, -8, 6, -4][k], y = 1080 - k * 17;
+      tl.fromTo(g, { attr: { transform: `translate(${x} -150)` }, opacity: 1 }, { attr: { transform: `translate(${x} ${y})` }, duration: 0.32, ease: "power2.in" }, t0 + k * 0.17);
+    });
+    const ar0 = add(el, `<div class="abs center" style="top:640px"><div class="arabic" style="font-size:66px">بِثَمَنٍ بَخْسٍ دَرَاهِمَ مَعْدُودَةٍ</div><div class="tr" style="font-size:46px">“harga murah, beberapa dirham saja” · QS. Yusuf: 20</div></div>`);
+    fadeUp(ar0, W(5, "dirham") - 0.1);
+    const tBut = W(5, "tapi");
+    out(ar0, tBut + 0.3, 0.4); out(coins, tBut + 0.5, 0.6);
+    tl.to(dim, { opacity: 0.6, duration: 0.8 }, tBut);
+    const ray = add(el, `<div class="shade" style="background:radial-gradient(ellipse at 50% 38%,rgba(255,215,140,.55),rgba(255,215,140,0) 55%);mix-blend-mode:screen;opacity:0"></div>`);
+    fadeIn(ray, W(5, "demikianlah") - 0.2, 1.0);
+    ayat(el, 560, s.arabic, s.translation, "QS. YUSUF: 21", W(5, "demikianlah") - 0.1, W(5, "kami"), 84);
+  };
+
+  // ===== 6 · 3/3 PENJARA: bars drop, tally marks, moving light =====
+  S[6] = (s, el, a, d) => {
+    broll(el, s, { scale: 1.0 }, { scale: 1.3 }, "none", "940px 520px");
+    const beam = add(el, `<svg class="abs" style="inset:0;mix-blend-mode:screen" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></linearGradient></defs>
+      <polygon class="pbm" points="470,330 600,330 760,1500 300,1500" fill="url(#pb)"/></svg>`);
+    tl.fromTo(beam.querySelector(".pbm"), { rotation: -14, svgOrigin: "535 330" }, { rotation: 16, svgOrigin: "535 330", duration: d, ease: "none" }, a);
+    shade(el, "linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.05) 25%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.82) 68%,rgba(0,0,0,.92) 100%)");
+    dust(el, a, d, 34, [380, 330, 360, 900]);
+    // tally marks scratched into the left wall, faster and faster
+    let groups = "";
+    const gx = (k) => 70 + (k % 6) * 60, gy = (k) => 560 + Math.floor(k / 6) * 92;
+    for (let k = 0; k < 36; k++) { let p = ""; for (let j = 0; j < 4; j++) p += `M${gx(k) + j * 10},${gy(k)} l${(R() - 0.5) * 4},70 `; p += `M${gx(k) - 6},${gy(k) + 52} L${gx(k) + 40},${gy(k) + 14}`;
+      groups += `<path class="tg" d="${p}" stroke="#e9dcc0" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85"/>`; }
+    const tal = add(el, `<svg class="abs" style="inset:0" width="1080" height="1920" viewBox="0 0 1080 1920">${groups}</svg>`);
+    const tA = W(6, "dia"), tB = W(6, "bertahun-tahun");
+    tal.querySelectorAll(".tg").forEach((p, k) => {
+      const t = k < 10 ? tA + k * ((tB - tA) / 10) : tB + (k - 10) * 0.045;
+      tl.fromTo(p, { opacity: 0, scaleY: 0, svgOrigin: `${gx(k)} ${gy(k)}` }, { opacity: 0.85, scaleY: 1, svgOrigin: `${gx(k)} ${gy(k)}`, duration: 0.18, ease: "power2.out" }, t);
+    });
+    // prison bars drop in front of the camera
+    let bars = ""; for (let k = 0; k < 7; k++) bars += `<rect x="${40 + k * 166}" y="0" width="30" height="1920" rx="12" fill="url(#barG)"/>`;
+    const br = add(el, `<svg class="abs" style="inset:0" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><linearGradient id="barG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b0a09"/><stop offset=".45" stop-color="#4a4038"/><stop offset="1" stop-color="#080706"/></linearGradient></defs>
+      <g class="bars">${bars}<rect x="0" y="250" width="1080" height="34" fill="url(#barG)"/><rect x="0" y="1290" width="1080" height="34" fill="url(#barG)"/></g></svg>`);
+    const bg = br.querySelector(".bars");
+    tl.fromTo(bg, { y: -1920 }, { y: 0, duration: 0.42, ease: "bounce.out" }, a + 0.05);
+    tl.to(br, { opacity: 0.55, filter: "blur(3px)", duration: 1.2 }, a + 2.3);
+    chapter(el, a + 0.5, "3 / 3", "PENJARA");
+    eyebrow(el, s, a + 2.6);
+    ayat(el, 830, s.arabic, s.translation, s.ref, W(6, "lupa") - 0.1, W(6, "bertahun-tahun"), 92);
+  };
+
+  // ===== 7 · KENAPA SELAMA ITU: wheat b-roll + two timelines + the king's dream =====
+  S[7] = (s, el, a, d) => {
+    broll(el, s, { scale: 1.12, y: 90 }, { scale: 1.2, y: -60 }, "sine.inOut", "960px 1300px");
+    shade(el, "linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.4) 40%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.86) 68%,rgba(0,0,0,.92) 100%)");
+    dust(el, a, d, 30, [0, 300, 1080, 900]);
+    eyebrow(el, s, a + 0.1);
+    const q = add(el, `<div class="abs center big" style="top:380px;font-size:110px">KENAPA<br/><span class="gold">SELAMA ITU?</span></div>`);
+    fadeUp(q, a + 0.1, 0.6); tl.to(q, { opacity: 0, y: -40, duration: 0.4 }, W(7, "kalau") - 0.2);
+    // timeline A (grey, breaks)
+    const tlA = add(el, `<div class="abs" style="left:90px;right:90px;top:440px;height:220px">
+      <svg width="900" height="220" viewBox="0 0 900 220"><path class="la" d="M30,120 L600,120" stroke="#9a948a" stroke-width="10" stroke-linecap="round"/><circle cx="30" cy="120" r="18" fill="#9a948a"/><circle class="na" cx="600" cy="120" r="18" fill="#9a948a"/></svg>
+      <div class="abs" style="left:0;top:20px;font:800 34px Inter;letter-spacing:3px;color:#cfc8bb">PENJARA</div>
+      <div class="abs" style="left:430px;top:20px;font:800 34px Inter;letter-spacing:3px;color:#cfc8bb">KELUAR CEPAT</div>
+      <div class="abs lb" style="left:430px;top:160px;font:italic 500 50px Cormorant;color:#e8e1d4">= mantan tahanan</div></div>`);
+    const tK = W(7, "kalau");
+    fadeIn(tlA, tK, 0.3); draw(tlA.querySelector(".la"), tK + 0.1, 0.8);
+    fadeUp(tlA.querySelector(".lb"), W(7, "mantan"));
+    tl.to(tlA, { opacity: 0.28, filter: "grayscale(1) blur(1px)", duration: 0.6 }, W(7, "tapi"));
+    // the king's dream: 7 green ears, 7 dry ears
+    let ears = "";
+    for (let k = 0; k < 14; k++) {
+      const green = k < 7, x = 90 + k * 64 + (green ? 0 : 30), c = green ? "#9cc95a" : "#a08458";
+      let gr = ""; for (let j = 0; j < 6; j++) gr += `<ellipse cx="${x + (j % 2 ? 9 : -9)}" cy="${80 + j * 22}" rx="${green ? 10 : 7}" ry="${green ? 16 : 12}" fill="${c}" transform="rotate(${j % 2 ? 25 : -25} ${x} ${80 + j * 22})"/>`;
+      ears += `<g class="ear"><path d="M${x},${green ? 60 : 90} Q${x + (green ? 0 : 26)},180 ${x},250" stroke="${c}" stroke-width="5" fill="none"/>${gr}</g>`;
+    }
+    const dream = add(el, `<div class="abs" style="left:0;right:0;top:780px;height:340px"><svg width="1080" height="270" viewBox="0 0 1080 270">${ears}</svg>
+      <div class="abs center" style="top:262px;font:800 32px Inter;letter-spacing:4px;color:#e8e1d4">MIMPI RAJA · 7 HIJAU · 7 KERING</div></div>`);
+    const tR = W(7, "raja");
+    fadeIn(dream, tR - 0.2, 0.3);
+    dream.querySelectorAll(".ear").forEach((g, k) => tl.fromTo(g, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, tR + k * 0.08));
+    const qm = add(el, `<div class="abs center big" style="top:610px;font-size:120px;color:#ff8a6a">?</div>`);
+    tl.fromTo(qm, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(3)" }, W(7, "tak"));
+    out(dream, W(7, "yusuf", 1) - 0.3, 0.4); out(qm, W(7, "yusuf", 1) - 0.3, 0.4);
+    // timeline B (gold, on time)
+    const tlB = add(el, `<div class="abs" style="left:90px;right:90px;top:800px;height:280px">
+      <svg width="900" height="220" viewBox="0 0 900 220"><path class="lbp" d="M30,120 C300,120 560,120 860,60" stroke="#e9b552" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="30" cy="120" r="18" fill="#e9b552"/><circle class="nb" cx="860" cy="60" r="26" fill="#ffd98a"/></svg>
+      <div class="abs" style="left:0;top:20px;font:800 34px Inter;letter-spacing:3px;color:#ffe7b5">PENJARA</div>
+      <div class="abs" style="left:520px;top:-34px;font:800 34px Inter;letter-spacing:3px;color:#ffe7b5">TEPAT WAKTU</div>
+      <div class="abs lbb big" style="left:0;right:0;top:170px;text-align:right;font-size:64px;color:var(--gold)">= PENYELAMAT MESIR</div></div>`);
+    const tY = W(7, "yusuf", 1);
+    fadeIn(tlB, tY - 0.1, 0.3); draw(tlB.querySelector(".lbp"), tY, 1.0);
+    tl.fromTo(tlB.querySelector(".nb"), { scale: 0, svgOrigin: "860 60" }, { scale: 1, svgOrigin: "860 60", duration: 0.5, ease: "back.out(3)" }, tY + 0.9);
+    fadeUp(tlB.querySelector(".lbb"), W(7, "penyelamat"));
+  };
+
+  // ===== 8 · AYAT 21 = AYAT 56: rising path + the same sentence lit twice =====
+  S[8] = (s, el, a, d) => {
+    add(el, `<div class="shade" style="background:radial-gradient(ellipse at 50% 30%,#1d1a26 0%,#0a0b12 55%,#040408 100%)"></div>`);
+    dust(el, a, d, 50, [0, 100, 1080, 1200], "255,215,150");
+    eyebrow(el, s, a + 0.1);
+    const nodes = [["SUMUR", 120, 560], ["KAFILAH", 300, 460], ["PASAR", 480, 500], ["PENJARA", 680, 580], ["ISTANA", 930, 330]];
+    let pth = `M${nodes[0][1]},${nodes[0][2]}`; for (let k = 1; k < nodes.length; k++) { const [, x0, y0] = nodes[k - 1], [, x, y] = nodes[k]; pth += ` C${(x0 + x) / 2},${y0} ${(x0 + x) / 2},${y} ${x},${y}`; }
+    const map = add(el, `<svg class="abs" style="inset:0" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>${HALO}</defs>
+      <path class="rp" d="${pth}" stroke="#e9b552" stroke-width="7" fill="none" stroke-linecap="round"/>
+      ${nodes.map(([n, x, y], k) => `<g class="nd"><circle cx="${x}" cy="${y}" r="${k === 4 ? 60 : 0}" fill="url(#halo)"/><circle cx="${x}" cy="${y}" r="${k === 4 ? 20 : 13}" fill="${k === 4 ? "#ffe7b5" : "#e9b552"}"/>
+        <text x="${x}" y="${y + (k === 4 ? -56 : 52)}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="${k === 4 ? 36 : 28}" letter-spacing="3" fill="${k === 4 ? "#ffd98a" : "#e8e1d4"}">${n}</text></g>`).join("")}</svg>`);
+    draw(map.querySelector(".rp"), a + 0.1, 1.9);
+    map.querySelectorAll(".nd").forEach((g, k) => tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.3 }, a + 0.15 + k * 0.42));
+    const HL = "وَكَذَٰلِكَ مَكَّنَّا لِيُوسُفَ فِي الْأَرْضِ";
+    const card = (top, label, rest) => add(el, `<div class="abs" style="left:70px;right:70px;top:${top}px;padding:20px 30px;border:2px solid rgba(233,181,82,.45);border-radius:22px;background:rgba(10,10,16,.75)">
+      <div style="font:800 28px Inter;letter-spacing:4px;color:var(--muted)" class="lab">${label}</div>
+      <div class="arabic" style="font-size:60px;line-height:1.75;color:#cfc6b4;text-shadow:none;text-align:center;white-space:nowrap"><span class="hl" style="color:#cfc6b4">${HL}</span> ${rest}</div></div>`);
+    const c1 = card(770, "AYAT 21 · SAAT <span style='color:#ff9a7a'>DIJUAL JADI BUDAK</span>", "…");
+    const c2 = card(1020, "AYAT 56 · SAAT <span style='color:#ffd98a'>DIANGKAT JADI PEJABAT</span>", "…");
+    fadeUp(c1, W(8, "mengulang")); fadeUp(c2, W(8, "sama") - 0.1);
+    const tH = W(8, "demikianlah");
+    [c1, c2].forEach((c) => {
+      tl.to(c.querySelector(".hl"), { color: "#ffd98a", textShadow: "0 0 30px rgba(255,200,100,.8)", duration: 0.5 }, tH);
+      tl.to(c, { borderColor: "rgba(255,217,138,1)", boxShadow: "0 0 50px rgba(233,181,82,.45)", duration: 0.5 }, tH);
+    });
+    const eq = add(el, `<div class="abs" style="left:0;right:0;top:962px;text-align:center"><span style="display:inline-block;padding:6px 26px;border-radius:30px;background:#e9b552;color:#1a1208;font:900 30px Inter;letter-spacing:5px">= KALIMAT YANG SAMA =</span></div>`);
+    tl.fromTo(eq, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(3)" }, tH + 0.3);
+    tl.to(c1.querySelector(".lab"), { scale: 1.06, color: "#fff", duration: 0.25, yoyo: true, repeat: 1, transformOrigin: "left center" }, W(8, "dijual"));
+    tl.to(c2.querySelector(".lab"), { scale: 1.06, color: "#fff", duration: 0.25, yoyo: true, repeat: 1, transformOrigin: "left center" }, W(8, "diangkat"));
+    // the conclusion
+    const tB = W(8, "bagi");
+    tl.to([c1, c2, eq, map], { opacity: 0, duration: 0.5 }, tB - 0.2);
+    const f1 = add(el, `<div class="abs center big" style="top:560px;font-size:84px">Waktu dijual pun,</div>`);
+    const f2 = add(el, `<div class="abs center big" style="top:680px;font-size:96px">dia sedang<br/><span class="gold" style="font-size:128px">DINAIKKAN.</span></div>`);
+    fadeUp(f1, W(8, "waktu")); fadeUp(f2, W(8, "dia"), 0.7, 80);
+    const arw = add(el, `<svg class="abs" style="left:440px;top:1010px" width="200" height="300" viewBox="0 0 200 300"><path d="M100,290 L100,30 M40,90 L100,30 L160,90" stroke="#ffd98a" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+    tl.fromTo(arw, { opacity: 0, y: 120 }, { opacity: 0.9, y: 0, duration: 0.8, ease: "expo.out" }, W(8, "dinaikkan"));
+  };
+
+  // ===== 9 · PERUMPAMAAN: embroidery hoop, back (tangle) → flip → front (the dream) =====
+  S[9] = (s, el, a, d) => {
+    add(el, `<div class="shade" style="background:radial-gradient(ellipse at 50% 40%,#3a2a1c 0%,#1a120d 50%,#07050a 100%)"></div>`);
+    eyebrow(el, s, a + 0.1);
+    const cx = 450, cy = 450;
+    let tangle = "";
+    const cols = ["#b5452f", "#e9b552", "#7d3a22", "#d9c49a", "#8c6a3a", "#c76b3e"];
+    for (let k = 0; k < 46; k++) { const p = () => `${cx + (R() - 0.5) * 560},${cy + (R() - 0.5) * 560}`;
+      tangle += `<path class="th" d="M${p()} C${p()} ${p()} ${p()} S${p()} ${p()}" stroke="${cols[k % cols.length]}" stroke-width="${2 + R() * 4}" fill="none" stroke-linecap="round" opacity=".9"/>`; }
+    for (let k = 0; k < 14; k++) tangle += `<circle cx="${cx + (R() - 0.5) * 500}" cy="${cy + (R() - 0.5) * 500}" r="${5 + R() * 6}" fill="${cols[k % cols.length]}"/>`;
+    const tags = [["sumur", 230, 300], ["budak", 600, 380], ["penjara", 380, 640]].map(([t, x, y]) => `<g class="tag"><rect x="${x - 70}" y="${y - 28}" width="140" height="56" rx="8" fill="#f3e6c8" stroke="#6b4a2b" stroke-width="3"/><text x="${x}" y="${y + 10}" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="38" fill="#4a2f18">${t}</text></g>`).join("");
+    // front: the dream stitched in gold (11 stars, sun, moon)
+    let front = "";
+    for (let k = 0; k < 11; k++) { const ang = Math.PI * (0.1 + 0.8 * k / 10), x = cx - Math.cos(ang) * 270, y = cy - Math.sin(ang) * 210 + 120;
+      front += `<g class="fs" data-x="${x}" data-y="${y}">${star4(x, y, 26, 7, "#e9b552")}<path d="M${x},${y - 26} L${x + 7},${y - 7} L${x + 26},${y} L${x + 7},${y + 7} L${x},${y + 26} L${x - 7},${y + 7} L${x - 26},${y} L${x - 7},${y - 7} Z" fill="none" stroke="#8a5a1e" stroke-width="2" stroke-dasharray="5 4"/></g>`; }
+    front += `<g class="fsun"><circle cx="${cx - 95}" cy="${cy + 150}" r="62" fill="#f0b74a" stroke="#8a5a1e" stroke-width="3" stroke-dasharray="7 5"/>${[...Array(12)].map((_, j) => { const an = j * Math.PI / 6; return `<line x1="${cx - 95 + Math.cos(an) * 74}" y1="${cy + 150 + Math.sin(an) * 74}" x2="${cx - 95 + Math.cos(an) * 100}" y2="${cy + 150 + Math.sin(an) * 100}" stroke="#e9b552" stroke-width="6" stroke-dasharray="6 4"/>`; }).join("")}</g>
+      <g class="fmoon"><path d="M${cx + 120},${cy + 92} A62,62 0 1,0 ${cx + 120},${cy + 208} A48,48 0 1,1 ${cx + 120},${cy + 92} Z" fill="#efe2bf" stroke="#8a5a1e" stroke-width="3" stroke-dasharray="7 5"/></g>`;
+    const hoop = add(el, `<div class="abs" style="left:90px;top:420px;width:900px;height:900px">
+      <div class="flip" style="position:absolute;inset:0">
+        <svg class="back" width="900" height="900" viewBox="0 0 900 900" style="position:absolute;inset:0">
+          <defs><clipPath id="cl"><circle cx="${cx}" cy="${cy}" r="360"/></clipPath><pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d8c9a6"/><path d="M0,4 L8,4 M4,0 L4,8" stroke="#c2b28c" stroke-width="1"/></pattern></defs>
+          <circle cx="${cx}" cy="${cy}" r="360" fill="url(#weave)"/><g clip-path="url(#cl)">${tangle}</g>${tags}
+          <circle cx="${cx}" cy="${cy}" r="372" fill="none" stroke="#8a5a2e" stroke-width="30"/><circle cx="${cx}" cy="${cy}" r="372" fill="none" stroke="#5a3a1c" stroke-width="4"/>
+          <rect x="${cx - 26}" y="40" width="52" height="60" rx="8" fill="#6b4524"/></svg>
+        <svg class="front" width="900" height="900" viewBox="0 0 900 900" style="position:absolute;inset:0;opacity:0">
+          <defs><pattern id="weave2" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f1e6cb"/><path d="M0,4 L8,4 M4,0 L4,8" stroke="#e1d3b0" stroke-width="1"/></pattern></defs>
+          <circle cx="${cx}" cy="${cy}" r="360" fill="url(#weave2)"/>${front}
+          <g class="needle"><line x1="0" y1="0" x2="70" y2="-70" stroke="#d9d9d9" stroke-width="5" stroke-linecap="round"/><ellipse cx="62" cy="-62" rx="6" ry="3" fill="none" stroke="#999" stroke-width="2" transform="rotate(-45 62 -62)"/></g>
+          <circle cx="${cx}" cy="${cy}" r="372" fill="none" stroke="#8a5a2e" stroke-width="30"/><circle cx="${cx}" cy="${cy}" r="372" fill="none" stroke="#5a3a1c" stroke-width="4"/>
+          <rect x="${cx - 26}" y="40" width="52" height="60" rx="8" fill="#6b4524"/></svg></div></div>`);
+    const flip = hoop.querySelector(".flip"), back = hoop.querySelector(".back"), fr = hoop.querySelector(".front");
+    tl.fromTo(hoop, { scale: 0.85, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.8, ease: "expo.out" }, a + 0.05);
+    back.querySelectorAll(".th").forEach((p, k) => draw(p, a + 0.3 + k * 0.05, 0.9));
+    back.querySelectorAll(".tag").forEach((g, k) => tl.fromTo(g, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, W(9, "cuma") + k * 0.18));
+    const h1 = add(el, `<div class="abs center big" style="top:300px;font-size:70px">Dari belakang: <span style="color:#ff9a7a">kusut.</span></div>`);
+    fadeUp(h1, W(9, "benang"));
+    // flip (scaleX fake 3D): back → edge → front
+    const tF = W(9, "allah");
+    tl.to(flip, { scaleX: 0, duration: 0.45, ease: "power2.in" }, tF);
+    tl.set(back, { opacity: 0 }, tF + 0.45); tl.set(fr, { opacity: 1 }, tF + 0.45);
+    tl.to(flip, { scaleX: 1, duration: 0.5, ease: "power2.out" }, tF + 0.45);
+    tl.to(h1, { opacity: 0, duration: 0.3 }, tF);
+    const h2 = add(el, `<div class="abs center big" style="top:300px;font-size:70px">Dari depan: <span class="gold">gambar.</span></div>`);
+    fadeUp(h2, W(9, "depan"));
+    // stitches: sun + moon at "gambarnya", stars one by one with the needle at "tusukan"
+    const fs = [...fr.querySelectorAll(".fs")];
+    tl.set([...fs, fr.querySelector(".fsun"), fr.querySelector(".fmoon"), fr.querySelector(".needle")], { opacity: 0 }, a);
+    fadeIn(fr.querySelector(".fsun"), W(9, "gambarnya"), 0.5); fadeIn(fr.querySelector(".fmoon"), W(9, "gambarnya") + 0.4, 0.5);
+    const t1 = W(9, "satu"), t2 = a + d - 0.6, step = (t2 - t1) / 11;
+    tl.set(fr.querySelector(".needle"), { opacity: 1 }, t1 - 0.05);
+    fs.forEach((g, k) => { const x = +g.dataset.x, y = +g.dataset.y;
+      tl.set(fr.querySelector(".needle"), { attr: { transform: `translate(${x + 10} ${y - 10})` } }, t1 + k * step);
+      tl.fromTo(g, { opacity: 0, scale: 0.3, svgOrigin: `${x} ${y}` }, { opacity: 1, scale: 1, svgOrigin: `${x} ${y}`, duration: 0.25, ease: "back.out(3)" }, t1 + k * step + 0.05); });
+  };
+
+  // ===== 10 · QS 12:100: the hall b-roll, brothers arrive, the dream comes true =====
+  S[10] = (s, el, a, d) => {
+    broll(el, s, { scale: 1.02 }, { scale: 1.2 }, "none", "960px 1300px");
+    shade(el, "linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.1) 25%,rgba(0,0,0,.3) 50%,rgba(0,0,0,.84) 68%,rgba(0,0,0,.92) 100%)");
+    dust(el, a, d, 44, [300, 150, 480, 1000]);
+    eyebrow(el, s, a + 0.1);
+    // ten faceless brothers walking in, small, from the left
+    let bros = ""; for (let k = 0; k < 10; k++) bros += figure(-60 - k * 70, 1200 + (k % 2) * 14, 0.5, false, "#070605");
+    const bro = add(el, `<svg class="abs" style="inset:0" width="1080" height="1920" viewBox="0 0 1080 1920"><g class="bros">${bros}</g></svg>`);
+    const tC = W(10, "saudara");
+    tl.fromTo(bro.querySelector(".bros"), { x: 0 }, { x: 760, duration: W(10, "gandum") - tC + 0.8, ease: "power1.out" }, tC - 0.3);
+    tl.to(bro.querySelector(".bros"), { scaleY: 0.86, svgOrigin: "540 1210", duration: 0.6 }, W(10, "memohon"));
+    out(bro, W(10, "mimpi") - 0.2, 0.6);
+    // 11 stars + sun + moon descend from the light opening and settle in an arc
+    const pts = []; for (let k = 0; k < 13; k++) { const f = k / 12; pts.push([150 + f * 780, 1000 - Math.sin(f * Math.PI) * 170]); }
+    const sky = add(el, `<svg class="abs" style="inset:0" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>${HALO}
+      <mask id="m10"><rect x="-100" y="-100" width="200" height="200" fill="#000"/><circle r="34" fill="#fff"/><circle cx="15" cy="-8" r="30" fill="#000"/></mask></defs>
+      ${pts.map((p, k) => `<g class="lt" data-k="${k}"><circle r="46" fill="url(#halo)" opacity=".8"/>${k === 6 ? `<circle r="36" fill="#ffd98a"/>` : k === 7 ? `<circle r="34" fill="#f4ead2" mask="url(#m10)"/>` : star4(0, 0, 22, 6)}</g>`).join("")}</svg>`);
+    const tM = W(10, "mimpi"), tP = W(10, "persis");
+    sky.querySelectorAll(".lt").forEach((g, k) => {
+      tl.fromTo(g, { attr: { transform: `translate(540 120) scale(.2)` }, opacity: 0 },
+        { attr: { transform: `translate(${pts[k][0]} ${pts[k][1]}) scale(1)` }, opacity: 1, duration: 1.4, ease: "power3.out" }, tM + k * 0.08);
+      tl.to(g, { attr: { transform: `translate(${pts[k][0]} ${pts[k][1] + 40}) scale(.85)` }, duration: 0.6, ease: "power2.inOut" }, tP + 0.1);
+    });
+    const ms = add(el, `<div class="abs center big" style="top:420px;font-size:80px">Mimpi itu terjadi.<br/><span class="gold" style="font-size:120px">PERSIS.</span></div>`);
+    fadeUp(ms, tP - 0.3); out(ms, W(10, "yusuf") - 0.1, 0.4);
+    tl.to(sky, { opacity: 0.45, duration: 0.6 }, W(10, "yusuf"));
+    ayat(el, 400, s.arabic, s.translation, s.ref, W(10, "sungguh") - 0.3, W(10, "maha") - 0.2, 88);
+  };
+
+  // ===== 11 · MALAM INI: the hadith, "Kapan ya?" struck out =====
+  S[11] = (s, el, a, d) => {
+    add(el, `<div class="shade" style="background:radial-gradient(ellipse at 50% 35%,#18223a 0%,#0b0f1d 55%,#04050a 100%)"></div>`);
+    dust(el, a, d, 30, [0, 100, 1080, 1100], "190,210,255");
+    eyebrow(el, s, a + 0.1);
+    const q = add(el, `<div class="abs" style="left:80px;right:80px;top:330px;padding:34px 40px;border-left:6px solid var(--gold);background:rgba(255,255,255,.04)">
+      <div class="serif q" style="font-style:italic;font-size:52px;line-height:1.32">${split("“Doa kalian dikabulkan, selama tidak tergesa-gesa, berkata: aku sudah berdoa, tapi tidak dikabulkan.”")}</div>
+      <div class="src ref" style="margin-top:22px;color:var(--gold)">HR. BUKHARI 6340 · MUSLIM 2735</div></div>`);
+    fadeIn(q, a + 0.1, 0.4);
+    const ws = q.querySelectorAll(".w"), tq0 = W(11, "doa"), tq1 = W(11, "dikabulkan", 1) + 0.3;
+    ws.forEach((w, k) => tl.fromTo(w, { opacity: 0.1 }, { opacity: 1, duration: 0.3 }, tq0 + k * ((tq1 - tq0) / ws.length)));
+    fadeUp(q.querySelector(".src"), tq1);
+    const k1 = add(el, `<div class="abs center" style="top:900px;font-family:Caveat;font-weight:700;font-size:150px;color:#e8e1d4;text-shadow:0 6px 30px #000">Kapan ya..?</div>`);
+    const tJ = W(11, "jadi");
+    fadeUp(k1, tJ - 0.1);
+    const sk = add(el, `<svg class="abs" style="left:160px;top:950px" width="760" height="140" viewBox="0 0 760 140"><path d="M10,90 C150,60 300,95 420,62 S640,40 750,70" stroke="#e5473a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M30,110 C200,80 380,110 520,80 S690,60 740,92" stroke="#e5473a" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8"/></svg>`);
+    sk.querySelectorAll("path").forEach((p, k) => draw(p, W(11, "kapan") + k * 0.2, 0.45));
+    tl.to(k1, { opacity: 0.4, duration: 0.5 }, W(11, "kapan") + 0.5);
+    const k2 = add(el, `<div class="abs center big" style="top:1110px;font-size:84px">Aku sedang <span class="gold">disusun.</span></div>`);
+    fadeUp(k2, W(11, "aku", 1) - 0.1, 0.7, 50);
+  };
+
+  // ===== 12 · CTA: back in the well at dawn, rising to the light (loops into the hook) =====
+  S[12] = (s, el, a, d) => {
+    const { cam } = broll(el, s, { scale: 1.05, rotation: -3, y: 0 }, { scale: 1.45, rotation: 4, y: 140 }, "power1.in", "940px 560px");
+    tl.fromTo(cam.querySelector("img"), { filter: "brightness(1.05) sepia(.35) saturate(1.3)" }, { filter: "brightness(1.25) sepia(.5) saturate(1.4)", duration: d, ease: "none" }, a);
+    shade(el, "linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 24%,rgba(0,0,0,.5) 40%,rgba(0,0,0,.84) 52%,rgba(0,0,0,.9) 100%)");
+    dust(el, a, d, 40, [200, 150, 700, 800]);
+    eyebrow(el, s, a + 0.1);
+    const c1 = add(el, `<div class="abs center big" style="top:900px;font-size:66px">Kirim ke satu orang yang<br/>hidupnya terasa <span class="gold">jalan di tempat.</span></div>`);
+    fadeUp(c1, a + 0.1);
+    tl.to(c1, { opacity: 0, y: -40, duration: 0.35 }, W(12, "mungkin") - 0.3);
+    const c2 = add(el, `<div class="abs center big" style="top:960px;font-size:84px">Dia tidak <span class="gold">terlambat.</span></div>`);
+    fadeUp(c2, W(12, "tidak"), 0.6); tl.to(c2, { opacity: 0, duration: 0.3 }, W(12, "mungkin", 1) - 0.3);
+    const c3 = add(el, `<div class="abs center big" style="top:900px;font-size:76px">Dia sedang di <span class="gold">sumurnya</span>,<br/><span style="font-size:62px">sebelum kafilah datang.</span></div>`);
+    fadeUp(c3, W(12, "mungkin", 1), 0.7);
+    const light = add(el, `<div class="shade" style="background:radial-gradient(ellipse at 50% 22%,rgba(255,236,190,1),rgba(255,214,140,.6) 40%,rgba(255,214,140,0) 75%);opacity:0;mix-blend-mode:screen"></div>`);
+    tl.to(light, { opacity: 0.8, duration: 1.6, ease: "power2.in" }, a + d - 1.8);
+  };
+
+  // ---------- assemble ----------
+  P.scenes.forEach((s, i) => { const { el, a, d } = shell(s, i); (S[s.id] || (() => {}))(s, el, a, d); });
+
+  // film grain: jump the noise plate every frame (deterministic from time)
+  const gr = document.getElementById("grain"), gobj = { t: 0 };
+  tl.fromTo(gobj, { t: 0 }, { t: T, duration: T, ease: "none", onUpdate() { const f = Math.floor(gobj.t * 24); const x = -((f * 37) % 200), y = -((f * 53) % 320); gr.style.transform = `translate(${x}px,${y}px)`; } }, 0);
+
+  BM.captions(tl, document.getElementById("caps"), P.words, { accent: "#e9b552", text: "#f6efe2" });
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl0;
+})();
+</script>
+</body>
+</html>

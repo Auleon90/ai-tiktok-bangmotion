@@ -1,0 +1,269 @@
+{
+ "title": "Doamu Tidak Ditolak, Kamu Sedang Disusun (Kisah Nabi Yusuf)",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "style": "custom:broll-sinematik",
+ "image_style": "cinematic film still, 35mm anamorphic, warm amber highlights and deep teal shadows, volumetric light, dust in the air, shallow depth of field, film grain, no people, no faces, no text",
+ "theme": {
+  "accent": "#e9b552"
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "type": "custom",
+   "eyebrow": "KISAH NABI YUSUF",
+   "thumbnail": {
+    "title": [
+     "DOAMU TIDAK *DITOLAK*",
+     "KAMU SEDANG *DISUSUN*"
+    ],
+    "subtitle": "Kisah Nabi Yusuf · QS. Yusuf",
+    "visual": "POV dari dasar sumur batu menatap lingkaran langit senja, tali menjuntai"
+   },
+   "image": "first-person view from the bottom of an ancient stone well looking straight up at a small circle of dusk sky, rough wet stones, a frayed rope hanging down, dust motes in a shaft of light, no people, no text",
+   "broll": {
+    "move": "slow push up toward the sky circle + slight rotation",
+    "fx": [
+     "dust",
+     "light shaft",
+     "rope sway"
+    ]
+   },
+   "vo": "Jodoh belum datang. Rezeki seret. Hidup rasanya jalan di tempat. Sekarang, bayangkan kamu di sini.",
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "custom",
+   "eyebrow": "QS. YUSUF : 4",
+   "headline": "11 bintang · matahari · bulan",
+   "visual": "Animasi: langit malam, 11 bintang + matahari + bulan turun & menunduk ke siluet anak tanpa wajah (cahaya di atas kepala); kamera menukik ke bawah menuju mulut sumur",
+   "vo": "Seorang anak bermimpi: sebelas bintang, matahari, dan bulan sujud kepadanya. Namanya Yusuf. Tapi jalan menuju mimpi itu, dimulai dari dasar sumur.",
+   "sfx": [
+    {
+     "name": "magic",
+     "at": 0.15
+    },
+    {
+     "name": "swoosh",
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "custom",
+   "eyebrow": "1/3 · SUMUR",
+   "image": "looking straight up from the very bottom of a deep dark ancient stone well, a small distant circle of pale evening sky far above, wet glistening stones lit from above, falling water droplets, empty, no people, no figures, no feet, no hands, no text",
+   "broll": {
+    "move": "kamera jatuh (zoom out cepat + guncang), lingkaran cahaya mengecil",
+    "fx": [
+     "siluet kepala di bibir sumur menghilang",
+     "tetes air",
+     "gelap"
+    ]
+   },
+   "arabic": "لَتُنَبِّئَنَّهُم بِأَمْرِهِمْ هَٰذَا",
+   "translation": "Kamu kelak akan menceritakan perbuatan mereka ini",
+   "ref": "QS. Yusuf: 15",
+   "vo": "Dilempar ke sumur oleh saudaranya sendiri. Gelap. Sendirian. Tapi justru di dasar sumur itu, Allah mewahyukan kepadanya: suatu hari, kamu akan menceritakan perbuatan mereka ini.",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.02
+    },
+    {
+     "name": "splash",
+     "at": 0.12
+    },
+    {
+     "name": "heartbeat",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "custom",
+   "eyebrow": "QS. YUSUF : 19",
+   "headline": "Yang ditimba: air. Yang naik: *Yusuf*.",
+   "image": "wide cinematic shot of a small camel caravan silhouetted on a desert dune ridge at golden dusk, tiny distant figures from behind, long shadows, blowing sand, an old stone well in the foreground, no faces, no text",
+   "broll": {
+    "move": "pan pelan kanan→kiri, pasir beterbangan",
+    "fx": [
+     "animasi timba turun dari atas",
+     "siluet anak naik bersama timba, cahaya membesar"
+    ]
+   },
+   "vo": "Lalu lewat kafilah. Mereka menurunkan timba mencari air, yang naik justru Yusuf. Sumur itu bukan akhir. Sumur itu jalan.",
+   "sfx": [
+    {
+     "name": "splash",
+     "at": 0.36
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "custom",
+   "eyebrow": "2/3 · DIJUAL",
+   "image": "deserted ancient egyptian market alley at dawn, mud brick walls, faded fabric awnings, rows of clay jars on wooden stalls, a weathered wooden trading table in the foreground, dust in low golden light, deep shadows, deserted, empty street, nobody, no people, no figures, no animals, no signs, no text",
+   "broll": {
+    "move": "dolly maju menyusuri lorong pasar",
+    "fx": [
+     "koin perak digambar kode jatuh satu per satu",
+     "angka: beberapa dirham"
+    ]
+   },
+   "arabic": "وَكَذَٰلِكَ مَكَّنَّا لِيُوسُفَ فِي الْأَرْضِ",
+   "translation": "Demikianlah Kami beri kedudukan kepada Yusuf di bumi",
+   "ref": "QS. Yusuf: 20–21",
+   "vo": "Di Mesir, dia dijual sebagai budak, cuma beberapa dirham. Tapi di ayat sesudahnya, Allah berfirman: demikianlah, Kami beri kedudukan kepada Yusuf di bumi.",
+   "sfx": [
+    {
+     "name": "coin",
+     "at": 0.245
+    },
+    {
+     "name": "coin",
+     "at": 0.29
+    },
+    {
+     "name": "magic",
+     "at": 0.66
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "custom",
+   "eyebrow": "3/3 · PENJARA",
+   "image": "inside an ancient stone prison cell, a single beam of light through a small barred window high on the wall, dust floating, worn stone floor, no people, no text",
+   "broll": {
+    "move": "dolly pelan ke jendela berjeruji",
+    "fx": [
+     "goresan hitungan hari di dinding bertambah (animasi)",
+     "pintu besi menutup",
+     "berkas cahaya bergeser = waktu berjalan"
+    ]
+   },
+   "arabic": "بِضْعَ سِنِينَ",
+   "translation": "beberapa tahun",
+   "ref": "QS. Yusuf: 42",
+   "vo": "Lalu difitnah, dan dipenjara tanpa salah. Dia berpesan pada tahanan yang akan bebas: sebut namaku di depan raja. Orang itu lupa. Bertahun-tahun.",
+   "sfx": [
+    {
+     "name": "metal_hit",
+     "at": 0.04
+    },
+    {
+     "name": "clock_tick",
+     "at": 0.82
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "custom",
+   "eyebrow": "HIKMAH WAKTU",
+   "image": "golden wheat field at dawn stretching to the horizon, heavy ripe ears in the foreground, low mist, an ancient granary silhouette in the distance, no people, no text",
+   "broll": {
+    "move": "crane naik di atas ladang gandum"
+   },
+   "visual": "Animasi di atas b-roll: dua garis waktu — 'keluar lebih cepat = mantan tahanan' (abu-abu, putus) vs 'keluar tepat waktu = penyelamat Mesir' (emas); ikon 7 sapi gemuk/7 kurus & 7 bulir hijau/7 kering muncul ikut kata VO",
+   "vo": "Kenapa selama itu? Kalau keluar lebih cepat, Yusuf cuma mantan tahanan. Tapi dia keluar tepat saat raja bermimpi, dan tak ada yang bisa menakwilkannya. Yusuf keluar sebagai penyelamat Mesir dari kelaparan.",
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "custom",
+   "eyebrow": "AYAT 21 = AYAT 56",
+   "headline": "Kalimat yang *sama*",
+   "visual": "Animasi tipografi (puncak/open loop dibayar): satu garis jalan naik SUMUR → KAFILAH → PASAR → PENJARA → ISTANA; dua baris Arab bertumpuk (ayat 21 'budak' · ayat 56 'bendahara negeri'), frasa وَكَذَٰلِكَ مَكَّنَّا لِيُوسُفَ menyala emas di keduanya bersamaan",
+   "vo": "Raja mengangkatnya jadi bendahara negeri. Dan Allah mengulang kalimat yang sama: demikianlah, Kami beri kedudukan kepada Yusuf. Saat dijual sebagai budak, dan saat diangkat jadi pejabat. Bagi Allah, waktu dijual pun, dia sedang dinaikkan.",
+   "sfx": [
+    {
+     "name": "boom",
+     "at": 0.325
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "custom",
+   "eyebrow": "PERUMPAMAAN",
+   "headline": "Dari belakang: *kusut*. Dari depan: *gambar*.",
+   "visual": "Animasi analogi: pembidang sulaman dilihat dari belakang, benang kusut berlabel sumur · budak · penjara; pembidang berbalik (flip 3D) → sisi depan: sulaman 11 bintang, matahari, bulan = mimpi Yusuf",
+   "vo": "Kita melihat hidup dari balik kain sulaman: cuma benang kusut. Allah melihat dari depan, gambarnya sedang dirangkai, satu tusukan demi satu tusukan.",
+   "sfx": [
+    {
+     "name": "cloth",
+     "at": 0.42
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "custom",
+   "eyebrow": "QS. YUSUF : 100",
+   "image": "grand empty ancient egyptian hall with tall stone columns, golden morning light rays pouring from a high opening, an empty ornate throne on a raised stepped platform, incense smoke, completely empty room, nobody, no people, no figures, no text",
+   "broll": {
+    "move": "dolly maju menuju singgasana kosong"
+   },
+   "visual": "Di atas b-roll: 11 titik cahaya + matahari + bulan turun dan berhenti di depan singgasana (mimpi menjadi nyata, tanpa sosok)",
+   "arabic": "إِنَّ رَبِّي لَطِيفٌ لِّمَا يَشَاءُ",
+   "translation": "Sungguh, Tuhanku Maha Lembut terhadap apa yang Dia kehendaki",
+   "ref": "QS. Yusuf: 100",
+   "vo": "Bertahun-tahun kemudian, saudara yang dulu membuangnya datang memohon gandum. Mimpi masa kecilnya terjadi, persis. Yusuf berkata: sungguh, Tuhanku Maha Lembut terhadap apa yang Dia kehendaki.",
+   "sfx": [
+    {
+     "name": "bell",
+     "at": 0.49
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "custom",
+   "eyebrow": "MALAM INI",
+   "headline": "~~Kapan ya?~~ → Aku sedang *disusun*",
+   "quote": "Doa kalian dikabulkan selama tidak tergesa-gesa, berkata: aku sudah berdoa tapi tidak dikabulkan.",
+   "source": "HR. Bukhari 6340 & Muslim 2735",
+   "visual": "Animasi: tulisan 'Kapan ya..?' dicoret tangan, berganti 'Aku sedang disusun'; kartu hadits",
+   "vo": "Rasulullah bersabda: doa kalian dikabulkan, selama tidak tergesa-gesa berkata, aku sudah berdoa tapi tidak dikabulkan. Jadi jangan tanya kapan. Katakan: aku sedang disusun.",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.73
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "custom",
+   "eyebrow": "KIRIM KE SATU ORANG",
+   "image": "first-person view from the bottom of an ancient stone well looking straight up at a small circle of dusk sky, rough wet stones, a frayed rope hanging down, dust motes in a shaft of light, no people, no text",
+   "broll": {
+    "move": "b-roll sumur scene 1 diwarnai fajar, kamera naik ke cahaya (loop ke awal)"
+   },
+   "vo": "Kirim ke orang yang merasa hidupnya jalan di tempat. Mungkin dia tidak terlambat. Mungkin dia sedang di sumurnya, sebelum kafilah datang.",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.9
+    }
+   ]
+  }
+ ]
+}
