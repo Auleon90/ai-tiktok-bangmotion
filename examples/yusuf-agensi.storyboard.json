@@ -1,0 +1,296 @@
+{
+ "title": "Perjalanan Takdir Nabi Yusuf: Penundaan Bukan Penolakan",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "style": "custom:montase-agensi",
+ "image_style": "black and white cinematic film still, high contrast monochrome, deep blacks, volumetric light, film grain, 35mm, no people, no faces, no text, no letters",
+ "scenes": [
+  {
+   "id": 1,
+   "type": "custom",
+   "eyebrow": "PERJALANAN TAKDIR",
+   "thumbnail": {
+    "title": [
+     "PENUNDAAN BUKAN",
+     "*PENOLAKAN.*"
+    ],
+    "subtitle": "Perjalanan Takdir Nabi Yusuf",
+    "visual": "TV CRT tua di ruang gelap; layarnya menampilkan line-art 11 bintang, matahari, bulan yang berpendar"
+   },
+   "image": "an old CRT television set on a wooden table in a dark empty room, a small lamp beside it, the TV screen is completely black and blank, moody light, dust, black and white, no people, no text",
+   "visual": "B-roll TV CRT, kamera push-in; layar menyala dengan line-art mimpi Yusuf + scanline; glitch",
+   "vo": "Barusan aku baca Surah Yusuf. Dan rasanya, ayat-ayatnya menjawab pertanyaan yang sering bikin kita overthinking sebelum tidur.",
+   "sfx": [
+    {
+     "name": "glitch",
+     "at": 0.02
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "custom",
+   "eyebrow": "SEBELUM TIDUR",
+   "visual": "Potongan cepat ±1,5 s: kata raksasa 3D di sorot lampu JODOH? → REZEKI? (satu kata merah di antara deretan hitam) → labirin dilihat dari atas, titik merah berputar-putar tak keluar → STUCK.",
+   "vo": "Jodoh belum datang. Rezeki terasa nyangkut. Hidup rasanya diam di tempat. Pernah merasa begitu?",
+   "sfx": [
+    {
+     "name": "boom",
+     "at": 0.03
+    },
+    {
+     "name": "boom",
+     "at": 0.3
+    },
+    {
+     "name": "clock_tick",
+     "at": 0.55
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "custom",
+   "eyebrow": "MIMPI BESAR",
+   "visual": "Panggung oval merah tua (felt), line-art putih menggambar sendiri: anak siluet tanpa wajah, 11 bintang, matahari, bulan, lalu semuanya sujud; jalan bergelombang retak menjalar dari kaki si anak",
+   "vo": "Nabi Yusuf punya mimpi yang besar: sebelas bintang, matahari, dan bulan sujud kepadanya. Tapi jalan menuju ke sana, tidak indah.",
+   "dalil": "QS. Yusuf: 4",
+   "sfx": [
+    {
+     "name": "magic",
+     "at": 0.15
+    },
+    {
+     "name": "impact",
+     "at": 0.85
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "custom",
+   "eyebrow": "UJIAN DEMI UJIAN",
+   "image": "looking straight down into a deep dark ancient stone well from its rim, black void at the bottom, rough stones, a frayed rope, black and white, no people, no text",
+   "visual": "Tiga b-roll cepat, tiap kata dicap besar: DIBUANG (sumur, kamera jatuh) → DIJUAL (timbangan & koin, koin jatuh) → DIPENJARA (lorong penjara, bayangan jeruji turun) → kartu mesin tik \"ujian demi ujian.\"",
+   "vo": "Dibuang ke sumur. Dijual sebagai budak. Dipenjara tanpa salah. Ujian, demi ujian.",
+   "dalil": "QS. Yusuf: 15, 20, 35",
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0.03
+    },
+    {
+     "name": "coin",
+     "at": 0.3
+    },
+    {
+     "name": "metal_hit",
+     "at": 0.55
+    },
+    {
+     "name": "typing",
+     "at": 0.78
+    }
+   ],
+   "image2Src": "img/4ed267bcfa590cc1.jpg",
+   "image3Src": "img/1457df3b887cbf3a.jpg"
+  },
+  {
+   "id": 5,
+   "type": "custom",
+   "eyebrow": "KITA SERING MENGIRA",
+   "visual": "Layar hitam, mesin tik: \"penundaan = tidak.\" → kata TIDAK dicoret merah → diketik ulang \"iya. tapi tunggu.\" → kata IMAN di sorot lampu",
+   "vo": "Kita sering mengira, penundaan artinya Allah berkata tidak. Padahal, Allah bisa berkata iya, tapi tetap membuatmu menunggu. Dan di situlah iman kita diuji.",
+   "sfx": [
+    {
+     "name": "typing",
+     "at": 0.05
+    },
+    {
+     "name": "swoosh",
+     "at": 0.36
+    },
+    {
+     "name": "typing",
+     "at": 0.45
+    },
+    {
+     "name": "boom",
+     "at": 0.86
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "custom",
+   "eyebrow": "SEMUANYA MENGARAH",
+   "image": "black and white manga ink illustration, a wooden bucket on a rope rising fast out of a stone well toward the light, dramatic speed lines, screentone shading, no people, no lettering, no text",
+   "visual": "Halaman komik 3 panel bergantian dengan garis kecepatan & kotak narasi: SUMUR → KAFILAH, BUDAK → ISTANA, PENJARA → JALAN KEKUASAAN; tiap panel ada panah emas; akhir: \"bukan kebetulan.\"",
+   "vo": "Sumur membawanya ke kafilah. Perbudakan membawanya ke istana. Penjara membuka jalan menuju kekuasaan. Tidak ada yang kebetulan.",
+   "dalil": "QS. Yusuf: 19–21, 36–56",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.02
+    },
+    {
+     "name": "swoosh",
+     "at": 0.3
+    },
+    {
+     "name": "swoosh",
+     "at": 0.56
+    },
+    {
+     "name": "boom",
+     "at": 0.82
+    }
+   ],
+   "image2Src": "img/241d7e595dc88fb3.jpg",
+   "image3Src": "img/eeda183e968fde3b_crop.jpg"
+  },
+  {
+   "id": 7,
+   "type": "custom",
+   "eyebrow": "PINTU TERTUTUP",
+   "image": "tall heavy closed wooden double doors with iron bolts at the end of a dark stone corridor, a thin line of light leaking through the gap, black and white, no people, no text",
+   "visual": "B-roll pintu tertutup, kamera mendekat → tirai teater merah turun lalu TERBUKA (gaya \"membuka babak baru\") memperlihatkan ruangan bercahaya emas; teks \"ruangan yang lebih tepat.\"",
+   "vo": "Kita melihat pintu yang tertutup. Padahal Allah, sedang menyiapkan ruangan yang lebih tepat untukmu.",
+   "sfx": [
+    {
+     "name": "door_creak",
+     "at": 0.05
+    },
+    {
+     "name": "riser",
+     "at": 0.35
+    },
+    {
+     "name": "magic",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "custom",
+   "eyebrow": "TIDAK ADA YANG SIA-SIA",
+   "visual": "8a: dua balon chat neon merah muncul: \"jodohku tertunda…\", \"rezekiku tak bergerak…\" → 8b: potongan melintang lokasi gedung (garis putih + neon merah): di atas tanah cuma lahan kosong berpagar, crane diam, penghitung HARI 1 → 90 → 240 berputar → kamera turun ke bawah tanah: tiang-tiang fondasi dipancang dalam satu per satu (dentum), tiap tiang berlabel SABAR · DOA · ILMU · TAWAKAL → kamera naik: gedung emas tumbuh lantai demi lantai sampai menembus awan → teks \"MAKIN TINGGI, MAKIN DALAM.\"",
+   "vo": "Kamu bilang, jodohku tertunda. Rezekiku tak bergerak. Lihat gedung pencakar langit: berbulan-bulan, dari luar cuma tanah kosong. Padahal di bawah, fondasinya sedang ditanam. Makin tinggi yang Allah siapkan, makin dalam fondasinya.",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 0.06
+    },
+    {
+     "name": "pop",
+     "at": 0.16
+    },
+    {
+     "name": "clock_tick",
+     "at": 0.38
+    },
+    {
+     "name": "impact",
+     "at": 0.66
+    },
+    {
+     "name": "impact",
+     "at": 0.698
+    },
+    {
+     "name": "impact",
+     "at": 0.718
+    },
+    {
+     "name": "impact",
+     "at": 0.744
+    },
+    {
+     "name": "riser",
+     "at": 0.78
+    },
+    {
+     "name": "boom",
+     "at": 0.92
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "custom",
+   "eyebrow": "BERTAHUN-TAHUN KEMUDIAN",
+   "image": "vast cracked dry earth during a drought, deep cracks, harsh low sun, wide landscape, black and white, no people, no text",
+   "visual": "B-roll tanah retak: sepuluh siluet tanpa wajah berjalan dari cakrawala → b-roll aula istana, tulisan \"tempat dia dijual = tempat dia dimuliakan\" → panggung merah: 11 bintang, matahari, bulan berubah EMAS",
+   "vo": "Bertahun-tahun kemudian, saudara yang dulu membuangnya datang memohon padanya. Di negeri tempat dia dijual, dia dimuliakan. Dan mimpi masa kecilnya, terjadi.",
+   "dalil": "QS. Yusuf: 21, 56, 88, 100",
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0.12
+    },
+    {
+     "name": "boom",
+     "at": 0.5
+    },
+    {
+     "name": "bell",
+     "at": 0.86
+    }
+   ],
+   "image2Src": "img/05765dec4b344919.jpg"
+  },
+  {
+   "id": 10,
+   "type": "custom",
+   "eyebrow": "QS. YUSUF : 100",
+   "arabic": "إِنَّ رَبِّي لَطِيفٌ لِّمَا يَشَاءُ",
+   "translation": "Sungguh, Tuhanku Maha Lembut terhadap apa yang Dia kehendaki",
+   "ref": "QS. Yusuf: 100",
+   "visual": "Kata LATHIF di sorot lampu → ayat Arab emas + terjemahan",
+   "vo": "Yusuf berkata: sungguh, Tuhanku Maha Lembut terhadap apa yang Dia kehendaki.",
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "custom",
+   "eyebrow": "HR. BUKHARI 6340 · MUSLIM 2735",
+   "visual": "Kartu hadis muncul kata per kata → tulisan tangan \"kapan ya..?\" dicoret merah → mesin tik \"aku sedang disusun.\"",
+   "vo": "Rasulullah bersabda: doa kalian dikabulkan, selama tidak tergesa-gesa. Jadi berhenti bertanya, kapan ya. Katakan: aku sedang disusun, menjadi yang terbaik menurut-Nya.",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.55
+    },
+    {
+     "name": "typing",
+     "at": 0.72
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "custom",
+   "eyebrow": "BELUM TEPAT",
+   "image": "an old CRT television set on a wooden table in a dark empty room, a small lamp beside it, the TV screen is completely black and blank, moody light, dust, black and white, no people, no text",
+   "visual": "Kembali ke TV CRT: layar mengetik \"tidak ada yang terlambat. / tidak ada yang sia-sia.\" lalu jam pasir; CTA \"kirim ke orang yang sedang menunggu\"; glitch kembali ke awal",
+   "vo": "Tidak ada yang terlambat. Tidak ada yang sia-sia. Kamu hanya berada di waktu yang belum tepat. Kirim ini, ke orang yang sedang menunggu jawabannya.",
+   "sfx": [
+    {
+     "name": "typing",
+     "at": 0.05
+    },
+    {
+     "name": "glitch",
+     "at": 0.95
+    }
+   ]
+  }
+ ]
+}
