@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="id">
+<!-- Kartun Cutaway — halaman khusus video "Dokter Otak Ini Masuk Islam Karena 2 Ayat" (dr. Daniel McBride / Abdurrahman).
+     Bahasa visual gaya kartun-cutaway (kartun datar, langit biru, garis tinta, jendela x-ray robek, pil Fredoka, judul Jakarta bergaris),
+     tetapi semua adegan digambar khusus untuk video ini. A-roll: <video> asli dr. McBride (suara asli) di jendela robek, scene 11.
+     Placeholder: __TOTAL_S__ -->
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="assets/bm/bm.css" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/bm/bm.js"></script>
+<style>
+@font-face{font-family:"Caveat";font-weight:700;src:url("assets/fonts/lemo/caveat-700.woff2")}
+@font-face{font-family:"Jakarta";font-weight:800;src:url("assets/fonts/lemo/jakarta-800.woff2")}
+@font-face{font-family:"Fredoka";font-weight:500;src:url("assets/fonts/lemo/fredoka-500.woff2")}
+@font-face{font-family:"Fredoka";font-weight:700;src:url("assets/fonts/lemo/fredoka-700.woff2")}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#9fd6ee}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.scn{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;visibility:hidden}
+.scn>svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.ov{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.chipw{position:absolute;left:0;top:300px;width:1080px;text-align:center}
+.chip{display:inline-block;background:#1c232e;color:#ffd23f;font:700 40px/1 "Fredoka",sans-serif;letter-spacing:4px;padding:14px 30px 12px;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.ttl{position:absolute;left:30px;width:1020px;text-align:center;font:800 96px/1.06 "Jakarta",sans-serif;color:#fff;-webkit-text-stroke:16px #1c232e;paint-order:stroke fill;text-transform:uppercase;letter-spacing:-1px}
+.ttl em{font-style:normal;color:#ffd23f}
+.ttl.red em{color:#ff6b55}
+.arw{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.ar{display:inline-block;font-family:"Amiri",serif;font-weight:700;direction:rtl;white-space:nowrap;line-height:1.5}
+.card{position:absolute;box-sizing:border-box;background:#fff;border:8px solid #1c232e;border-radius:28px;box-shadow:0 10px 0 rgba(0,0,0,.2);color:#1c232e;font:500 40px/1.3 "Fredoka",sans-serif;text-align:center}
+.card b{font-weight:700}
+.bm-captions{top:1400px}
+.bm-line{font-family:"Jakarta","Amiri",sans-serif!important;font-weight:800!important;font-size:70px!important;text-transform:uppercase}
+.bm-word{-webkit-text-stroke:14px #1c232e!important;paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.25)!important}
+#arwrap{position:absolute;left:0;top:0;width:1080px;height:1920px;visibility:hidden;transform-origin:540px 700px}
+#arbox{position:absolute;left:0;top:340px;width:1080px;height:720px}
+#arbox video{position:absolute;left:0;top:0;width:1080px;height:720px;object-fit:cover}
+#arrim{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#arov{position:absolute;left:0;top:0;width:1080px;height:1920px;visibility:hidden}
+#arov>svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.asl{position:absolute;left:60px;top:1400px;width:960px;text-align:center;font:800 54px/1.16 "Jakarta",sans-serif;color:#fff;text-transform:uppercase;-webkit-text-stroke:13px #1c232e;paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.25);opacity:0}
+.asl em{font-style:normal;color:#ffd23f}
+.lt3{position:absolute;left:60px;top:1088px;opacity:0}
+.lt3 .n{display:inline-block;background:#ffd23f;border:7px solid #1c232e;border-radius:18px;padding:10px 24px 6px;font:800 46px/1 "Jakarta",sans-serif;color:#1c232e;text-transform:uppercase}
+.lt3 .r{display:block;margin-top:10px;margin-left:16px;font:700 30px/1 "Fredoka",sans-serif;color:#fff;letter-spacing:1.5px}
+.credit{position:absolute;left:52px;top:1004px;background:rgba(15,23,30,.72);color:#fff;font:500 24px/1 "Fredoka",sans-serif;padding:8px 14px;border-radius:10px;letter-spacing:1px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="__TOTAL_S__" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/audio.mp3" data-start="0" data-duration="__TOTAL_S__"></audio>
+  <div id="world"></div>
+  <div id="arwrap"><div id="arbox"><video id="aroll" class="clip" data-start="108.827" data-duration="37" data-media-start="0" data-has-audio="true" data-volume="1" src="assets/img/aroll.mp4" playsinline></video></div><svg id="arrim" viewBox="0 0 1080 1920"></svg></div>
+  <div id="arov"></div>
+  <div id="caps" class="bm-captions"></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+const P = window.PROPS, T = P.totalMs / 1000, NS = 'http://www.w3.org/2000/svg';
+const tl = gsap.timeline({ paused: true });
+const $ = s => document.querySelector(s);
+const el = (tag, a = {}, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+const hel = (h, p) => { const d = document.createElement('div'); d.innerHTML = h.trim(); const n = d.firstChild; p && p.appendChild(n); return n; };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
+const eio = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, eo = p => 1 - (1 - p) * (1 - p);
+const eob = p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const rng = BM.rng;
+const C = { sky1: '#9fd6ee', sky2: '#e3f3f8', ink: '#1c232e', y: '#ffd23f', red: '#e8553d', red2: '#bf3f2b', teal: '#1d3a42', teal2: '#2a5561',
+  rim: '#0f171e', navy: '#2a3f5f', blue: '#2f6db5', green: '#2fb36b', cream: '#fbf3df', pink: '#f2a7b8', lav: '#b9a6e8', mint: '#7cc4a4',
+  orange: '#f28b66', sky3: '#8fb7e8', grey: '#a3a9b1', gold: '#d8a531' };
+const SC = P.scenes.map((s, i) => ({ ...s, i, t0: s.startMs / 1000, d: s.durationMs / 1000 }));
+const byId = id => SC.find(s => String(s.id) === String(id));
+let UID = 0;
+const world = $('#world');
+
+// ---------------- scene scaffold ----------------
+function W(s, re, n) { const a = s.startMs, b = s.startMs + s.durationMs;
+  const ws = P.words.filter(w => w.startMs >= a && w.startMs < b && re.test(w.text.toLowerCase())); const w = ws[Math.min(n, ws.length - 1)];
+  return w ? (w.startMs - a) / 1000 : null; }
+function keyAt(K, lt) { if (lt <= K[0][0]) return K[0].slice(1); for (let k = 1; k < K.length; k++) if (lt <= K[k][0]) {
+  const a = K[k - 1], b = K[k], p = eio((lt - a[0]) / Math.max(.001, b[0] - a[0])); return [lerp(a[1], b[1], p), lerp(a[2], b[2], p), lerp(a[3], b[3], p)]; }
+  return K[K.length - 1].slice(1); }
+function mk(id) {
+  const s = byId(id); const div = hel('<div class="scn"></div>', world);
+  const svg = el('svg', { viewBox: '0 0 1080 1920', width: 1080, height: 1920 }, div);
+  const defs = el('defs', {}, svg), cam = el('g', {}, svg), hud = el('g', {}, svg);
+  const ov = hel('<div class="ov"></div>', div);
+  const S = { s, i: s.i, t0: s.t0, d: s.d, div, svg, defs, cam, hud, ov, ups: [], pops: [], draws: [], keys: null, punch: s.i > 0 };
+  S.w = (re, n = 0) => { const v = W(s, re, n); if (v == null) { console.warn('word miss', s.id, String(re)); return s.d * .5; } return v; };
+  S.up = f => S.ups.push(f);
+  S.pop = (node, a, b, o = {}) => { S.pops.push({ node, a, b, o }); return node; };
+  S.draw = (node, a, dur) => { S.draws.push({ node, a, dur, L: null }); return node; };
+  S.chip = (t, a = .12, b = null) => { const w = hel(`<div class="chipw"><span class="chip">${t}</span></div>`, ov); S.pop(w.firstChild, a, b, { from: .5 }); return w; };
+  S.ttl = (h, a, b, top = 390, size = 96, cls = '') => { const n = hel(`<div class="ttl ${cls}" style="top:${top}px;font-size:${size}px">${h}</div>`, ov); S.pop(n, a, b, { from: .55 }); return n; };
+  S.arab = (t, x, y, size, col, a, b, bg) => { const w = hel(`<div class="arw" style="left:${x}px;top:${y}px"><span class="ar" style="font-size:${size}px;color:${col};${bg ? `background:${bg};padding:0 26px;border-radius:18px;border:6px solid #1c232e` : ''}">${t}</span></div>`, ov); S.pop(w.firstChild, a, b, { from: .5 }); return w.firstChild; };
+  S.card = (h, x, y, w, a, b, extra = '') => { const n = hel(`<div class="card" style="left:${x}px;top:${y}px;width:${w}px;${extra}">${h}</div>`, ov); S.pop(n, a, b, { from: .6 }); return n; };
+  return S;
+}
+function applyPop(Q, lt) {
+  const { node, a, b, o } = Q, dur = o.dur ?? .45; const p = clamp((lt - a) / dur);
+  let k = lerp(o.from ?? .3, 1, (o.ease || eob)(p)), op = clamp((lt - a) / (dur * .45));
+  if (b != null) { const q = clamp((lt - b) / .3); op *= 1 - q; k *= 1 - .12 * q; }
+  let dy = 0; if (o.drop) dy = -o.drop * (1 - eob(p));
+  if (node instanceof SVGElement) { const x = o.x ?? 0, y = o.y ?? 0;
+    node.setAttribute('transform', `translate(0 ${dy.toFixed(1)}) translate(${x} ${y}) scale(${k.toFixed(4)}) translate(${-x} ${-y})`); node.setAttribute('opacity', op.toFixed(3)); }
+  else { node.style.transform = `translateY(${dy.toFixed(1)}px) scale(${k.toFixed(4)})`; node.style.opacity = op.toFixed(3); }
+}
+function finish(S) {
+  if (S.i === 0) S.div.style.visibility = 'visible'; else tl.set(S.div, { visibility: 'visible' }, S.t0);
+  const nx = SC[S.i + 1]; if (nx) tl.set(S.div, { visibility: 'hidden' }, nx.t0 + .03);
+  const tick = lt => {
+    let x = 540, y = 960, z = 1; if (S.keys) [x, y, z] = keyAt(S.keys, lt);
+    if (S.punch) z *= 1 + .08 * (1 - eo(clamp(lt / .5)));
+    S.cam.setAttribute('transform', `translate(540 960) scale(${z.toFixed(4)}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})`);
+    S.pops.forEach(Q => applyPop(Q, lt));
+    S.draws.forEach(D => { if (D.L == null) { D.L = (D.node.getTotalLength ? D.node.getTotalLength() : 1000) + 4; D.node.style.strokeDasharray = D.L; }
+      D.node.style.strokeDashoffset = (D.L * (1 - eio(clamp((lt - D.a) / D.dur)))).toFixed(1); });
+    S.ups.forEach(f => f(lt));
+  };
+  tick(0);
+  const st = { lt: 0 };
+  tl.fromTo(st, { lt: 0 }, { lt: S.d + .2, duration: S.d + .2, ease: 'none', immediateRender: false, onUpdate: () => tick(st.lt) }, S.t0);
+  if (S.i > 0) tl.fromTo('#flash', { opacity: .5 }, { opacity: 0, duration: .2, ease: 'power2.out', immediateRender: false }, S.t0);
+}
+
+// ---------------- drawing kit (cutaway look: flat colours, ink outlines, torn x-ray windows) ----------------
+function sky(S, top = C.sky1, bot = C.sky2, p = S.cam) { const id = 'g' + (UID++); const lg = el('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }, S.defs);
+  el('stop', { offset: 0, 'stop-color': top }, lg); el('stop', { offset: 1, 'stop-color': bot }, lg);
+  return el('rect', { x: -800, y: -800, width: 2680, height: 3520, fill: `url(#${id})` }, p); }
+function glowFill(S, color) { const id = 'r' + (UID++); const rg = el('radialGradient', { id }, S.defs);
+  el('stop', { offset: 0, 'stop-color': color, 'stop-opacity': .95 }, rg); el('stop', { offset: .45, 'stop-color': color, 'stop-opacity': .42 }, rg);
+  el('stop', { offset: 1, 'stop-color': color, 'stop-opacity': 0 }, rg); return `url(#${id})`; }
+function clouds(S, n, seed, y0, y1, p = S.cam) { const r = rng(seed), cs = [];
+  for (let k = 0; k < n; k++) { const g = el('g', {}, p); [[0, 0, 66], [58, -22, 58], [116, 0, 52], [-52, 8, 44]].forEach(([dx, dy, rr]) => el('circle', { cx: dx, cy: dy, r: rr, fill: '#fff', opacity: .9 }, g));
+    el('rect', { x: -96, y: 0, width: 260, height: 52, fill: '#fff', opacity: .9 }, g);
+    cs.push({ g, x: r() * 1300, y: lerp(y0, y1, r()), s: .45 + r() * .5, v: 12 + r() * 18 }); }
+  S.up(lt => cs.forEach(c => c.g.setAttribute('transform', `translate(${(((c.x + lt * c.v) % 1500) - 200).toFixed(1)} ${c.y}) scale(${c.s})`))); }
+function pill(p, text, x, y, o = {}) { const size = o.size || 36, w = o.w || Math.round(text.length * size * (o.k || .62) + size * 1.4), h = Math.round(size * 1.75);
+  const g = el('g', {}, p); el('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: o.rx ?? h / 2.4, fill: o.bg || C.ink, stroke: o.stroke || C.ink, 'stroke-width': o.sw ?? 0 }, g);
+  const t = el('text', { x, y: y + size * .36, 'text-anchor': 'middle', 'font-family': o.font || 'Fredoka', 'font-weight': o.weight || 700, 'font-size': size, fill: o.fg || '#fff', 'letter-spacing': o.ls ?? 1.5 }, g);
+  t.textContent = text; g.txt = t; return g; }
+function text(p, s, x, y, o = {}) { const t = el('text', { x, y, 'text-anchor': o.anchor || 'middle', 'font-family': o.font || 'Fredoka', 'font-weight': o.weight || 700, 'font-size': o.size || 40, fill: o.fill || C.ink, 'letter-spacing': o.ls ?? 0 }, p);
+  if (o.stroke) { t.setAttribute('stroke', o.stroke); t.setAttribute('stroke-width', o.sw || 10); t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke-linejoin', 'round'); }
+  t.textContent = s; return t; }
+function jag(cx, cy, hw, hh, seed, step = 34, amp = 26) { const r = rng(seed), pts = [];
+  const edge = (x0, y0, x1, y1) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.max(2, Math.round(L / step));
+    for (let k = 0; k < n; k++) { const f = k / n, j = (r() - .5) * amp, nx = -(y1 - y0) / L, ny = (x1 - x0) / L; pts.push([x0 + (x1 - x0) * f + nx * j, y0 + (y1 - y0) * f + ny * j]); } };
+  const x0 = cx - hw, x1 = cx + hw, y0 = cy - hh, y1 = cy + hh; edge(x0, y0, x1, y0); edge(x1, y0, x1, y1); edge(x1, y1, x0, y1); edge(x0, y1, x0, y0); return pts; }
+const ptsStr = pts => pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+function tornWin(S, p, cx, cy, hw, hh, seed, bg = C.teal) {
+  const ps = ptsStr(jag(cx, cy, hw, hh, seed)), id = 'c' + (UID++);
+  const cp = el('clipPath', { id }, S.defs), cpp = el('polygon', { points: ps }, cp);
+  const g = el('g', {}, p);
+  const paper = el('polygon', { points: ps, fill: '#fff', stroke: '#fff', 'stroke-width': 30, 'stroke-linejoin': 'round' }, g);
+  const inner = el('g', { 'clip-path': `url(#${id})` }, g);
+  el('rect', { x: cx - hw - 80, y: cy - hh - 80, width: 2 * hw + 160, height: 2 * hh + 160, fill: bg }, inner);
+  for (let k = -12; k <= 12; k++) { el('line', { x1: cx + k * 70, y1: cy - hh - 80, x2: cx + k * 70, y2: cy + hh + 80, stroke: C.teal2, 'stroke-width': 3 }, inner);
+    el('line', { x1: cx - hw - 80, y1: cy + k * 70, x2: cx + hw + 80, y2: cy + k * 70, stroke: C.teal2, 'stroke-width': 3 }, inner); }
+  const content = el('g', {}, inner);
+  const rim = el('polygon', { points: ps, fill: 'none', stroke: C.rim, 'stroke-width': 10, 'stroke-linejoin': 'round' }, g);
+  const W = { g, inner: content, setK(k) { const t = `translate(${cx} ${cy}) scale(${Math.max(.001, k).toFixed(4)}) translate(${-cx} ${-cy})`;
+    [cpp, paper, rim].forEach(e => e.setAttribute('transform', t)); g.setAttribute('opacity', k > .01 ? 1 : 0); } };
+  W.setK(1); return W; }
+const HEAD = 'M -150 330 L -165 190 C -265 120 -285 -160 -130 -265 C -10 -345 175 -310 222 -175 C 236 -128 238 -80 246 -40 C 250 -20 244 -8 252 6 L 300 66 C 306 78 296 86 282 86 L 262 88 C 268 104 258 112 262 122 C 266 134 256 140 260 156 C 264 182 252 206 236 222 C 206 248 160 246 120 236 C 112 268 108 300 110 330 Z';
+function head(p, x, y, sc, fill = C.navy, o = {}) { const g = el('g', { transform: `translate(${x} ${y}) scale(${o.flip ? -sc : sc} ${sc})` }, p);
+  el('path', { d: HEAD, fill, stroke: o.stroke || 'none', 'stroke-width': o.sw || 0 }, g);
+  el('path', { d: 'M -150 -150 C -120 -250 0 -300 120 -270', fill: 'none', stroke: '#fff', 'stroke-width': 14, 'stroke-linecap': 'round', opacity: .18 }, g);
+  return { g, pt: (lx, ly) => [x + lx * sc * (o.flip ? -1 : 1), y + ly * sc] }; }
+const BRAIN = 'M -185 10 C -200 -60 -170 -120 -110 -140 C -60 -175 30 -170 90 -140 C 150 -120 195 -70 190 -10 C 188 30 160 50 120 52 C 90 80 40 90 0 78 C -40 92 -100 80 -130 60 C -165 55 -180 40 -185 10 Z';
+const GYRI = ['M -150 -60 C -120 -100 -80 -60 -50 -100 C -20 -130 10 -90 40 -122', 'M -165 -10 C -120 -42 -90 0 -60 -30 C -30 -60 0 -20 30 -52',
+  'M 55 -128 C 90 -100 120 -142 152 -100', 'M 75 -72 C 105 -42 132 -84 168 -52', 'M -40 50 C -10 30 30 62 70 42 C 100 30 120 52 145 38', 'M -150 34 C -112 12 -90 42 -60 26',
+  'M -100 -120 C -70 -150 -30 -120 0 -148'];
+function brain(S, p, cx, cy, sc, o = {}) { const id = 'b' + (UID++);
+  const outer = el('g', { transform: `translate(${cx} ${cy}) scale(${sc})` }, p);
+  const glow = el('circle', { cx: 110, cy: -78, r: 190, fill: glowFill(S, o.glowCol || C.y), opacity: 0 }, outer);
+  const g = el('g', {}, outer);
+  const cp = el('clipPath', { id }, S.defs); el('path', { d: BRAIN }, cp);
+  el('path', { d: 'M -64 64 C -62 104 -60 140 -54 178 L -20 178 C -24 140 -26 108 -24 70 Z', fill: '#e9a0c0', stroke: C.ink, 'stroke-width': 7 }, g);
+  el('ellipse', { cx: -118, cy: 86, rx: 66, ry: 40, fill: C.orange, stroke: C.ink, 'stroke-width': 7 }, g);
+  [[-160, 76, -80, 70], [-166, 94, -70, 92], [-150, 110, -84, 112]].forEach(([a, b, c, d]) => el('path', { d: `M${a} ${b} Q${(a + c) / 2} ${b + 8} ${c} ${d}`, fill: 'none', stroke: C.ink, 'stroke-width': 4, opacity: .55 }, g));
+  const L = el('g', { 'clip-path': `url(#${id})` }, g);
+  const poly = (pts, fill) => el('polygon', { points: pts.map(q => q.join(',')).join(' '), fill }, L);
+  poly([[260, 25], [110, 22], [70, 5], [-40, 0], [-60, 20], [-260, 40], [-260, 220], [260, 220]], C.sky3);
+  poly([[15, -230], [70, 5], [-40, 0], [-95, -230]], C.lav);
+  poly([[-95, -230], [-40, 0], [-60, 20], [-260, 40], [-260, -230]], C.mint);
+  const fr = poly([[15, -230], [270, -230], [270, 25], [110, 22], [70, 5]], C.pink);
+  const hi = poly([[15, -230], [270, -230], [270, 25], [110, 22], [70, 5]], C.y); hi.setAttribute('opacity', 0);
+  GYRI.forEach(d => el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .55 }, L));
+  el('path', { d: 'M 15 -168 C 30 -110 50 -50 70 5', fill: 'none', stroke: C.ink, 'stroke-width': 6, 'stroke-linecap': 'round' }, L);
+  el('path', { d: 'M 160 32 C 100 20 40 12 -40 4', fill: 'none', stroke: C.ink, 'stroke-width': 6, 'stroke-linecap': 'round' }, L);
+  el('path', { d: BRAIN, fill: 'none', stroke: C.ink, 'stroke-width': 8 }, g);
+  const sp = []; if (o.sparks) { const r = rng(o.seed || 5); for (let k = 0; k < o.sparks; k++) { const path = el('path', { d: GYRI[k % GYRI.length], fill: 'none', stroke: 'none' }, g);
+    const dot = el('circle', { r: 9, fill: '#fffbe0', stroke: C.y, 'stroke-width': 4 }, g); sp.push({ path, dot, off: r(), v: .35 + r() * .4, L: null }); } }
+  return { outer, g, hi, fr, glow,
+    tick(lt, hiV = 0, glowV = 0) { hi.setAttribute('opacity', hiV.toFixed(3)); glow.setAttribute('opacity', glowV.toFixed(3));
+      sp.forEach(s => { if (s.L == null) s.L = s.path.getTotalLength(); const f = (s.off + lt * s.v) % 1, q = s.path.getPointAtLength(f * s.L);
+        s.dot.setAttribute('cx', q.x.toFixed(1)); s.dot.setAttribute('cy', q.y.toFixed(1)); s.dot.setAttribute('opacity', Math.sin(f * Math.PI).toFixed(2)); }); } }; }
+const POSES = {
+  stand: { head: [0, -268], neck: [0, -232], hip: [0, -122], lE: [-22, -170], lH: [-26, -112], rE: [22, -170], rH: [26, -112], lK: [-12, -60], lF: [-18, 0], rK: [12, -60], rF: [18, 0] },
+  slouch: { head: [30, -222], neck: [12, -198], hip: [-6, -112], lE: [18, -150], lH: [28, -98], rE: [30, -150], rH: [42, -98], lK: [-4, -58], lF: [-16, 0], rK: [14, -58], rF: [16, 0] },
+  kneel: { head: [24, -206], neck: [14, -172], hip: [-16, -66], lE: [44, -128], lH: [64, -160], rE: [50, -124], rH: [68, -160], lK: [42, -10], lF: [-52, 0], rK: [46, -8], rF: [-48, 0] },
+  raise: { head: [24, -208], neck: [14, -172], hip: [-16, -66], lE: [50, -178], lH: [74, -222], rE: [58, -176], rH: [84, -220], lK: [42, -10], lF: [-52, 0], rK: [46, -8], rF: [-48, 0] },
+  give: { head: [0, -268], neck: [0, -232], hip: [0, -122], lE: [-22, -170], lH: [-26, -112], rE: [50, -196], rH: [102, -190], lK: [-12, -60], lF: [-18, 0], rK: [12, -60], rF: [18, 0] },
+  ask: { head: [0, -268], neck: [0, -232], hip: [0, -122], lE: [-22, -170], lH: [-26, -112], rE: [46, -204], rH: [62, -262], lK: [-12, -60], lF: [-18, 0], rK: [12, -60], rF: [18, 0] },
+  walk1: { head: [8, -266], neck: [4, -230], hip: [0, -122], lE: [-26, -172], lH: [-40, -118], rE: [26, -172], rH: [42, -118], lK: [-26, -62], lF: [-44, 0], rK: [22, -60], rF: [40, 0] },
+  walk2: { head: [8, -266], neck: [4, -230], hip: [0, -122], lE: [20, -172], lH: [36, -118], rE: [-20, -172], rH: [-36, -118], lK: [18, -60], lF: [36, 0], rK: [-20, -62], rF: [-40, 0] },
+};
+function figure(p, x, y, sc, col, o = {}) {
+  const g = el('g', { transform: `translate(${x} ${y}) scale(${o.flip ? -sc : sc} ${sc})` }, p);
+  const robe = o.robe ? el('path', { fill: o.robe }, g) : null;
+  const lim = (w, c) => el('path', { fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  const back = o.back || col;
+  const armB = lim(22, back), legB = lim(30, back), torso = lim(66, col), legF = lim(30, col), armF = lim(22, col);
+  const hd = el('circle', { r: 32, fill: col }, g);
+  const F = { g, set(a, b, k = 0) { const A = POSES[a], B = POSES[b || a], Q = {};
+    for (const n in A) Q[n] = [lerp(A[n][0], B[n][0], k), lerp(A[n][1], B[n][1], k)];
+    const Lp = (...q) => 'M' + q.map(v => v[0].toFixed(1) + ' ' + v[1].toFixed(1)).join(' L');
+    armB.setAttribute('d', Lp(Q.neck, Q.lE, Q.lH)); armF.setAttribute('d', Lp(Q.neck, Q.rE, Q.rH));
+    legB.setAttribute('d', Lp(Q.hip, Q.lK, Q.lF)); legF.setAttribute('d', Lp(Q.hip, Q.rK, Q.rF));
+    torso.setAttribute('d', Lp([Q.neck[0], Q.neck[1] + 18], [Q.hip[0], Q.hip[1] - 8]));
+    hd.setAttribute('cx', Q.head[0].toFixed(1)); hd.setAttribute('cy', Q.head[1].toFixed(1));
+    if (robe) robe.setAttribute('d', `M${Q.neck[0] - 36} ${Q.neck[1] + 14} L${Q.neck[0] + 36} ${Q.neck[1] + 14} L${Q.hip[0] + 66} -2 L${Q.hip[0] - 66} -2 Z`); },
+    hand(a, b, k = 0, side = 'rH') { const A = POSES[a][side], B = POSES[b || a][side]; const hx = lerp(A[0], B[0], k), hy = lerp(A[1], B[1], k); return [x + hx * sc * (o.flip ? -1 : 1), y + hy * sc]; } };
+  F.set(o.pose || 'stand'); return F; }
+function bubble(p, x, y, w, h, tailX, tailY, txt, o = {}) { const g = el('g', {}, p);
+  el('path', { d: `M${x - w / 2 + 30} ${y + h / 2} L${tailX} ${tailY} L${x - w / 2 + 90} ${y + h / 2} Z`, fill: '#fff', stroke: C.ink, 'stroke-width': 8, 'stroke-linejoin': 'round' }, g);
+  el('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 36, fill: '#fff', stroke: C.ink, 'stroke-width': 8 }, g);
+  el('rect', { x: x - w / 2 + 26, y: y + h / 2 - 12, width: 76, height: 20, fill: '#fff' }, g);
+  text(g, txt, x, y + (o.size || 80) * .35, { size: o.size || 80, font: 'Jakarta', weight: 800, fill: o.fill || C.ink }); return g; }
+function arrowHead(p, x1, y1, x0, y0, col, s = 34) { const a = Math.atan2(y1 - y0, x1 - x0);
+  return el('polygon', { points: `${x1},${y1} ${x1 - s * Math.cos(a - .5)},${y1 - s * Math.sin(a - .5)} ${x1 - s * Math.cos(a + .5)},${y1 - s * Math.sin(a + .5)}`, fill: col }, p); }
+function xMark(p, x, y, r, col = '#e8302d') { const g = el('g', {}, p);
+  el('path', { d: `M${x - r} ${y - r} L${x + r} ${y + r} M${x + r} ${y - r} L${x - r} ${y + r}`, stroke: '#fff', 'stroke-width': 30, 'stroke-linecap': 'round' }, g);
+  el('path', { d: `M${x - r} ${y - r} L${x + r} ${y + r} M${x + r} ${y - r} L${x - r} ${y + r}`, stroke: col, 'stroke-width': 18, 'stroke-linecap': 'round' }, g); return g; }
+function check(p, x, y, r, col = C.green) { const g = el('g', {}, p); el('circle', { cx: x, cy: y, r, fill: col, stroke: '#fff', 'stroke-width': 8 }, g);
+  el('path', { d: `M${x - r * .45} ${y + r * .02} L${x - r * .1} ${y + r * .36} L${x + r * .5} ${y - r * .34}`, fill: 'none', stroke: '#fff', 'stroke-width': r * .22, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); return g; }
+function stars(S, n, seed, y1, p = S.cam) { const r = rng(seed), st = [];
+  for (let k = 0; k < n; k++) st.push({ c: el('circle', { cx: r() * 1080, cy: r() * y1, r: 2 + r() * 4, fill: '#fff' }, p), ph: r() * 6, v: 1 + r() * 2 });
+  S.up(lt => st.forEach(s => s.c.setAttribute('opacity', (.35 + .65 * Math.abs(Math.sin(s.ph + lt * s.v))).toFixed(2)))); }
+
+// ======================= SCENE 1 — hook / thumbnail =======================
+function headScene(S, o = {}) {      // shared by scenes 1 and 14 (loop)
+  sky(S); clouds(S, 4, o.seed || 11, 700, 1300);
+  const H = head(S.cam, 520, 1090, 1.0, C.navy);
+  const win = tornWin(S, S.cam, 500, 975, 212, 152, 7);
+  const glowC = el('circle', { cx: 620, cy: 905, r: 260, fill: glowFill(S, C.y), opacity: .0 }, win.inner);
+  const B = brain(S, win.inner, 500, 990, .98, { sparks: 9, seed: 3 });
+  el('path', { d: 'M 836 820 L 770 925', stroke: C.ink, 'stroke-width': 7, 'stroke-linecap': 'round' }, S.cam);
+  el('circle', { cx: 766, cy: 931, r: 11, fill: C.y, stroke: C.ink, 'stroke-width': 5 }, S.cam);
+  return { H, win, B, glowC };
+}
+(function () { const S = mk(1);
+  const R = headScene(S);
+  S.keys = [[0, 540, 960, 1], [11.5, 548, 980, 1.06]];
+  S.up(lt => { const pul = .75 + .25 * Math.sin(lt * 5); R.B.tick(lt, .55 + .45 * pul, .6 + .4 * pul); R.glowC.setAttribute('opacity', (.5 * pul).toFixed(2)); });
+  // thumbnail block, complete on frame 0
+  S.pop(hel(`<div class="chipw" style="top:296px"><span class="chip" style="font-size:42px">DOKTER OTAK AMERIKA INI</span></div>`, S.ov).firstChild, -1, null);
+  S.pop(hel(`<div class="ttl" style="top:378px;font-size:106px">MASUK ISLAM<br>KARENA <em>2 AYAT</em></div>`, S.ov), -1, null);
+  S.pop(hel(`<div class="chipw" style="top:618px"><span class="chip" style="background:#fff;color:#1c232e;border:6px solid #1c232e;font-size:36px;letter-spacing:2px">QS. Al-'Alaq: 15–16</span></div>`, S.ov).firstChild, -1, null);
+  const ar = hel(`<div class="arw" style="left:850px;top:790px"><span class="ar" style="font-size:64px;color:#ffd23f;background:#1c232e;padding:0 30px;border-radius:20px">نَاصِيَة</span></div>`, S.ov);
+  S.pop(ar.firstChild, -1, null);
+  const tj = S.w(/jujur/), tb = S.w(/berbohong/);
+  S.pop(pill(S.hud, 'JUJUR', 210, 1170, { bg: C.green, size: 44, sw: 6 }), tj, null, { x: 210, y: 1170 });
+  S.pop(pill(S.hud, 'BOHONG', 210, 1265, { bg: '#e8302d', size: 44, sw: 6 }), tb, null, { x: 210, y: 1265 });
+  finish(S); })();
+
+// ======================= SCENE 2 — siapa dia =======================
+(function () { const S = mk(2);
+  sky(S, '#d9f1ea', '#bfe5da');
+  el('rect', { x: -200, y: 1330, width: 1500, height: 700, fill: '#8fb7a8' }, S.cam);
+  // light box with scans
+  el('rect', { x: 110, y: 450, width: 480, height: 320, rx: 22, fill: '#eaf6ff', stroke: C.ink, 'stroke-width': 8 }, S.cam);
+  const scans = [];
+  [[230, 610], [470, 610]].forEach(([x, y], k) => { const g = el('g', {}, S.cam);
+    el('circle', { cx: x, cy: y, r: 104, fill: '#26323f', stroke: C.ink, 'stroke-width': 6 }, g);
+    el('ellipse', { cx: x, cy: y, rx: 80, ry: 88, fill: '#8ea4b8' }, g);
+    el('path', { d: `M${x} ${y - 88} L${x} ${y + 88}`, stroke: '#26323f', 'stroke-width': 6 }, g);
+    for (let q = 0; q < 5; q++) el('path', { d: `M${x - 70} ${y - 50 + q * 25} q20 -14 40 0 t40 0 t40 0`, fill: 'none', stroke: '#c9d6e2', 'stroke-width': 4 }, g);
+    scans.push(el('circle', { cx: x + (k ? -30 : 30), cy: y - 30, r: 26, fill: '#ffd23f', opacity: 0 }, g)); });
+  // monitor + EEG
+  el('rect', { x: 650, y: 470, width: 330, height: 240, rx: 20, fill: C.ink }, S.cam);
+  el('rect', { x: 668, y: 488, width: 294, height: 204, rx: 10, fill: '#0f2a2f' }, S.cam);
+  el('rect', { x: 800, y: 710, width: 30, height: 70, fill: C.ink }, S.cam); el('rect', { x: 740, y: 776, width: 150, height: 18, rx: 9, fill: C.ink }, S.cam);
+  const eeg = [0, 1, 2].map(k => el('path', { fill: 'none', stroke: ['#5cf2a0', '#ffd23f', '#8fd0ff'][k], 'stroke-width': 4 }, S.cam));
+  // badge on lanyard
+  const swing = el('g', {}, S.cam);
+  el('path', { d: 'M 430 -40 L 500 852 M 650 -40 L 580 852', stroke: C.blue, 'stroke-width': 16, 'stroke-linecap': 'round' }, swing);
+  el('rect', { x: 510, y: 826, width: 60, height: 44, rx: 8, fill: C.grey, stroke: C.ink, 'stroke-width': 6 }, swing);
+  el('rect', { x: 290, y: 860, width: 500, height: 340, rx: 28, fill: '#fff', stroke: C.ink, 'stroke-width': 9 }, swing);
+  el('path', { d: 'M 299 950 L 299 896 Q 299 869 326 869 L 754 869 Q 781 869 781 896 L 781 950 Z', fill: C.blue }, swing);
+  text(swing, 'NEUROLOGI FUNGSIONAL', 540, 924, { size: 34, fill: '#fff', ls: 2 });
+  el('circle', { cx: 392, cy: 1060, r: 70, fill: '#cfe3f5', stroke: C.ink, 'stroke-width': 6 }, swing);
+  el('circle', { cx: 392, cy: 1040, r: 28, fill: C.navy }, swing);
+  el('path', { d: 'M 342 1112 Q 392 1062 442 1112 Z', fill: C.navy }, swing);
+  text(swing, 'DR. DANIEL', 482, 1040, { anchor: 'start', size: 46, font: 'Jakarta', weight: 800 });
+  text(swing, 'McBRIDE', 482, 1094, { anchor: 'start', size: 46, font: 'Jakarta', weight: 800 });
+  text(swing, 'Amerika Serikat', 482, 1144, { anchor: 'start', size: 30, fill: '#5b6472', weight: 500 });
+  S.pop(swing, .05, null, { drop: 700, dur: .7, from: 1, x: 540, y: 1000 });
+  // neuron net
+  const r = rng(21), nodes = [], links = [];
+  for (let k = 0; k < 11; k++) nodes.push([90 + k * 90 + (r() - .5) * 40, 1255 + (r() - .5) * 90]);
+  const NG = el('g', {}, S.cam);
+  nodes.forEach((n, k) => { if (k) links.push(el('line', { x1: nodes[k - 1][0], y1: nodes[k - 1][1], x2: n[0], y2: n[1], stroke: '#5d8f80', 'stroke-width': 6 }, NG)); });
+  const dots = nodes.map(n => el('circle', { cx: n[0], cy: n[1], r: 16, fill: '#5d8f80', stroke: C.ink, 'stroke-width': 4 }, NG));
+  const tc = S.w(/merawat/), tcd = S.w(/cedera/), ttr = S.w(/trauma/);
+  S.up(lt => { const sw = 3.2 * Math.sin(lt * 2.1) * Math.exp(-lt * .25);
+    const k0 = swing.getAttribute('transform') || ''; swing.setAttribute('transform', k0 + ` rotate(${sw.toFixed(2)} 540 0)`);
+    eeg.forEach((pth, q) => { let d = ''; for (let i = 0; i <= 40; i++) { const x = 676 + i * 7.1, ph = lt * 4 + i * .55 + q * 1.7;
+      const y = 540 + q * 60 + Math.sin(ph) * 10 + (i % 9 === ((Math.floor(lt * 6) + q * 3) % 9) ? -22 : 0); d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } pth.setAttribute('d', d); });
+    scans.forEach((c, q) => c.setAttribute('opacity', (.25 + .35 * Math.abs(Math.sin(lt * 2 + q))).toFixed(2)));
+    const front = clamp((lt - tc) / (ttr + .6 - tc)) * nodes.length;
+    dots.forEach((d, q) => d.setAttribute('fill', q < front ? C.y : '#5d8f80'));
+    links.forEach((l, q) => l.setAttribute('stroke', q + 1 < front ? C.y : '#5d8f80')); });
+  S.chip('SIAPA DIA');
+  S.pop(pill(S.hud, 'PULUHAN TAHUN', 800, 800, { bg: C.y, fg: C.ink, size: 38, sw: 6 }), S.w(/puluhan/), null, { x: 800, y: 800 });
+  S.pop(pill(S.hud, 'CEDERA', 300, 1160, { bg: '#e8302d', size: 38, sw: 6 }), tcd, null, { x: 300, y: 1160 });
+  S.pop(pill(S.hud, 'TRAUMA OTAK', 740, 1160, { bg: '#e8302d', size: 38, sw: 6 }), ttr, null, { x: 740, y: 1160 });
+  finish(S); })();
+
+// ======================= SCENE 3 — yang mengganjal (malam) =======================
+const NODES3 = [[290, 960], [800, 830], [300, 690]];
+(function () { const S = mk(3);
+  sky(S, '#16223f', '#3d3f7a'); stars(S, 50, 9, 1150);
+  el('path', { d: 'M -200 1240 Q 300 1170 1300 1250 L 1300 2000 L -200 2000 Z', fill: '#111a31' }, S.cam);
+  const kid = figure(S.cam, 520, 1250, .78, '#d7e3ff', { pose: 'kneel', back: '#aebbe0' });
+  const nodes = NODES3.map(([x, y], k) => { const g = el('g', {}, S.cam);
+    el('circle', { cx: x, cy: y, r: 60, fill: '#5a6699', stroke: '#d7e3ff', 'stroke-width': 7 }, g);
+    text(g, '?', x, y + 26, { size: 76, font: 'Jakarta', weight: 800, fill: '#fff' }); return g; });
+  const hand = [520 + 66 * .78, 1250 - 160 * .78];
+  const route = [hand, [hand[0] - 40, hand[1] - 50], NODES3[0], NODES3[1], NODES3[2], [700, 570]];
+  const pth = el('path', { d: 'M' + route.map(q => q.join(' ')).join(' L'), fill: 'none', stroke: C.y, 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '0' }, S.cam);
+  const dot = el('circle', { r: 16, fill: '#fff6c8', stroke: C.y, 'stroke-width': 6 }, S.cam);
+  const tp = S.w(/berdoa/), tm = S.w(/mana-mana/), tk = S.w(/kecuali/), tl2 = S.w(/langsung/), tt = S.w(/tuhan/);
+  S.draw(pth, tp, tm + 1.1 - tp);
+  // the direct way: dashed line and an empty ring — never reached
+  const ring = el('g', {}, S.cam);
+  el('circle', { cx: 540, cy: 470, r: 66, fill: 'none', stroke: C.y, 'stroke-width': 8, 'stroke-dasharray': '18 14' }, ring);
+  text(ring, '?', 540, 500, { size: 86, font: 'Jakarta', weight: 800, fill: C.y });
+  const dl = el('path', { d: `M ${hand[0]} ${hand[1] - 20} L 540 545`, stroke: '#fff', 'stroke-width': 6, 'stroke-dasharray': '6 18', 'stroke-linecap': 'round', fill: 'none', opacity: .7 }, S.cam);
+  S.pop(ring, tk, null, { x: 540, y: 470 }); S.pop(dl, tl2, null, { from: 1, dur: .5 });
+  nodes.forEach((g, k) => S.pop(g, S.w(/perantara/) - .3 + k * .22, null, { x: NODES3[k][0], y: NODES3[k][1] }));
+  S.up(lt => { const L = pth.getTotalLength(), p = eio(clamp((lt - tp) / (tm + 1.1 - tp)));
+    const q = pth.getPointAtLength(L * p); dot.setAttribute('cx', q.x.toFixed(1)); dot.setAttribute('cy', q.y.toFixed(1)); dot.setAttribute('opacity', p > 0 && p < 1 ? 1 : 0); });
+  S.chip('YANG MENGGANJAL');
+  S.pop(pill(S.hud, 'SEJAK KECIL', 260, 1350 - 210, { bg: '#5a6699', size: 34, sw: 5 }), S.w(/kecil/), tp, { x: 260, y: 1140 });
+  S.pop(pill(S.hud, 'KE MANA-MANA', 790, 1000, { bg: C.y, fg: C.ink, size: 38, sw: 6 }), tm, null, { x: 790, y: 1000 });
+  S.pop(pill(S.hud, 'KECUALI LANGSUNG?', 540, 590, { bg: '#fff', fg: C.ink, size: 38, sw: 6 }), tk, null, { x: 540, y: 590 });
+  finish(S); })();
+
+// ======================= SCENE 4 — bertanya =======================
+(function () { const S = mk(4);
+  sky(S, '#f6e7c8', '#f1dcb2');
+  for (let k = 0; k < 3; k++) { const x = 140 + k * 330; el('path', { d: `M${x} 1060 L${x} 640 Q${x + 90} 520 ${x + 180} 640 L${x + 180} 1060 Z`, fill: '#fff6dc', stroke: '#d9b77e', 'stroke-width': 8 }, S.cam); }
+  el('rect', { x: -200, y: 1060, width: 1500, height: 280, fill: '#e0b97a' }, S.cam);
+  el('rect', { x: -200, y: 1330, width: 1500, height: 700, fill: '#b98a52' }, S.cam);
+  const lead = figure(S.cam, 770, 1330, 1.05, '#4a3b63', { robe: '#4a3b63', flip: true });
+  el('path', { d: 'M 640 1000 L 880 1000 L 850 1330 L 670 1330 Z', fill: '#8a5a2b', stroke: C.ink, 'stroke-width': 8, 'stroke-linejoin': 'round' }, S.cam);
+  el('rect', { x: 620, y: 980, width: 280, height: 34, rx: 8, fill: '#6b431f', stroke: C.ink, 'stroke-width': 7 }, S.cam);
+  const me = figure(S.cam, 300, 1330, 1.05, C.navy);
+  const t1 = S.w(/bertanya/), t2 = S.w(/jawabannya/), t3 = S.w(/bertanya/, 1), t4 = S.w(/tetap/);
+  const b1 = S.pop(bubble(S.cam, 330, 770, 180, 150, 330, 900, '?'), t1, t3 - .1, { x: 330, y: 770 });
+  const b2 = S.pop(bubble(S.cam, 770, 720, 200, 140, 760, 860, '…'), t2, t3 - .1, { x: 770, y: 720 });
+  S.pop(bubble(S.cam, 320, 740, 240, 170, 330, 900, '??', { size: 92, fill: '#e8302d' }), t3, null, { x: 320, y: 740 });
+  S.pop(bubble(S.cam, 770, 720, 200, 140, 760, 860, '…'), t4, null, { x: 770, y: 720 });
+  // question marks pile up
+  const r = rng(44), qs = [];
+  for (let k = 0; k < 9; k++) { const g = text(S.cam, '?', 0, 0, { size: 70 + r() * 30, font: 'Jakarta', weight: 800, fill: [C.red, C.blue, C.y][k % 3], stroke: C.ink, sw: 8 });
+    qs.push({ g, x: 90 + (k % 3) * 62 + r() * 20, y: 1325 - Math.floor(k / 3) * 62, at: (k < 4 ? t1 + .3 : t3 + .2) + (k % 4) * .18 }); }
+  S.up(lt => { const ask1 = clamp((lt - t1) / .3) * (1 - clamp((lt - t2) / .3)), ask2 = clamp((lt - t3) / .3);
+    me.set('stand', 'ask', Math.max(ask1, ask2));
+    qs.forEach(q => { const p = clamp((lt - q.at) / .45), y = lerp(q.y - 700, q.y, p * p);
+      q.g.setAttribute('transform', `translate(${q.x} ${y.toFixed(1)}) rotate(${((1 - p) * 40).toFixed(1)})`); q.g.setAttribute('opacity', p > 0 ? 1 : 0); }); });
+  S.chip('BERTANYA');
+  S.pop(pill(S.hud, 'TIDAK MEMUASKAN', 760, 560, { bg: '#e8302d', size: 38, sw: 6 }), S.w(/memuaskan/), t3 - .1, { x: 760, y: 560 });
+  S.pop(pill(S.hud, 'TETAP TIDAK ADA', 760, 560, { bg: '#e8302d', size: 38, sw: 6 }), S.w(/^ada/), null, { x: 760, y: 560 });
+  finish(S); })();
+
+// ======================= SCENE 5 — satu buku =======================
+(function () { const S = mk(5);
+  sky(S, '#f7efe1', '#f1e2c7');
+  const rays = el('g', {}, S.cam);
+  for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, b = a + Math.PI / 16;
+    el('path', { d: `M540 930 L${540 + 1400 * Math.cos(a)} ${930 + 1400 * Math.sin(a)} L${540 + 1400 * Math.cos(b)} ${930 + 1400 * Math.sin(b)} Z`, fill: '#f3dcb3', opacity: .7 }, rays); }
+  const book = el('g', {}, S.cam);
+  // right page block (under the cover)
+  el('rect', { x: 330, y: 610, width: 420, height: 600, rx: 10, fill: '#fffaf0', stroke: C.ink, 'stroke-width': 8 }, book);
+  for (let k = 0; k < 4; k++) el('rect', { x: 370, y: 660 + k * 34, width: 340 - (k % 2) * 60, height: 12, rx: 6, fill: '#d9cdb4' }, book);
+  // left page (appears when open)
+  const leftPage = el('g', { opacity: 0 }, book);
+  el('rect', { x: -90, y: 610, width: 420, height: 600, rx: 10, fill: '#fffaf0', stroke: C.ink, 'stroke-width': 8 }, leftPage);
+  for (let k = 0; k < 13; k++) el('rect', { x: -50, y: 660 + k * 38, width: 340 - (k % 3) * 50, height: 12, rx: 6, fill: '#d9cdb4' }, leftPage);
+  // pop-up figure on the right page
+  const pop = el('g', {}, book);
+  const aura = el('g', { opacity: 0 }, pop);
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; el('path', { d: `M540 960 L${540 + 260 * Math.cos(a - .1)} ${960 + 260 * Math.sin(a - .1)} L${540 + 260 * Math.cos(a + .1)} ${960 + 260 * Math.sin(a + .1)} Z`, fill: C.y, opacity: .55 }, aura); }
+  el('path', { d: 'M 400 1170 L 680 1170 L 700 1200 L 380 1200 Z', fill: '#e9dcc0', stroke: C.ink, 'stroke-width': 6 }, pop);
+  const man = figure(pop, 540, 1172, .95, '#5b5f6a', { pose: 'slouch' });
+  // cover (hinged on the spine x=330)
+  const cover = el('g', {}, book);
+  const front = el('g', {}, cover), backC = el('g', { opacity: 0 }, cover);
+  el('rect', { x: 330, y: 600, width: 430, height: 620, rx: 14, fill: '#1f4d3a', stroke: C.ink, 'stroke-width': 9 }, front);
+  el('rect', { x: 330, y: 600, width: 44, height: 620, fill: '#173a2c' }, front);
+  el('rect', { x: 400, y: 650, width: 320, height: 520, rx: 8, fill: 'none', stroke: '#d8a531', 'stroke-width': 5 }, front);
+  text(front, 'AUTOBIOGRAFI', 560, 790, { size: 38, fill: '#f2c14e', ls: 4 });
+  text(front, 'MALCOLM', 560, 900, { size: 74, font: 'Jakarta', weight: 800, fill: C.cream });
+  text(front, 'X', 560, 1030, { size: 150, font: 'Jakarta', weight: 800, fill: C.y });
+  el('rect', { x: 330, y: 600, width: 430, height: 620, rx: 14, fill: '#e9dcc0', stroke: C.ink, 'stroke-width': 9 }, backC);
+  const tr = S.w(/membaca/), tx = S.w(/^x/), tt = S.w(/takjub/), tm = S.w(/mengubah/), ts = S.w(/sedrastis/);
+  S.up(lt => { rays.setAttribute('transform', `rotate(${(lt * 6).toFixed(2)} 540 930)`);
+    const o = eio(clamp((lt - tr) / 1.1)), th = o * Math.PI, c = Math.cos(th);
+    cover.setAttribute('transform', `translate(330 0) scale(${c.toFixed(4)} 1) translate(-330 0)`);
+    front.setAttribute('opacity', c > 0 ? 1 : 0); backC.setAttribute('opacity', c > 0 ? 0 : 1); leftPage.setAttribute('opacity', c > 0 ? 0 : 1);
+    book.setAttribute('transform', `translate(${(o * 200).toFixed(1)} 0)`);
+    const up = eob(clamp((lt - tx) / .6));
+    pop.setAttribute('transform', `translate(540 1200) scale(1 ${Math.max(.001, up).toFixed(4)}) translate(-540 -1200)`); pop.setAttribute('opacity', up > .01 ? 1 : 0);
+    const ch = eio(clamp((lt - tm) / 1.0)); man.set('slouch', 'stand', ch);
+    man.g.querySelectorAll('path,circle').forEach(n => { const col = ch > .5 ? C.navy : '#5b5f6a'; n.getAttribute('fill') !== 'none' ? n.setAttribute('fill', col) : n.setAttribute('stroke', col); });
+    aura.setAttribute('opacity', (ch * (.75 + .25 * Math.sin(lt * 4))).toFixed(2)); aura.setAttribute('transform', `rotate(${(lt * 20).toFixed(1)} 540 960)`); });
+  S.chip('SATU BUKU');
+  S.pop(pill(S.hud, 'TAKJUB', 250, 520, { bg: C.y, fg: C.ink, size: 44, sw: 6 }), tt, ts - .2, { x: 250, y: 520 });
+  S.ttl('SEDRASTIS <em>ITU?</em>', ts - .1, null, 410, 100);
+  finish(S); })();
+
+// ======================= SCENE 6 — terjemahan Al-Qur'an =======================
+(function () { const S = mk(6);
+  sky(S); clouds(S, 3, 61, 450, 900);
+  el('path', { d: 'M -200 1250 Q 540 1180 1300 1250 L 1300 2000 L -200 2000 Z', fill: '#a6d38c' }, S.cam);
+  const A = el('g', {}, S.cam);
+  const fr = figure(A, 290, 1250, 1.0, C.red2, { back: '#8f2f20' });
+  const me = figure(A, 800, 1250, 1.0, C.navy, { flip: true });
+  const qb = el('g', {}, A);
+  el('rect', { x: -48, y: -64, width: 96, height: 128, rx: 8, fill: '#1f6b4a', stroke: C.ink, 'stroke-width': 6 }, qb);
+  el('rect', { x: -34, y: -50, width: 68, height: 100, rx: 4, fill: 'none', stroke: C.gold, 'stroke-width': 4 }, qb);
+  el('circle', { cx: 0, cy: 0, r: 18, fill: 'none', stroke: C.gold, 'stroke-width': 4 }, qb);
+  const tg = S.w(/memberinya/), tq = S.w(/terjemahan/), tlx = S.w(/lalu/), ts = S.w(/surah/), ta = S.w(/al-'alaq/), ty = S.w(/ayat/);
+  // phase B: torn window into the open translation
+  const win = tornWin(S, S.cam, 540, 900, 470, 470, 13, '#f3ead6');
+  const IN = win.inner;
+  el('rect', { x: 110, y: 470, width: 860, height: 860, fill: '#f3ead6' }, IN);
+  const spread = el('g', {}, IN);
+  el('rect', { x: 120, y: 560, width: 420, height: 700, rx: 8, fill: '#fffaf0', stroke: C.ink, 'stroke-width': 7 }, spread);
+  el('rect', { x: 540, y: 560, width: 420, height: 700, rx: 8, fill: '#fffaf0', stroke: C.ink, 'stroke-width': 7 }, spread);
+  for (let k = 0; k < 12; k++) { el('rect', { x: 160 + (k % 2) * 30, y: 610 + k * 52, width: 330 - (k % 2) * 30, height: 14, rx: 7, fill: '#3b4250', opacity: .8 }, spread);
+    el('rect', { x: 580, y: 610 + k * 52, width: 330 - (k % 3) * 40, height: 12, rx: 6, fill: '#bfb39a' }, spread); }
+  const flip = el('rect', { x: 540, y: 560, width: 420, height: 700, rx: 8, fill: '#fffaf0', stroke: C.ink, 'stroke-width': 7 }, spread);
+  const cnt = text(IN, 'SURAH 1', 540, 530, { size: 56, font: 'Jakarta', weight: 800, fill: C.ink });
+  const circ = el('ellipse', { cx: 740, cy: 940, rx: 230, ry: 92, fill: 'none', stroke: '#e8302d', 'stroke-width': 12, 'stroke-linecap': 'round' }, IN);
+  S.draw(circ, ty, .7);
+  S.up(lt => { const k = clamp((lt - tlx) / .5); win.setK(eob(k)); A.setAttribute('opacity', (1 - clamp((lt - tlx - .3) / .3)).toFixed(2));
+    fr.set('stand', 'give', clamp((lt - tg + .4) / .4)); me.set('stand', 'give', clamp((lt - tg - .5) / .4));
+    const hb = fr.hand('stand', 'give', 1), hm = me.hand('stand', 'give', 1), m = eio(clamp((lt - tg) / 1.0));
+    const bx = lerp(hb[0] + 30, hm[0] - 30, m), by = lerp(hb[1], hm[1], m) - Math.sin(m * Math.PI) * 120;
+    qb.setAttribute('transform', `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${(m * 360).toFixed(1)})`); qb.setAttribute('opacity', lt > tg - .4 ? 1 : 0);
+    const fp = clamp((lt - (tlx + .4)) / (ta - tlx - .3)), n = Math.round(lerp(1, 96, eio(fp)));
+    cnt.textContent = lt < ta ? 'SURAH ' + n : '96 · AL-’ALAQ'; cnt.setAttribute('fill', lt < ta ? C.ink : '#c2410c');
+    const fl = (fp * 6) % 1, c = Math.cos(fl * Math.PI); flip.setAttribute('transform', `translate(540 0) scale(${(fp > 0 && fp < 1 ? c : 1).toFixed(3)} 1) translate(-540 0)`); });
+  S.chip("TERJEMAHAN AL-QUR'AN");
+  S.pop(pill(S.hud, 'DARI SEORANG TEMAN', 540, 560, { bg: C.y, fg: C.ink, size: 40, sw: 6 }), S.w(/teman/), tlx, { x: 540, y: 560 });
+  S.pop(pill(S.hud, 'AYAT 15–16', 760, 1090, { bg: '#e8302d', size: 44, sw: 6 }), ty + .5, null, { x: 760, y: 1090 });
+  finish(S); })();
+
+// ======================= SCENE 7 — ayat =======================
+(function () { const S = mk(7);
+  sky(S, C.teal, '#163038');
+  for (let k = -2; k < 18; k++) el('line', { x1: k * 70, y1: 0, x2: k * 70, y2: 1920, stroke: C.teal2, 'stroke-width': 3 }, S.cam);
+  for (let k = 0; k < 28; k++) el('line', { x1: 0, y1: k * 70, x2: 1080, y2: k * 70, stroke: C.teal2, 'stroke-width': 3 }, S.cam);
+  const pg = el('g', {}, S.cam);
+  el('rect', { x: 60, y: 380, width: 960, height: 960, rx: 26, fill: C.cream, stroke: C.ink, 'stroke-width': 9 }, pg);
+  el('rect', { x: 84, y: 404, width: 912, height: 912, rx: 18, fill: 'none', stroke: '#2f7a5a', 'stroke-width': 7 }, pg);
+  el('rect', { x: 98, y: 418, width: 884, height: 884, rx: 14, fill: 'none', stroke: C.gold, 'stroke-width': 3 }, pg);
+  el('rect', { x: 260, y: 430, width: 560, height: 70, rx: 35, fill: '#2f7a5a' }, pg);
+  [[100, 420], [980, 420], [100, 1300], [980, 1300]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 18, fill: C.gold, stroke: C.ink, 'stroke-width': 4 }, pg));
+  S.pop(pg, -1, null);
+  S.arab('سُورَةُ العَلَق', 540, 466, 40, C.cream, .05, null);
+  const L1 = S.arab('كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًا <span id="h1" style="border-radius:12px;padding:0 6px">بِالنَّاصِيَةِ</span> ﴿١٥﴾', 540, 590, 56, C.ink, .15, null);
+  const L2 = S.arab('<span id="h2" style="border-radius:12px;padding:0 6px">نَاصِيَةٍ</span> <span id="h3" style="border-bottom:0 solid #e8302d">كَاذِبَةٍ</span> <span id="h4" style="border-bottom:0 solid #e8302d">خَاطِئَةٍ</span> ﴿١٦﴾', 540, 712, 70, C.ink, .45, null);
+  const tr = S.card('Sekali-kali tidak! Sungguh, jika dia tidak berhenti (berbuat demikian), niscaya Kami tarik <b id="u1" style="border-radius:8px;padding:0 4px">ubun-ubunnya</b>, (yaitu) <b id="u2" style="border-radius:8px;padding:0 4px">ubun-ubun</b> orang yang <b id="u3">mendustakan</b> dan <b id="u4">durhaka</b>.',
+    120, 820, 840, .7, null, 'border:none;box-shadow:none;background:transparent;font-size:42px;text-align:left');
+  S.pop(pill(S.hud, "QS. AL-'ALAQ: 15–16 · TERJEMAH KEMENAG", 540, 1240, { bg: '#2f7a5a', size: 30, sw: 0, k: .58 }), 1.0, null, { x: 540, y: 1240 });
+  const tu = S.w(/ubun-ubunnya/), tu2 = S.w(/^ubun-ubun$/), td = S.w(/mendustakan/), th = S.w(/durhaka/);
+  const $$ = id => tr.querySelector('#' + id) || S.ov.querySelector('#' + id);
+  S.up(lt => { const on = (a) => clamp((lt - a) / .3);
+    const hl = (id, a) => { const n = $$(id); if (n) n.style.background = `rgba(255,210,63,${(.9 * on(a)).toFixed(2)})`; };
+    hl('h1', tu); hl('u1', tu); hl('h2', tu2); hl('u2', tu2);
+    const ul = (id, a) => { const n = $$(id); if (n) { n.style.borderBottomWidth = (7 * on(a)).toFixed(1) + 'px'; } };
+    ul('h3', td); ul('h4', th);
+    const red = (id, a) => { const n = $$(id); if (n) n.style.color = on(a) > .5 ? '#d62f1d' : '#1c232e'; }; red('u3', td); red('u4', th);
+    pg.setAttribute('data-x', 0); });
+  finish(S); })();
+
+// ======================= SCENE 8 — bukan lisan, tapi ubun-ubun =======================
+function bigHead(S, x = 420, y = 1080, sc = 1.1) { sky(S); clouds(S, 3, 81, 700, 1250); return head(S.cam, x, y, sc, C.navy); }
+(function () { const S = mk(8);
+  const H = bigHead(S);
+  const mouth = H.pt(262, 122), fore = H.pt(232, -120);
+  const glow = el('circle', { cx: fore[0], cy: fore[1], r: 190, fill: glowFill(S, C.y), opacity: 0 }, S.cam);
+  const cid = 'c' + (UID++); const cp = el('clipPath', { id: cid }, S.defs); el('path', { d: HEAD, transform: 'translate(420 1080) scale(1.1)' }, cp);
+  const patch = el('rect', { x: 600, y: 700, width: 400, height: 330, fill: C.y, opacity: 0, 'clip-path': `url(#${cid})` }, S.cam);
+  const tdu = S.w(/durhaka/), tli = S.w(/lisannya/), tta = S.w(/tapi/), tub = S.w(/ubun-ubunnya/), tpa = S.w(/padahal/), tke = S.w(/kepala/);
+  const arr = el('path', { d: `M 850 1180 C 990 1080 930 950 ${fore[0] + 40} ${fore[1] + 6}`, fill: 'none', stroke: C.y, 'stroke-width': 14, 'stroke-linecap': 'round' }, S.cam);
+  const ah = arrowHead(S.cam, fore[0] + 34, fore[1] + 6, fore[0] + 120, fore[1] - 10, C.y, 40); S.draw(arr, tta, .8); S.pop(ah, tta + .7, null, { x: fore[0], y: fore[1] });
+  S.up(lt => { glow.setAttribute('opacity', (clamp((lt - tub) / .4) * (.75 + .25 * Math.sin(lt * 5))).toFixed(2)); patch.setAttribute('opacity', (.55 * clamp((lt - tpa) / .5)).toFixed(2)); });
+  S.chip('PERHATIKAN');
+  S.ttl('YANG <em>BERDUSTA</em><br>& <em>DURHAKA</em>?', S.w(/disebut/), tpa - .2, 390, 92, 'red');
+  S.ttl('NĀṢIYAH =<br><em>KEPALA BAGIAN DEPAN</em>', tpa, null, 390, 84);
+  const lis = el('g', {}, S.hud); pill(lis, 'LISAN', 850, 1215, { bg: '#fff', fg: C.ink, size: 44, sw: 7 });
+  S.pop(lis, tli - .2, null, { x: 850, y: 1215 }); S.pop(xMark(S.hud, 850, 1215, 46), tli + .4, null, { x: 850, y: 1215 });
+  S.pop(pill(S.hud, 'UBUN-UBUN', 830, 820, { bg: C.y, fg: C.ink, size: 46, sw: 7 }), tub, null, { x: 830, y: 820 });
+  S.arab('نَاصِيَة', 830, 735, 56, C.ink, tub + .25, null);
+  finish(S); })();
+
+// ======================= SCENE 9 — lobus frontal (x-ray cutaway + Phineas Gage) =======================
+(function () { const S = mk(9);
+  const H = bigHead(S);
+  const win = tornWin(S, S.cam, 409, 960, 232, 168, 29);
+  const B = brain(S, win.inner, 409, 972, 1.08, { sparks: 10, seed: 9 });
+  const tfr = S.w(/lobus/), tsj = S.w(/sejak/), tph = S.w(/phineas/), tyr = S.w(/seribu/), til = S.w(/ilmuwan/), tm1 = S.w(/menimbang/), tm2 = S.w(/menahan/), tm3 = S.w(/memutuskan/);
+  S.keys = [[0, 540, 960, 1], [.9, 540, 960, 1], [1.9, 432, 968, 2.0], [14.5, 440, 970, 2.06]];
+  S.up(lt => { win.setK(eob(clamp((lt - .1) / .55)));
+    const hi = clamp((lt - tfr) / .4), pul = .8 + .2 * Math.sin(lt * 5), boost = [tm1, tm2, tm3].reduce((m, a) => Math.max(m, Math.exp(-Math.pow((lt - a - .2) / .35, 2))), 0);
+    B.tick(lt, hi * (.75 + .25 * pul), hi * (.6 * pul + .4 * boost)); });
+  S.chip('LOBUS FRONTAL');
+  // label for the lobe (screen space)
+  const lab = el('g', {}, S.hud); el('path', { d: 'M 760 560 L 735 750', stroke: C.ink, 'stroke-width': 7 }, lab); el('circle', { cx: 735, cy: 755, r: 12, fill: C.y, stroke: C.ink, 'stroke-width': 5 }, lab);
+  pill(lab, 'LOBUS FRONTAL', 760, 520, { bg: C.y, fg: C.ink, size: 44, sw: 7 }); S.pop(lab, tfr, tm1 - .3, { x: 760, y: 520 });
+  // Phineas Gage inset (1848)
+  const gp = el('g', {}, S.hud);
+  el('rect', { x: 64, y: 400, width: 430, height: 330, rx: 22, fill: '#fff', stroke: C.ink, 'stroke-width': 8, transform: 'rotate(-3 280 565)' }, gp);
+  const sk = head(gp, 250, 640, .4, '#d5dbe2', { stroke: C.ink, sw: 16 });
+  const gcl = 'c' + (UID++); const gcp = el('clipPath', { id: gcl }, S.defs); el('rect', { x: 72, y: 408, width: 414, height: 314, rx: 18, transform: 'rotate(-3 280 565)' }, gcp);
+  const rodG = el('g', { 'clip-path': `url(#${gcl})` }, gp);
+  const rod = el('line', { x1: 0, y1: 0, x2: 0, y2: -330, stroke: '#5b6472', 'stroke-width': 13, 'stroke-linecap': 'round' }, rodG);
+  text(gp, '1848', 400, 480, { size: 58, font: 'Jakarta', weight: 800, fill: '#e8302d' });
+  const gl = pill(gp, 'PHINEAS GAGE', 280, 760, { bg: C.ink, size: 34 });
+  const note = text(gp, 'kepribadian berubah', 280, 708, { size: 30, fill: '#5b6472', weight: 500 });
+  S.pop(gp, tsj, tm1 - .3, { x: 280, y: 565 });
+  S.up(lt => { const p = eio(clamp((lt - tph) / .45)), dd = lerp(-520, 0, p);
+    rod.setAttribute('transform', `translate(${(335.5 - .425 * dd).toFixed(1)} ${(754 - .904 * dd).toFixed(1)}) rotate(-25)`);
+    rod.setAttribute('opacity', p > 0 ? 1 : 0); note.setAttribute('opacity', clamp((lt - til) / .4).toFixed(2)); });
+  // three functions
+  [['1', 'MENIMBANG', tm1, 430], ['2', 'MENAHAN DORONGAN', tm2, 520], ['3', 'MEMUTUSKAN', tm3, 610]].forEach(([n, t, a, y]) => {
+    const g = el('g', {}, S.hud); pill(g, t, 560, y, { bg: '#fff', fg: C.ink, size: 42, sw: 7, w: 560 });
+    el('circle', { cx: 300, cy: y, r: 34, fill: C.y, stroke: C.ink, 'stroke-width': 6 }, g); text(g, n, 300, y + 15, { size: 42, font: 'Jakarta', weight: 800 });
+    S.pop(g, a - .1, null, { x: 560, y }); });
+  finish(S); })();
+
+// ======================= SCENE 10 — analogi: gas & rem =======================
+(function () { const S = mk(10);
+  sky(S); clouds(S, 3, 101, 420, 760);
+  const ta = S.w(/dorongan/), tg = S.w(/gasnya/), tl0 = S.w(/lobus/), tr = S.w(/remnya/), tsa = S.w(/saat/), tb1 = S.w(/batal/), tb2 = S.w(/batal/, 1), tbo = S.w(/berbohong/), trem = S.w(/^rem$/), ts2 = S.w(/saat/, 1);
+  const BRK0 = tb1 - .2, BRK1 = BRK0 + 1.4, V = 260, DEC = V * 1.4 / 2;
+  const off = lt => lt < BRK0 ? V * lt : V * BRK0 + DEC * eo(clamp((lt - BRK0) / 1.4));
+  const bld = el('g', {}, S.cam), BL = ['#f28b66', '#7cc4a4', '#f6d36b', '#8fb7e8', '#e9a0c0', '#a6d38c', '#f0a35e'], r = rng(7);
+  for (let k = 0; k < 20; k++) { const x = -300 + k * 250, h = 300 + r() * 160, top = 1062 - h;
+    el('rect', { x, y: top, width: 236, height: h, fill: BL[k % 7] }, bld); el('rect', { x, y: top, width: 236, height: 24, fill: 'rgba(0,0,0,.12)' }, bld);
+    for (let q = 0; q < 2; q++) el('rect', { x: x + 34 + q * 96, y: top + 64, width: 70, height: 80, rx: 6, fill: '#f7fbff', opacity: .85 }, bld); }
+  el('rect', { x: -400, y: 1060, width: 1900, height: 30, fill: '#d9dce0' }, S.cam);
+  el('rect', { x: -400, y: 1086, width: 1900, height: 900, fill: '#4a4f58' }, S.cam);
+  const road = el('g', {}, S.cam);
+  for (let k = 0; k < 60; k++) el('rect', { x: -300 + k * 160, y: 1330, width: 90, height: 16, rx: 8, fill: '#f5f5f5' }, road);
+  const sign = el('g', {}, road); const SX = 880 + V * BRK0 + DEC;
+  el('rect', { x: SX - 10, y: 830, width: 20, height: 240, fill: '#6b717b' }, sign);
+  const board = el('g', {}, sign);
+  el('rect', { x: SX - 105, y: 760, width: 210, height: 120, rx: 18, fill: '#e8302d', stroke: '#fff', 'stroke-width': 8 }, board);
+  const stx = text(board, 'MEMBENTAK', SX, 836, { size: 34, font: 'Jakarta', weight: 800, fill: '#fff' });
+  const skid = el('g', { opacity: 0 }, S.cam); [1160, 1196].forEach(y => el('rect', { x: -200, y, width: 0, height: 10, rx: 5, fill: '#23262c' }, skid));
+  // car with a brain at the wheel
+  const car = el('g', {}, S.cam);
+  el('path', { d: 'M 200 1170 L 200 1080 C 200 1040 230 1020 270 1015 L 340 1010 L 400 930 C 415 912 435 905 460 905 L 600 905 C 625 905 645 915 660 935 L 710 1005 L 770 1015 C 800 1020 820 1045 820 1080 L 820 1170 Z', fill: C.red, stroke: C.ink, 'stroke-width': 9, 'stroke-linejoin': 'round' }, car);
+  el('path', { d: 'M 420 1000 L 462 928 L 528 928 L 528 1000 Z', fill: '#bfe6f5', stroke: C.ink, 'stroke-width': 6 }, car);
+  el('path', { d: 'M 546 1000 L 546 928 L 598 928 L 644 1000 Z', fill: '#bfe6f5', stroke: C.ink, 'stroke-width': 6 }, car);
+  brain(S, car, 588, 968, .2);
+  el('rect', { x: 790, y: 1050, width: 34, height: 26, rx: 8, fill: '#fff3b0', stroke: C.ink, 'stroke-width': 5 }, car);
+  el('rect', { x: 196, y: 1046, width: 22, height: 34, rx: 6, fill: '#ff3b3b' }, car);
+  const wheels = [[320, 1172], [700, 1172]].map(([x, y]) => { el('circle', { cx: x, cy: y, r: 62, fill: '#1f232b' }, car); el('circle', { cx: x, cy: y, r: 30, fill: '#b3bcc6' }, car);
+    const sp = el('g', {}, car); [0, 60, 120].forEach(a => el('line', { x1: x - 26 * Math.cos(a * Math.PI / 180), y1: y - 26 * Math.sin(a * Math.PI / 180), x2: x + 26 * Math.cos(a * Math.PI / 180), y2: y + 26 * Math.sin(a * Math.PI / 180), stroke: '#1f232b', 'stroke-width': 7 }, sp)); return { sp, x, y }; });
+  // pedals card (HUD)
+  const card = el('g', {}, S.hud);
+  el('rect', { x: 80, y: 390, width: 920, height: 330, rx: 30, fill: '#fff', stroke: C.ink, 'stroke-width': 9 }, card);
+  const ped = (x, col, lbl, sub, a) => { const g = el('g', {}, card); const pd = el('g', {}, g);
+    el('rect', { x: x - 70, y: 470, width: 140, height: 150, rx: 22, fill: col, stroke: C.ink, 'stroke-width': 8 }, pd);
+    for (let k = 0; k < 4; k++) el('rect', { x: x - 46, y: 492 + k * 30, width: 92, height: 10, rx: 5, fill: 'rgba(0,0,0,.25)' }, pd);
+    el('rect', { x: x - 12, y: 616, width: 24, height: 40, fill: '#6b717b' }, g);
+    text(g, lbl, x, 698, { size: 40, font: 'Jakarta', weight: 800 }); S.pop(g, a, null, { x, y: 560 });
+    return pd; };
+  const gas = ped(200, '#e8302d', 'GAS', '', ta - .1), brk = ped(870, C.y, 'REM', '', tl0 - .1);
+  S.pop(pill(card, 'EMOSI & DORONGAN', 445, 520, { bg: '#e8302d', size: 32 }), tg, null, { x: 445, y: 520 });
+  S.pop(pill(card, 'LOBUS FRONTAL', 640, 620, { bg: C.ink, fg: C.y, size: 32 }), tr, null, { x: 640, y: 620 });
+  S.pop(card, .9, ts2 - .2, { x: 540, y: 555 });
+  // fMRI card
+  const fm = el('g', {}, S.hud);
+  el('rect', { x: 80, y: 390, width: 920, height: 330, rx: 30, fill: '#fff', stroke: C.ink, 'stroke-width': 9 }, fm);
+  const fh = head(fm, 250, 580, .42, C.navy);
+  const fg = el('circle', { cx: 340, cy: 520, r: 90, fill: glowFill(S, '#ff7a1a'), opacity: 0 }, fm);
+  text(fm, 'SAAT BERBOHONG', 410, 505, { anchor: 'start', size: 50, font: 'Jakarta', weight: 800 });
+  text(fm, 'area prefrontal ikut aktif', 410, 565, { anchor: 'start', size: 38, weight: 500 });
+  text(fm, 'pemindaian fMRI · Langleben dkk. 2002', 410, 635, { anchor: 'start', size: 28, weight: 500, fill: '#5b6472' });
+  S.pop(fm, ts2 - .1, null, { x: 540, y: 555 });
+  S.chip('ANALOGI');
+  S.pop(check(S.hud, 610, 800, 46), trem, null, { x: 610, y: 800 });
+  S.pop(pill(S.hud, 'REM BEKERJA', 380, 800, { bg: C.green, size: 42, sw: 6 }), trem, null, { x: 380, y: 800 });
+  S.up(lt => { const o = off(lt), moving = lt < BRK1 ? 1 : 0;
+    bld.setAttribute('transform', `translate(${(-o * .55).toFixed(1)} 0)`); road.setAttribute('transform', `translate(${(-o).toFixed(1)} 0)`);
+    wheels.forEach(w => w.sp.setAttribute('transform', `rotate(${(o / 62 * 57.3).toFixed(1)} ${w.x} ${w.y})`));
+    const dip = Math.exp(-Math.pow((lt - BRK1) / .25, 2)) * 2.5;
+    car.setAttribute('transform', `translate(0 ${(moving * 2.5 * Math.sin(lt * 22)).toFixed(1)}) rotate(${dip.toFixed(2)} 700 1170)`);
+    const sk = clamp((lt - BRK0) / 1.4); skid.setAttribute('opacity', lt > BRK0 ? 1 : 0);
+    skid.querySelectorAll('rect').forEach(rr => { rr.setAttribute('x', (260 - 200 * sk).toFixed(1)); rr.setAttribute('width', (200 * sk).toFixed(1)); });
+    const gp = lt > ta && lt < BRK0 ? 1 : 0, bp = lt > BRK0 - .05 ? 1 : 0;
+    gas.setAttribute('transform', `translate(0 ${gp * 18}) `); brk.setAttribute('transform', `translate(0 ${bp * 18})`);
+    const fl = clamp((lt - tbo + .3) / .4), c = Math.cos(fl * Math.PI);
+    board.setAttribute('transform', `translate(${SX} 0) scale(${(Math.abs(c) < .02 ? .02 : Math.abs(c)).toFixed(3)} 1) translate(${-SX} 0)`);
+    stx.textContent = fl < .5 ? 'MEMBENTAK' : 'BOHONG';
+    fg.setAttribute('opacity', (clamp((lt - ts2) / .4) * (.6 + .4 * Math.sin(lt * 6))).toFixed(2)); });
+  finish(S); })();
+
+// ======================= SCENE 11 — "dengarkan langsung darinya" + A-roll =======================
+(function () { const S = mk(11);
+  sky(S, C.teal, '#122a31');
+  for (let k = -2; k < 18; k++) el('line', { x1: k * 70, y1: 0, x2: k * 70, y2: 1920, stroke: C.teal2, 'stroke-width': 3 }, S.cam);
+  for (let k = 0; k < 28; k++) el('line', { x1: 0, y1: k * 70, x2: 1080, y2: k * 70, stroke: C.teal2, 'stroke-width': 3 }, S.cam);
+  const r = rng(111), parts = [];
+  for (let k = 0; k < 26; k++) parts.push({ c: el('circle', { r: 4 + r() * 7, fill: C.y, opacity: .5 }, S.cam), x: r() * 1080, y: r() * 1920, v: 12 + r() * 30, ph: r() * 6 });
+  const HG = el('g', {}, S.cam);
+  const H = head(HG, 420, 1080, 1.1, '#3c5a80');
+  const fore = H.pt(232, -120);
+  const glow = el('circle', { cx: fore[0], cy: fore[1], r: 200, fill: glowFill(S, C.y), opacity: .8 }, HG);
+  const vo = S.s.vo_ms / 1000, AR = vo + (S.s.aroll_lead_ms || 300) / 1000, ARL = (S.s.aroll_ms || 37000) / 1000;
+  if (Math.abs(S.t0 + AR - 108.827) > .02) console.error('A-roll start drift: video data-start must be ' + (S.t0 + AR).toFixed(3));
+  S.keys = [[0, 540, 960, 1], [2.8, 560, 980, 1.08], [AR, fore[0], fore[1], 5.5], [AR + .01, 540, 960, 1]];
+  S.up(lt => { parts.forEach(p => { p.c.setAttribute('cx', ((p.x + Math.sin(lt * .6 + p.ph) * 30)).toFixed(1)); p.c.setAttribute('cy', (((p.y - lt * p.v) % 1920 + 1920) % 1920).toFixed(1)); });
+    HG.setAttribute('opacity', lt < AR ? 1 : 0); glow.setAttribute('opacity', (.6 + .4 * Math.sin(lt * 6)).toFixed(2)); });
+  S.chip('DARI MULUTNYA SENDIRI', .12, AR - .3);
+  S.ttl('DENGARKAN<br><em>LANGSUNG</em> DARINYA', S.w(/dengarkan/) - .1, AR - .25, 420, 96);
+  finish(S);
+
+  // ---------- A-roll layer ----------
+  const A0 = S.t0 + AR, A1 = A0 + ARL, wrap = $('#arwrap'), box = $('#arbox'), rim = $('#arrim'), ov = $('#arov');
+  const pts = jag(540, 360, 516, 344, 37), ps = ptsStr(pts);
+  box.style.clipPath = 'polygon(' + pts.map(q => q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px').join(',') + ')';
+  const rp = ptsStr(pts.map(q => [q[0], q[1] + 340]));
+  el('polygon', { points: rp, fill: 'none', stroke: '#fff', 'stroke-width': 18, 'stroke-linejoin': 'round' }, rim);
+  el('polygon', { points: rp, fill: 'none', stroke: C.rim, 'stroke-width': 8, 'stroke-linejoin': 'round' }, rim);
+  tl.set(wrap, { visibility: 'visible' }, A0); tl.set(wrap, { visibility: 'hidden' }, A1 + .02);
+  tl.fromTo(wrap, { scale: .25, opacity: .4 }, { scale: 1, opacity: 1, duration: .45, ease: 'back.out(1.6)', immediateRender: false }, A0);
+  tl.to(wrap, { scale: .92, opacity: 0, duration: .2, ease: 'power2.in' }, A1 - .2);
+  tl.set(ov, { visibility: 'visible' }, A0); tl.set(ov, { visibility: 'hidden' }, A1 + .02);
+  hel('<div class="chipw" style="top:262px"><span class="chip">DARI MULUTNYA SENDIRI</span></div>', ov);
+  hel('<div class="credit">Klip: The Deen Show</div>', ov);
+  const lt3 = hel('<div class="lt3"><span class="n">Dr. Daniel McBride</span><span class="r">ABDURRAHMAN · NEUROLOGI FUNGSIONAL</span></div>', ov);
+  tl.fromTo(lt3, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: .45, ease: 'power3.out', immediateRender: false }, A0 + .5);
+  tl.to(lt3, { opacity: 0, x: -60, duration: .3 }, A0 + 7.6);
+  const svg = el('svg', { viewBox: '0 0 1080 1920', width: 1080, height: 1920 }, ov);
+  const seg = (a, b, build) => { const g = el('g', { opacity: 0 }, svg); build(g); tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, A0 + a); tl.to(g, { opacity: 0, duration: .25 }, A0 + b - .25); return g; };
+  // a) the ayah he means
+  seg(8.0, 13.7, g => { pill(g, "QS. AL-'ALAQ · 96 : 15–16", 540, 1265, { bg: C.y, fg: C.ink, size: 40, sw: 7, stroke: C.ink }); });
+  // b) forelock = ubun-ubun
+  const sb = { k: 0 };
+  seg(13.7, 17.9, g => { head(g, 230, 1270, .3, '#3c5a80');
+    const a = el('path', { d: 'M 300 1225 C 360 1180 420 1180 470 1225', fill: 'none', stroke: C.y, 'stroke-width': 10, 'stroke-dasharray': '4 16', 'stroke-linecap': 'round' }, g);
+    pill(g, 'FORELOCK = UBUN-UBUN', 700, 1250, { bg: C.ink, fg: C.y, size: 38 }); });
+  // c) a little perspiration
+  seg(17.9, 20.6, g => { head(g, 230, 1270, .3, '#3c5a80');
+    const d = el('path', { d: 'M 300 1160 C 286 1186 282 1200 300 1212 C 318 1200 314 1186 300 1160 Z', fill: '#8fd0ff', stroke: C.ink, 'stroke-width': 5 }, g);
+    pill(g, 'SEDIKIT KERINGAT', 640, 1225, { bg: '#fff', fg: C.ink, size: 40, sw: 6, stroke: C.ink });
+    text(g, 'mukmin wafat dengan keringat di dahi · HR. At-Tirmidzi 982', 640, 1310, { size: 26, fill: '#fff', weight: 500 }); });
+  // d) do it or hold it back — the same pedals as the analogy
+  let brkPd;
+  seg(20.65, 29.8, g => { const P = (x, col, lbl) => { const pd = el('g', {}, g); el('rect', { x: x - 54, y: 1150, width: 108, height: 120, rx: 18, fill: col, stroke: C.ink, 'stroke-width': 7 }, pd);
+      for (let k = 0; k < 3; k++) el('rect', { x: x - 36, y: 1172 + k * 30, width: 72, height: 9, rx: 4, fill: 'rgba(0,0,0,.25)' }, pd);
+      text(g, lbl, x, 1318, { size: 38, font: 'Jakarta', weight: 800, fill: '#fff', stroke: C.ink, sw: 10 }); return pd; };
+    P(300, '#e8302d', 'LAKUKAN'); brkPd = P(780, C.y, 'TAHAN');
+    text(g, 'atau', 540, 1225, { size: 44, font: 'Caveat', weight: 700, fill: '#fff' });
+    pill(g, 'KEPUTUSAN AKHIR', 540, 1140, { bg: C.ink, fg: C.y, size: 30 }); });
+  tl.fromTo(brkPd, { y: 0 }, { y: 16, duration: .15, immediateRender: false }, A0 + 27.5);
+  // e) forehead · frontal lobe · forelock · brain
+  let BB; const labs = [];
+  seg(29.85, 34.4, g => { BB = brain(S, g, 250, 1235, .56);
+    [['DAHI', 545, 1190, 29.85], ['LOBUS FRONTAL', 780, 1190, 31.04], ['UBUN-UBUN', 590, 1285, 32.32], ['OTAK', 790, 1285, 33.3]].forEach(([t, x, y, a]) => {
+      const p = pill(g, t, x, y, { bg: C.y, fg: C.ink, size: 32, sw: 6, stroke: C.ink }); p.setAttribute('opacity', 0); labs.push([p, a]); }); });
+  labs.forEach(([p, a]) => tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: .2, immediateRender: false }, A0 + a));
+  const bst = { v: 0 }; tl.fromTo(bst, { v: 0 }, { v: 1, duration: 4.5, ease: 'none', immediateRender: false, onUpdate: () => BB && BB.tick(bst.v * 4.5, .9, .4 + .4 * Math.abs(Math.sin(bst.v * 20))) }, A0 + 29.85);
+  // f) 1,500 years
+  const yrs = { v: 0 };
+  seg(34.4, 37.1, g => { const t = text(g, '1.500 TAHUN', 540, 1270, { size: 92, font: 'Jakarta', weight: 800, fill: C.y, stroke: C.ink, sw: 16 }); yrs.t = t; });
+  tl.fromTo(yrs, { v: 0 }, { v: 1500, duration: .9, ease: 'power2.out', immediateRender: false, onUpdate: () => yrs.t && (yrs.t.textContent = Math.round(yrs.v).toLocaleString('id-ID') + ' TAHUN') }, A0 + 34.45);
+  // subtitles (Indonesian translation of his English)
+  const KW = /(ubun-ubun|dahi|lobus frontal|otak|1\.500 tahun|surah ke-96|15 dan 16|keringat|keputusan akhir|menahan|ruh)/gi;
+  (S.s.aroll_subs || []).forEach(([a, b, t]) => { const n = hel(`<div class="asl">${t.replace(KW, '<em>$1</em>')}</div>`, ov);
+    tl.fromTo(n, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .12, immediateRender: false }, A0 + a); tl.to(n, { opacity: 0, duration: .08 }, A0 + b); });
+})();
+
+// ======================= SCENE 12 — Abdurrahman =======================
+(function () { const S = mk(12);
+  sky(S, '#9fd6ee', '#ffd9a0');
+  el('circle', { cx: 540, cy: 1250, r: 260, fill: '#ffe8a8', opacity: .8 }, S.cam);
+  el('path', { d: 'M -200 1250 Q 540 1200 1300 1250 L 1300 2000 L -200 2000 Z', fill: '#a6d38c' }, S.cam);
+  const fig = figure(S.cam, 520, 1250, .95, C.navy, { pose: 'kneel', back: '#22344f' });
+  const old = NODES3.map(([x, y]) => { const g = el('g', {}, S.cam); el('circle', { cx: x, cy: y, r: 60, fill: '#9aa3b5', stroke: '#fff', 'stroke-width': 7 }, g);
+    text(g, '?', x, y + 26, { size: 76, font: 'Jakarta', weight: 800, fill: '#fff' }); return { g, x, y }; });
+  const tm = S.w(/mendalami/), tc = S.w(/cari/), tsy = S.w(/bersyahadat/), tn = S.w(/mengganti/), tab = S.w(/abdurrahman/);
+  const hand = fig.hand('raise', 'raise', 0);
+  const arr = el('path', { d: `M ${hand[0] - 10} ${hand[1] - 20} L 540 590`, fill: 'none', stroke: C.y, 'stroke-width': 16, 'stroke-linecap': 'round' }, S.cam);
+  S.draw(arr, tc - .2, .8); S.pop(arrowHead(S.cam, 540, 572, hand[0] - 10, hand[1] - 20, C.y, 44), tc + .5, null, { x: 540, y: 572 });
+  const ring = el('g', {}, S.cam); el('circle', { cx: 540, cy: 500, r: 70, fill: 'rgba(255,210,63,.35)', stroke: C.y, 'stroke-width': 10 }, ring);
+  S.pop(ring, tc - .3, null, { x: 540, y: 500 }); S.pop(check(S.cam, 540, 500, 44), tc + .6, null, { x: 540, y: 500 });
+  S.up(lt => { fig.set('kneel', 'raise', clamp((lt - tc + .6) / .5));
+    old.forEach((o, k) => { const p = clamp((lt - tm - k * .15) / 1.1); o.g.setAttribute('transform', `translate(0 ${(900 * p * p).toFixed(1)}) rotate(${(p * 50 * (k % 2 ? 1 : -1)).toFixed(1)} ${o.x} ${o.y})`); o.g.setAttribute('opacity', (1 - p).toFixed(2)); }); });
+  S.chip('AKHIRNYA');
+  S.pop(pill(S.hud, 'LANGSUNG', 760, 500, { bg: C.green, size: 40, sw: 6 }), tc + .6, null, { x: 760, y: 500 });
+  const sy = el('g', {}, S.hud); pill(sy, 'DUA KALIMAT SYAHADAT', 540, 700, { bg: C.ink, fg: C.y, size: 40 }); S.pop(sy, tsy, tn - .1, { x: 540, y: 700 });
+  // name card: DANIEL -> ABDURRAHMAN
+  const nc = el('g', {}, S.hud);
+  el('rect', { x: 230, y: 640, width: 620, height: 230, rx: 28, fill: '#fff', stroke: C.ink, 'stroke-width': 9 }, nc);
+  const n1 = text(nc, 'DANIEL', 540, 760, { size: 84, font: 'Jakarta', weight: 800 });
+  const strike = el('path', { d: 'M 370 735 L 710 735', stroke: '#e8302d', 'stroke-width': 14, 'stroke-linecap': 'round', fill: 'none' }, nc);
+  const n2 = text(nc, 'ABDURRAHMAN', 540, 770, { size: 76, font: 'Jakarta', weight: 800, fill: '#1c232e' });
+  S.pop(nc, tn - .05, null, { x: 540, y: 755 }); S.draw(strike, tn + .5, .4);
+  const arN = S.arab('عَبْدُ الرَّحْمٰن', 540, 920, 58, C.ink, tab, null, '#ffd23f');
+  S.up(lt => { const sw = clamp((lt - (tab - .25)) / .3); n1.setAttribute('opacity', 1 - sw); strike.setAttribute('opacity', 1 - sw); n2.setAttribute('opacity', sw); });
+  finish(S); })();
+
+// ======================= SCENE 13 — makna: sebab turun, kendali diri, Hud 56 =======================
+(function () { const S = mk(13);
+  sky(S); clouds(S, 3, 131, 450, 800);
+  const tab = S.w(/abu/), tub = S.w(/^ubun-ubun$/), tke = S.w(/kendali/), tda = S.w(/^dan$/), tmk = S.w(/makhluk/), tme = S.w(/memegang/);
+  // part 1: Ka'bah + sebab turun
+  const K = el('g', {}, S.cam);
+  el('ellipse', { cx: 560, cy: 1130, rx: 460, ry: 70, fill: '#e9e2d4' }, K);
+  el('path', { d: 'M 360 840 L 620 840 L 720 790 L 460 790 Z', fill: '#2a2d35', stroke: C.ink, 'stroke-width': 6 }, K);
+  el('path', { d: 'M 620 840 L 720 790 L 720 1080 L 620 1130 Z', fill: '#101216', stroke: C.ink, 'stroke-width': 6 }, K);
+  el('rect', { x: 360, y: 840, width: 260, height: 290, fill: '#1a1c22', stroke: C.ink, 'stroke-width': 6 }, K);
+  el('rect', { x: 360, y: 892, width: 260, height: 26, fill: C.gold }, K); el('path', { d: 'M 620 892 L 720 842 L 720 866 L 620 918 Z', fill: '#b98a1f' }, K);
+  el('rect', { x: 520, y: 990, width: 56, height: 120, rx: 6, fill: C.gold, stroke: C.ink, 'stroke-width': 4 }, K);
+  S.pop(pill(S.hud, 'SEBAB TURUN', 540, 470, { bg: '#e8302d', size: 40, sw: 6 }), tab - .6, tub - .3, { x: 540, y: 470 });
+  S.card('Abu Jahal melarang Nabi <span style="font-family:Amiri">ﷺ</span> salat di dekat Ka\'bah<br><span style="font-size:30px;color:#5b6472">HR. Muslim no. 2797</span>', 110, 530, 860, tab - .2, tub - .3);
+  // part 2: forelock = self-control (steering wheel at the forehead)
+  const HG = el('g', {}, S.cam); const H = head(HG, 420, 1090, 1.0, C.navy); const fo = H.pt(232, -120);
+  const wheel = el('g', {}, HG); el('circle', { cx: 0, cy: 0, r: 78, fill: 'none', stroke: C.ink, 'stroke-width': 16 }, wheel); el('circle', { cx: 0, cy: 0, r: 78, fill: 'none', stroke: C.y, 'stroke-width': 8 }, wheel);
+  [0, 120, 240].forEach(a => el('line', { x1: 0, y1: 0, x2: 78 * Math.cos(a * Math.PI / 180), y2: 78 * Math.sin(a * Math.PI / 180), stroke: C.ink, 'stroke-width': 12 }, wheel));
+  el('circle', { cx: 0, cy: 0, r: 20, fill: C.y, stroke: C.ink, 'stroke-width': 6 }, wheel);
+  S.ttl('UBUN-UBUN =<br>LAMBANG <em>KENDALI DIRI</em>', tub, tda - .1, 400, 84);
+  // part 3: Hud 56 + every creature
+  S.card('<div style="font-family:Amiri;font-weight:700;font-size:62px;line-height:1.5;direction:rtl;color:#1c232e">مَّا مِن دَابَّةٍ إِلَّا هُوَ آخِذٌ <span style="background:#ffd23f;border-radius:12px;padding:0 6px">بِنَاصِيَتِهَا</span></div><div style="font-size:36px;line-height:1.3;margin-top:6px">Tidak satu pun makhluk bergerak yang bernyawa melainkan Dialah yang memegang <b>ubun-ubunnya</b>.</div><div style="font-size:28px;color:#2f7a5a;margin-top:8px;font-weight:700">QS. HUD: 56</div>',
+    70, 384, 940, tda - .1, null, 'padding:22px 30px');
+  const crew = el('g', {}, S.cam), r = rng(5), cs = [];
+  const dotG = (g, x, y) => el('circle', { cx: x, cy: y, r: 11, fill: '#fff6b0', stroke: C.y, 'stroke-width': 5 }, g);
+  // camel
+  { const g = el('g', {}, crew); el('ellipse', { cx: 0, cy: -150, rx: 95, ry: 52, fill: '#c98a4b' }, g); el('ellipse', { cx: -10, cy: -200, rx: 46, ry: 38, fill: '#c98a4b' }, g);
+    [[-60, 0], [-30, 0], [40, 0], [70, 0]].forEach(([x]) => el('line', { x1: x, y1: -120, x2: x, y2: 0, stroke: '#a86d35', 'stroke-width': 18, 'stroke-linecap': 'round' }, g));
+    el('path', { d: 'M 80 -160 Q 120 -200 118 -260', fill: 'none', stroke: '#c98a4b', 'stroke-width': 30, 'stroke-linecap': 'round' }, g); el('ellipse', { cx: 135, cy: -268, rx: 34, ry: 20, fill: '#c98a4b' }, g);
+    dotG(g, 150, -280); cs.push({ g, x0: -200, y: 1240, v: 60, s: .9 }); }
+  // cat
+  { const g = el('g', {}, crew); el('ellipse', { cx: 0, cy: -46, rx: 60, ry: 34, fill: '#5b5f6a' }, g); el('circle', { cx: 62, cy: -78, r: 30, fill: '#5b5f6a' }, g);
+    el('path', { d: 'M 44 -100 L 50 -128 L 66 -104 Z M 70 -104 L 86 -126 L 88 -98 Z', fill: '#5b5f6a' }, g);
+    el('path', { d: 'M -58 -50 Q -110 -60 -100 -120', fill: 'none', stroke: '#5b5f6a', 'stroke-width': 12, 'stroke-linecap': 'round' }, g);
+    [-36, -12, 18, 40].forEach(x => el('line', { x1: x, y1: -30, x2: x, y2: 0, stroke: '#5b5f6a', 'stroke-width': 12, 'stroke-linecap': 'round' }, g)); dotG(g, 78, -92);
+    cs.push({ g, x0: -460, y: 1250, v: 70, s: 1 }); }
+  // person (faceless)
+  { const g = el('g', {}, crew); const f = figure(g, 0, 0, .62, C.navy); dotG(g, 18, -168); cs.push({ g, x0: -700, y: 1250, v: 66, s: 1, f }); }
+  // bird
+  { const g = el('g', {}, crew); el('ellipse', { cx: 0, cy: 0, rx: 34, ry: 20, fill: C.blue }, g); el('circle', { cx: 32, cy: -10, r: 16, fill: C.blue }, g);
+    el('path', { d: 'M 44 -10 L 62 -4 L 44 0 Z', fill: C.y }, g); const wing = el('path', { fill: '#24589a' }, g); dotG(g, 38, -20);
+    cs.push({ g, x0: -300, y: 1010, v: 110, s: 1.1, wing }); }
+  S.up(lt => { const p1 = clamp((lt - tub + .1) / .4), p3 = clamp((lt - tda + .2) / .4);
+    K.setAttribute('opacity', (1 - p1).toFixed(2)); K.setAttribute('transform', `translate(0 ${(p1 * 200).toFixed(1)})`);
+    HG.setAttribute('opacity', (p1 * (1 - p3)).toFixed(2)); HG.setAttribute('transform', `translate(0 ${((1 - eob(p1)) * 300).toFixed(1)})`);
+    const wa = Math.sin(lt * 2.2) * 30 * clamp((lt - tke + .2) / .3);
+    wheel.setAttribute('transform', `translate(${fo[0] + 60} ${fo[1] - 20}) rotate(${wa.toFixed(1)}) scale(${clamp((lt - tke + .3) / .3).toFixed(3)})`);
+    const mk = clamp((lt - tmk + .4) / .3);
+    cs.forEach((c, k) => { const x = c.x0 + (lt - tmk + .4) * c.v * 3.2 + k * 30, y = c.y + (c.wing ? Math.sin(lt * 4) * 16 : 0);
+      c.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${c.s})`); c.g.setAttribute('opacity', mk.toFixed(2));
+      if (c.f) c.f.set('walk1', 'walk2', .5 + .5 * Math.sin(lt * 7));
+      if (c.wing) { const fl = Math.sin(lt * 14) * 26; c.wing.setAttribute('d', `M -10 -6 L 10 ${(-40 - fl).toFixed(1)} L 26 -6 Z`); } }); });
+  S.chip('MAKNANYA');
+  finish(S); })();
+
+// ======================= SCENE 14 — CTA, back to the hook (loop) =======================
+(function () { const S = mk(14);
+  const R = headScene(S, { seed: 141 });
+  const tj = S.w(/jujur/), tk = S.w(/kirim/), tt = S.w(/temanmu/), th = S.w(/kadang/), td = S.w(/dua/);
+  S.keys = [[0, 548, 980, 1.06], [11, 540, 960, 1]];
+  const cnt = pill(S.hud, 'JUJUR: 0', 210, 1170, { bg: C.green, size: 44, sw: 6, w: 280 });
+  S.pop(cnt, S.w(/berapa/), tk - .1, { x: 210, y: 1170 });
+  const plane = el('g', {}, S.hud); el('path', { d: 'M 0 0 L 90 30 L 0 60 L 18 30 Z', fill: '#fff', stroke: C.ink, 'stroke-width': 6, 'stroke-linejoin': 'round' }, plane);
+  el('path', { d: 'M 18 30 L 90 30', stroke: C.ink, 'stroke-width': 4 }, plane);
+  const trail = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-dasharray': '4 16', 'stroke-linecap': 'round' }, S.hud);
+  const friend = figure(S.hud, 930, 1300, .62, '#7a4a8f'); friend.g.setAttribute('opacity', 0);
+  S.up(lt => { const pul = .75 + .25 * Math.sin(lt * 5); R.B.tick(lt, .55 + .45 * pul, .6 + .4 * pul); R.glowC.setAttribute('opacity', (.5 * pul).toFixed(2));
+    const n = Math.round(lerp(0, 7, clamp((lt - tj) / 1.0))); cnt.txt.textContent = 'JUJUR: ' + n;
+    const p = eio(clamp((lt - tk) / 1.6)), x = lerp(770, 900, p), y = lerp(930, 1130, p) - Math.sin(p * Math.PI) * 260;
+    plane.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${lerp(-20, 40, p).toFixed(1)})`); plane.setAttribute('opacity', p > 0 && p < 1 ? 1 : 0);
+    let d = ''; for (let q = 0; q <= 20; q++) { const pp = q / 20 * p; d += (q ? ' L' : 'M') + lerp(770, 900, pp).toFixed(1) + ' ' + (lerp(930, 1130, pp) - Math.sin(pp * Math.PI) * 260 + 30).toFixed(1); }
+    trail.setAttribute('d', d); trail.setAttribute('opacity', p > 0 ? 1 - clamp((lt - tk - 2.2) / .5) : 0);
+    friend.g.setAttribute('opacity', clamp((lt - tk - 1.2) / .3) * (1 - clamp((lt - th) / .4))); });
+  S.chip('SEKARANG KAMU');
+  S.ttl('BERAPA KALI KAMU<br>MEMILIH <em>JUJUR</em>?', .2, tk - .15, 390, 88);
+  S.ttl('KIRIM KE<br><em>TEMANMU</em>', tk, th - .15, 390, 104);
+  S.ttl('HIDAYAH BISA DATANG<br>LEWAT <em>2 AYAT</em>', th, null, 390, 86);
+  S.pop(hel(`<div class="chipw" style="top:618px"><span class="chip" style="background:#fff;color:#1c232e;border:6px solid #1c232e;font-size:36px;letter-spacing:2px">QS. Al-'Alaq: 15–16</span></div>`, S.ov).firstChild, td, null);
+  finish(S); })();
+
+if (window.BM && $('#caps')) BM.captions(tl, $('#caps'), P.words, { accent: '#ffd23f', text: '#ffffff' });
+tl.to({}, { duration: .01 }, T);
+window.__timelines = window.__timelines || {}; window.__timelines["root"] = tl;
+})();
+</script></body></html>

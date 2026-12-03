@@ -1,0 +1,350 @@
+{
+ "title": "Dokter Otak Ini Masuk Islam Karena 2 Ayat",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "style": "bang:kartun-cutaway",
+ "aroll": {
+  "source": "upload: Puzzle_Terakhir_video_no_watermark.mp4",
+  "in": 88.4,
+  "out": 125.4,
+  "after_scene": 11,
+  "audio": "original (suara dr. McBride, English)",
+  "credit": "Klip: The Deen Show",
+  "subs": [
+   [
+    0.1,
+    2.75,
+    "Kalau kamu membaca surah ke-96,"
+   ],
+   [
+    2.8,
+    5.7,
+    "lalu baca sampai ayat 15 dan 16,"
+   ],
+   [
+    5.8,
+    8.45,
+    "Allah berbicara tentang bagaimana Dia akan menarik,"
+   ],
+   [
+    8.5,
+    11.0,
+    "atau bagaimana ruh kita akan ditarik keluar"
+   ],
+   [
+    11.0,
+    13.7,
+    "— di terjemahan Inggris yang saya punya —"
+   ],
+   [
+    13.72,
+    15.1,
+    "katanya: lewat ubun-ubun kita,"
+   ],
+   [
+    15.1,
+    17.85,
+    "lewat dahi kita… akan dicabut."
+   ],
+   [
+    17.9,
+    20.55,
+    "Bagi orang beriman, itu hanya sedikit keringat."
+   ],
+   [
+    20.65,
+    22.95,
+    "Dengan ilmu neurologi fungsional saya,"
+   ],
+   [
+    23.0,
+    25.65,
+    "menurutmu, di mana kamu membuat keputusan akhir:"
+   ],
+   [
+    25.7,
+    29.7,
+    "melakukan sesuatu, atau menahan perbuatan buruk itu?"
+   ],
+   [
+    29.85,
+    31.02,
+    "Itu dahi."
+   ],
+   [
+    31.04,
+    32.3,
+    "Itu lobus frontal."
+   ],
+   [
+    32.32,
+    33.28,
+    "Itu ubun-ubun."
+   ],
+   [
+    33.3,
+    34.38,
+    "Itu otak."
+   ],
+   [
+    34.4,
+    37.0,
+    "Tidak mungkin kita tahu itu 1.500 tahun lalu."
+   ]
+  ],
+  "file": "img/aroll.mp4"
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "type": "title",
+   "thumbnail": {
+    "title": "DOKTER OTAK INI\nMASUK ISLAM KARENA 2 AYAT",
+    "highlight": "2 AYAT",
+    "subtitle": "QS. Al-'Alaq: 15–16",
+    "visual": "kepala profil siluet + jendela x-ray robek, lobus frontal menyala kuning, نَاصِيَة di dahi"
+   },
+   "vo": "Seorang dokter otak dari Amerika masuk Islam karena dua ayat. Dua ayat yang menyebut satu bagian kepalamu: tempat kamu memutuskan untuk jujur, atau berbohong.",
+   "broll": "kepala profil x-ray berputar pelan, sinyal saraf mengalir ke dahi; kata JUJUR / BOHONG berkedip di kiri-kanan dahi",
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.6
+    }
+   ],
+   "title": "DOKTER OTAK INI MASUK ISLAM KARENA 2 AYAT"
+  },
+  {
+   "id": 2,
+   "type": "custom",
+   "eyebrow": "SIAPA DIA",
+   "vo": "Namanya Daniel McBride. Puluhan tahun ia mendalami neurologi fungsional, merawat otak yang cedera dan trauma.",
+   "broll": "kartu nama tergambar (Dr. Daniel McBride · neurologi fungsional), jaringan neuron menyala satu per satu, monitor EEG bergaris"
+  },
+  {
+   "id": 3,
+   "type": "custom",
+   "eyebrow": "YANG MENGGANJAL",
+   "vo": "Tapi sejak kecil ada satu hal yang mengganjal. Kita berdoa lewat perantara, ke mana-mana, kecuali langsung kepada Tuhan.",
+   "broll": "siluet anak tanpa wajah berdoa; panah doa memantul dari satu perantara ke perantara lain, tidak pernah sampai ke cahaya di atas"
+  },
+  {
+   "id": 4,
+   "type": "custom",
+   "eyebrow": "BERTANYA",
+   "vo": "Ia bertanya kepada pemuka agamanya. Jawabannya tidak memuaskan. Ia bertanya lagi. Tetap tidak ada.",
+   "broll": "siluet dewasa di depan mimbar; tanda tanya menumpuk makin tinggi tiap kali 'bertanya'",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "custom",
+   "eyebrow": "SATU BUKU",
+   "vo": "Sampai suatu hari ia membaca autobiografi Malcolm X, dan takjub. Bagaimana Islam bisa mengubah seseorang sedrastis itu?",
+   "broll": "buku tergambar terbuka (tanpa foto/wajah), dari halamannya siluet berubah: bayangan gelap → berdiri tegak bercahaya",
+   "sfx": [
+    {
+     "name": "page_turn",
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "custom",
+   "eyebrow": "TERJEMAHAN AL-QUR'AN",
+   "vo": "Seorang teman memberinya terjemahan Al-Qur'an. Lalu ia sampai di surah Al-'Alaq, ayat lima belas dan enam belas.",
+   "broll": "halaman mushaf terbalik cepat, penghitung surah 1 → 96 berhenti di AL-'ALAQ, lingkaran merah tergambar di ayat 15–16",
+   "sfx": [
+    {
+     "name": "page_turn",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "ayat",
+   "arabic": "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًا بِالنَّاصِيَةِ ۝ نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍ",
+   "translation": "Sekali-kali tidak! Sungguh, jika dia tidak berhenti (berbuat demikian), niscaya Kami tarik ubun-ubunnya, (yaitu) ubun-ubun orang yang mendustakan dan durhaka.",
+   "ref": "QS. Al-'Alaq: 15–16 (terjemah Kemenag)",
+   "vo": "Sekali-kali tidak! Sungguh, jika dia tidak berhenti, niscaya Kami tarik ubun-ubunnya. Ubun-ubun orang yang mendustakan dan durhaka.",
+   "broll": "kaligrafi muncul huruf per huruf; نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍ disorot emas saat VO menyebutnya"
+  },
+  {
+   "id": 8,
+   "type": "custom",
+   "eyebrow": "PERHATIKAN",
+   "vo": "Perhatikan. Yang disebut berdusta dan durhaka bukan lisannya, tapi ubun-ubunnya. Padahal ubun-ubun hanyalah kepala bagian depan.",
+   "broll": "mulut dicoret, panah pindah ke dahi; label NĀṢIYAH = kepala bagian depan",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.45
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "custom",
+   "eyebrow": "LOBUS FRONTAL",
+   "three": "opsional: otak low-poly berputar",
+   "vo": "Tepat di balik dahi ada lobus frontal. Sejak kasus Phineas Gage tahun seribu delapan ratus empat puluh delapan, ilmuwan perlahan memahami: bagian inilah yang menimbang, menahan dorongan, dan memutuskan.",
+   "broll": "kepala x-ray: lobus frontal menyala; diagram batang besi menembus dahi (1848) → kepribadian berubah; tiga label MENIMBANG · MENAHAN · MEMUTUSKAN muncul mengikuti kata",
+   "sfx": [
+    {
+     "name": "metal_hit",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "custom",
+   "eyebrow": "ANALOGI",
+   "vo": "Bayangkan otakmu kendaraan. Dorongan dan emosi itu gasnya, lobus frontal itu remnya. Saat kamu batal membentak, batal berbohong, rem itulah yang bekerja. Saat berbohong pun, area ini ikut menyala.",
+   "broll": "mobil kartun: pedal GAS = amigdala/emosi, pedal REM = lobus frontal; mobil berhenti tepat sebelum tanda BOHONG; pindai fMRI kecil menyala di dahi"
+  },
+  {
+   "id": 11,
+   "type": "custom",
+   "eyebrow": "DARI MULUTNYA SENDIRI",
+   "vo": "Dan inilah yang membuatnya tidak bisa tidur. Dengarkan langsung darinya.",
+   "broll": "transisi: dahi menyala → zoom masuk → bingkai video terbuka (A-roll)",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.105
+    }
+   ],
+   "aroll_lead_ms": 300,
+   "aroll_ms": 37000,
+   "gap_after_ms": 37450,
+   "aroll_subs": [
+    [
+     0.1,
+     2.75,
+     "Kalau kamu membaca surah ke-96,"
+    ],
+    [
+     2.8,
+     5.7,
+     "lalu baca sampai ayat 15 dan 16,"
+    ],
+    [
+     5.8,
+     8.45,
+     "Allah berbicara tentang bagaimana Dia akan menarik,"
+    ],
+    [
+     8.5,
+     11.0,
+     "atau bagaimana ruh kita akan ditarik keluar"
+    ],
+    [
+     11.0,
+     13.7,
+     "— di terjemahan Inggris yang saya punya —"
+    ],
+    [
+     13.72,
+     15.1,
+     "katanya: lewat ubun-ubun kita,"
+    ],
+    [
+     15.1,
+     17.85,
+     "lewat dahi kita… akan dicabut."
+    ],
+    [
+     17.9,
+     20.55,
+     "Bagi orang beriman, itu hanya sedikit keringat."
+    ],
+    [
+     20.65,
+     22.95,
+     "Dengan ilmu neurologi fungsional saya,"
+    ],
+    [
+     23.0,
+     25.65,
+     "menurutmu, di mana kamu membuat keputusan akhir:"
+    ],
+    [
+     25.7,
+     29.7,
+     "melakukan sesuatu, atau menahan perbuatan buruk itu?"
+    ],
+    [
+     29.85,
+     31.02,
+     "Itu dahi."
+    ],
+    [
+     31.04,
+     32.3,
+     "Itu lobus frontal."
+    ],
+    [
+     32.32,
+     33.28,
+     "Itu ubun-ubun."
+    ],
+    [
+     33.3,
+     34.38,
+     "Itu otak."
+    ],
+    [
+     34.4,
+     37.0,
+     "Tidak mungkin kita tahu itu 1.500 tahun lalu."
+    ]
+   ]
+  },
+  {
+   "id": 12,
+   "type": "custom",
+   "eyebrow": "ABDURRAHMAN",
+   "vo": "Setelah mendalami Al-Qur'an dan menemukan kejelasan yang ia cari sejak kecil, Daniel McBride bersyahadat, dan mengganti namanya menjadi Abdurrahman.",
+   "broll": "panah doa dari scene 3 akhirnya naik LURUS ke cahaya tanpa perantara; nama DANIEL berganti menjadi ABDURRAHMAN (عبد الرحمن)",
+   "sfx": [
+    {
+     "name": "bell",
+     "at": 0.89
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "type": "custom",
+   "eyebrow": "MAKNANYA",
+   "vo": "Para mufasir menjelaskan, ayat ini turun tentang Abu Jahal yang melarang Nabi salat. Ubun-ubun adalah lambang kendali diri. Dan tidak ada satu makhluk pun, melainkan Allah yang memegang ubun-ubunnya.",
+   "broll": "teks QS. Hud: 56 (مَا مِن دَابَّةٍ إِلَّا هُوَ آخِذٌ بِنَاصِيَتِهَا) di atas kepala profil; tali kendali halus dari dahi ke cahaya"
+  },
+  {
+   "id": 14,
+   "type": "custom",
+   "eyebrow": "SEKARANG KAMU",
+   "vo": "Hari ini, berapa kali ubun-ubunmu memilih jujur? Kirim video ini ke temanmu yang sedang mencari jawaban. Kadang hidayah datang cuma lewat dua ayat.",
+   "broll": "kembali ke kepala profil scene 1 (loop); penghitung JUJUR naik; tulisan '2 AYAT' menutup video",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.95
+    }
+   ]
+  }
+ ],
+ "caption": "Dia menyembuhkan otak orang lain, sampai 2 ayat ini \"menyentuh\" otaknya sendiri.\n\nAl-Qur'an tidak menyebut lisan yang berdusta, tapi ubun-ubun yang berdusta (QS. Al-'Alaq: 16). Di balik dahi ada lobus frontal, \"rem\" yang menimbang dan memutuskan; ulama menafsirkan ubun-ubun sebagai lambang kendali diri, dan Allah-lah yang memegang ubun-ubun setiap makhluk.\n\nJawab jujur di komentar: keputusan apa yang paling berat kamu tahan minggu ini? Lalu kirim ke teman yang sedang mencari jawaban.\n\n📚 Sumber:\n• QS. Al-'Alaq: 15–16 (ubun-ubun yang mendustakan dan durhaka)\n• QS. Hud: 56 (Allah memegang ubun-ubun setiap makhluk)\n• HR. Muslim no. 2797 (Abu Jahal melarang Nabi ﷺ salat, turun Al-'Alaq)\n• HR. At-Tirmidzi no. 982 (hasan; mukmin wafat dengan keringat di dahi)\n• Harlow, J. M. (1868), Publications of the Massachusetts Medical Society: kasus Phineas Gage 1848\n• Aron, Robbins & Poldrack (2004), Trends in Cognitive Sciences 8(4): inhibisi & korteks frontal inferior kanan\n• Langleben dkk. (2002), NeuroImage 15(3): aktivitas prefrontal saat berbohong (fMRI)\n• Wawancara Dr. Daniel McBride (Abdurrahman), The Deen Show\n\n#mualaf #alquran #sainsislam #renunganislami #creatorsearchinsights #videofypシ゚",
+ "qa_allow": [
+  "content_overlap"
+ ]
+}
