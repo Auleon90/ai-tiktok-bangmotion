@@ -1,0 +1,215 @@
+{
+ "title": "Berderma 99% Harta, Tetap Masuk Neraka? (v2: Al-Bayyinah 6 & Abu Thalib)",
+ "format": "balasan komentar / isu viral",
+ "style": "paper-popup",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "scenes": [
+  {
+   "part": "hook",
+   "spread": "night",
+   "thumbnail": {
+    "title": "BERDERMA 99% HARTA,\nTETAP MASUK NERAKA?",
+    "highlight": "NERAKA?",
+    "subtitle": "Menjawab komentar saat Warren Buffett tutup usia",
+    "visual": "timbangan kapur besar: tumpukan koin di satu piring, tanda tanya di piring lain"
+   },
+   "reply_comment": "Jika Tuhan beneran ada, bayangkan orang seperti ini masuk neraka karena salah pilih agama. Masihkah Maha Adil?",
+   "vo": "Warren Buffett tutup usia. Hampir seluruh hartanya ia sumbangkan. Lalu ada yang bertanya: orang sebaik ini masuk neraka, hanya karena salah pilih agama? Di mana adilnya?",
+   "id": 1,
+   "type": "custom",
+   "code": "custom/bf2-buffett-abuthalib.js",
+   "sfx": [
+    {
+     "name": "notify",
+     "at": 0.3
+    },
+    {
+     "name": "pop",
+     "at": 0.32
+    }
+   ]
+  },
+  {
+   "part": "bayyinah",
+   "spread": "night",
+   "eyebrow": "JAWABAN AL-QUR'AN",
+   "arabic": "إِنَّ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ فِي نَارِ جَهَنَّمَ خَالِدِينَ فِيهَا",
+   "vo": "Al-Qur'an menjawabnya dengan tegas. Surat Al-Bayyinah ayat enam: sesungguhnya orang-orang kafir dari Ahli Kitab dan orang-orang musyrik, berada di neraka Jahanam, kekal di dalamnya. Mereka itulah, seburuk-buruk makhluk.",
+   "id": 2,
+   "type": "custom",
+   "code": "custom/bf2-buffett-abuthalib.js",
+   "sfx": [
+    {
+     "name": "page_turn",
+     "at": 0.02
+    },
+    {
+     "name": "swoosh",
+     "at": 0.15
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.85
+    }
+   ]
+  },
+  {
+   "part": "sampai",
+   "spread": "meadow",
+   "eyebrow": "BUKAN SALAH PILIH",
+   "vo": "Ini bukan soal salah pilih menu. Allah berfirman dalam surat Al-Isra ayat lima belas: Kami tidak akan mengazab, sebelum mengutus seorang rasul. Dan Nabi bersabda: tidaklah seorang Yahudi atau Nasrani mendengar tentangku, lalu mati tanpa beriman kepada ajaranku, kecuali ia termasuk penghuni neraka. Jadi yang dihukum adalah orang yang kebenaran sudah sampai kepadanya, lalu ia berpaling.",
+   "id": 3,
+   "type": "custom",
+   "code": "custom/bf2-buffett-abuthalib.js",
+   "arabic": "وَمَا كُنَّا مُعَذِّبِينَ حَتَّىٰ نَبْعَثَ رَسُولًا",
+   "sfx": [
+    {
+     "name": "page_turn",
+     "at": 0.02
+    },
+    {
+     "name": "swoosh",
+     "at": 0.2
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.93
+    }
+   ]
+  },
+  {
+   "part": "thalib1",
+   "spread": "desert",
+   "eyebrow": "KISAH ABU THALIB",
+   "vo": "Kalau kebaikan saja cukup, Abu Thalib-lah orangnya. Paman Nabi ini mengasuh beliau sejak kecil, melindungi, dan membela dakwahnya sampai akhir hayat.",
+   "id": 4,
+   "type": "custom",
+   "code": "custom/bf2-buffett-abuthalib.js",
+   "sfx": [
+    {
+     "name": "page_turn",
+     "at": 0.02
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.6
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.75
+    }
+   ]
+  },
+  {
+   "part": "thalib2",
+   "spread": "night",
+   "eyebrow": "MENJELANG WAFAT",
+   "arabic": "إِنَّكَ لَا تَهْدِي مَنْ أَحْبَبْتَ",
+   "vo": "Menjelang wafat, Nabi memohon: Paman, ucapkanlah laa ilaaha illallaah. Ia menolak, dan wafat di atas agama nenek moyangnya. Lalu turun ayat: engkau tidak bisa memberi hidayah kepada orang yang engkau cintai.",
+   "id": 5,
+   "type": "custom",
+   "code": "custom/bf2-buffett-abuthalib.js",
+   "sfx": [
+    {
+     "name": "page_turn",
+     "at": 0.02
+    },
+    {
+     "name": "wind",
+     "at": 0.1,
+     "gain": 0.5
+    },
+    {
+     "name": "ding",
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "part": "adil",
+   "spread": "sketch",
+   "eyebrow": "DI MANA ADILNYA?",
+   "vo": "Apakah pembelaannya sia-sia? Tidak. Abbas bertanya kepada Nabi: apa manfaatnya bagi pamanmu yang selalu membelamu? Nabi menjawab: ia berada di neraka yang paling dangkal. Kalau bukan karena aku, ia di dasar neraka. Itulah adilnya Allah: kebaikan tidak hilang, tapi tanpa iman, tidak menyelamatkan.",
+   "id": 6,
+   "type": "custom",
+   "code": "custom/bf2-buffett-abuthalib.js",
+   "sfx": [
+    {
+     "name": "page_turn",
+     "at": 0.02
+    },
+    {
+     "name": "fire",
+     "at": 0.35,
+     "gain": 0.5
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.88
+    }
+   ]
+  },
+  {
+   "part": "angka",
+   "spread": "desert",
+   "eyebrow": "GAMPANGNYA",
+   "vo": "Iman itu angka satu, amal adalah nol di belakangnya. Tanpa angka satu, sebanyak apa pun nolnya, di akhirat tetap nol. Nasib Buffett, hanya Allah yang tahu. Tapi kita sudah punya angka satunya. Sudah berapa nol yang kita tambahkan?",
+   "gap_after_ms": 900,
+   "id": 7,
+   "type": "custom",
+   "code": "custom/bf2-buffett-abuthalib.js",
+   "sfx": [
+    {
+     "name": "page_turn",
+     "at": 0.02
+    },
+    {
+     "name": "riser",
+     "at": 0.55
+    },
+    {
+     "name": "ding",
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "part": "cta",
+   "spread": "night",
+   "vo": "Tulis di komentar: sudah berapa nolmu tahun ini? Kirim ke temanmu yang pernah menanyakan hal ini.",
+   "gap_after_ms": 700,
+   "id": 8,
+   "type": "custom",
+   "code": "custom/bf2-buffett-abuthalib.js",
+   "sfx": [
+    {
+     "name": "typing",
+     "at": 0.05
+    },
+    {
+     "name": "swoosh",
+     "at": 0.5
+    }
+   ]
+  }
+ ],
+ "caption": {
+  "hook": "Berderma 99% hartanya, tapi masuk neraka? Di mana adilnya?",
+  "penjelasan": "Abu Thalib mengasuh, melindungi, dan membela Nabi ﷺ seumur hidupnya, tapi wafat menolak laa ilaaha illallaah. Pembelaannya tidak hilang: azabnya paling ringan (HR. Muslim 209, 212). Tapi ia tetap di neraka. Kebaikan tanpa iman tidak menyelamatkan (Al-Bayyinah 6).",
+  "cta": "Kita sudah punya angka 1-nya. Tulis di komentar: sudah berapa nolmu tahun ini? Kirim ke teman yang pernah menanyakan ini.",
+  "sumber": [
+   "• QS. Al-Bayyinah: 6 — orang kafir dari Ahli Kitab & musyrik di neraka Jahanam, kekal",
+   "• QS. Al-Isra: 15 — Allah tidak mengazab sebelum mengutus rasul",
+   "• HR. Muslim 153 (dari Abu Hurairah) — Yahudi/Nasrani yang mendengar tentang Nabi ﷺ lalu mati tanpa beriman, termasuk penghuni neraka",
+   "• QS. Al-Qashash: 56 — engkau tidak bisa memberi hidayah kepada orang yang engkau cintai",
+   "• HR. Bukhari 3884 & Muslim 24 — Abu Thalib menjelang wafat menolak mengucapkan laa ilaaha illallaah",
+   "• HR. Muslim 209 (dari Abbas) — Abu Thalib di neraka yang dangkal; tanpa Nabi ﷺ ia di dasar neraka",
+   "• HR. Muslim 212 (dari Ibnu Abbas) — penghuni neraka yang paling ringan azabnya: Abu Thalib",
+   "• Sirah Ibnu Hisyam — Abu Thalib mengasuh Nabi ﷺ sejak wafatnya Abdul Muthalib",
+   "• Berita: CNBC & Washington Post, 1 Des 2026 — Warren Buffett tutup usia di umur 96, ikrar donasi >99% harta"
+  ],
+  "hashtags": "#warrenbuffett #abuthalib #islammenjawab #reminderislam #nasihatislami #creatorsearchinsights #videofypシ゚"
+ }
+}
