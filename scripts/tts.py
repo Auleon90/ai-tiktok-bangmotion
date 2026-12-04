@@ -51,6 +51,7 @@ def tts(text: str, out_file: str, voice_id: str = DEFAULT_VOICE):
     if r.status_code != 200:
         sys.exit(f"ERROR Cartesia {r.status_code}: {r.text[:300]}")
 
+    r.encoding = "utf-8"   # SSE has no charset: requests would decode as latin-1 ("…" -> "â\x80¦", "ﷺ" -> "ï·º")
     pcm = bytearray()
     words = []
     for raw in r.iter_lines(decode_unicode=True):
