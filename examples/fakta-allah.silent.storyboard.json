@@ -1,7 +1,7 @@
 {
  "title": "Fakta tentang Allah yang membuatku menangis",
  "style": "paper-lantern",
- "music": "file:output/backsound.mp3",
+ "music": "file:output/backsound_loop.wav",
  "ambience": "none",
  "sfx": false,
  "no_vo": true,
@@ -12,7 +12,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "thumb",
    "ladder": "night",
-   "dur": 3.3,
+   "dur": 3.5,
    "vo": "",
    "thumbnail": {
     "judul": "FAKTA TENTANG ALLAH / YANG MEMBUATKU MENANGIS",
@@ -26,7 +26,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "door",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Jika kamu merindukan pertemuan dengan Allah, Dia pun merindukan pertemuan denganmu.",
    "source": "HR. Bukhari 6507"
@@ -37,7 +37,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "shelter",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Allah menamai Diri-Nya Al-Wali, yaitu Sang Pelindung.",
    "source": "QS. Asy-Syura 42:28"
@@ -48,7 +48,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "dhikr",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Ketika kamu mengingat Allah, Dia pun sedang mengingatmu.",
    "source": "QS. Al-Baqarah 2:152"
@@ -59,7 +59,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "walk",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Jika kamu mendekat kepada Allah dengan berjalan, Dia akan mendatangimu dengan berlari.",
    "source": "HR. Bukhari 7405"
@@ -70,7 +70,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "mother",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Allah jauh lebih penyayang kepadamu dibandingkan seorang ibu kepada anaknya.",
    "source": "HR. Bukhari 5999"
@@ -81,7 +81,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "pulse",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Dia (Allah) lebih dekat kepadamu daripada urat lehermu sendiri.",
    "source": "QS. Qaf 50:16"
@@ -92,7 +92,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "forgive",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Allah tidak pernah lelah mengampunimu, selama kamu kembali dan memohon ampun.",
    "source": "HR. Bukhari 7507"
@@ -103,7 +103,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "onesin",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Namun jika kamu melakukan satu dosa, Allah hanya mencatatnya sebagai satu dosa saja.",
    "source": "HR. Bukhari 6491"
@@ -114,7 +114,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "turnstar",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Jika kamu berniat buruk tapi tidak jadi melakukannya karena Allah, itu dicatat sebagai satu kebaikan penuh.",
    "source": "HR. Bukhari 6491"
@@ -125,7 +125,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "multiply",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Jika niat baik itu kamu laksanakan, Allah melipatgandakan pahalanya 10 hingga 700 kali lipat.",
    "source": "HR. Bukhari 6491"
@@ -136,7 +136,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "seed",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Allah memberimu pahala hanya karena kamu berniat melakukan kebaikan, meski belum sempat kamu lakukan.",
    "source": "HR. Bukhari 6491"
@@ -147,7 +147,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "night",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Allah turun setiap malam ke langit dunia untuk mendengarkan doa-doamu.",
    "source": "HR. Muslim 758"
@@ -158,7 +158,7 @@
    "code": "custom/fakta-allah.js",
    "motif": "lantern",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Hidayah sepenuhnya di tangan Allah; Dia memberikannya kepada siapa yang Dia kehendaki.",
    "source": "QS. Al-Qasas 28:56"
@@ -169,10 +169,11 @@
    "code": "custom/fakta-allah.js",
    "motif": "love",
    "ladder": "night",
-   "dur": 2.5,
+   "dur": 5.0,
    "vo": "",
    "quote": "Ketika Allah mencintaimu, Dia memerintahkan seluruh malaikat untuk mencintaimu juga.",
    "source": "HR. Bukhari 7485"
   }
- ]
+ ],
+ "music_note": "backsound pemilik 38 s diputar 2x: ffmpeg acrossfade d=2.5 -> 74 s"
 }
