@@ -86,6 +86,12 @@ Tayangan hampir semuanya dari FYP; pencarian baru ±2K dari 682K → ruang tumbu
 5. Rumus terbaik: kalimat kehidupan yang relatable → dibedah dengan ayat + hadits + analogi sehari-hari (pola Insyirah) → CTA satu kata.
 6. Perbarui bagian ini setiap pemilik mengirim screenshot analitik baru.
 
+**Update data Metricool (5 Des 2026; Supermetrics trial habis 3 Des → tanpa waktu tonton/completion)**
+- 17 video 28 Nov–3 Des. Teratas: rezeki "sibuk kejar rezeki" (Hud 6, caption biasa) 460,7K views · 5,4K share; "jangan biarkan pagi berlalu" 238,7K · 2,8K;
+  seri Ayat Salah Dipahami #3 Ad-Duha 11 108,7K · 799 share; #1 Ar-Ra'd 11 80,8K · 856; balas komentar doa untuk maling 21,8K.
+- Kalah (<2,5K): hook berita (Warren Buffett–Abu Thalib 1,4K), sains/otak (989), Nabi Isa–ikhtiar (2,5K), analogi pendek (580–1,3K), seri #2 An-Nur 26 (4,1K).
+- Pelajaran: rezeki/tawakal/"Allah dekat" = topik terbesar; seri ayat stabil 80–110K bila ayatnya dipakai orang sehari-hari; hook berita & sains tetap kalah.
+
 **Update data Metricool + Supermetrics (29 Nov 2026)**
 - Pengikut 1.015 (10 Nov) → 4.093 (28 Nov), ±4×. Lonjakan harian: 21 Nov +579, 22 Nov +1.002, 23 Nov +488, 25 Nov +367, 28 Nov +553.
 - Video teratas (views · durasi · rata-rata tonton · selesai): Insyirah "bersama" 393,8K · 48 s · 20,4 s · 6,2% (9,7K share);

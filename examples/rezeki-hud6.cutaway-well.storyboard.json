@@ -1,0 +1,1148 @@
+{
+ "title": "Ayat yang Sering Salah Dipahami #4 — Hud 6",
+ "series": "Ayat yang Sering Salah Dipahami",
+ "part": 4,
+ "style": "bang:kartun-cutaway",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "duration_target_s": 120,
+ "scenes": [
+  {
+   "id": 1,
+   "eyebrow": "AYAT YANG SERING SALAH DIPAHAMI · PART 4",
+   "thumbnail": {
+    "title": "AYAT INI DIPAKAI\nBUAT REBAHAN",
+    "highlight": "REBAHAN",
+    "subtitle": "QS. Hud: 6",
+    "visual": "kaligrafi emas إِلَّا عَلَى اللَّهِ رِزْقُهَا di kartu; siluet rebahan memegang ponsel, burung terbang lewat jendela"
+   },
+   "arabic": "وَمَا مِن دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ رِزْقُهَا",
+   "vo": "Disuruh cari kerja, jawabnya: santai, rezeki nggak akan ke mana. Allah sudah menjamin rezeki setiap makhluk. Ayatnya benar. Tapi cara pakainya, terbalik.",
+   "visual": "kamar malam; siluet rebahan scroll ponsel, surat lamaran berdebu di meja, burung melintas di jendela",
+   "sfx": [
+    {
+     "name": "door_creak",
+     "at": 0.0,
+     "gain": 0.6
+    },
+    {
+     "name": "pop",
+     "at": 0.2
+    },
+    {
+     "name": "ding",
+     "at": 0.67
+    },
+    {
+     "name": "impact",
+     "at": 0.92,
+     "gain": 0.6
+    }
+   ],
+   "type": "diagram",
+   "diagram": {
+    "preset": "well",
+    "set": "room",
+    "tod": 0,
+    "clock": 23.78,
+    "iris": {
+     "out": true
+    },
+    "cam": [
+     [
+      0,
+      540,
+      860,
+      1
+     ],
+     [
+      1,
+      560,
+      900,
+      1.05
+     ]
+    ],
+    "card": {
+     "top": 420,
+     "dim": 0.12,
+     "eyebrow": "AYAT YANG SERING SALAH DIPAHAMI · 4",
+     "arabic": "وَمَا مِن دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ رِزْقُهَا",
+     "arabicSize": 54,
+     "ref": "QS. Hud: 6",
+     "badge": {
+      "text": "AYATNYA BENAR",
+      "at": 0.666,
+      "color": "#2fb36b",
+      "dy": -10
+     }
+    },
+    "mom": [
+     0.0,
+     0.3
+    ],
+    "birdWin": 0.44,
+    "bubbles": [
+     {
+      "lines": [
+       "CARI KERJA, NAK!"
+      ],
+      "x": 260,
+      "y": 930,
+      "at": 0.02,
+      "out": 0.3,
+      "tail": -90,
+      "tailX": -30
+     },
+     {
+      "lines": [
+       "SANTAI, REZEKI",
+       "NGGAK KE MANA~"
+      ],
+      "x": 620,
+      "y": 1010,
+      "at": 0.2,
+      "out": 0.64,
+      "tail": 0,
+      "tailX": -20
+     }
+    ],
+    "big": [
+     {
+      "lines": [
+       "TAPI CARANYA",
+       "*TERBALIK!*"
+      ],
+      "at": 0.8,
+      "y": 1010,
+      "size": 96
+     }
+    ]
+   },
+   "headline": "AYAT INI DIPAKAI BUAT *REBAHAN*",
+   "title": "AYAT INI DIPAKAI BUAT REBAHAN"
+  },
+  {
+   "id": 2,
+   "eyebrow": "1/3 · YANG BIASA KITA DENGAR",
+   "vo": "Kalimatnya terdengar seperti tawakal: kalau memang rezekiku, pasti datang sendiri. Jadi buat apa capek? Masalahnya, kata datang sendiri itu, tidak pernah ada di ayat ini.",
+   "visual": "balon chat 'rezeki datang sendiri', kata 'datang sendiri' dicoret, cap merah KURANG TEPAT",
+   "sfx": [
+    {
+     "name": "notify",
+     "at": 0.0,
+     "gain": 0.6
+    },
+    {
+     "name": "typing",
+     "at": 0.03,
+     "gain": 0.5
+    },
+    {
+     "name": "pop",
+     "at": 0.25
+    },
+    {
+     "name": "pop",
+     "at": 0.49
+    },
+    {
+     "name": "swoosh",
+     "at": 0.795
+    },
+    {
+     "name": "impact",
+     "at": 0.86,
+     "gain": 0.7
+    }
+   ],
+   "type": "diagram",
+   "diagram": {
+    "preset": "well",
+    "set": "phone",
+    "iris": {
+     "in": true,
+     "out": true
+    },
+    "chat": {
+     "name": "Ibu",
+     "status": "online",
+     "msgs": [
+      {
+       "me": false,
+       "lines": [
+        "Nak, udah kirim",
+        "lamaran kerja?"
+       ],
+       "at": 0.0
+      },
+      {
+       "me": true,
+       "lines": [
+        "Santai Bu,",
+        "rezeki udah diatur"
+       ],
+       "at": 0.08
+      },
+      {
+       "me": true,
+       "lines": [
+        "Kalau memang rezekiku, pasti",
+        "*datang sendiri*"
+       ],
+       "at": 0.25
+      },
+      {
+       "me": true,
+       "lines": [
+        "Jadi buat apa capek?"
+       ],
+       "at": 0.49
+      }
+     ],
+     "hl": 0.745,
+     "strike": 0.795,
+     "stampAt": 0.86,
+     "stamp": "TIDAK ADA DI AYAT"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "eyebrow": "2/3 · AYATNYA LENGKAP",
+   "arabic": "وَمَا مِن دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ رِزْقُهَا",
+   "ref": "QS. Hud: 6",
+   "vo": "Wamaa min daabbatin fil ardhi, illa alallahi rizquha. Tidak ada satu pun makhluk melata di bumi, melainkan Allah yang menanggung rezekinya. Kata Ibnu Katsir: semuanya, yang kecil dan yang besar, di darat maupun di laut. Dan perhatikan kata daabbah. Asalnya dari dabba: merayap, bergerak. Makhluk yang dijamin itu, digambarkan sedang bergerak.",
+   "visual": "kartu ayat; kata دَابَّةٍ menyala; semut, burung, ikan, manusia bergerak di sekitar kartu",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.02,
+     "gain": 0.6
+    },
+    {
+     "name": "page_turn",
+     "at": 0.385
+    },
+    {
+     "name": "pop",
+     "at": 0.486
+    },
+    {
+     "name": "pop",
+     "at": 0.522
+    },
+    {
+     "name": "pop",
+     "at": 0.555
+    },
+    {
+     "name": "pop",
+     "at": 0.593
+    },
+    {
+     "name": "magic",
+     "at": 0.668,
+     "gain": 0.6
+    },
+    {
+     "name": "footsteps_grass",
+     "at": 0.8,
+     "gain": 0.5
+    },
+    {
+     "name": "pop",
+     "at": 0.865
+    }
+   ],
+   "type": "diagram",
+   "diagram": {
+    "preset": "well",
+    "set": "parade",
+    "tod": 2,
+    "iris": {
+     "in": true,
+     "out": true
+    },
+    "cam": [
+     [
+      0,
+      540,
+      860,
+      1
+     ],
+     [
+      0.38,
+      540,
+      860,
+      1
+     ],
+     [
+      0.45,
+      540,
+      960,
+      1.12
+     ],
+     [
+      0.63,
+      540,
+      960,
+      1.12
+     ],
+     [
+      0.67,
+      540,
+      880,
+      1
+     ]
+    ],
+    "card": {
+     "top": 330,
+     "dim": 0.2,
+     "eyebrow": "2/3 · AYATNYA LENGKAP",
+     "arabic": "وَمَا مِن دَابَّةٍ فِي الْأَرْضِ|إِلَّا عَلَى اللَّهِ رِزْقُهَا",
+     "arabicSize": 66,
+     "text": "Tidak ada satu pun makhluk melata di bumi, melainkan Allah yang menanggung rezekinya.",
+     "size": 42,
+     "wrap": 34,
+     "ref": "QS. Hud: 6",
+     "out": 0.385
+    },
+    "labels": [
+     {
+      "text": "IBNU KATSIR: SEMUANYA",
+      "x": 540,
+      "y": 600,
+      "at": 0.4,
+      "out": 0.63,
+      "bg": "#2f6d5e"
+     },
+     {
+      "text": "KECIL",
+      "x": 200,
+      "y": 1180,
+      "at": 0.486,
+      "out": 0.63,
+      "bg": "#e8553d"
+     },
+     {
+      "text": "BESAR",
+      "x": 470,
+      "y": 870,
+      "at": 0.522,
+      "out": 0.63,
+      "bg": "#e8553d"
+     },
+     {
+      "text": "DARAT",
+      "x": 660,
+      "y": 950,
+      "at": 0.555,
+      "out": 0.63,
+      "bg": "#3f8f4e"
+     },
+     {
+      "text": "LAUT",
+      "x": 930,
+      "y": 1080,
+      "at": 0.593,
+      "out": 0.63,
+      "bg": "#2f6db5"
+     },
+     {
+      "text": "DIGAMBARKAN SEDANG BERGERAK",
+      "x": 540,
+      "y": 620,
+      "at": 0.865,
+      "bg": "#d62f1d"
+     }
+    ],
+    "mag": [
+     0.48,
+     0.63
+    ],
+    "dabba": {
+     "at": 0.668,
+     "sub": 0.755,
+     "out": 0.855
+    },
+    "move": 0.8
+   },
+   "vo_note": "dābbah: Ibnu Katsir — semua makhluk, kecil/besar, darat/laut; 'bergerak' = makna bahasa (dabba), bukan syarat"
+  },
+  {
+   "id": 4,
+   "eyebrow": "2/3 · CONTOH DARI NABI ﷺ",
+   "vo": "Lalu Nabi shallallahu alaihi wasallam memberi contoh tawakal yang sempurna: seandainya kalian benar-benar bertawakal, kalian akan diberi rezeki seperti burung. Pergi pagi dengan perut kosong, pulang sore dengan perut kenyang. Burung tidak menunggu di sarang. Ia terbang. Tawakalnya ada di hati, sayapnya tetap dikepakkan.",
+   "visual": "timelapse langit: burung keluar sarang saat fajar (perut kempis), mencari, pulang senja (perut penuh); label PAGI → SORE",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.03,
+     "gain": 0.6
+    },
+    {
+     "name": "swoosh",
+     "at": 0.5
+    },
+    {
+     "name": "pop",
+     "at": 0.505
+    },
+    {
+     "name": "swoosh",
+     "at": 0.594
+    },
+    {
+     "name": "pop",
+     "at": 0.62
+    },
+    {
+     "name": "error",
+     "at": 0.742,
+     "gain": 0.5
+    },
+    {
+     "name": "swoosh",
+     "at": 0.783
+    },
+    {
+     "name": "heartbeat",
+     "at": 0.84,
+     "gain": 0.6
+    },
+    {
+     "name": "magic",
+     "at": 0.912,
+     "gain": 0.5
+    }
+   ],
+   "type": "diagram",
+   "diagram": {
+    "preset": "well",
+    "set": "sky",
+    "iris": {
+     "in": true,
+     "out": true
+    },
+    "tod": [
+     [
+      0,
+      0
+     ],
+     [
+      0.49,
+      0
+     ],
+     [
+      0.53,
+      1
+     ],
+     [
+      0.57,
+      2
+     ],
+     [
+      0.62,
+      3
+     ],
+     [
+      0.69,
+      3
+     ],
+     [
+      0.78,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "cam": [
+     [
+      0,
+      540,
+      860,
+      1
+     ],
+     [
+      0.8,
+      540,
+      860,
+      1
+     ],
+     [
+      0.85,
+      600,
+      780,
+      1.45
+     ],
+     [
+      1,
+      600,
+      780,
+      1.5
+     ]
+    ],
+    "card": {
+     "top": 330,
+     "dim": 0.25,
+     "eyebrow": "HR. TIRMIDZI 2344 · HASAN SHAHIH",
+     "arabic": "لَوْ أَنَّكُمْ كُنْتُمْ تَوَكَّلُونَ عَلَى اللَّهِ حَقَّ تَوَكُّلِهِ|لَرُزِقْتُمْ كَمَا تُرْزَقُ الطَّيْرُ|تَغْدُو خِمَاصًا وَتَرُوحُ بِطَانًا",
+     "arabicSize": 50,
+     "text": "\"Seandainya kalian benar-benar bertawakal, kalian akan diberi rezeki seperti burung: pergi pagi perut kosong, pulang sore perut kenyang.\"",
+     "size": 38,
+     "wrap": 34,
+     "at": 0.03,
+     "out": 0.485
+    },
+    "out": 0.5,
+    "field": 0.55,
+    "home0": 0.594,
+    "home1": 0.655,
+    "fly": 0.783,
+    "ghost": [
+     0.69,
+     0.785
+    ],
+    "ghostX": 0.742,
+    "heart": 0.845,
+    "wings": 0.915,
+    "bar": [
+     0.5,
+     0.69
+    ],
+    "labels": [
+     {
+      "text": "PAGI · PERUT KOSONG",
+      "follow": true,
+      "dy": -110,
+      "at": 0.505,
+      "out": 0.59,
+      "bg": "#2f6db5"
+     },
+     {
+      "text": "SORE · KENYANG",
+      "follow": true,
+      "dy": -120,
+      "at": 0.62,
+      "out": 0.69,
+      "bg": "#e8553d"
+     },
+     {
+      "text": "MENUNGGU DI SARANG?",
+      "x": 300,
+      "y": 720,
+      "at": 0.7,
+      "out": 0.78,
+      "bg": "#d62f1d"
+     },
+     {
+      "text": "IA TERBANG!",
+      "follow": true,
+      "dy": -120,
+      "at": 0.79,
+      "out": 0.83,
+      "bg": "#2fb36b"
+     },
+     {
+      "text": "TAWAKAL: DI HATI",
+      "x": 600,
+      "y": 640,
+      "at": 0.84,
+      "bg": "#e8553d"
+     },
+     {
+      "text": "SAYAP: TETAP DIKEPAKKAN",
+      "x": 600,
+      "y": 900,
+      "at": 0.912,
+      "bg": "#2f6d5e"
+     }
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "eyebrow": "ANALOGI",
+   "vo": "Bayangkan sumur. Airnya sudah Allah sediakan di dalam tanah, kamu tidak bisa menciptakannya. Tapi ember tetap harus kamu turunkan, dan talinya tetap harus kamu tarik. Yang rebahan di samping sumur, airnya tetap ada. Dia saja yang tetap haus.",
+   "visual": "cutaway tanah: air di dasar sumur; siluet A menurunkan ember dan minum; siluet B rebahan di bibir sumur, ember kering",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.1
+    },
+    {
+     "name": "pop",
+     "at": 0.15
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.4,
+     "gain": 0.5
+    },
+    {
+     "name": "splash",
+     "at": 0.5
+    },
+    {
+     "name": "cloth",
+     "at": 0.55,
+     "gain": 0.6
+    },
+    {
+     "name": "splash",
+     "at": 0.7,
+     "gain": 0.5
+    },
+    {
+     "name": "pop",
+     "at": 0.885
+    }
+   ],
+   "type": "diagram",
+   "diagram": {
+    "preset": "well",
+    "set": "well",
+    "tod": 2,
+    "iris": {
+     "in": true,
+     "out": true
+    },
+    "cam": [
+     [
+      0,
+      540,
+      1000,
+      0.9
+     ],
+     [
+      0.08,
+      540,
+      1000,
+      0.9
+     ],
+     [
+      0.17,
+      540,
+      1560,
+      1.2
+     ],
+     [
+      0.36,
+      540,
+      1560,
+      1.2
+     ],
+     [
+      0.44,
+      540,
+      1090,
+      0.86
+     ],
+     [
+      0.68,
+      540,
+      1090,
+      0.86
+     ],
+     [
+      0.74,
+      760,
+      1170,
+      0.82
+     ],
+     [
+      1,
+      770,
+      1170,
+      0.84
+     ]
+    ],
+    "lower": [
+     0.4,
+     0.5
+    ],
+    "pull": [
+     0.545,
+     0.66
+    ],
+    "drink": 0.665,
+    "thirst": 0.88,
+    "labels": [
+     {
+      "text": "DISEDIAKAN ALLAH",
+      "x": 540,
+      "y": 1460,
+      "at": 0.15,
+      "out": 0.37,
+      "bg": "#2f6db5"
+     },
+     {
+      "text": "BUKAN BUATANMU",
+      "x": 540,
+      "y": 1760,
+      "at": 0.27,
+      "out": 0.37,
+      "bg": "#1c232e"
+     },
+     {
+      "text": "TURUNKAN EMBER",
+      "x": 800,
+      "y": 1180,
+      "at": 0.4,
+      "out": 0.535,
+      "bg": "#e8553d",
+      "scale": 1.2
+     },
+     {
+      "text": "TARIK TALINYA",
+      "x": 800,
+      "y": 1180,
+      "at": 0.545,
+      "out": 0.68,
+      "bg": "#e8553d",
+      "scale": 1.2
+     },
+     {
+      "text": "AIRNYA TETAP ADA",
+      "x": 900,
+      "y": 1560,
+      "at": 0.8,
+      "bg": "#2f6db5",
+      "scale": 1.25
+     },
+     {
+      "text": "TETAP HAUS",
+      "x": 900,
+      "y": 690,
+      "at": 0.885,
+      "bg": "#d62f1d",
+      "scale": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "eyebrow": "3/3 · BUKTI DARI AL-QUR'AN",
+   "arabic": "فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِن رِّزْقِهِ",
+   "ref": "QS. Al-Mulk: 15",
+   "vo": "Al-Qur'an sendiri menyuruh bergerak: famsyu fi manakibiha, wa kulu min rizqih. Berjalanlah di penjurunya, dan makanlah dari rezeki-Nya. Jalan dulu, baru makan. Bahkan selesai salat Jumat pun, Allah berfirman: bertebaranlah di bumi, dan carilah karunia Allah.",
+   "visual": "jalan setapak di bukit; siluet berjalan, di ujung jalan muncul buah/roti; kartu Al-Jumu'ah 10 menyusul",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.02,
+     "gain": 0.6
+    },
+    {
+     "name": "footsteps_grass",
+     "at": 0.32,
+     "gain": 0.6
+    },
+    {
+     "name": "pop",
+     "at": 0.44
+    },
+    {
+     "name": "pop",
+     "at": 0.515
+    },
+    {
+     "name": "pop",
+     "at": 0.563
+    },
+    {
+     "name": "swoosh",
+     "at": 0.63
+    },
+    {
+     "name": "page_turn",
+     "at": 0.735
+    },
+    {
+     "name": "footsteps",
+     "at": 0.8,
+     "gain": 0.5
+    }
+   ],
+   "type": "diagram",
+   "diagram": {
+    "preset": "well",
+    "set": "path",
+    "tod": 2,
+    "iris": {
+     "in": true,
+     "out": true
+    },
+    "cam": [
+     [
+      0,
+      540,
+      860,
+      1
+     ],
+     [
+      0.62,
+      540,
+      860,
+      1
+     ],
+     [
+      0.7,
+      1640,
+      760,
+      1
+     ],
+     [
+      1,
+      1660,
+      770,
+      1.03
+     ]
+    ],
+    "card": {
+     "top": 300,
+     "dim": 0.15,
+     "eyebrow": "3/3 · BUKTI DARI AL-QUR'AN",
+     "arabic": "فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِن رِّزْقِهِ",
+     "arabicSize": 58,
+     "text": "Berjalanlah di segala penjurunya dan makanlah sebagian dari rezeki-Nya.",
+     "size": 40,
+     "wrap": 34,
+     "ref": "QS. Al-Mulk: 15",
+     "out": 0.505
+    },
+    "card2": {
+     "top": 280,
+     "dim": 0.15,
+     "eyebrow": "QS. AL-JUMU'AH: 10",
+     "arabic": "فَإِذَا قُضِيَتِ الصَّلَاةُ|فَانتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِن فَضْلِ اللَّهِ",
+     "arabicSize": 50,
+     "text": "Apabila salat telah selesai, bertebaranlah di bumi dan carilah karunia Allah.",
+     "size": 38,
+     "wrap": 36,
+     "at": 0.735
+    },
+    "walk": [
+     0.32,
+     0.42
+    ],
+    "eat": 0.42,
+    "exit": 0.7,
+    "spread": 0.8,
+    "steps": [
+     {
+      "n": "1",
+      "text": "JALAN",
+      "x": 300,
+      "y": 520,
+      "at": 0.515,
+      "out": 0.63
+     },
+     {
+      "n": "2",
+      "text": "BARU MAKAN",
+      "x": 780,
+      "y": 520,
+      "at": 0.563,
+      "out": 0.63,
+      "bg": "#e8553d"
+     }
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "eyebrow": "TAPI INGAT",
+   "vo": "Tapi ini juga bukan berarti yang kerja keras pasti kaya. Hasil tetap milik Allah. Seorang sahabat bertanya: untaku kulepas saja, lalu bertawakal? Nabi menjawab: ikat dulu, lalu bertawakallah. Ikhtiar itu tugas kita. Hasilnya urusan Allah. Yang salah hanya satu: menukar ikhtiar, dengan alasan.",
+   "visual": "siluet mengikat unta di tiang, lalu menengadah; timbangan IKHTIAR (tangan) dan HASIL (cahaya dari atas)",
+   "sfx": [
+    {
+     "name": "wood_hit",
+     "at": 0.02,
+     "gain": 0.4
+    },
+    {
+     "name": "coin",
+     "at": 0.1
+    },
+    {
+     "name": "magic",
+     "at": 0.165,
+     "gain": 0.5
+    },
+    {
+     "name": "swoosh",
+     "at": 0.27
+    },
+    {
+     "name": "pop",
+     "at": 0.35
+    },
+    {
+     "name": "footsteps_grass",
+     "at": 0.36,
+     "gain": 0.4
+    },
+    {
+     "name": "ding",
+     "at": 0.485,
+     "gain": 0.6
+    },
+    {
+     "name": "cloth",
+     "at": 0.57
+    },
+    {
+     "name": "magic",
+     "at": 0.605,
+     "gain": 0.5
+    },
+    {
+     "name": "pop",
+     "at": 0.67
+    },
+    {
+     "name": "pop",
+     "at": 0.75
+    },
+    {
+     "name": "swoosh",
+     "at": 0.885
+    },
+    {
+     "name": "impact",
+     "at": 0.955,
+     "gain": 0.7
+    }
+   ],
+   "type": "diagram",
+   "diagram": {
+    "preset": "well",
+    "set": "camel",
+    "tod": 2,
+    "iris": {
+     "in": true,
+     "out": true
+    },
+    "cam": [
+     [
+      0,
+      400,
+      1060,
+      1.35
+     ],
+     [
+      0.25,
+      400,
+      1060,
+      1.35
+     ],
+     [
+      0.3,
+      1880,
+      1060,
+      1.3
+     ],
+     [
+      1,
+      1880,
+      1060,
+      1.32
+     ]
+    ],
+    "coins": 0.1,
+    "light": 0.165,
+    "lightOut": 0.28,
+    "ask": 0.35,
+    "wander": [
+     0.36,
+     0.48
+    ],
+    "lead": [
+     0.51,
+     0.57
+    ],
+    "tie": 0.57,
+    "pray": 0.605,
+    "card": {
+     "top": 330,
+     "dim": 0.2,
+     "eyebrow": "JAWABAN NABI",
+     "arabic": "اعْقِلْهَا وَتَوَكَّلْ",
+     "arabicSize": 84,
+     "text": "\"Ikatlah dulu, lalu bertawakallah.\"",
+     "size": 46,
+     "wrap": 34,
+     "ref": "HR. Tirmidzi 2517 · dihasankan Al-Albani",
+     "at": 0.485,
+     "out": 0.665
+    },
+    "bubbles": [
+     {
+      "lines": [
+       "UNTAKU KULEPAS SAJA,",
+       "LALU BERTAWAKAL?"
+      ],
+      "x": 1720,
+      "y": 880,
+      "at": 0.35,
+      "out": 0.48,
+      "tail": -40,
+      "tailX": -30
+     }
+    ],
+    "labels": [
+     {
+      "text": "KERJA KERAS, BELUM TENTU KAYA",
+      "x": 400,
+      "y": 660,
+      "at": 0.06,
+      "out": 0.27,
+      "bg": "#d62f1d"
+     },
+     {
+      "text": "HASIL: MILIK ALLAH",
+      "x": 400,
+      "y": 790,
+      "at": 0.17,
+      "out": 0.27,
+      "bg": "#2f6d5e"
+     },
+     {
+      "text": "IKHTIAR = TUGAS KITA",
+      "x": 1880,
+      "y": 830,
+      "at": 0.67,
+      "out": 0.82,
+      "bg": "#e8553d"
+     },
+     {
+      "text": "HASIL = URUSAN ALLAH",
+      "x": 1880,
+      "y": 720,
+      "at": 0.75,
+      "out": 0.82,
+      "bg": "#2f6d5e"
+     }
+    ],
+    "swap": {
+     "at": 0.825,
+     "go": 0.885,
+     "stamp": 0.955
+    }
+   }
+  },
+  {
+   "id": 8,
+   "eyebrow": "PENUTUP",
+   "vo": "Jadi benar, rezeki nggak akan ke mana. Tapi kamu, yang harus ke mana-mana. Part lima: nanti aja tobat, Allah Maha Pengampun. Ayat yang sering dipakai untuk menunda. Mau?",
+   "visual": "siluet dari scene 1 bangun, mengambil surat lamaran, membuka pintu ke fajar; burung terbang bersamanya; teks PART 5?",
+   "sfx": [
+    {
+     "name": "clock_tick",
+     "at": 0.0,
+     "gain": 0.5
+    },
+    {
+     "name": "pop",
+     "at": 0.2
+    },
+    {
+     "name": "door_creak",
+     "at": 0.3,
+     "gain": 0.6
+    },
+    {
+     "name": "riser",
+     "at": 0.36,
+     "gain": 0.5
+    },
+    {
+     "name": "impact",
+     "at": 0.4,
+     "gain": 0.6
+    },
+    {
+     "name": "pop",
+     "at": 0.855
+    }
+   ],
+   "type": "diagram",
+   "diagram": {
+    "preset": "well",
+    "set": "room",
+    "tod": [
+     [
+      0,
+      0.6
+     ],
+     [
+      0.4,
+      1.5
+     ]
+    ],
+    "clock": [
+     [
+      0,
+      5.4
+     ],
+     [
+      1,
+      6.2
+     ]
+    ],
+    "iris": {
+     "in": true
+    },
+    "cam": [
+     [
+      0,
+      540,
+      860,
+      1
+     ],
+     [
+      0.4,
+      540,
+      860,
+      1.03
+     ]
+    ],
+    "birdWin": 0.04,
+    "getUp": 0.19,
+    "grab": 0.265,
+    "door": 0.3,
+    "walkOut": 0.34,
+    "big": [
+     {
+      "lines": [
+       "TAPI *KAMU*",
+       "YANG HARUS",
+       "KE MANA-MANA"
+      ],
+      "at": 0.2,
+      "out": 0.4,
+      "y": 520,
+      "size": 92
+     }
+    ],
+    "teaser": {
+     "at": 0.4,
+     "q": 0.47,
+     "quote": "\"NANTI AJA TOBAT, ALLAH MAHA PENGAMPUN\"",
+     "ref": "QS. Az-Zumar: 53",
+     "mau": 0.855
+    }
+   }
+  }
+ ],
+ "dalil_check": "2026-12-05: Hud 6 & tafsir Ibnu Katsir (dābbah = semua makhluk kecil/besar, darat/laut) dicek di quran.com; HR Tirmidzi 2344 hasan shahih (Tirmidzi), shahih (Al-Albani) — sunnah.com; HR Tirmidzi 2517 dihasankan Al-Albani (Shahih al-Jami' 1068), Tirmidzi: gharib; Al-Mulk 15, Al-Jumu'ah 10 dicocokkan.",
+ "caption": "[Hook] \"Rezeki nggak akan ke mana\" — tapi kamu ke mana?\n[Penjelasan] Hud 6 menjamin rezeki setiap dābbah, makhluk yang bergerak. Nabi ﷺ mencontohkan tawakal dengan burung: dijamin rezekinya, tapi tetap terbang pagi dan pulang sore. Air di sumur memang sudah disediakan, embernya tetap harus kamu turunkan.\n[CTA] Ikhtiar apa yang selama ini kamu tunda dengan alasan \"rezeki sudah diatur\"? Tulis satu kata di komentar, lalu kirim ke teman yang sedang berjuang cari kerja.\n📚 Sumber:\n• QS. Hud: 6 — tidak ada makhluk melata di bumi melainkan Allah menanggung rezekinya\n• Tafsir Ibnu Katsir, QS. Hud: 6 — mencakup semua makhluk, kecil & besar, darat & laut\n• HR. Tirmidzi 2344 (hasan shahih), Ibnu Majah 4164 — rezeki seperti burung: pergi lapar, pulang kenyang\n• QS. Al-Mulk: 15 — berjalanlah di penjurunya dan makanlah dari rezeki-Nya\n• QS. Al-Jumu'ah: 10 — bertebaranlah di bumi, carilah karunia Allah\n• HR. Tirmidzi 2517 (dihasankan Al-Albani) — ikat untamu, lalu bertawakallah\n#ayatsalahdipahami #rezeki #tawakal #nasihatislami #katakatakehidupan #creatorsearchinsights #videofypシ゚",
+ "qa_allow": [
+  "content_overlap"
+ ]
+}

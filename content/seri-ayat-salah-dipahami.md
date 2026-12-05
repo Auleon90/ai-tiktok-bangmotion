@@ -24,6 +24,8 @@ WAJIB membaca file ini dulu, lalu memperbaruinya setelah part baru selesai (tamb
 5. Hadis populer belum tentu sahih: "at-tahadduts bi ni'matillah syukr" (HR. Ahmad 18449) DIBUANG di part 3 karena sanadnya dhaif
    (Ibnu Katsir, Syu'aib Al-Arnauth); cek derajat setiap hadis di dorar.net sebelum dipakai. Ganti dengan ayat bila ragu.
 6. Pemilik boleh mengirim tanggapan ChatGPT/sumber lain: nilai isinya, pakai yang benar, tempatkan di scene yang tepat.
+7. Hook harus berangkat dari ucapan yang NYATA terdengar sehari-hari (pemilik, 5 Des 2026); kalau tidak ada bukti orang memakai ayat itu seperti di hook, ganti ayat.
+8. Jangan membalik/menjungkirkan teks ayat sebagai efek visual ("terbalik" diperagakan dengan teks/aksi, bukan kartu ayat).
 
 ## Daftar part
 | Part | Ayat | Judul / hook | Storyboard | Preset visual | Status |
@@ -31,9 +33,12 @@ WAJIB membaca file ini dulu, lalu memperbaruinya setelah part baru selesai (tamb
 | 1 | QS. Ar-Ra'd 11 (+ Al-Anfal 53) | "Ayat ini sering dipelintir" — kata "nasib" tidak ada | `examples/arrad11.cutaway-room.storyboard.json` | `room` (listrik, stopkontak, x-ray dinding) | dirender 29 Nov 2026 |
 | 2 | QS. An-Nur 26 (+ At-Tahrim 10–11, Al-Hujurat 11–12) | "Ayat pembela jadi alat menuduh" | `examples/annur26.cutaway-rain.storyboard.json` | `rain` (hujan tuduhan, payung, ponsel, rapor) | dirender 30 Nov 2026 |
 | 3 | QS. Ad-Duha 11 (+ Ad-Duha 6–10, An-Naml 40, Al-Qashash 76–81, Ibrahim 7) | "Ayat ini dipakai buat pamer" — syukur menunjuk Pemberi, pamer menunjuk diri | `examples/adduha11.cutaway-lamp.storyboard.json` | `lamp` (lentera menerangi vs menyilaukan, kartu berpasangan 6–8↔9–11, singgasana vs Qarun amblas) | dirender 1 Des 2026 (180 s) |
-| 4 | QS. Al-Kafirun 6 "lakum dīnukum wa liya dīn" | "Ayat yang sering dipakai untuk menolak semua nasihat" (dijanjikan di akhir part 3) | — | — | **berikutnya** |
+| 4 | QS. Hud 6 (+ HR. Tirmidzi 2344, Al-Mulk 15, Al-Jumu'ah 10, HR. Tirmidzi 2517) | "Ayat ini dipakai buat rebahan" — "rezeki nggak akan ke mana", tapi kamu yang harus ke mana-mana | `examples/rezeki-hud6.cutaway-well.storyboard.json` | `well` (kamar rebahan, chat Ibu, parade dābbah, burung pagi→sore, sumur & ember, jalan Al-Mulk 15 + masjid Jumat, ikat unta) | dirender 5 Des 2026 (142 s) |
+| 5 | QS. Az-Zumar 53 (+ ayat 54–55, An-Nisa 17–18) | "Nanti aja tobat, Allah Maha Pengampun" — ayat untuk yang putus asa, bukan untuk menunda (dijanjikan di akhir part 4) | — | — | **berikutnya** |
 
 ## Bank ide part berikutnya (cek tafsir dulu sebelum dipakai)
+- QS. Al-Kafirun 6 — DITUNDA (5 Des 2026): pemilik belum pernah menemukan orang memakainya untuk menolak ibadah; tidak ada bukti nyata → hook terasa mengada-ada. Pakai hanya bila ada contoh nyata (komentar, berita).
+- QS. Al-Baqarah 216 — "sabar aja, pasti ada hikmahnya" dipakai untuk membungkam korban kezaliman (konteks ayat: perintah berperang/bertindak; Asy-Syura 39–41)
 - QS. Al-Baqarah 216 — "boleh jadi kamu membenci sesuatu" dipakai untuk memaksa orang menerima kezaliman
 - QS. Al-Baqarah 286 — sudah jadi video tunggal (115K views); jangan diulang, boleh dirujuk
 - QS. Al-Insyirah 5–6 — sudah jadi video tunggal (393K views); jangan diulang
