@@ -23,7 +23,10 @@ total_ms = int(dur * 1000)
 scenes, cur = [], 0
 for s in sb["scenes"]:
     d = int(s["dur"] * 1000)
-    scenes.append({**{k: v for k, v in s.items() if k not in ("vo",)}, "startMs": cur, "durationMs": d, "vo_ms": d})
+    vis = {k: v for k, v in s.items() if k not in ("vo", "image")}
+    if s.get("image"):   # AI picture only when the owner asked for it (Cloudflare FLUX, cached in output/img/)
+        vis["imageSrc"] = P.image_cached(s["image"], sb.get("image_style", P.DEFAULT_IMAGE_STYLE))
+    scenes.append({**vis, "startMs": cur, "durationMs": d, "vo_ms": d})
     cur += d
 scenes[-1]["durationMs"] = total_ms - scenes[-1]["startMs"]
 data = {"totalMs": total_ms, "title": sb["title"], "theme": sb.get("theme", {}), "scenes": scenes, "words": []}

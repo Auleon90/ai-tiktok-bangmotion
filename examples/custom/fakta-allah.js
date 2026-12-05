@@ -92,9 +92,9 @@ function card(g, c) {
 }
 
 // ---------------------------------------------------------------- scene 1: the thumbnail, fully drawn at t = 0
-function thumb(g, c) {
+function thumb(g, c, onPhoto) {
   const { K, t, lt } = c;
-  g.save(); g.fillStyle = 'rgba(4,5,12,.35)'; g.fillRect(0, 0, 1080, 1920); g.restore();   // dim the sky so the title pops
+  if (!onPhoto) { g.save(); g.fillStyle = 'rgba(4,5,12,.35)'; g.fillRect(0, 0, 1080, 1920); g.restore(); }   // dim the sky so the title pops
   const lines = [[['FAKTA', CREAM], ['TENTANG', CREAM], ['ALLAH', GOLD]], [['YANG', CREAM], ['MEMBUATKU', CREAM], ['MENANGIS', CORAL]]];
   let y = 268;
   lines.forEach((ln, li) => {
@@ -242,6 +242,10 @@ const M = {
     fig(g, cx, cy + 2, 200, 'hands', t);
   },
 };
+function counter(g, c) {
+  const { K, lt } = c, v = lt < .8 ? '×1' : lt < 1.3 ? '×10' : '×' + K.countUp('700', K.seg(lt, 1.1, 2.1));
+  g.save(); g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 24; K.block(g, 'mult', v, { x: 240, y: 1040, w: 600, h: 190 }, { family: 'Corm', weight: 500, size: 180, min: 90, lh: 1, color: GOLD, align: 'center', valign: 'middle' }); g.restore();
+}
 function ledger(g, c, mode) {   // the record: one sin stays one dot; an abandoned bad intention turns into a whole star
   const { K, lt, t } = c, x = 250, y = 800, w = 580, h = 380;
   g.save(); g.translate(540, y + h / 2); g.rotate(-.03); g.translate(-540, -(y + h / 2));
@@ -266,8 +270,30 @@ function ledger(g, c, mode) {   // the record: one sin stays one dot; an abandon
   fig(g, 180, gy(180) + 2, 130, mode === 'one' ? 'sitbow' : 'sit', t);
 }
 
+
+// ---------------------------------------------------------------- photo version (owner asked for emotional AI images, 2026-12-05):
+// the FLUX picture fills the frame with a slow push (Ken Burns), graded dark + warm with film grain; the paper card stays.
+function photo(g, c) {
+  const { K, lt, d, s, t } = c, u = K.ss(K.seg(lt, 0, d)), z = 1.07 + .08 * u, fx = .5 + (s.i % 2 ? 1 : -1) * .03 * (u - .5);
+  const dy = s.motif === 'thumb' ? 190 : 0; if (dy) { g.fillStyle = '#030306'; g.fillRect(0, 0, 1080, dy + 4); }
+  K.cover(g, c.img, 0, dy, 1080, 1920, z, fx, .5 + .02 * Math.sin(t * .3));
+  const top = g.createLinearGradient(0, 0, 0, 1920); top.addColorStop(0, 'rgba(4,5,12,.62)'); top.addColorStop(.4, 'rgba(4,5,12,.12)'); top.addColorStop(.7, 'rgba(4,5,12,.1)'); top.addColorStop(1, 'rgba(4,5,12,.7)');
+  g.fillStyle = top; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,170,90,.18)'; g.fillRect(0, 0, 1080, 1920); g.restore();
+  g.save(); g.globalAlpha = .35; g.translate((Math.floor(t * 12) * 37) % 256, (Math.floor(t * 12) * 91) % 256); g.fillStyle = g.createPattern(grain(K), 'repeat'); g.fillRect(-256, -256, 1080 + 512, 1920 + 512); g.restore();
+  for (let i = 0; i < 40; i++) { const v = (t * (.02 + K.hash(i, 21) * .03) + K.hash(i, 22)) % 1; glow(g, 80 + K.hash(i, 23) * 920, 1500 - v * 1300, 3 + K.hash(i, 24) * 5, .5 * Math.sin(v * Math.PI)); }   // dust in the light
+}
+function thumbPhoto(g, c) {
+  const { K, t } = c, br = 1 + .05 * Math.sin(t * 2.2);
+  glow(g, 540, 1090, 360 * br, .5);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = 22; g.shadowOffsetY = 8;
+  K.block(g, 'name', 'الله', { x: 270, y: 900, w: 540, h: 340 }, { family: 'Amiri', weight: 700, size: 300, min: 160, lh: 1.25, color: GOLD, align: 'center', valign: 'middle' }); g.restore();
+  thumb(g, c, true);
+}
+
 export default function (g, c) {
   const { s, lt, d, t } = c, i = s.i;
+  if (c.img) { photo(g, c); if (s.motif === 'thumb') return thumbPhoto(g, c); if (s.motif === 'multiply') counter(g, c); card(g, c); return; }
   // follow the kit's camera (dolly + travel of the near sheets) so the acted moment sits in the paper world
   const dz = 1 + .05 * c.K.ss(c.K.seg(lt, 0, d)), travel = (i % 2 ? 1 : -1) * (lt / d - .5) * 60 * .8 + Math.sin(t * .9) * 1.6;
   g.fillStyle = 'rgba(3,5,14,.4)'; g.fillRect(0, 0, 1080, 1920);   // deeper night for the mood

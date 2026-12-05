@@ -17,7 +17,11 @@
    "thumbnail": {
     "judul": "FAKTA TENTANG ALLAH / YANG MEMBUATKU MENANGIS",
     "subjudul": "14 fakta · dalil sahih",
-    "visual": "lafaz Allah emas di atas mushaf terbuka, air mata jatuh"
+    "visual": "lafaz Allah emas (kode) di berkas cahaya kamar gelap di atas sajadah"
+   },
+   "image": {
+    "prompt": "an empty dark quiet room at night, a single warm golden beam of light falling from a small high window onto a patterned prayer rug in the center of the floor, dust particles floating in the beam, deep shadows, nothing else in the room, subject centered",
+    "steps": 8
    }
   },
   {
@@ -29,7 +33,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Jika kamu merindukan pertemuan dengan Allah, Dia pun merindukan pertemuan denganmu.",
-   "source": "HR. Bukhari 6507"
+   "source": "HR. Bukhari 6507",
+   "image": {
+    "prompt": "a lone person seen from behind standing at the threshold of an open door, warm golden light pouring through the doorway into a dark corridor, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 3,
@@ -40,7 +48,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Allah menamai Diri-Nya Al-Wali, yaitu Sang Pelindung.",
-   "source": "QS. Asy-Syura 42:28"
+   "source": "QS. Asy-Syura 42:28",
+   "image": {
+    "prompt": "a small person seen from behind sitting under a huge old tree during a night storm, rain all around, a soft warm glow sheltering them under the branches, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 4,
@@ -51,7 +63,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Ketika kamu mengingat Allah, Dia pun sedang mengingatmu.",
-   "source": "QS. Al-Baqarah 2:152"
+   "source": "QS. Al-Baqarah 2:152",
+   "image": {
+    "prompt": "close-up over the shoulder from behind of two open palms held close together raised in prayer in the center of the frame, prayer beads hanging from one hand, soft moonlight from a window falling on the palms, dark room, no face visible, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 5,
@@ -62,7 +78,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Jika kamu mendekat kepada Allah dengan berjalan, Dia akan mendatangimu dengan berlari.",
-   "source": "HR. Bukhari 7405"
+   "source": "HR. Bukhari 7405",
+   "image": {
+    "prompt": "footprints on a narrow sand path leading toward an overwhelmingly bright warm dawn light, a small person seen from behind walking toward it, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 6,
@@ -73,7 +93,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Allah jauh lebih penyayang kepadamu dibandingkan seorang ibu kepada anaknya.",
-   "source": "HR. Bukhari 5999"
+   "source": "HR. Bukhari 5999",
+   "image": {
+    "prompt": "a mother seen strictly from behind, only the back of her head covered by a hijab and her back visible, holding a small baby wrapped in a blanket over her shoulder, both facing a large window glowing with warm sunset light, dark room, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 7,
@@ -84,7 +108,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Dia (Allah) lebih dekat kepadamu daripada urat lehermu sendiri.",
-   "source": "QS. Qaf 50:16"
+   "source": "QS. Qaf 50:16",
+   "image": {
+    "prompt": "close-up of an open palm resting gently over the heart on the chest of a person in a dark shirt, warm golden light glowing softly between the fingers, dark background, cropped at the shoulders, no head, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 8,
@@ -95,7 +123,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Allah tidak pernah lelah mengampunimu, selama kamu kembali dan memohon ampun.",
-   "source": "HR. Bukhari 7507"
+   "source": "HR. Bukhari 7507",
+   "image": {
+    "prompt": "a person prostrating in sujud on a prayer rug seen from behind, dark room, cool moonlight falling from a window onto them, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 9,
@@ -106,7 +138,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Namun jika kamu melakukan satu dosa, Allah hanya mencatatnya sebagai satu dosa saja.",
-   "source": "HR. Bukhari 6491"
+   "source": "HR. Bukhari 6491",
+   "image": {
+    "prompt": "a single black ink drop falling onto a blank page of an old open journal, candlelight, dark moody desk, blank pages without any writing",
+    "steps": 8
+   }
   },
   {
    "id": 10,
@@ -117,7 +153,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Jika kamu berniat buruk tapi tidak jadi melakukannya karena Allah, itu dicatat sebagai satu kebaikan penuh.",
-   "source": "HR. Bukhari 6491"
+   "source": "HR. Bukhari 6491",
+   "image": {
+    "prompt": "a candle just being lit in total darkness, a burst of golden sparks, warm glow spreading, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 11,
@@ -128,7 +168,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Jika niat baik itu kamu laksanakan, Allah melipatgandakan pahalanya 10 hingga 700 kali lipat.",
-   "source": "HR. Bukhari 6491"
+   "source": "HR. Bukhari 6491",
+   "image": {
+    "prompt": "a vast wheat field at golden hour, ripe glowing grain heads in the foreground, warm light rays, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 12,
@@ -139,7 +183,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Allah memberimu pahala hanya karena kamu berniat melakukan kebaikan, meski belum sempat kamu lakukan.",
-   "source": "HR. Bukhari 6491"
+   "source": "HR. Bukhari 6491",
+   "image": {
+    "prompt": "a tiny green seedling sprouting from dark soil, lit by a single ray of light from above, dust particles glowing",
+    "steps": 8
+   }
   },
   {
    "id": 13,
@@ -150,7 +198,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Allah turun setiap malam ke langit dunia untuk mendengarkan doa-doamu.",
-   "source": "HR. Muslim 758"
+   "source": "HR. Muslim 758",
+   "image": {
+    "prompt": "a thin crescent moon over a quiet sleeping village at night, a small person seen strictly from behind standing on a flat rooftop with both hands raised up toward the sky in prayer, back of the head visible, stars, warm lights in a few windows, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 14,
@@ -161,7 +213,11 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Hidayah sepenuhnya di tangan Allah; Dia memberikannya kepada siapa yang Dia kehendaki.",
-   "source": "QS. Al-Qasas 28:56"
+   "source": "QS. Al-Qasas 28:56",
+   "image": {
+    "prompt": "a person seen from behind carrying a glowing lantern on a dark forest path, the path ahead softly illuminated, subject centered",
+    "steps": 8
+   }
   },
   {
    "id": 15,
@@ -172,8 +228,13 @@
    "dur": 5.0,
    "vo": "",
    "quote": "Ketika Allah mencintaimu, Dia memerintahkan seluruh malaikat untuk mencintaimu juga.",
-   "source": "HR. Bukhari 7485"
+   "source": "HR. Bukhari 7485",
+   "image": {
+    "prompt": "a small person seen from behind standing alone in a wide field under an immense starry night sky, soft light descending from above onto them, countless tiny glowing lights, subject centered",
+    "steps": 8
+   }
   }
  ],
+ "image_style": "cinematic digital painting, deep emotional atmosphere, dark night palette with a single warm golden light, film grain, soft volumetric light, vertical composition, no faces, no text, no letters, no writing, no watermark",
  "music_note": "backsound pemilik 38 s diputar 2x: ffmpeg acrossfade d=2.5 -> 74 s"
 }
