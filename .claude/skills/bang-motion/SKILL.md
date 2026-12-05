@@ -27,6 +27,9 @@ Repo root: `/home/user/ai-tiktok-bangmotion` (below: `$R`).
    (TTS is cached per text in `output/vo/`; revisions only re-generate changed scenes.)
 7. **Build + render** — follow the chosen mode's section. Long renders run in background; tell the user.
 8. **Deliver** — `SendUserFile(["$R/output/final.mp4"])` (absolute path) + report duration, size, scene count, mode, voice.
+   ALWAYS (owner rule, 2026-12-05) include the caption READY TO COPY in the delivery message (one code block, no [Hook]/[Penjelasan]/[CTA]
+   labels, with the 📚 Sumber block + hashtags), save it as `content/captions/<date>-<slug>.md`, then commit the storyboard (examples/),
+   custom code, caption and the `content/topics_used.md` row and push to `main`.
 
 Never stop at an HTML page, an Artifact or a raw render without audio: the result is always `output/final.mp4`.
 

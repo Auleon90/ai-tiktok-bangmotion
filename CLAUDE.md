@@ -64,7 +64,10 @@ bash scripts/setup.sh   # requests/fonttools, npm install (remotion, hyperframes
    **Sumber di caption (aturan pemilik, 2026-11-27):** setiap caption WAJIB memuat blok "📚 Sumber:" (setelah CTA, sebelum hashtag)
    berisi SEMUA dalil & rujukan yang dipakai di video: ayat (QS. Surah: ayat), hadis (perawi + nomor + status bila bukan Bukhari/Muslim,
    plus 3–6 kata isinya), dan sumber sains (nama studi/penulis, tahun, jurnal/buku). Satu baris per sumber, diawali "•". Di storyboard tulis caption lengkap dengan label [Hook]/[Penjelasan]/[CTA].
-9. Semua mode berakhir di `output/final.mp4` dengan VO Cartesia — tidak pernah berhenti di halaman HTML.
+9. **Setiap video selesai → caption + push ke `main` (aturan pemilik, 2026-12-05):** saat mengirim video, WAJIB sertakan caption
+   SIAP COPY di chat (satu blok kode, tanpa label [Hook]/[Penjelasan]/[CTA], lengkap dengan 📚 Sumber + hashtag) dan simpan juga di
+   `content/captions/<tanggal>-<slug>.md`; lalu commit storyboard/kode custom/caption/`content/topics_used.md` dan push ke `main`.
+10. Semua mode berakhir di `output/final.mp4` dengan VO Cartesia — tidak pernah berhenti di halaman HTML.
 
 Detail lengkap: `.claude/skills/bang-motion/SKILL.md`. Semua mode dijalankan lewat `scripts/produce.py`.
 Contoh: `examples/uhud.storyboard.json` (sirah, mode 1/2), `examples/angsa-emas.storyboard.json` (fabel + gambar AI), `examples/kopi-riso.storyboard.json` + `examples/kopi-riso.hf.html` (gaya Risograph), `examples/pythagoras.storyboard.json` + `examples/pythagoras_manim.py` (mode 3), `examples/insyirah.lemo.storyboard.json` (mode 4).
