@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="id">
+<!-- "10 Kata yang Tak Terkalahkan" — Kartun Panggung POP-UP, custom page for this video (owner rule 2026-11-30: no stock template).
+     Palette & language of bang:kartun-panggung (flat, cream/navy/teal/coral/gold, Fredoka, faceless silhouettes on joint rigs),
+     built like a pop-up book: every prop is a card that stands up back→front and folds flat before the page turns.
+     One paused GSAP timeline (window.__timelines.root), absolute seconds, deterministic. Placeholder: __TOTAL_S__ -->
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="assets/bm/bm.css" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/bm/bm.js"></script>
+<script src="assets/bm/bang.js"></script>
+<style>
+@font-face{font-family:"Fred";font-weight:700;src:url("assets/fonts/lemo/fredoka-700.woff2")}
+@font-face{font-family:"Fred";font-weight:500;src:url("assets/fonts/lemo/fredoka-500.woff2")}
+@font-face{font-family:"Lilita";font-weight:400;src:url("assets/fonts/lemo/lilita-400.woff2")}
+@font-face{font-family:"Cav";font-weight:700;src:url("assets/fonts/lemo/caveat-700.woff2")}
+@font-face{font-family:"Amiri";font-weight:700;src:url("assets/fonts/amiri-arabic-700-normal.woff2")}
+@font-face{font-family:"Amiri";font-weight:400;src:url("assets/fonts/amiri-arabic-400-normal.woff2")}
+html,body{margin:0;background:#14232D}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#14232D;font-family:"Fred",system-ui,sans-serif;color:#22343F}
+#world{position:absolute;inset:0;perspective:2600px}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;backface-visibility:hidden}
+.stsvg{position:absolute;left:0;top:0}
+.ui{position:absolute;inset:0;perspective:1800px}
+.sign{position:absolute;border-radius:34px;box-shadow:0 16px 0 rgba(13,26,34,.28);transform-origin:50% 0}
+.sign::before,.sign::after{content:"";position:absolute;top:-420px;width:8px;height:420px;background:#22343F;border-radius:4px}
+.sign::before{left:16%}.sign::after{right:16%}
+.panel{position:absolute;inset:0;padding:30px 44px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center}
+.eb{display:inline-block;padding:8px 24px;border-radius:999px;color:#fff;font-weight:700;font-size:calc(var(--k,1)*29px);letter-spacing:.12em;white-space:nowrap;opacity:0}
+.hd{font-weight:700;font-size:calc(var(--k,1)*66px);line-height:1.08;color:#22343F;margin-top:calc(var(--k,1)*14px)}
+.hd.big{font-size:calc(var(--k,1)*80px)}
+.ar{font-family:"Amiri",serif;font-weight:700;direction:rtl;font-size:calc(var(--k,1)*46px);line-height:1.75;color:#22343F;margin-top:calc(var(--k,1)*10px)}
+.ar .aw{display:inline-block;opacity:0;margin:0 .08em}
+.tr{font-weight:500;font-size:calc(var(--k,1)*27px);line-height:1.3;color:#345867;margin-top:calc(var(--k,1)*6px);opacity:0}
+.rf{font-weight:700;font-size:calc(var(--k,1)*25px);letter-spacing:.14em;color:#E0714F;margin-top:calc(var(--k,1)*10px);opacity:0}
+.fn{font-weight:500;font-size:calc(var(--k,1)*21px);line-height:1.25;color:#6B7F88;margin-top:calc(var(--k,1)*8px);opacity:0}
+.w{display:inline-block;white-space:nowrap;margin:0 .1em;opacity:0}
+.hl{position:relative;display:inline-block;padding:0 .14em;border-radius:.2em;color:#fff}
+.hl i{position:absolute;inset:0;border-radius:inherit;background:#E0714F;transform:scaleX(0);transform-origin:0 50%;z-index:-1}
+.thumb{position:absolute;left:0;top:262px;width:1080px;text-align:center}
+.t1{font-family:"Lilita";font-size:232px;line-height:.92;color:#F4BC52;text-shadow:0 12px 0 #0B161D,0 0 44px rgba(244,188,82,.45)}
+.t2{font-family:"Lilita";font-size:88px;line-height:1.05;color:#FFF3DC;text-shadow:0 8px 0 #0B161D;margin-top:10px}
+.t3{font-weight:500;font-size:40px;color:#8DD3C3;margin-top:16px;text-shadow:0 3px 0 #0B161D}
+.pill{position:absolute;padding:8px 22px;border-radius:999px;font-weight:700;font-size:30px;letter-spacing:.1em;white-space:nowrap;color:#fff;opacity:0}
+.quote{position:absolute;left:70px;top:330px;width:940px;text-align:center;font-family:"Cav";font-weight:700;font-size:76px;line-height:1.12;color:#F4BC52;text-shadow:0 5px 0 #0B161D}
+.quote .w{margin:0 .12em}
+.quote .glow{color:#FFF3DC}
+.src{position:absolute;left:90px;width:900px;text-align:center;font-weight:500;font-size:30px;color:#FFF3DC;opacity:0;text-shadow:0 3px 0 #0B161D}
+.scroll{position:absolute;left:80px;top:300px;width:920px;height:560px;border-radius:26px;background:#FFF3DC;box-shadow:0 16px 0 rgba(0,0,0,.35);box-sizing:border-box;padding:34px 40px;text-align:center}
+.scroll::before{content:"";position:absolute;inset:14px;border:5px double #C9A24B;border-radius:18px}
+.scroll .ar2{position:relative;font-family:"Amiri",serif;font-weight:700;direction:rtl;font-size:66px;line-height:2.3;color:#22343F;margin-top:26px}
+.ar2 .aw{position:relative;display:inline-block;margin:0 .1em;opacity:0}
+.ar2 .dot{position:absolute;left:50%;top:-6px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#F4BC52;box-shadow:0 0 18px 6px rgba(244,188,82,.65);opacity:0}
+.ar2 .num{position:absolute;left:50%;top:-38px;width:40px;margin-left:-20px;font-family:"Fred";font-size:24px;font-weight:700;color:#B8862F;direction:ltr;opacity:0}
+.ar2 .am{font-size:44px;color:#C9A24B;opacity:0;display:inline-block;margin:0 .1em}
+.scroll .tr2{position:relative;font-weight:500;font-size:25px;line-height:1.3;color:#345867;margin-top:6px;opacity:0}
+.chart{position:absolute;left:90px;top:975px;width:900px}
+.crow{display:flex;align-items:center;gap:16px;height:72px;opacity:0}
+.crow .lb{width:190px;font-weight:700;font-size:30px;color:#FFF3DC;text-align:right}
+.crow .ds{display:flex;gap:9px}
+.crow .ds i{width:24px;height:24px;border-radius:50%;background:#8DD3C3;opacity:.8}
+.crow.k .ds i{background:#F4BC52;box-shadow:0 0 10px rgba(244,188,82,.7);opacity:1}
+.crow .nm{font-weight:700;font-size:34px;color:#FFF3DC;margin-left:10px}
+.crow.k .nm,.crow.k .lb{color:#F4BC52}
+.bigN{position:absolute;right:96px;top:790px;font-family:"Lilita";font-size:96px;color:#F4BC52;text-shadow:0 6px 0 #0B161D;opacity:0}
+.sand{position:absolute;left:110px;top:1150px;font-family:"Lilita";font-size:64px;color:#E6D5AC;letter-spacing:.02em}
+.sand span{display:inline-block}
+.bubble{position:absolute;padding:14px 26px;border-radius:30px;background:#FFF3DC;font-weight:700;font-size:40px;color:#22343F;box-shadow:0 8px 0 rgba(0,0,0,.2);opacity:0;white-space:nowrap}
+.bm-word{color:#fff!important;-webkit-text-stroke:0!important;text-shadow:0 4px 0 #14232D,0 0 14px rgba(20,35,45,.95)!important;font-family:"Fred",sans-serif;font-weight:700}
+.bm-line{font-family:"Fred",sans-serif!important;font-weight:700!important;font-size:64px!important}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="__TOTAL_S__" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/audio.mp3" data-start="0" data-duration="__TOTAL_S__"></audio>
+  <div id="world"></div>
+  <div id="caps" class="bm-captions"></div>
+</div>
+<script>
+(function () {
+const B = BANG, tl = B.tl;
+// frame 0 must already show the initial state: a set at t<=0 is also applied right now
+{ const _set = tl.set.bind(tl); tl.set = (t, v, pos) => { if (typeof pos === 'number' && pos <= 0) gsap.set(t, v); return _set(t, v, pos); }; }
+const P = B.P, h = B.h, esc = B.esc;
+const NS = 'http://www.w3.org/2000/svg';
+const E = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const Gp = (p, a = {}) => E('g', a, p);
+const C = { navy: '#22343F', ink: '#345867', teal: '#237C80', mint: '#8DD3C3', cream: '#FFF3DC', gold: '#F4BC52', coral: '#E0714F',
+  sand: '#E6D5AC', clay: '#D88560', clay2: '#C98B5F', deep: '#14232D', field: '#2F6B57', field2: '#285C4B' };
+const SC = P.scenes.map(s => { const t0 = s.startMs / 1000, d = s.durationMs / 1000; return { ...s, t0, d, t1: t0 + d }; });
+const TOT = P.totalMs / 1000;
+const norm = x => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9-]/g, '');
+const WD = P.words.map(w => ({ t: w.startMs / 1000, e: w.endMs / 1000, k: norm(w.text) }));
+const wt = (i, word, n = 1, fb = .5) => { const s = SC[i], q = norm(word); let c = 0;
+  for (const w of WD) { if (w.t < s.t0 - .05 || w.t > s.t1 + .05) continue; if (w.k === q || w.k.startsWith(q)) { if (++c === n) return w.t; } }
+  console.warn('word not found', i, word); return s.t0 + s.d * fb; };
+const world = document.getElementById('world');
+const rng = B.rng;
+
+/* ------------------------------------------------------------------ stage = one pop-up spread ------------------------------------------------------------------ */
+function stage(i0, i1, sky) {
+  const t0 = SC[i0].t0, t1 = SC[i1].t1;
+  const st = h('<div class="stage"></div>'); st.style.background = `linear-gradient(180deg,${sky[0]} 0%,${sky[1]} 74%)`; world.appendChild(st);
+  const svg = E('svg', { viewBox: '0 0 1080 1920', width: 1080, height: 1920, class: 'stsvg' }, st);
+  const ui = h('<div class="ui"></div>'); st.appendChild(ui);
+  const S = { i0, i1, t0, t1, d: t1 - t0, st, svg, ui, first: i0 === 0, last: i1 === SC.length - 1 };
+  if (!S.first) { st.style.visibility = 'hidden'; tl.set(st, { visibility: 'visible' }, t0 - .24);
+    tl.fromTo(st, { rotationY: -94, transformOrigin: '0% 50%' }, { rotationY: 0, duration: .6, ease: 'power2.out', immediateRender: false }, t0 - .24); }
+  if (!S.last) tl.set(st, { visibility: 'hidden' }, t1 + .42);
+  return S;
+}
+// a pop-up card: stands up from flat at `at`, folds flat before the page turns. el must not carry its own transform.
+function card(S, el, ox, oy, at, { dur = .6, ease = 'back.out(1.7)', fold = true } = {}) {
+  const o = `${ox} ${oy}`;
+  if (!(S.first && at < 1)) { tl.set(el, { scaleY: .02, svgOrigin: o }, Math.max(0, S.t0 - .3)); tl.to(el, { scaleY: 1, duration: dur, ease, svgOrigin: o }, at); }
+  if (fold && !S.last) tl.to(el, { scaleY: .02, duration: .28, ease: 'power2.in', svgOrigin: o }, S.t1 - .32);
+  return el;
+}
+const foldAt = (el, ox, oy, at) => tl.to(el, { scaleY: .02, duration: .3, ease: 'power2.in', svgOrigin: `${ox} ${oy}` }, at);
+// hanging sign (diegetic text surface)
+function sign(S, { x = 60, y = 228, w = 960, hgt = 340, at, bg = C.cream, out = true }) {
+  const el = h(`<div class="sign" style="left:${x}px;top:${y}px;width:${w}px;height:${hgt}px;background:${bg}"></div>`); S.ui.appendChild(el);
+  tl.set(el, { y: -1000, rotation: -5 }, Math.max(0, S.t0 - .3));
+  tl.to(el, { y: 0, rotation: 0, duration: .75, ease: 'back.out(1.25)' }, at);
+  tl.to(el, { rotation: 1.1, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: 1 }, at + .75);
+  if (out && !S.last) tl.to(el, { y: -1050, duration: .34, ease: 'power2.in' }, S.t1 - .36);
+  return el;
+}
+function panel(sg, html) { const p = h(`<div class="panel">${html}</div>`); sg.appendChild(p); return p; }
+function fit(box, inner, minK = .55) { let k = 1; box.style.setProperty('--k', k); let guard = 0;
+  while (inner.scrollHeight > box.clientHeight + 2 && k > minK && guard++ < 60) { k -= .025; box.style.setProperty('--k', k.toFixed(3)); } }
+const fits = []; const regFit = (box, inner, minK) => { fits.push([box, inner, minK]); fit(box, inner, minK); };
+// text helpers
+const words = (el, text) => B.sayable(el, text);
+const sayAt = (el, at, o) => B.say(el, at, o);
+const show = (el, at, d = .45) => tl.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: d, ease: 'power3.out', immediateRender: false }, at);
+function arabic(el, text) { el.innerHTML = ''; text.split(/\s+/).filter(Boolean).forEach(w => { const s = document.createElement('span'); s.className = 'aw'; s.textContent = w; el.appendChild(s); el.appendChild(document.createTextNode(' ')); }); }
+const arIn = (el, at, span = 1.6) => { const ws = [...el.querySelectorAll('.aw')]; tl.fromTo(ws, { opacity: 0, y: 18, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out', stagger: Math.min(.12, span / Math.max(1, ws.length)), immediateRender: false }, at); };
+
+/* ------------------------------------------------------------------ faceless figure on a joint rig ------------------------------------------------------------------ */
+const POSE = {
+  stand: { rot: 0, tor: 0, hd: 0, ua1: -6, fa1: -10, ua2: 8, fa2: -10, th1: -4, sh1: 3, th2: 4, sh2: 3 },
+  runA: { rot: 0, tor: 14, hd: 0, ua1: -55, fa1: -75, ua2: 45, fa2: -60, th1: -55, sh1: 70, th2: 35, sh2: 85 },
+  runB: { rot: 0, tor: 14, hd: 0, ua1: 45, fa1: -60, ua2: -55, fa2: -75, th1: 35, sh1: 85, th2: -55, sh2: 70 },
+  walkA: { rot: 0, tor: 3, hd: 0, ua1: -22, fa1: -20, ua2: 18, fa2: -15, th1: -24, sh1: 12, th2: 18, sh2: 18 },
+  walkB: { rot: 0, tor: 3, hd: 0, ua1: 18, fa1: -15, ua2: -22, fa2: -20, th1: 18, sh1: 18, th2: -24, sh2: 12 },
+  jump: { rot: 0, tor: 20, hd: -18, ua1: -165, fa1: -8, ua2: -150, fa2: -10, th1: -70, sh1: 95, th2: -25, sh2: 110 },
+  lookUp: { rot: 0, tor: -6, hd: -24, ua1: -12, fa1: -20, ua2: 10, fa2: -20, th1: -4, sh1: 3, th2: 4, sh2: 3 },
+  despair: { rot: 0, tor: 10, hd: 20, ua1: -150, fa1: -115, ua2: -140, fa2: -120, th1: -4, sh1: 3, th2: 4, sh2: 3 },
+  sitDown: { rot: 0, tor: 22, hd: 24, ua1: -55, fa1: -50, ua2: -45, fa2: -55, th1: -80, sh1: 115, th2: -70, sh2: 105 },
+  tasyahud: { rot: 0, tor: 4, hd: 12, ua1: -40, fa1: -52, ua2: -34, fa2: -50, th1: -88, sh1: 172, th2: -84, sh2: 170 },
+  sujud: { rot: 0, tor: 106, hd: 0, ua1: -150, fa1: 40, ua2: -140, fa2: 35, th1: -4, sh1: 92, th2: 2, sh2: 90 },
+  qiyam: { rot: 0, tor: 0, hd: 14, ua1: -30, fa1: -98, ua2: -24, fa2: -102, th1: -3, sh1: 2, th2: 3, sh2: 2 },
+  point: { rot: 0, tor: 4, hd: -4, ua1: -96, fa1: -4, ua2: 8, fa2: -10, th1: -4, sh1: 3, th2: 4, sh2: 3 },
+  recite: { rot: 0, tor: -5, hd: -12, ua1: -138, fa1: -28, ua2: -18, fa2: -92, th1: -4, sh1: 3, th2: 4, sh2: 3 },
+  listen: { rot: 0, tor: 3, hd: 14, ua1: -26, fa1: -108, ua2: 6, fa2: -10, th1: -4, sh1: 3, th2: 4, sh2: 3 },
+  awe: { rot: 0, tor: -4, hd: -12, ua1: -70, fa1: -40, ua2: -60, fa2: -45, th1: -4, sh1: 3, th2: 4, sh2: 3 },
+  mock: { rot: 0, tor: -10, hd: -16, ua1: -100, fa1: 0, ua2: 12, fa2: -118, th1: -6, sh1: 4, th2: 6, sh2: 3 },
+  liftUp: { rot: 0, tor: -4, hd: -18, ua1: -168, fa1: -6, ua2: -160, fa2: -6, th1: -6, sh1: 8, th2: 6, sh2: 8 },
+  holdLow: { rot: 0, tor: 16, hd: 10, ua1: -62, fa1: -20, ua2: -54, fa2: -22, th1: -8, sh1: 10, th2: 6, sh2: 10 },
+  fall: { rot: 80, tor: 6, hd: 0, ua1: -170, fa1: 0, ua2: -155, fa2: 0, th1: -8, sh1: 20, th2: 14, sh2: 30 },
+  call: { rot: 0, tor: -4, hd: -6, ua1: -125, fa1: -70, ua2: 8, fa2: -10, th1: -4, sh1: 3, th2: 4, sh2: 3 },
+  slump: { rot: 0, tor: 18, hd: 30, ua1: 4, fa1: -6, ua2: 10, fa2: -6, th1: -4, sh1: 6, th2: 4, sh2: 6 },
+};
+const HIP = { stand: 188, tasyahud: 22, sujud: 100, sitDown: 30, fall: 42 };   // hip height above ground (unscaled)
+function fig(par, o) {
+  const s = o.s || .7, c1 = o.col || C.navy, c2 = o.col2 || C.ink, gy = o.gy || 1250, pose = o.pose || 'stand';
+  const q = { x: o.x, y: gy - (HIP[pose] || 188) * s, s, dir: o.dir || 1, bob: 0, br: 0, op: o.op ?? 1, ...POSE[pose] };
+  const wrap = Gp(par); q.wrap = wrap;
+  const sh = E('ellipse', { cx: o.x, cy: gy + 4, rx: 62 * s, ry: 11 * s, fill: 'rgba(0,0,0,.2)' }, wrap);
+  const root = Gp(wrap);
+  const leg = c => { const t = Gp(root); E('rect', { x: -17, y: -6, width: 34, height: 98, rx: 17, fill: c }, t); const k = Gp(t);
+    E('rect', { x: -15, y: -4, width: 30, height: 92, rx: 15, fill: c }, k); E('path', { d: 'M-15 78 L22 78 Q32 78 32 92 L-15 92 Z', fill: c }, k); return { t, k }; };
+  const arm = (c, p) => { const u = Gp(p); E('rect', { x: -12, y: -6, width: 24, height: 82, rx: 12, fill: c }, u); const f = Gp(u);
+    E('rect', { x: -11, y: -4, width: 22, height: 74, rx: 11, fill: c }, f); E('circle', { cx: 0, cy: 72, r: 14, fill: c }, f); return { u, f }; };
+  const L2 = leg(c2), tor = Gp(root), A2 = arm(c2, tor);
+  if (o.robe) E('path', { d: 'M-46 -150 Q0 -172 46 -150 L70 74 Q0 90 -70 74 Z', fill: o.robe }, tor);
+  E('rect', { x: -40, y: -162, width: 80, height: 180, rx: 38, fill: c1 }, tor);
+  const hd = Gp(tor);
+  if (o.halo) E('circle', { cx: 0, cy: -208, r: 78, fill: C.gold, opacity: .22 }, hd);
+  E('circle', { cx: 0, cy: -208, r: 44, fill: c1 }, hd);                           // plain disc: NO face
+  if (o.wrap) E('path', { d: 'M-47 -214 Q-40 -262 0 -258 Q40 -262 47 -214 Q0 -232 -47 -214 Z', fill: o.wrap }, hd);
+  const L1 = leg(c1), A1 = arm(c1, tor);
+  const tr = (g, v) => g.setAttribute('transform', v);
+  q.upd = () => {
+    tr(root, `translate(${q.x.toFixed(1)} ${(q.y - q.bob - q.br).toFixed(1)}) rotate(${(q.rot * q.dir).toFixed(1)}) scale(${q.dir * q.s} ${q.s})`);
+    tr(tor, `rotate(${q.tor.toFixed(1)})`); tr(hd, `rotate(${q.hd.toFixed(1)} 0 -165)`);
+    tr(A1.u, `translate(0 -140) rotate(${q.ua1.toFixed(1)})`); tr(A1.f, `translate(0 76) rotate(${q.fa1.toFixed(1)})`);
+    tr(A2.u, `translate(0 -140) rotate(${q.ua2.toFixed(1)})`); tr(A2.f, `translate(0 76) rotate(${q.fa2.toFixed(1)})`);
+    tr(L1.t, `rotate(${q.th1.toFixed(1)})`); tr(L1.k, `translate(0 90) rotate(${q.sh1.toFixed(1)})`);
+    tr(L2.t, `rotate(${q.th2.toFixed(1)})`); tr(L2.k, `translate(0 90) rotate(${q.sh2.toFixed(1)})`);
+    sh.setAttribute('cx', q.x.toFixed(1)); root.setAttribute('opacity', q.op); sh.setAttribute('opacity', q.op);
+  };
+  q.gy = gy; q.upd(); return q;
+}
+const act = (q, at, pose, dur = .45, extra = {}, ease = 'sine.inOut') => tl.to(q, { ...POSE[pose], ...(HIP[pose] != null || pose === 'stand' ? { y: q.gy - (HIP[pose] || 188) * q.s } : {}), ...extra, duration: dur, ease, onUpdate: q.upd }, at);
+function run(q, at, x1, dur, { per = .36, kind = 'run' } = {}) {
+  const A = POSE[kind + 'A'], Bp = POSE[kind + 'B'];
+  tl.to(q, { x: x1, duration: dur, ease: 'none', onUpdate: q.upd }, at);
+  const n = Math.max(2, Math.round(dur / (per / 2)));
+  tl.fromTo(q, { ...A }, { ...Bp, duration: per / 2, ease: 'sine.inOut', yoyo: true, repeat: n - 1, onUpdate: q.upd, immediateRender: false }, at);
+  tl.to(q, { bob: kind === 'run' ? 12 : 5, duration: per / 4, ease: 'sine.inOut', yoyo: true, repeat: n * 2 - 1, onUpdate: q.upd }, at);
+}
+function breathe(q, from, to, amp = 4, per = 1.4) { const n = Math.floor((to - from) / per); if (n > 0) tl.to(q, { br: amp, duration: per / 2, ease: 'sine.inOut', yoyo: true, repeat: n * 2 - 1, onUpdate: q.upd }, from); }
+const fade = (el, at, to, d = .4) => tl.to(el, { opacity: to, duration: d, ease: 'sine.inOut' }, at);
+
+// shared scenery bits
+function stars(svg, n, seed, y1 = 1000, t0 = 0, t1 = TOT) { const r = rng(seed); const g = Gp(svg);
+  for (let k = 0; k < n; k++) { const s = E('circle', { cx: (r() * 1080).toFixed(0), cy: (40 + r() * (y1 - 40)).toFixed(0), r: (1.5 + r() * 3).toFixed(1), fill: '#FFF3DC', opacity: (.35 + r() * .5).toFixed(2) }, g);
+    if (k % 3 === 0) { const per = 1 + r() * 1.4, m = Math.floor((t1 - t0) / per); if (m > 0) tl.to(s, { opacity: .1, duration: per / 2, ease: 'sine.inOut', yoyo: true, repeat: m * 2 - 1 }, t0 + r() * .8); } }
+  return g; }
+function clouds(svg, S, ys, col = '#FFFFFF', op = .9) { ys.forEach((cy, k) => { const g = Gp(svg, { opacity: op }); const cx = 120 + k * 380;
+  [[0, 0, 56], [52, -18, 46], [96, 4, 40], [-46, 8, 36]].forEach(([dx, dy, r]) => E('circle', { cx: cx + dx, cy: cy + dy, r, fill: col }, g));
+  tl.fromTo(g, { x: -50 }, { x: 70 + k * 20, duration: S.d, ease: 'none', immediateRender: false }, S.t0); }); }
+function posts(g, xs, yTop, yBot, col = C.cream, stripe = C.coral) { xs.forEach(x => { E('rect', { x: x - 13, y: yTop, width: 26, height: yBot - yTop, rx: 8, fill: col }, g);
+  for (let y = yTop + 30; y < yBot - 20; y += 70) E('rect', { x: x - 13, y, width: 26, height: 22, fill: stripe }, g); E('rect', { x: x - 34, y: yBot - 14, width: 68, height: 16, rx: 6, fill: C.navy }, g); }); }
+function puff(svg, x, y, at, col = '#FFF3DC', n = 6, seed = 3) { const r = rng(seed); for (let k = 0; k < n; k++) { const c = E('circle', { cx: x, cy: y, r: 14 + r() * 12, fill: col, opacity: 0 }, svg);
+  tl.fromTo(c, { opacity: .9, x: 0, y: 0, scale: .4, svgOrigin: `${x} ${y}` }, { opacity: 0, x: (r() - .5) * 180, y: -30 - r() * 70, scale: 1.6, duration: .8, ease: 'power2.out', immediateRender: false }, at); } }
+function sparkle(svg, x, y, at, col = C.gold, s = 1) { const p = E('path', { d: 'M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z', fill: col, transform: `translate(${x} ${y})` }, svg);
+  tl.fromTo(p, { scale: 0, opacity: 0, svgOrigin: `${x} ${y}` }, { scale: 1.3 * s, opacity: 1, duration: .3, ease: 'back.out(3)', yoyo: true, repeat: 1, immediateRender: false }, at); }
+
+/* ================================================================== S1 · HOOK (thumbnail at frame 0) ================================================================== */
+const DOTS = []; for (let k = 0; k < 10; k++) { const u = k / 9; DOTS.push([320 + u * 440, 930 - Math.sin(u * Math.PI) * 90]); }
+function nightStadium(S, seed, withDots = true) {
+  const svg = S.svg; stars(svg, 70, seed, 1050, S.t0, S.t1);
+  E('circle', { cx: 150, cy: 760, r: 40, fill: '#FFF3DC', opacity: .92 }, svg); E('circle', { cx: 170, cy: 748, r: 38, fill: '#1E3240' }, svg);
+  const beam = E('path', { d: 'M500 0 L580 0 L840 1250 L240 1250 Z', fill: C.gold, opacity: .1 }, svg);
+  tl.fromTo(beam, { opacity: .07 }, { opacity: .15, duration: Math.max(1, S.d / 2), ease: 'sine.inOut', yoyo: true, repeat: 1, immediateRender: false }, S.t0);
+  const hills = Gp(svg); E('path', { d: 'M-20 1120 C 200 1040 360 1080 540 1100 C 720 1120 900 1030 1100 1080 L1100 1260 L-20 1260 Z', fill: '#1E3543' }, hills); card(S, hills, 540, 1250, S.t0 + .15);
+  const ground = Gp(svg); E('rect', { x: -20, y: 1250, width: 1120, height: 700, fill: '#1D3A44' }, ground); E('rect', { x: -20, y: 1250, width: 1120, height: 16, fill: '#2C5562' }, ground);
+  for (let k = 0; k < 4; k++) E('rect', { x: -20, y: 1300 + k * 120, width: 1120, height: 6, fill: '#2C5562', opacity: .6 }, ground);
+  const mat = Gp(svg); E('rect', { x: 430, y: 1198, width: 470, height: 56, rx: 18, fill: '#3E7FA8' }, mat); E('rect', { x: 430, y: 1198, width: 470, height: 14, rx: 7, fill: '#5C9CC4' }, mat); card(S, mat, 660, 1252, S.t0 + .25);
+  const pg = Gp(svg); posts(pg, [300, 780], 960, 1252); card(S, pg, 540, 1252, S.t0 + .3);
+  const bar = Gp(svg); E('rect', { x: 290, y: 1172, width: 500, height: 24, rx: 12, fill: C.gold }, bar); E('rect', { x: 290, y: 1166, width: 500, height: 36, rx: 18, fill: C.gold, opacity: .25 }, bar); card(S, bar, 540, 1196, S.t0 + .4);
+  const dg = Gp(svg); const dots = DOTS.map(([x, y]) => { const g = Gp(dg); E('circle', { cx: x, cy: y, r: 30, fill: C.gold, opacity: .22 }, g); E('circle', { cx: x, cy: y, r: 16, fill: C.gold }, g); return g; });
+  return { bar, dots, dg };
+}
+{ const S = stage(0, 0, ['#0F1C25', '#2A4656']), s = SC[0];
+  const N = nightStadium(S, 11);
+  N.dots.forEach((g, k) => { const [x, y] = DOTS[k]; tl.fromTo(g, { scale: 1, svgOrigin: `${x} ${y}` }, { scale: 1.22, duration: .55, ease: 'sine.inOut', yoyo: true, repeat: Math.floor(s.d / .55) - 1 | 1, immediateRender: false }, k * .09); });
+  tl.fromTo(N.dg, { y: 0 }, { y: -14, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: Math.floor(s.d / 1.2) | 1, immediateRender: false }, 0);
+  // the one who reads it in salat: appears on "shalatmu"
+  const fg = Gp(S.svg); const q = fig(fg, { x: 900, gy: 1252, s: .5, dir: -1, pose: 'tasyahud', col: C.cream, col2: '#D8CBB0' }); card(S, fg, 900, 1252, wt(0, 'shalatmu') - .1, { dur: .5 });
+  breathe(q, wt(0, 'shalatmu'), s.t1, 3);
+  const th = h(`<div class="thumb"><div class="t1">10 KATA</div><div class="t2">YANG TAK TERKALAHKAN</div><div class="t3">1.400 tahun, tak satu pun bisa menandinginya</div></div>`); S.ui.appendChild(th);
+  tl.fromTo(th, { scale: 1 }, { scale: 1.03, duration: s.d - .4, ease: 'sine.inOut', immediateRender: false }, 0);
+  tl.to(th, { y: -900, duration: .34, ease: 'power2.in' }, s.t1 - .36);
+}
+
+/* ================================================================== S2 · YANG DITANTANG: pasar Ukaz ================================================================== */
+{ const S = stage(1, 1, ['#E9A07F', '#F8D8AD']), s = SC[1], svg = S.svg, t0 = s.t0;
+  const sun = E('circle', { cx: 790, cy: 860, r: 130, fill: '#FFF3DC', opacity: .9 }, svg);
+  tl.fromTo(sun, { attr: { r: 122 } }, { attr: { r: 136 }, duration: s.d / 2, ease: 'sine.inOut', yoyo: true, repeat: 1, immediateRender: false }, t0);
+  const d1 = Gp(svg); E('path', { d: 'M-20 1010 C 220 930 420 1000 620 980 C 820 960 960 900 1100 950 L1100 1260 L-20 1260 Z', fill: '#E2A06E' }, d1); card(S, d1, 540, 1250, t0 + .12);
+  const d2 = Gp(svg); E('path', { d: 'M-20 1090 C 260 1040 480 1100 700 1080 C 860 1066 980 1040 1100 1060 L1100 1260 L-20 1260 Z', fill: C.clay }, d2); card(S, d2, 540, 1250, t0 + .2);
+  const tents = [[150, 1110, 230], [930, 1100, 220], [560, 1040, 170]];
+  tents.forEach(([x, y, w], k) => { const g = Gp(svg); E('path', { d: `M${x - w / 2} ${y} L${x} ${y - w * .7} L${x + w / 2} ${y} Z`, fill: k % 2 ? C.cream : C.coral }, g);
+    for (let j = 1; j < 4; j++) E('path', { d: `M${x} ${y - w * .7} L${x - w / 2 + j * w / 4} ${y}`, stroke: k % 2 ? C.coral : C.cream, 'stroke-width': 8, fill: 'none' }, g);
+    E('path', { d: `M${x - 16} ${y} L${x} ${y - 46} L${x + 16} ${y} Z`, fill: C.navy }, g); card(S, g, x, y, t0 + .28 + k * .07); });
+  const ground = Gp(svg); E('rect', { x: -20, y: 1250, width: 1120, height: 700, fill: '#C98B5F' }, ground); E('rect', { x: -20, y: 1250, width: 1120, height: 16, fill: '#B86C4B' }, ground);
+  const stg = Gp(svg); E('rect', { x: 300, y: 1146, width: 480, height: 108, rx: 14, fill: '#A9744F' }, stg); E('rect', { x: 300, y: 1146, width: 480, height: 18, rx: 9, fill: '#8F5E3F' }, stg);
+  for (let k = 0; k < 6; k++) E('rect', { x: 316 + k * 78, y: 1180, width: 60, height: 6, rx: 3, fill: '#8F5E3F' }, stg); card(S, stg, 540, 1252, t0 + .45);
+  // two poets on the stone stage (faceless), recite in turns
+  const pg = Gp(svg); const A = fig(pg, { x: 420, gy: 1148, s: .6, dir: 1, col: C.navy, col2: C.ink, robe: C.teal, wrap: C.cream });
+  const Bq = fig(pg, { x: 670, gy: 1148, s: .6, dir: -1, col: '#3B2E3A', col2: '#55424F', robe: C.coral, wrap: C.cream }); card(S, pg, 540, 1148, t0 + .6);
+  const tPoem = wt(1, 'syair'), tBait = wt(1, 'bait');
+  act(A, tPoem - .2, 'recite', .4); act(Bq, tPoem - .2, 'listen', .4); act(A, tBait - .1, 'stand', .4); act(Bq, tBait - .1, 'recite', .4);
+  act(A, wt(1, 'nama') , 'recite', .4); breathe(A, t0 + 1, s.t1, 3); breathe(Bq, t0 + 1.3, s.t1, 3);
+  const bub = (x, y, at, end) => { const b = Gp(svg); E('rect', { x: x - 70, y: y - 44, width: 140, height: 80, rx: 30, fill: C.cream }, b); E('path', { d: `M${x - 10} ${y + 34} L${x - 26} ${y + 62} L${x + 10} ${y + 34} Z`, fill: C.cream }, b);
+    for (let j = 0; j < 3; j++) E('path', { d: `M${x - 46} ${y - 18 + j * 18} q 15 -10 30 0 t 30 0 t 30 0`, stroke: C.ink, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, b);
+    tl.fromTo(b, { opacity: 0, scale: .3, svgOrigin: `${x} ${y + 40}` }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.5)', immediateRender: false }, at); tl.to(b, { opacity: 0, duration: .25 }, end); };
+  bub(470, 830, tPoem, tBait - .3); bub(620, 830, tBait, wt(1, 'nama') - .2); bub(470, 830, wt(1, 'nama'), s.t1 - .4);
+  // banners: one rises on "mengangkat", one falls on "menjatuhkan"
+  const bL = Gp(svg); E('rect', { x: 110, y: 760, width: 14, height: 492, rx: 6, fill: C.navy }, bL); const fL = Gp(bL); E('path', { d: 'M124 1080 L260 1080 L236 1125 L260 1170 L124 1170 Z', fill: C.teal }, fL);
+  E('circle', { cx: 175, cy: 1125, r: 18, fill: C.gold }, fL); card(S, bL, 117, 1252, t0 + .5);
+  const bR = Gp(svg); E('rect', { x: 956, y: 760, width: 14, height: 492, rx: 6, fill: C.navy }, bR); const fR = Gp(bR); E('path', { d: 'M956 772 L820 772 L844 817 L820 862 L956 862 Z', fill: C.coral }, fR);
+  E('circle', { cx: 905, cy: 817, r: 18, fill: C.gold }, fR); card(S, bR, 963, 1252, t0 + .55);
+  const tUp = wt(1, 'mengangkat'), tDn = wt(1, 'menjatuhkan');
+  tl.to(fL, { y: -300, duration: .8, ease: 'back.out(1.4)' }, tUp - .1);
+  tl.to(fR, { y: 330, rotation: -24, svgOrigin: '956 817', duration: .7, ease: 'bounce.out' }, tDn - .05);
+  tl.to(fR, { opacity: .55, duration: .4 }, tDn + .4);
+  sparkle(svg, 190, 760, tUp + .5); sparkle(svg, 140, 800, tUp + .7, C.cream, .8);
+  // the crowd in front: heads bob
+  const cr = Gp(svg); for (let k = 0; k < 11; k++) { const x = 20 + k * 104, y = 1262 + (k % 2) * 10; const g = Gp(cr);
+    E('path', { d: `M${x - 44} ${y + 70} Q${x - 44} ${y + 8} ${x} ${y + 8} Q${x + 44} ${y + 8} ${x + 44} ${y + 70} Z`, fill: k % 2 ? '#2B4A57' : C.navy }, g); E('circle', { cx: x, cy: y - 22, r: 30, fill: k % 2 ? '#2B4A57' : C.navy }, g);
+    tl.to(g, { y: -10, duration: .4, ease: 'sine.inOut', yoyo: true, repeat: 3 }, (k % 2 ? tUp : tDn) + k * .03); }
+  card(S, cr, 540, 1330, t0 + .7);
+  const sg = sign(S, { hgt: 300, at: t0 + .1 }); const p = panel(sg, `<div class="eb" style="background:${C.coral}">YANG DITANTANG</div><div class="hd big"></div>`);
+  words(p.querySelector('.hd'), s.headline); show(p.querySelector('.eb'), t0 + .6); sayAt(p.querySelector('.hd'), t0 + .8); regFit(sg, p);
+}
+
+/* ================================================================== S3–S5 · STADIUM: the bar comes down 114 → 10 → 1 ================================================================== */
+{ const S = stage(2, 4, ['#132531', '#35566A']), svg = S.svg, s3 = SC[2], s4 = SC[3], s5 = SC[4];
+  stars(svg, 40, 21, 700, S.t0, S.t1);
+  const towers = Gp(svg); [[70, 1], [1010, -1]].forEach(([x, d]) => { E('rect', { x: x - 10, y: 640, width: 20, height: 612, fill: '#0E1B23' }, towers);
+    E('rect', { x: x - 54, y: 600, width: 108, height: 60, rx: 10, fill: '#0E1B23' }, towers); for (let j = 0; j < 3; j++) E('circle', { cx: x - 32 + j * 32, cy: 630, r: 12, fill: '#FFF3DC' }, towers);
+    const cone = E('path', { d: `M${x} 630 L${x + d * 600} 1250 L${x + d * 220} 1250 Z`, fill: '#FFF3DC', opacity: .08 }, towers); });
+  card(S, towers, 540, 1252, S.t0 + .1);
+  const bl = Gp(svg); E('rect', { x: -20, y: 1040, width: 1120, height: 90, fill: '#1B3341' }, bl); const r = rng(5); const heads = [];
+  for (let k = 0; k < 46; k++) { const c = E('circle', { cx: 10 + k * 23.5, cy: 1062 + (k % 2) * 30, r: 10, fill: [C.coral, C.gold, C.mint, C.cream][k % 4], opacity: .75 }, bl); heads.push(c); }
+  card(S, bl, 540, 1130, S.t0 + .16);
+  tl.to(heads, { y: -12, duration: .25, ease: 'sine.inOut', yoyo: true, repeat: 1, stagger: .03 }, s3.t0 + 1);
+  const field = Gp(svg); E('rect', { x: -20, y: 1128, width: 1120, height: 820, fill: C.field }, field);
+  for (let k = 0; k < 6; k++) E('rect', { x: -20, y: 1160 + k * 26 + k * k * 6, width: 1120, height: 4, fill: '#FFF3DC', opacity: .35 }, field);
+  E('rect', { x: -20, y: 1250, width: 1120, height: 700, fill: C.field2 }, field);
+  const pg = Gp(svg); posts(pg, [250, 830], 800, 1252); card(S, pg, 540, 1252, S.t0 + .3);
+  // runners: 5 people + 3 jinn (faint) — they run in, stop, look up
+  const crowd = Gp(svg); const runners = [];
+  const jin = [370, 560, 740].map((x, k) => ({ q: fig(crowd, { x: -220 - k * 160, gy: 1250, s: .6, col: C.mint, col2: C.mint, op: .32 }), x }));
+  const hum = [310, 420, 520, 620, 720].map((x, k) => ({ q: fig(crowd, { x: -120 - k * 130, gy: 1252, s: .64, col: [C.navy, C.ink, '#1D6669', C.navy, '#2B4A57'][k], col2: '#1A2830' }), x }));
+  [...jin, ...hum].forEach(({ q, x }, k) => { const at = s3.t0 + .7 + k * .12; run(q, at, x, 1.9 - k * .05); act(q, at + 1.95 - k * .05, 'lookUp', .4); breathe(q, at + 2.4, s5.t1, 3); runners.push(q); });
+  // one tries to jump at the impossible bar
+  const J = hum[2].q, tj = wt(2, 'bersatu') + .1; act(J, tj - .25, 'jump', .25, { bob: 0 }); tl.to(J, { y: J.gy - 188 * J.s - 150, duration: .38, ease: 'power2.out', onUpdate: J.upd }, tj); tl.to(J, { y: J.gy - 188 * J.s, duration: .34, ease: 'power2.in', onUpdate: J.upd }, tj + .38); act(J, tj + .72, 'lookUp', .3);
+  runners.forEach((q, k) => act(q, wt(2, 'mampu') - .2 + k * .05, 'despair', .4));
+  // helpers called in on "panggil" (scene 4)
+  const help = [380, 470, 650, 770].map((x, k) => ({ q: fig(crowd, { x: 1260 + k * 140, gy: 1252, s: .62, dir: -1, col: [C.ink, '#1D6669', C.navy, '#2B4A57'][k], col2: '#1A2830' }), x }));
+  const tCall = wt(3, 'panggil'); act(hum[0].q, tCall - .3, 'call', .35); act(hum[0].q, tCall + 1.2, 'lookUp', .4);
+  help.forEach(({ q, x }, k) => { run(q, tCall + .1 + k * .14, x, 1.5); act(q, tCall + 1.65 + k * .14, 'lookUp', .35); breathe(q, tCall + 2.2, s5.t1, 3); runners.push(q); });
+  runners.forEach((q, k) => { if (k < 8) act(q, s3.t1 + .2, 'lookUp', .4); });
+  runners.forEach((q, k) => act(q, wt(3, 'nol') - .15 + (k % 5) * .05, 'despair', .35));
+  runners.forEach((q, k) => act(q, s4.t1 + .3, 'lookUp', .45));
+  runners.forEach((q, k) => act(q, wt(4, 'kalian') + k * .13, 'sitDown', .5));
+  // the bar + its two chips (moves as one)
+  const barG = Gp(svg); E('rect', { x: 236, y: -12, width: 608, height: 24, rx: 12, fill: C.gold }, barG); E('rect', { x: 236, y: -18, width: 608, height: 36, rx: 18, fill: C.gold, opacity: .25 }, barG);
+  const chipL = Gp(barG); E('rect', { x: 262, y: -92, width: 320, height: 62, rx: 31, fill: C.gold }, chipL);
+  const tL = E('text', { x: 422, y: -50, 'text-anchor': 'middle', 'font-family': 'Fred', 'font-weight': 700, 'font-size': 32, fill: C.navy }, chipL); tL.textContent = '114 SURAH · 6.236 AYAT';
+  const chipR = Gp(barG); E('rect', { x: 600, y: -92, width: 226, height: 62, rx: 31, fill: 'none', stroke: C.cream, 'stroke-width': 4, 'stroke-dasharray': '12 9' }, chipR);
+  const tR = E('text', { x: 713, y: -50, 'text-anchor': 'middle', 'font-family': 'Fred', 'font-weight': 700, 'font-size': 32, fill: C.cream }, chipR); tR.textContent = '0 YANG SERUPA';
+  tl.set(barG, { opacity: 0, y: 905 }, 0);
+  tl.fromTo(barG, { opacity: 0, y: 600 }, { opacity: 1, y: 905, duration: .6, ease: 'bounce.out', immediateRender: false }, S.t0 + .45);
+  const roll = (from, to, at, fmt) => { const o = { v: from }; tl.to(o, { v: to, duration: .7, ease: 'power2.out', onUpdate() { tL.textContent = fmt(Math.round(o.v)); } }, at); };
+  const tD4 = wt(3, 'diturunkan'), tD5 = wt(4, 'diturunkan');
+  tl.to(barG, { y: 1040, duration: .55, ease: 'bounce.out' }, tD4 - .05); roll(114, 10, tD4, v => `${v} SURAH`);
+  tl.to(barG, { y: 1176, duration: .55, ease: 'bounce.out' }, tD5 - .05); roll(10, 1, tD5, v => `${v} SURAH`);
+  puff(svg, 250, 1180, tD5 + .45, '#FFF3DC', 5, 8); puff(svg, 830, 1180, tD5 + .45, '#FFF3DC', 5, 9);
+  [wt(2, 'mampu'), wt(3, 'nol'), wt(4, 'mampu', 2)].forEach(at => tl.fromTo(chipR, { scale: 1, svgOrigin: '713 -61' }, { scale: 1.25, duration: .18, ease: 'power2.out', yoyo: true, repeat: 3, immediateRender: false }, at));
+  // the sign: 3 panels, flips between scenes
+  const sg = sign(S, { hgt: 560, y: 226, at: S.t0 + .05 });
+  const mk = (eb, hd, ar, trn, rf, extra = '') => panel(sg, `<div class="eb" style="background:${C.teal}">${eb}</div><div class="hd"></div>${extra}<div class="ar"></div><div class="tr">${esc(trn)}</div><div class="rf">${esc(rf)}</div>`);
+  const P3 = mk('TANTANGAN 1/3', '', '', s3.translation, s3.ref), P4 = mk('TANTANGAN 2/3', '', '', s4.translation, s4.ref);
+  const P5 = mk('TANTANGAN 3/3', '', '', s5.translation, s5.ref, `<svg class="map" width="640" height="118" viewBox="0 0 640 118" style="margin-top:6px"></svg>`);
+  P5.insertAdjacentHTML('beforeend', `<div class="fn">${esc(s5.footnote)}</div>`);
+  [[P3, s3], [P4, s4], [P5, s5]].forEach(([p, s]) => { words(p.querySelector('.hd'), s.headline); arabic(p.querySelector('.ar'), s.arabic); regFit(sg, p); });
+  tl.set([P4, P5], { autoAlpha: 0 }, 0);
+  const flip = (a, b, at) => { tl.to(sg, { rotationX: 88, duration: .22, ease: 'power2.in' }, at - .22); tl.set(a, { autoAlpha: 0 }, at); tl.set(b, { autoAlpha: 1 }, at); tl.to(sg, { rotationX: 0, duration: .4, ease: 'back.out(1.8)' }, at); };
+  flip(P3, P4, s4.t0); flip(P4, P5, s5.t0);
+  const reveal = (p, s, tHd, tAr, tTr) => { show(p.querySelector('.eb'), tHd - .3); sayAt(p.querySelector('.hd'), tHd); arIn(p.querySelector('.ar'), tAr, 1.6); show(p.querySelector('.tr'), tTr); show(p.querySelector('.rf'), tTr + .4); };
+  reveal(P3, s3, s3.t0 + .7, wt(2, 'sekalipun') - .2, wt(2, 'saling'));
+  reveal(P4, s4, s4.t0 + .35, wt(3, 'sepuluh'), wt(3, 'boleh'));
+  reveal(P5, s5, s5.t0 + .35, wt(4, 'kalian') - .3, wt(4, 'tidak'));
+  show(P5.querySelector('.fn'), wt(4, 'pernah'));
+  // mini map Makkah → Madinah inside panel 5
+  const map = P5.querySelector('.map'); const mg = Gp(map);
+  const city = (x, y, name, ref, at) => { const g = Gp(mg); E('circle', { cx: x, cy: y, r: 20, fill: C.gold, opacity: .3 }, g); E('circle', { cx: x, cy: y, r: 10, fill: C.gold }, g);
+    const t = E('text', { x, y: y + 46, 'text-anchor': 'middle', 'font-family': 'Fred', 'font-weight': 700, 'font-size': 24, fill: C.navy }, g); t.textContent = name;
+    const t2 = E('text', { x, y: y + 72, 'text-anchor': 'middle', 'font-family': 'Fred', 'font-weight': 500, 'font-size': 19, fill: C.coral }, g); t2.textContent = ref;
+    tl.fromTo(g, { opacity: 0, scale: .2, svgOrigin: `${x} ${y}` }, { opacity: 1, scale: 1, duration: .4, ease: 'back.out(2.5)', immediateRender: false }, at); };
+  city(150, 26, 'MAKKAH', 'QS. Yunus: 38', wt(4, 'makkah')); city(490, 26, 'MADINAH', 'QS. Al-Baqarah: 23', wt(4, 'madinah'));
+  const arc = E('path', { d: 'M170 22 Q320 -30 470 22', fill: 'none', stroke: C.teal, 'stroke-width': 5, 'stroke-dasharray': '10 10' }, mg);
+  tl.fromTo(arc, { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false }, wt(4, 'diulang'));
+}
+
+/* ================================================================== S6 · ANALOGI: lomba lompat tinggi ================================================================== */
+{ const S = stage(5, 5, ['#BFDDE3', '#F6EFDD']), s = SC[5], svg = S.svg, t0 = s.t0;
+  const sun = E('circle', { cx: 880, cy: 700, r: 70, fill: C.gold }, svg); clouds(svg, S, [640, 560, 700]);
+  const bl = Gp(svg); E('rect', { x: -20, y: 1010, width: 1120, height: 150, fill: '#D88560' }, bl); E('rect', { x: -20, y: 1010, width: 1120, height: 14, fill: '#B86C4B' }, bl);
+  for (let k = 0; k < 40; k++) E('circle', { cx: 14 + k * 27, cy: 1050 + (k % 3) * 34, r: 11, fill: [C.navy, C.teal, C.cream, C.coral][k % 4] }, bl); card(S, bl, 540, 1160, t0 + .15);
+  const field = Gp(svg); E('rect', { x: -20, y: 1150, width: 1120, height: 800, fill: '#8DD3C3' }, field); E('rect', { x: -20, y: 1250, width: 1120, height: 700, fill: '#6FBFAE' }, field);
+  E('rect', { x: -20, y: 1250, width: 1120, height: 14, fill: '#5AA897' }, field);
+  // phase 1: the bar steps down to ankle height, the jumper trips
+  const ph1 = Gp(svg);
+  const mat = Gp(ph1); E('rect', { x: 450, y: 1196, width: 520, height: 58, rx: 18, fill: '#3E7FA8' }, mat); E('rect', { x: 450, y: 1196, width: 520, height: 14, rx: 7, fill: '#5C9CC4' }, mat); card(S, mat, 700, 1252, t0 + .3, { fold: false });
+  const pg = Gp(ph1); posts(pg, [330, 770], 760, 1252); card(S, pg, 550, 1252, t0 + .35, { fold: false });
+  const bar = Gp(ph1); E('rect', { x: 318, y: -11, width: 464, height: 22, rx: 11, fill: C.coral }, bar);
+  tl.set(bar, { y: 790 }, 0); tl.fromTo(bar, { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, t0 + .5);
+  const steps = [[wt(5, 'terus'), 930], [wt(5, 'diturunkan'), 1060], [wt(5, 'mata'), 1208]];
+  steps.forEach(([at, y]) => tl.to(bar, { y, duration: .45, ease: 'bounce.out' }, at));
+  const runner = fig(ph1, { x: -140, gy: 1252, s: .62, col: C.navy, col2: C.ink });
+  const tLol = wt(5, 'lolos'); run(runner, tLol - 1.55, 470, 1.5); act(runner, tLol - .05, 'fall', .35, { x: 640, y: 1252 - 42 * .62 }, 'power2.in');
+  tl.to(bar, { rotation: 10, svgOrigin: '330 1208', duration: .2, ease: 'power2.out', yoyo: true, repeat: 3 }, tLol);
+  puff(svg, 640, 1230, tLol + .28, '#FFFFFF', 6, 12);
+  const tOr = wt(5, 'orang'); foldAt(ph1, 540, 1252, tOr - .35);
+  // phase 2: split stage — RAGU raises the bar, YAKIN lowers it
+  const ph2 = Gp(svg); E('rect', { x: 530, y: 640, width: 20, height: 614, rx: 10, fill: C.cream }, ph2);
+  const L = Gp(ph2), Rg = Gp(ph2);
+  posts(L, [110, 430], 840, 1252, C.cream, C.coral); posts(Rg, [650, 970], 840, 1252, C.cream, C.teal);
+  const barL = Gp(L); E('rect', { x: 100, y: -10, width: 340, height: 20, rx: 10, fill: C.coral }, barL);
+  const barR = Gp(Rg); E('rect', { x: 640, y: -10, width: 340, height: 20, rx: 10, fill: C.teal }, barR);
+  const A = fig(L, { x: 270, gy: 1252, s: .62, dir: 1, col: '#B85A3E', col2: '#8E4430', pose: 'holdLow' });
+  const Bq = fig(Rg, { x: 810, gy: 1252, s: .62, dir: -1, col: C.teal, col2: '#1D6669', pose: 'liftUp' });
+  tl.set(barL, { y: 1100 }, 0); tl.set(barR, { y: 930 }, 0);
+  card(S, ph2, 540, 1252, tOr - .05);
+  const tSul = wt(5, 'mempersulit'), tYak = wt(5, 'yakin'), tPer = wt(5, 'memperingannya');
+  act(A, tSul - .4, 'liftUp', .9); tl.to(barL, { y: 920, duration: .9, ease: 'sine.inOut' }, tSul - .4);
+  tl.to(A, { x: 266, duration: .06, yoyo: true, repeat: 15, ease: 'none', onUpdate: A.upd }, tSul + .5); tl.to(barL, { y: 905, duration: .06, yoyo: true, repeat: 15, ease: 'none' }, tSul + .5);
+  for (let k = 0; k < 4; k++) { const dx = 230 + k * 22, dy = 900; const dr = E('path', { d: `M${dx} ${dy} q -9 16 0 24 q 9 -8 0 -24 Z`, fill: '#5C9CC4', opacity: 0 }, L);
+    tl.fromTo(dr, { opacity: 0, y: 0 }, { opacity: 1, y: 40, duration: .5, ease: 'power1.in', immediateRender: false }, tSul + .3 + k * .25); tl.to(dr, { opacity: 0, duration: .2 }, tSul + .8 + k * .25); }
+  act(Bq, tYak - .1, 'holdLow', 1.3, {}, 'sine.inOut'); tl.to(barR, { y: 1120, duration: 1.3, ease: 'sine.inOut' }, tYak - .1);
+  tl.to(barR, { y: 1236, duration: .8, ease: 'sine.inOut' }, tPer - .2); act(Bq, tPer + .5, 'stand', .5); breathe(Bq, tPer + 1, s.t1, 3);
+  sparkle(svg, 810, 820, tPer + .6, C.gold, 1.1);
+  const tag = (x, txt, col, at) => { const e = h(`<div class="pill" style="left:${x}px;top:640px;background:${col}">${txt}</div>`); S.ui.appendChild(e); B.pop(e, at); tl.to(e, { opacity: 0, duration: .2 }, s.t1 - .3); };
+  tag(195, 'RAGU', C.coral, tOr + .2); tag(728, 'YAKIN', C.teal, tYak - .2);
+  const sg = sign(S, { hgt: 330, at: t0 + .1 });
+  const p1 = panel(sg, `<div class="eb" style="background:${C.coral}">COBA PIKIR</div><div class="hd big"></div>`); words(p1.querySelector('.hd'), 'Lompat tinggi: mistar *terus turun*');
+  const p2 = panel(sg, `<div class="eb" style="background:${C.coral}">COBA PIKIR</div><div class="hd"></div>`); words(p2.querySelector('.hd'), s.headline);
+  regFit(sg, p1); regFit(sg, p2); tl.set(p2, { autoAlpha: 0 }, 0);
+  show(p1.querySelector('.eb'), t0 + .55); sayAt(p1.querySelector('.hd'), t0 + .8);
+  tl.to(sg, { rotationX: 88, duration: .22, ease: 'power2.in' }, tOr - .25); tl.set(p1, { autoAlpha: 0 }, tOr - .03); tl.set(p2, { autoAlpha: 1 }, tOr - .03); tl.to(sg, { rotationX: 0, duration: .4, ease: 'back.out(1.8)' }, tOr - .03);
+  show(p2.querySelector('.eb'), tOr); sayAt(p2.querySelector('.hd'), tOr + .1, { st: .1 });
+}
+
+/* ================================================================== S7 · 3 BARIS vs PERANG (timbangan) ================================================================== */
+{ const S = stage(6, 6, ['#CDE7D8', '#F6EFDD']), s = SC[6], svg = S.svg, t0 = s.t0;
+  E('circle', { cx: 150, cy: 700, r: 60, fill: C.gold }, svg); clouds(svg, S, [620, 700, 600]);
+  const hills = Gp(svg); E('path', { d: 'M-20 1060 C 220 980 420 1040 620 1010 C 820 980 960 1000 1100 990 L1100 1260 L-20 1260 Z', fill: '#9BCFC0' }, hills); card(S, hills, 540, 1250, t0 + .12);
+  const tWar = wt(6, 'perang'), tNy = wt(6, 'nyawa'), tHar = wt(6, 'harta'), tTahu = wt(6, 'tahu'), tBisa = wt(6, 'bisa');
+  // far army on the hills (appears on "perang"): banners + dust
+  const army = Gp(svg); for (let k = 0; k < 16; k++) { const x = 80 + k * 58, y = 1012 - Math.sin(k * .6) * 14; E('circle', { cx: x, cy: y - 14, r: 9, fill: C.navy }, army); E('rect', { x: x - 7, y: y - 6, width: 14, height: 22, rx: 6, fill: C.navy }, army);
+    if (k % 4 === 1) { E('rect', { x: x + 8, y: y - 54, width: 4, height: 60, fill: C.navy }, army); E('path', { d: `M${x + 12} ${y - 54} L${x + 40} ${y - 46} L${x + 12} ${y - 38} Z`, fill: C.coral }, army); } }
+  tl.set(army, { opacity: 0 }, 0); tl.fromTo(army, { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 1.2, ease: 'power2.out', immediateRender: false }, tWar - .1);
+  tl.to(army, { x: 60, duration: s.t1 - tWar - 1.2, ease: 'none' }, tWar + 1.1);
+  for (let k = 0; k < 5; k++) puff(svg, 180 + k * 170, 1000, tWar + .4 + k * .2, '#E6D5AC', 4, 20 + k);
+  const ground = Gp(svg); E('rect', { x: -20, y: 1250, width: 1120, height: 700, fill: '#E6D5AC' }, ground); E('rect', { x: -20, y: 1250, width: 1120, height: 16, fill: '#C9B47F' }, ground);
+  // the balance
+  const base = Gp(svg); E('path', { d: 'M430 1252 L650 1252 L600 1210 L480 1210 Z', fill: C.navy }, base); E('rect', { x: 528, y: 860, width: 24, height: 360, rx: 10, fill: C.navy }, base); card(S, base, 540, 1252, t0 + .3);
+  const beamG = Gp(svg); E('rect', { x: 200, y: 850, width: 680, height: 20, rx: 10, fill: C.ink }, beamG); E('circle', { cx: 540, cy: 860, r: 22, fill: C.gold }, beamG);
+  const mkPan = (cx) => { const g = Gp(svg); E('path', { d: `M${cx} 860 L${cx - 92} 1040 M${cx} 860 L${cx + 92} 1040`, stroke: C.ink, 'stroke-width': 4 }, g);
+    E('path', { d: `M${cx - 112} 1040 L${cx + 112} 1040 Q${cx + 100} 1092 ${cx} 1094 Q${cx - 100} 1092 ${cx - 112} 1040 Z`, fill: C.ink }, g); const items = Gp(g); return { g, items, cx }; };
+  const pL = mkPan(230), pR = mkPan(850);
+  const scaleIn = Gp(svg); svg.insertBefore(scaleIn, beamG); scaleIn.appendChild(pL.g); scaleIn.appendChild(pR.g); scaleIn.appendChild(beamG);
+  card(S, scaleIn, 540, 1252, t0 + .4);
+  // left pan: three empty lines + an unused pen
+  const paper = Gp(pL.items); E('rect', { x: 160, y: 960, width: 140, height: 84, rx: 8, fill: C.cream, transform: 'rotate(-5 230 1002)' }, paper);
+  for (let j = 0; j < 3; j++) E('path', { d: `M${178} ${984 + j * 20} L${282} ${980 + j * 20}`, stroke: '#9AA7AD', 'stroke-width': 5, 'stroke-dasharray': '10 8', 'stroke-linecap': 'round' }, paper);
+  const pen = Gp(pL.items); E('rect', { x: 268, y: 1026, width: 86, height: 10, rx: 5, fill: C.navy, transform: 'rotate(-12 311 1031)' }, pen); E('path', { d: 'M352 1018 L370 1018 L352 1030 Z', fill: C.gold }, pen);
+  const lab = (x, y, txt, col) => { const e = h(`<div class="pill" style="left:${x}px;top:${y}px;background:${col}">${txt}</div>`); S.ui.appendChild(e); return e; };
+  const lb1 = lab(120, 1110, '3 BARIS', C.teal), lb2 = lab(760, 1110, 'PERANG', C.coral);
+  B.pop(lb1, wt(6, 'tiga')); B.pop(lb2, tWar); tl.to([lb1, lb2], { opacity: 0, duration: .2 }, s.t1 - .3);
+  tl.fromTo(paper, { scale: 1, svgOrigin: '230 1002' }, { scale: 1.12, duration: .3, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, wt(6, 'tiga'));
+  // right pan items dropping in
+  const sword = Gp(pR.items); E('rect', { x: 846, y: 920, width: 14, height: 120, rx: 4, fill: '#B8C4CA', transform: 'rotate(28 853 1000)' }, sword); E('rect', { x: 830, y: 1020, width: 46, height: 10, rx: 4, fill: C.gold, transform: 'rotate(28 853 1000)' }, sword);
+  const shield = Gp(pR.items); E('circle', { cx: 800, cy: 1006, r: 40, fill: C.coral }, shield); E('circle', { cx: 800, cy: 1006, r: 18, fill: C.gold }, shield);
+  const helm = Gp(pR.items); E('path', { d: 'M880 1036 Q880 986 920 986 Q960 986 960 1036 Z', fill: '#8E9AA0' }, helm); E('rect', { x: 916, y: 972, width: 8, height: 16, fill: C.coral }, helm);
+  const bag = Gp(pR.items); E('path', { d: 'M830 1040 Q806 1000 840 976 L870 976 Q904 1000 880 1040 Z', fill: '#C9A24B' }, bag); E('rect', { x: 836, y: 968, width: 38, height: 12, rx: 5, fill: '#A8822F' }, bag);
+  const drop = (el, at) => { tl.set(el, { opacity: 0 }, 0); tl.fromTo(el, { opacity: 1, y: -520 }, { y: 0, duration: .55, ease: 'bounce.out', immediateRender: false }, at); };
+  drop(sword, tWar); drop(shield, tWar + .25); drop(helm, tNy); drop(bag, tHar);
+  for (let k = 0; k < 6; k++) { const c = E('circle', { cx: 800 + k * 18, cy: 1030, r: 10, fill: C.gold, stroke: '#A8822F', 'stroke-width': 3 }, pR.items); drop(c, tHar + .25 + k * .07); }
+  const ang = { a: 0 };
+  const applyBeam = () => { const a = ang.a * Math.PI / 180; beamG.setAttribute('transform', `rotate(${ang.a.toFixed(2)} 540 860)`);
+    const dx = 310 * Math.cos(a) - 310, dy = 310 * Math.sin(a); pL.g.setAttribute('transform', `translate(${(-dx).toFixed(1)} ${(-dy).toFixed(1)})`); pR.g.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`); };
+  applyBeam();
+  [[tWar + .3, 7], [tNy + .3, 12], [tHar + .4, 18]].forEach(([at, a]) => tl.to(ang, { a, duration: .7, ease: 'elastic.out(1,.45)', onUpdate: applyBeam }, at));
+  // "Karena mereka tahu": the empty page glows; "tidak bisa": a stamp
+  tl.to(paper, { opacity: .5, duration: .25, yoyo: true, repeat: 3 }, tTahu);
+  const stamp = h(`<div class="pill" style="left:150px;top:880px;background:${C.coral};font-size:38px;transform:rotate(-10deg)">TAK BISA</div>`); S.ui.appendChild(stamp);
+  tl.fromTo(stamp, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: .26, ease: 'power4.in', immediateRender: false }, tBisa - .05); tl.to(stamp, { opacity: 0, duration: .2 }, s.t1 - .3);
+  const sg = sign(S, { hgt: 300, at: t0 + .1 }); const p = panel(sg, `<div class="eb" style="background:${C.navy}">BUKTI PALING KERAS</div><div class="hd big"></div>`);
+  words(p.querySelector('.hd'), s.headline); show(p.querySelector('.eb'), t0 + .6); sayAt(p.querySelector('.hd'), wt(6, 'kalau')); regFit(sg, p);
+  const q = h(`<div class="pill" style="left:290px;top:560px;background:${C.teal};font-size:34px">Lalu apa yang mereka pilih?</div>`); S.ui.appendChild(q);
+  B.pop(q, t0 + .4); tl.to(q, { opacity: 0, duration: .25 }, wt(6, 'kalau') - .3);
+}
+
+/* ================================================================== S8 · PENGAKUAN LAWAN (Al-Walid di dekat Ka'bah) ================================================================== */
+{ const S = stage(7, 7, ['#121F29', '#2C4656']), s = SC[7], svg = S.svg, t0 = s.t0;
+  stars(svg, 60, 31, 900, S.t0, S.t1);
+  const mt = Gp(svg); E('path', { d: 'M-20 1060 L120 940 L240 1030 L380 900 L520 1010 L700 920 L860 1010 L980 930 L1100 1000 L1100 1260 L-20 1260 Z', fill: '#1B2D39' }, mt); card(S, mt, 540, 1252, t0 + .12);
+  const ground = Gp(svg); E('rect', { x: -20, y: 1250, width: 1120, height: 700, fill: '#3B4D57' }, ground); for (let k = 0; k < 8; k++) E('rect', { x: k * 140, y: 1250, width: 4, height: 700, fill: '#47606C' }, ground);
+  const kb = Gp(svg); E('path', { d: 'M600 960 L860 960 L940 920 L680 920 Z', fill: '#2A3238' }, kb); E('rect', { x: 600, y: 960, width: 260, height: 292, fill: '#101417' }, kb);
+  E('path', { d: 'M860 960 L940 920 L940 1212 L860 1252 Z', fill: '#080B0D' }, kb);
+  E('rect', { x: 600, y: 1010, width: 260, height: 26, fill: C.gold }, kb); E('path', { d: 'M860 1010 L940 970 L940 996 L860 1036 Z', fill: '#C9A24B' }, kb);
+  for (let k = 0; k < 8; k++) E('rect', { x: 610 + k * 32, y: 1016, width: 16, height: 14, rx: 3, fill: '#A8822F' }, kb);
+  E('rect', { x: 772, y: 1120, width: 50, height: 92, rx: 4, fill: '#C9A24B' }, kb); card(S, kb, 770, 1252, t0 + .3);
+  // recitation heard: gold arcs from the Ka'bah to the listener
+  for (let k = 0; k < 9; k++) { const a = E('path', { d: 'M560 1000 Q520 1080 560 1160', fill: 'none', stroke: C.gold, 'stroke-width': 6, 'stroke-linecap': 'round', opacity: 0 }, svg);
+    tl.fromTo(a, { opacity: .9, x: 0 }, { opacity: 0, x: -160, duration: 1.3, ease: 'power1.out', immediateRender: false }, t0 + .9 + k * 1.15); }
+  const fg = Gp(svg); const W = fig(fg, { x: 300, gy: 1252, s: .72, dir: 1, col: '#2B4A57', col2: '#1D3540', robe: '#5B7480', wrap: '#E6D5AC', pose: 'listen' }); card(S, fg, 300, 1252, t0 + .45);
+  breathe(W, t0 + 1, s.t1, 3); const tAk = wt(7, 'mengakui'); act(W, tAk - .1, 'awe', .6); act(W, wt(7, 'diungguli'), 'listen', .6);
+  const nm = h(`<div class="pill" style="left:150px;top:880px;background:${C.ink};font-size:28px">Al-Walid bin Al-Mughirah · ahli syair Quraisy</div>`); S.ui.appendChild(nm);
+  B.pop(nm, t0 + .7); tl.to(nm, { opacity: 0, duration: .3 }, tAk - .2);
+  const eb = h(`<div class="pill" style="left:340px;top:244px;background:${C.coral}">PENGAKUAN LAWAN</div>`); S.ui.appendChild(eb); B.pop(eb, t0 + .4);
+  const qt = h(`<div class="quote"></div>`); S.ui.appendChild(qt);
+  words(qt, '“Ucapannya punya rasa manis, ada keindahan di atasnya… ia tinggi,'); const gl = document.createElement('span'); gl.className = 'glow'; qt.appendChild(document.createTextNode(' ')); qt.appendChild(gl);
+  words(gl, 'dan tak ada yang bisa mengunggulinya.”');
+  const ws = [...qt.querySelectorAll('.w')]; tl.fromTo(ws, { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, ease: 'power3.out', stagger: (wt(7, 'diungguli') - tAk) / ws.length, immediateRender: false }, tAk);
+  tl.fromTo(gl, { textShadow: '0 5px 0 #0B161D' }, { textShadow: '0 5px 0 #0B161D, 0 0 34px rgba(244,188,82,1)', duration: .5, yoyo: true, repeat: 3, immediateRender: false }, wt(7, 'diungguli'));
+  const src = h(`<div class="src" style="top:800px">HR. Al-Hakim, Al-Mustadrak no. 3872 (dari Ibnu Abbas)</div>`); S.ui.appendChild(src); show(src, wt(7, 'tinggi'));
+  tl.to([eb, qt, src], { opacity: 0, y: -40, duration: .3, ease: 'power2.in' }, s.t1 - .34);
+}
+
+/* ================================================================== S9 · AL-KAUTSAR: 10 kata ================================================================== */
+{ const S = stage(8, 8, ['#0F1C25', '#2A4656']), s = SC[8], svg = S.svg, t0 = s.t0;
+  stars(svg, 70, 41, 1300, S.t0, S.t1);
+  const eb = h(`<div class="pill" style="left:356px;top:236px;background:${C.coral}">SURAH TERPENDEK</div>`); S.ui.appendChild(eb); B.pop(eb, t0 + .3);
+  const sc = h(`<div class="scroll"><div class="ar2"></div><div class="tr2">${esc(s.translation)}</div></div>`); S.ui.appendChild(sc);
+  tl.set(sc, { scaleY: .02, transformOrigin: '50% 100%' }, Math.max(0, t0 - .3)); tl.to(sc, { scaleY: 1, duration: .6, ease: 'back.out(1.6)' }, t0 + .25);
+  const ar = sc.querySelector('.ar2'); const ayat = s.arabic.split('۝').map(x => x.trim()); let n = 0; const wEls = [], marks = [];
+  ayat.forEach((a, k) => { a.split(/\s+/).forEach(w => { const sp = document.createElement('span'); sp.className = 'aw'; n++; sp.innerHTML = `${esc(w)}<i class="dot"></i><b class="num">${n}</b>`; ar.appendChild(sp); ar.appendChild(document.createTextNode(' ')); wEls.push(sp); });
+    const m = document.createElement('span'); m.className = 'am'; m.textContent = '۝' ; ar.appendChild(m); ar.appendChild(document.createTextNode(' ')); marks.push(m); });
+  const tKa = wt(8, 'al-kautsar'), tTi = wt(8, 'tiga'), tSe = wt(8, 'sepuluh'), tHa = wt(8, 'hafal');
+  tl.fromTo(wEls, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .4, stagger: .07, ease: 'power3.out', immediateRender: false }, tKa - .1);
+  tl.fromTo(marks, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .35, stagger: .18, ease: 'back.out(3)', immediateRender: false }, tTi - .1);
+  show(sc.querySelector('.tr2'), tTi + .3);
+  // the ten dots from the hook land on the ten words, counted 1..10
+  const dots = wEls.map(e => e.querySelector('.dot')), nums = wEls.map(e => e.querySelector('.num'));
+  dots.forEach((d, k) => tl.fromTo(d, { opacity: 0, y: 420 + (k % 3) * 40, x: (k - 4.5) * -30, scale: 1.6 }, { opacity: 1, y: 0, x: 0, scale: 1, duration: .45, ease: 'power3.out', immediateRender: false }, tSe - .35 + k * .08));
+  nums.forEach((d, k) => tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: .15, immediateRender: false }, tSe - .05 + k * .08));
+  const big = h(`<div class="bigN" style="top:870px">10 KATA</div>`); S.ui.appendChild(big); tl.fromTo(big, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: .3, ease: 'power4.in', immediateRender: false }, tSe + .75);
+  const hd = h(`<div class="pill" style="left:96px;top:888px;background:${C.teal};font-size:40px">3 ayat</div>`); S.ui.appendChild(hd); B.pop(hd, tTi);
+  const ch = h(`<div class="chart"></div>`); S.ui.appendChild(ch);
+  s.bars.forEach((b, k) => { const row = h(`<div class="crow ${k ? '' : 'k'}"><div class="lb">${esc(b.label)}</div><div class="ds">${'<i></i>'.repeat(b.value)}</div><div class="nm">${b.value}</div></div>`); ch.appendChild(row);
+    tl.fromTo(row, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .35, ease: 'power3.out', immediateRender: false }, tHa - .6 + k * .18);
+    tl.fromTo(row.querySelectorAll('i'), { scale: 0 }, { scale: 1, duration: .2, stagger: .02, ease: 'back.out(3)', immediateRender: false }, tHa - .55 + k * .18); });
+  tl.to([eb, sc, big, hd, ch], { opacity: 0, y: -40, duration: .3, ease: 'power2.in' }, s.t1 - .34);
+  const ground = Gp(svg); E('rect', { x: -20, y: 1250, width: 1120, height: 700, fill: '#1D3A44' }, ground);
+}
+
+/* ================================================================== S10 · ISI 10 KATA: "dia terputus" → pembencimu yang terputus ================================================================== */
+{ const S = stage(9, 9, ['#243049', '#C9846A']), s = SC[9], svg = S.svg, t0 = s.t0;
+  stars(svg, 30, 51, 700, S.t0, S.t1);
+  const hills = Gp(svg); E('path', { d: 'M-20 1100 C 240 1030 420 1090 640 1060 C 840 1030 960 1060 1100 1040 L1100 1260 L-20 1260 Z', fill: '#8E5A4E' }, hills); card(S, hills, 540, 1250, t0 + .12);
+  const ground = Gp(svg); E('rect', { x: -20, y: 1250, width: 1120, height: 700, fill: '#6E4239' }, ground); E('rect', { x: -20, y: 1250, width: 1120, height: 14, fill: '#5A352E' }, ground);
+  // the tree of light (nasab)
+  const tree = Gp(svg); const tx = 450;
+  E('path', { d: `M${tx - 30} 1252 Q${tx - 10} 1100 ${tx - 8} 960 L${tx + 8} 960 Q${tx + 10} 1100 ${tx + 30} 1252 Z`, fill: '#B8862F' }, tree);
+  const br = (d, w = 12) => E('path', { d, stroke: '#D9A441', 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round' }, tree);
+  const B1 = br(`M${tx} 1040 Q${tx - 120} 1000 ${tx - 200} 930`), B2 = br(`M${tx} 990 Q${tx - 60} 920 ${tx - 90} 840`), B3 = br(`M${tx} 1010 Q${tx + 110} 960 ${tx + 190} 900`), B4 = br(`M${tx} 960 Q${tx + 30} 880 ${tx + 40} 800`);
+  const leafG = Gp(tree); const leaves = []; const lr = rng(61);
+  [[tx - 200, 930], [tx - 90, 840], [tx + 190, 900], [tx + 40, 800], [tx - 150, 960], [tx + 130, 930]].forEach(([x, y], k) => { for (let j = 0; j < 4; j++) { const l = E('circle', { cx: x + (lr() - .5) * 60, cy: y + (lr() - .5) * 46, r: 14 + lr() * 10, fill: j % 2 ? C.gold : '#FFE29A' }, leafG); l.dataset.b = k; leaves.push(l); } });
+  const glow = E('circle', { cx: tx, cy: 920, r: 230, fill: C.gold, opacity: .12 }, svg); svg.insertBefore(glow, tree);
+  card(S, tree, tx, 1252, t0 + .35);
+  const plate = h(`<div class="pill" style="left:${tx - 118}px;top:1110px;background:${C.cream};color:${C.navy};font-size:28px;letter-spacing:.02em">Muhammad ﷺ</div>`); S.ui.appendChild(plate); B.pop(plate, t0 + .9);
+  // two small lights (the sons who died young) rise gently
+  [[tx - 150, 1000], [tx + 120, 980]].forEach(([x, y], k) => { const b = E('circle', { cx: x, cy: y, r: 12, fill: '#FFF3DC' }, svg); const bh = E('circle', { cx: x, cy: y, r: 26, fill: '#FFF3DC', opacity: .25 }, svg);
+    tl.set([b, bh], { opacity: 0 }, 0); tl.fromTo([b, bh], { opacity: .9, y: 0 }, { opacity: 0, y: -320, duration: 2.6, ease: 'sine.inOut', immediateRender: false }, wt(9, 'wafat') - .3 + k * .4); });
+  // the mocker (faceless), laughing and pointing
+  const mg = Gp(svg); const stick = Gp(mg); E('path', { d: 'M960 1252 L962 1130', stroke: '#5A352E', 'stroke-width': 9, 'stroke-linecap': 'round' }, stick); const top = Gp(stick);
+  E('path', { d: 'M962 1130 L964 1060 M963 1100 L990 1080', stroke: '#5A352E', 'stroke-width': 8, 'stroke-linecap': 'round', fill: 'none' }, top);
+  const M = fig(mg, { x: 840, gy: 1252, s: .66, dir: -1, col: '#3A2A2E', col2: '#2A1E22', robe: '#5B3A3A', wrap: '#B85A3E' });
+  const tMock = wt(9, 'mengejek'), tCut = wt(9, 'terputus'), tHil = wt(9, 'hilang'), tAl = wt(9, 'allah'), tPem = wt(9, 'pembencimu');
+  tl.set(mg, { opacity: 0 }, 0); tl.fromTo(mg, { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: .6, ease: 'power3.out', immediateRender: false }, wt(9, 'al-ash') - .3);
+  run(M, wt(9, 'al-ash') - .3, 840, .6, { kind: 'walk', per: .6 }); act(M, tMock - .2, 'mock', .4);
+  tl.to(M, { bob: 9, duration: .16, ease: 'sine.inOut', yoyo: true, repeat: 11, onUpdate: M.upd }, tMock + .1);
+  const bub = h(`<div class="bubble" style="left:640px;top:820px">“Dia terputus!”</div>`); S.ui.appendChild(bub); B.pop(bub, tCut - .1); tl.to(bub, { opacity: 0, duration: .25 }, tAl - .3);
+  // the "cut": a slash across the right branch, it dims
+  const cut = E('path', { d: `M${tx + 90} 900 L${tx + 170} 1000`, stroke: C.coral, 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-dasharray': '130', 'stroke-dashoffset': '130' }, svg);
+  tl.to(cut, { attr: { 'stroke-dashoffset': 0 }, duration: .25, ease: 'power3.in' }, tCut); tl.to(cut, { opacity: 0, duration: .3 }, tCut + .8);
+  const rightLeaves = leaves.filter(l => ['2', '5'].includes(l.dataset.b)); tl.to([B3, ...rightLeaves], { opacity: .2, duration: .4 }, tCut + .2);
+  tl.to(plate, { opacity: .25, duration: .18, yoyo: true, repeat: 5 }, tHil - .1);
+  // Allah's answer: the tree grows brighter and wider; the mocker's own stick snaps
+  tl.to([B3, ...rightLeaves], { opacity: 1, duration: .5 }, tAl); tl.to(glow, { attr: { r: 330 }, opacity: .28, duration: 1.2, ease: 'power2.out' }, tAl);
+  const nb = [`M${tx} 1060 Q${tx - 180} 1060 ${tx - 300} 990`, `M${tx} 980 Q${tx + 150} 880 ${tx + 300} 860`, `M${tx} 960 Q${tx - 150} 860 ${tx - 230} 780`, `M${tx} 940 Q${tx + 80} 820 ${tx + 150} 740`];
+  nb.forEach((d, k) => { const p = br(d, 10); p.setAttribute('stroke-dasharray', '420'); p.setAttribute('stroke-dashoffset', '420'); tl.to(p, { attr: { 'stroke-dashoffset': 0 }, duration: .9, ease: 'power2.out' }, tAl + .3 + k * .2);
+    const m = d.match(/(-?\d+) (-?\d+)$/); for (let j = 0; j < 4; j++) { const l = E('circle', { cx: +m[1] + (j - 1.5) * 22, cy: +m[2] + (j % 2) * 20 - 10, r: 15, fill: j % 2 ? C.gold : '#FFE29A' }, leafG);
+      tl.fromTo(l, { scale: 0, svgOrigin: `${l.getAttribute('cx')} ${l.getAttribute('cy')}` }, { scale: 1, duration: .35, ease: 'back.out(3)', immediateRender: false }, tAl + 1 + k * .2 + j * .05); } });
+  for (let k = 0; k < 5; k++) sparkle(svg, tx - 220 + k * 110, 760 + (k % 2) * 60, tAl + .9 + k * .15);
+  tl.to(plate, { opacity: 1, boxShadow: '0 0 40px rgba(244,188,82,.9)', duration: .5 }, tAl + .5);
+  tl.to(top, { rotation: 70, svgOrigin: '962 1130', duration: .45, ease: 'power2.in' }, tPem + .5); tl.to(top, { y: 110, opacity: .4, duration: .4, ease: 'bounce.out' }, tPem + .9);
+  act(M, tPem + .3, 'slump', .6); tl.to(M, { op: .45, duration: .8, onUpdate: M.upd }, tPem + .6);
+  card(S, mg, 840, 1252, t0, { fold: true });
+  const sg = sign(S, { hgt: 330, at: t0 + .1 });
+  const p0 = panel(sg, `<div class="eb" style="background:${C.coral}">ISI 10 KATA ITU</div><div class="hd"></div>`); words(p0.querySelector('.hd'), 'Putra-putra Nabi ﷺ *wafat* saat kecil'); regFit(sg, p0);
+  const pA = panel(sg, `<div class="eb" style="background:${C.coral}">EJEKAN PEMBESAR QURAISY</div><div class="hd"></div><div class="fn" style="font-size:24px">Ejekan Al-'Ash bin Wa'il · Tafsir Ibnu Katsir, QS. Al-Kautsar: 3</div>`);
+  words(pA.querySelector('.hd'), s.headline); regFit(sg, pA);
+  const pB = panel(sg, `<div class="eb" style="background:${C.teal}">JAWABAN ALLAH</div><div class="ar" style="font-size:calc(var(--k,1)*64px)"></div><div class="tr"></div><div class="rf">QS. AL-KAUTSAR: 3</div>`);
+  arabic(pB.querySelector('.ar'), 'إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ'); pB.querySelector('.tr').textContent = 'Sungguh, orang-orang yang membencimu dialah yang terputus (dari rahmat Allah).'; regFit(sg, pB);
+  tl.set([pA, pB], { autoAlpha: 0 }, 0);
+  show(p0.querySelector('.eb'), t0 + .6); sayAt(p0.querySelector('.hd'), t0 + .8);
+  tl.to(sg, { rotationX: 88, duration: .22, ease: 'power2.in' }, tMock - .22); tl.set(p0, { autoAlpha: 0 }, tMock); tl.set(pA, { autoAlpha: 1 }, tMock); tl.to(sg, { rotationX: 0, duration: .4, ease: 'back.out(1.8)' }, tMock);
+  show(pA.querySelector('.eb'), tMock + .1); sayAt(pA.querySelector('.hd'), tCut - .3); show(pA.querySelector('.fn'), tCut + .6);
+  tl.to(sg, { rotationX: 88, duration: .22, ease: 'power2.in' }, tAl - .22); tl.set(pA, { autoAlpha: 0 }, tAl); tl.set(pB, { autoAlpha: 1 }, tAl); tl.to(sg, { rotationX: 0, duration: .4, ease: 'back.out(1.8)' }, tAl);
+  show(pB.querySelector('.eb'), tAl + .1); arIn(pB.querySelector('.ar'), tAl + .5, .8); show(pB.querySelector('.tr'), tAl + 1.3); show(pB.querySelector('.rf'), tAl + 1.7);
+}
+
+/* ================================================================== S11 · 1.400 TAHUN KEMUDIAN: adzan keliling bumi ================================================================== */
+{ const S = stage(10, 10, ['#0B1820', '#22343F']), s = SC[10], svg = S.svg, t0 = s.t0;
+  stars(svg, 110, 71, 1250, S.t0, S.t1);
+  const cx = 540, cy = 830, Rg = 300;
+  const gl = Gp(svg); E('circle', { cx, cy, r: Rg + 40, fill: C.mint, opacity: .1 }, gl); E('circle', { cx, cy, r: Rg, fill: '#1E5B66' }, gl);
+  const lines = Gp(gl); for (let k = 1; k < 6; k++) { const yy = -Rg + k * Rg / 3; const w = Math.sqrt(Rg * Rg - yy * yy); E('ellipse', { cx, cy: cy + yy, rx: w, ry: 6, fill: 'none', stroke: '#2C7480', 'stroke-width': 2 }, lines); }
+  const dotsG = Gp(gl); const cityG = Gp(gl);
+  card(S, gl, cx, cy + Rg, t0 + .2);
+  // sphere points (fibonacci), projected each frame
+  const pts = []; const NP = 420; for (let k = 0; k < NP; k++) { const y = 1 - 2 * (k + .5) / NP, r = Math.sqrt(1 - y * y), th = k * 2.39996; const lat = Math.asin(y), lon = th % (2 * Math.PI);
+    const land = Math.sin(lon * 3 + lat * 2) + Math.cos(lat * 4 - lon) > .55; if (!land) continue; pts.push({ lat, lon, el: E('circle', { r: 4.2, fill: '#8DD3C3' }, dotsG) }); }
+  const CITIES = [['Jakarta', -6, 107], ['Kuala Lumpur', 3, 101], ['Dhaka', 23, 90], ['Karachi', 25, 67], ['Teheran', 35, 51], ['Makkah', 21, 40], ['Kairo', 30, 31], ['Istanbul', 41, 29], ['Rabat', 34, -7], ['Dakar', 15, -17]];
+  const cs = CITIES.map(([n, la, lo]) => { const g = Gp(cityG); const ring = E('circle', { r: 10, fill: 'none', stroke: C.gold, 'stroke-width': 4 }, g); const c = E('circle', { r: 9, fill: C.gold }, g);
+    const t = E('text', { 'font-family': 'Fred', 'font-weight': 700, 'font-size': 26, fill: C.cream, 'text-anchor': 'middle' }, g); t.textContent = n; return { n, lat: la * Math.PI / 180, lon: lo * Math.PI / 180, g, ring, c, t }; });
+  const rot = { th: 200 }, D2R = Math.PI / 180;
+  const proj = (lat, lon) => { const a = lon + rot.th * D2R; return { x: cx + Rg * Math.cos(lat) * Math.sin(a), y: cy - Rg * Math.sin(lat), z: Math.cos(lat) * Math.cos(a), a }; };
+  const upd = () => { pts.forEach(p => { const q = proj(p.lat, p.lon); p.el.setAttribute('cx', q.x.toFixed(1)); p.el.setAttribute('cy', q.y.toFixed(1)); p.el.setAttribute('opacity', q.z > 0 ? (.35 + .65 * q.z).toFixed(2) : 0); });
+    cs.forEach(c => { const q = proj(c.lat, c.lon); const vis = q.z > 0; let ph = (((q.a / D2R) % 360) + 360) % 360; ph = ph > 180 ? ph - 360 : ph;      // 0 = facing us (adzan moment)
+      const lit = ph > -8 ? Math.max(0, 1 - Math.max(0, ph - 8) / 60) : 0; c.g.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);
+      c.g.setAttribute('opacity', vis ? (.25 + .75 * lit).toFixed(2) : 0); c.ring.setAttribute('r', (10 + (ph > -8 && ph < 40 ? (ph + 8) * 1.6 : 0)).toFixed(1));
+      c.ring.setAttribute('opacity', ph > -8 && ph < 40 ? (1 - (ph + 8) / 48).toFixed(2) : 0); c.t.setAttribute('y', -22); c.t.setAttribute('opacity', lit > .4 ? 1 : 0); }); };
+  upd(); tl.to(rot, { th: 395, duration: s.d, ease: 'none', onUpdate: upd }, t0);
+  // a sound arc follows the line of adzan
+  const tA = wt(10, 'adzan'); const wave = Gp(svg); for (let k = 0; k < 3; k++) E('path', { d: `M${cx - 40 - k * 26} ${cy - 200 + k * 10} Q${cx - 80 - k * 30} ${cy} ${cx - 40 - k * 26} ${cy + 200 - k * 10}`, fill: 'none', stroke: C.gold, 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .0 }, wave);
+  [...wave.children].forEach((a, k) => tl.fromTo(a, { opacity: 0 }, { opacity: .8, duration: .5, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, tA - .2 + k * .2));
+  // the mocker's name in sand, blown away
+  const sand = h(`<div class="sand"></div>`); S.ui.appendChild(sand); "Al-'Ash bin Wa'il".split('').forEach(ch => { const sp = document.createElement('span'); sp.textContent = ch === ' ' ? ' ' : ch; sand.appendChild(sp); });
+  const tNa = wt(10, 'nama', 2), tHm = wt(10, 'hampir'); const sps = [...sand.children];
+  tl.set(sand, { opacity: 0 }, 0); tl.fromTo(sand, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, immediateRender: false }, tNa - .2);
+  const sr = rng(77); sps.forEach((sp, k) => tl.to(sp, { x: 160 + sr() * 260, y: -60 - sr() * 140, rotation: (sr() - .5) * 120, opacity: 0, duration: 1.2, ease: 'power2.in' }, tHm + k * .06));
+  const sg = sign(S, { hgt: 250, at: t0 + .1 }); const p0 = panel(sg, `<div class="eb" style="background:${C.teal}">1.400 TAHUN KEMUDIAN</div><div class="hd"></div>`);
+  words(p0.querySelector('.hd'), 'Nama Nabi ﷺ di adzan: *tanpa henti*'); show(p0.querySelector('.eb'), t0 + .6); sayAt(p0.querySelector('.hd'), wt(10, 'nama') - .2); regFit(sg, p0);
+  const p = panel(sg, `<div class="eb" style="background:${C.coral}">SEDANGKAN SI PENGEJEK…</div><div class="hd big"></div>`); words(p.querySelector('.hd'), s.headline); regFit(sg, p); tl.set(p, { autoAlpha: 0 }, 0);
+  tl.to(sg, { rotationX: 88, duration: .22, ease: 'power2.in' }, tNa - .25); tl.set(p0, { autoAlpha: 0 }, tNa - .03); tl.set(p, { autoAlpha: 1 }, tNa - .03); tl.to(sg, { rotationX: 0, duration: .4, ease: 'back.out(1.8)' }, tNa - .03);
+  show(p.querySelector('.eb'), tNa); sayAt(p.querySelector('.hd'), tNa + .1);
+  tl.to(sand, { opacity: 0, duration: .2 }, s.t1 - .3);
+}
+
+/* ================================================================== S12 · CTA: tantangan masih berdiri — back to the hook ================================================================== */
+{ const S = stage(11, 11, ['#0F1C25', '#2A4656']), s = SC[11], svg = S.svg, t0 = s.t0;
+  const N = nightStadium(S, 11);
+  N.dots.forEach(g => tl.set(g, { opacity: .18 }, 0));
+  const tPe = wt(11, 'supaya'), tEnd = wt(11, 'pelan-pelan'); const per = (tEnd - tPe + .4) / 10;
+  N.dots.forEach((g, k) => { const [x, y] = DOTS[k]; tl.fromTo(g, { opacity: .18, scale: .8, svgOrigin: `${x} ${y}` }, { opacity: 1, scale: 1.25, duration: .3, ease: 'back.out(3)', immediateRender: false }, tPe + k * per); tl.to(g, { scale: 1, duration: .3, svgOrigin: `${x} ${y}` }, tPe + k * per + .3); });
+  const col = E('rect', { x: 500, y: 0, width: 80, height: 1180, fill: C.gold, opacity: 0 }, svg); svg.insertBefore(col, svg.firstChild.nextSibling);
+  tl.to(col, { opacity: .16, duration: 1.2, ease: 'sine.out' }, wt(11, 'masih'));
+  const fg = Gp(S.svg); const q = fig(fg, { x: 900, gy: 1252, s: .5, dir: -1, pose: 'qiyam', col: C.cream, col2: '#D8CBB0' }); card(S, fg, 900, 1252, t0 + .5);
+  const tRk = wt(11, 'rakaat'); act(q, tRk - .3, 'sujud', .8); act(q, tPe + .4, 'tasyahud', .8); breathe(q, t0 + 1, s.t1, 3);
+  const sg = sign(S, { hgt: 300, at: t0 + .1, out: false }); const p = panel(sg, `<div class="eb" style="background:${C.coral}">TANTANGAN ITU MASIH BERDIRI</div><div class="hd big"></div>`);
+  words(p.querySelector('.hd'), s.headline); show(p.querySelector('.eb'), t0 + .5); sayAt(p.querySelector('.hd'), t0 + 1); regFit(sg, p);
+}
+
+/* ------------------------------------------------------------------ captions + register ------------------------------------------------------------------ */
+tl.to({}, { duration: .01 }, TOT);
+BM.captions(tl, document.getElementById('caps'), P.words, { accent: C.gold, text: '#FFFFFF' });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fits.forEach(f => fit(...f)));
+window.__timelines = window.__timelines || {}; window.__timelines["root"] = tl;
+})();
+</script>
+</body>
+</html>

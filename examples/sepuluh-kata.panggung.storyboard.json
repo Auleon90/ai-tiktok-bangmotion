@@ -1,0 +1,324 @@
+{
+ "title": "10 Kata yang Tak Terkalahkan",
+ "slug": "sepuluh-kata-tahaddi",
+ "remake_of": "video referensi pemilik (tantangan Al-Qur'an 114 → 10 → 1 surah, 151 s)",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "style": "bang:kartun-panggung",
+ "scenes": [
+  {
+   "id": 1,
+   "role": "hook",
+   "eyebrow": "TANTANGAN 1.400 TAHUN",
+   "thumbnail": {
+    "title": "10 KATA|YANG TAK TERKALAHKAN",
+    "highlight": "10 KATA",
+    "subtitle": "1.400 tahun, tak satu pun bisa menandinginya",
+    "visual": "sepuluh titik emas menyala berjajar di atas mistar emas setinggi mata kaki, langit malam berbintang"
+   },
+   "vo": "Ada sepuluh kata yang menantang seluruh manusia, selama seribu empat ratus tahun. Dan mungkin, tadi kamu membacanya di shalatmu.",
+   "visual": "Frame 0 = thumbnail utuh. Sepuluh titik emas berdenyut satu per satu, bintang berjatuhan pelan; pada 'shalatmu' muncul siluet tanpa wajah sedang duduk tasyahud kecil di bawah.",
+   "sfx": [
+    {
+     "name": "boom",
+     "at": 0.0
+    }
+   ],
+   "type": "title",
+   "title": "10 KATA yang tak terkalahkan",
+   "subtitle": "1.400 tahun, tak satu pun bisa menandinginya",
+   "pad_before_ms": 0,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 2,
+   "eyebrow": "YANG DITANTANG",
+   "headline": "Bukan orang biasa: *raja bahasa*",
+   "vo": "Yang ditantang bukan orang biasa. Bangsa Arab saat itu raja bahasa. Di pasar Ukaz, syair diadu, dan satu bait bisa mengangkat, atau menjatuhkan, nama satu kabilah.",
+   "visual": "Pasar Ukaz dari kain tenda: dua penyair siluet berdiri di panggung batu, gulungan syair terbuka; satu panji kabilah naik, satu panji jatuh mengikuti kata 'mengangkat'/'menjatuhkan'.",
+   "sfx": [
+    {
+     "name": "cloth",
+     "at": 0.709
+    },
+    {
+     "name": "impact",
+     "at": 0.79
+    }
+   ],
+   "type": "headline",
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 3,
+   "eyebrow": "TANTANGAN 1/3",
+   "headline": "Buat yang serupa *seluruh* Al-Qur'an",
+   "counter": [
+    {
+     "value": 114,
+     "label": "SURAH · 6.236 AYAT"
+    },
+    {
+     "value": 0,
+     "label": "YANG SERUPA"
+    }
+   ],
+   "arabic": "قُل لَّئِنِ ٱجۡتَمَعَتِ ٱلۡإِنسُ وَٱلۡجِنُّ عَلَىٰٓ أَن يَأۡتُواْ بِمِثۡلِ هَٰذَا ٱلۡقُرۡءَانِ لَا يَأۡتُونَ بِمِثۡلِهِۦ وَلَوۡ كَانَ بَعۡضُهُمۡ لِبَعۡضٖ ظَهِيرٗا",
+   "translation": "Katakanlah, \"Sesungguhnya jika manusia dan jin berkumpul untuk membuat yang serupa (dengan) Alquran ini, mereka tidak akan dapat membuat yang serupa dengannya, sekali pun mereka saling membantu satu sama lain.\"",
+   "ref": "QS. Al-Isra': 88",
+   "vo": "Tantangan pertama: buatlah yang serupa dengan seluruh Al-Qur'an. Sekalipun manusia dan jin bersatu, saling membantu, mereka tidak akan mampu.",
+   "visual": "Mistar lompat tinggi emas setinggi langit bertuliskan 114; deretan siluet manusia + bayangan samar (jin) berlari dan berhenti di bawahnya. Ayat emas di langit (tanpa kotak gelap).",
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.468
+    }
+   ],
+   "type": "ayat",
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 4,
+   "eyebrow": "TANTANGAN 2/3",
+   "headline": "Sepuluh surah saja",
+   "counter": [
+    {
+     "value": 10,
+     "label": "SURAH"
+    },
+    {
+     "value": 0,
+     "label": "YANG SERUPA"
+    }
+   ],
+   "arabic": "أَمۡ يَقُولُونَ ٱفۡتَرَىٰهُۖ قُلۡ فَأۡتُواْ بِعَشۡرِ سُوَرٖ مِّثۡلِهِۦ مُفۡتَرَيَٰتٖ وَٱدۡعُواْ مَنِ ٱسۡتَطَعۡتُم مِّن دُونِ ٱللَّهِ إِن كُنتُمۡ صَٰدِقِينَ",
+   "translation": "Bahkan mereka mengatakan, \"Dia (Muhammad) telah membuat-buat Alquran itu.\" Katakanlah, \"(Kalau demikian), datangkanlah sepuluh surah semisal dengannya (Alquran) yang dibuat-buat, dan ajaklah siapa saja di antara kamu yang sanggup selain Allah, jika kamu orang-orang yang benar.\"",
+   "ref": "QS. Hud: 13",
+   "vo": "Lalu tantangannya diturunkan. Sepuluh surah saja. Boleh dikarang sendiri, boleh panggil siapa pun untuk membantu. Hasilnya, tetap nol.",
+   "visual": "Mistar turun berdebum dari 114 ke 10 (angka berputar turun). Rombongan siluet bertambah (memanggil pembantu), mendekat, lalu berhenti lagi. Angka 0 di bingkai kosong putus-putus berkedip.",
+   "sfx": [
+    {
+     "name": "wood_hit",
+     "at": 0.113
+    },
+    {
+     "name": "footsteps",
+     "at": 0.579
+    },
+    {
+     "name": "error",
+     "at": 0.913
+    }
+   ],
+   "type": "ayat",
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 5,
+   "eyebrow": "TANTANGAN 3/3",
+   "headline": "Cukup *satu* surah",
+   "counter": [
+    {
+     "value": 1,
+     "label": "SURAH"
+    },
+    {
+     "value": 0,
+     "label": "YANG SERUPA"
+    }
+   ],
+   "arabic": "فَإِن لَّمۡ تَفۡعَلُواْ وَلَن تَفۡعَلُواْ",
+   "translation": "Jika kamu tidak mampu membuatnya, dan (pasti) tidak akan mampu…",
+   "ref": "QS. Yunus: 38 (Makkah) · QS. Al-Baqarah: 23–24 (Madinah)",
+   "footnote": "Urutan menurut Tafsir Ibnu Katsir (QS. Yunus: 38); sebagian ulama menilai Yunus turun sebelum Hud.",
+   "vo": "Diturunkan lagi. Cukup satu surah. Di Makkah, lalu diulang di Madinah, dengan kalimat yang berani: kalian tidak mampu, dan tidak akan pernah mampu.",
+   "visual": "Mistar turun lagi ke 1. Peta mini dua titik cahaya: Makkah (Yunus 38) → busur putus-putus → Madinah (Al-Baqarah 23). Kalimat Arab 'wa lan taf'alu' menyala paling terang.",
+   "sfx": [
+    {
+     "name": "wood_hit",
+     "at": 0.023
+    },
+    {
+     "name": "bell",
+     "at": 0.644
+    }
+   ],
+   "type": "ayat",
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 6,
+   "role": "analogi",
+   "eyebrow": "COBA PIKIR",
+   "headline": "Yang ragu *mempersulit*. Yang yakin *memperingan*.",
+   "vo": "Bayangkan lomba lompat tinggi. Mistarnya terus diturunkan, sampai setinggi mata kaki, dan tetap tak ada yang lolos. Orang yang ragu akan mempersulit tantangannya. Yang yakin, justru terus memperingannya.",
+   "visual": "Diperagakan: stadion malam, mistar turun bertahap (114 → 10 → 1) sampai setinggi mata kaki; siluet pelompat berlari, tersandung, jatuh di matras. Di akhir layar terbelah: siluet A menaikkan mistar dengan gugup, siluet B menurunkannya dengan tenang.",
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0.459
+    },
+    {
+     "name": "impact",
+     "at": 0.508
+    }
+   ],
+   "type": "headline",
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 7,
+   "eyebrow": "BUKTI PALING KERAS",
+   "headline": "3 baris *vs* perang",
+   "vo": "Lalu apa yang mereka pilih? Kalau tiga baris saja cukup untuk membungkam Rasulullah, kenapa mereka memilih perang, mengorbankan nyawa dan harta? Karena mereka tahu, mereka tidak bisa.",
+   "visual": "Timbangan: piring kiri tiga baris tulisan tipis (pena tergeletak tak dipakai), piring kanan pedang, tameng, kantong emas yang berjatuhan; timbangan miring berat ke perang. Debu dan panji di kejauhan.",
+   "sfx": [
+    {
+     "name": "sword_clash",
+     "at": 0.55
+    },
+    {
+     "name": "coin",
+     "at": 0.716
+    }
+   ],
+   "type": "headline",
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 8,
+   "eyebrow": "PENGAKUAN LAWAN",
+   "type": "quote",
+   "text": "Ucapannya punya rasa manis, ada keindahan di atasnya… ia tinggi, dan tak ada yang bisa mengunggulinya.",
+   "source": "Al-Walid bin Al-Mughirah — HR. Al-Hakim, Al-Mustadrak no. 3872 (dari Ibnu Abbas)",
+   "vo": "Al-Walid bin Al-Mughirah, orang yang paling paham syair di antara mereka, sampai mengakui: ucapan ini manis, indah, tinggi, dan tak bisa diungguli.",
+   "visual": "Siluet tanpa wajah berjubah berdiri di depan pintu Ka'bah (bentuk kubus sederhana), mendengar; kalimat pengakuan muncul sebagai tulisan tangan emas di udara, kata 'tak bisa diungguli' menyala.",
+   "sfx": [],
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 9,
+   "role": "jawaban (±70%)",
+   "eyebrow": "SURAH TERPENDEK",
+   "headline": "Al-Kautsar: *10 kata*",
+   "arabic": "إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ ۝ فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ ۝ إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ",
+   "translation": "Sungguh, Kami telah memberimu (Muhammad) nikmat yang banyak. Maka laksanakanlah salat karena Tuhanmu, dan berkurbanlah (sebagai ibadah dan mendekatkan diri kepada Allah). Sungguh, orang-orang yang membencimu dialah yang terputus (dari rahmat Allah).",
+   "ref": "QS. Al-Kautsar: 1–3",
+   "bars": [
+    {
+     "label": "Al-Kautsar",
+     "value": 10
+    },
+    {
+     "label": "Al-'Ashr",
+     "value": 14
+    },
+    {
+     "label": "Al-Ikhlas",
+     "value": 15
+    },
+    {
+     "label": "Quraisy",
+     "value": 17
+    }
+   ],
+   "vo": "Lalu surah terpendek itu yang mana? Al-Kautsar. Tiga ayat. Sepuluh kata. Yang kita hafal sejak kecil.",
+   "visual": "Sepuluh titik emas dari hook terbang dan mendarat di atas sepuluh kata Al-Kautsar, dihitung 1–10 mengikuti VO. Bar kecil: Al-Kautsar 10, Al-'Ashr 14, Al-Ikhlas 15 kata.",
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.0
+    },
+    {
+     "name": "boom",
+     "at": 0.246
+    },
+    {
+     "name": "clock_tick",
+     "at": 0.545
+    }
+   ],
+   "type": "ayat",
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 10,
+   "eyebrow": "ISI 10 KATA ITU",
+   "headline": "\"Dia *terputus*, namanya akan hilang\"",
+   "vo": "Putra-putra Rasulullah wafat saat masih kecil. Lalu Al-Ash bin Wail, pembesar Quraisy, mengejek: biarkan dia, dia terputus, tak punya keturunan. Kalau dia mati, namanya ikut hilang. Allah menjawab dalam sepuluh kata itu: justru pembencimu yang terputus.",
+   "visual": "Sebatang pohon cahaya (nasab) yang dahannya dipotong oleh tangan siluet pengejek; lalu potongan itu berbalik: dahan si pengejek yang patah dan memudar, pohon cahaya tumbuh lagi. Ayat 3 'innā syāni'aka huwal abtar' menyala.",
+   "sfx": [
+    {
+     "name": "magic",
+     "at": 0.734
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.92
+    }
+   ],
+   "type": "headline",
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 11,
+   "eyebrow": "1.400 TAHUN KEMUDIAN",
+   "headline": "Nama siapa yang *hilang*?",
+   "vo": "Seribu empat ratus tahun kemudian, nama Rasulullah disebut di adzan, bergantian dari kota ke kota, tanpa henti. Nama si pengejek? Hampir tak ada yang mengingatnya.",
+   "visual": "🧊 Bola bumi bertitik berputar; gelombang cahaya adzan menyapu dari timur ke barat mengikuti garis terbenam matahari, kota-kota menyala bergantian. Nama pengejek berupa tulisan pasir yang tertiup habis.",
+   "sfx": [
+    {
+     "name": "bell",
+     "at": 0.356
+    }
+   ],
+   "type": "headline",
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  },
+  {
+   "id": 12,
+   "role": "CTA",
+   "eyebrow": "TANTANGAN ITU MASIH BERDIRI",
+   "headline": "Baca *10 kata* itu pelan-pelan",
+   "vo": "Tantangan itu masih berdiri sampai hari ini. Kirim video ini ke temanmu yang selalu membaca Al-Kautsar di rakaat terakhir, supaya besok, ia membaca sepuluh kata itu pelan-pelan.",
+   "visual": "Kembali ke mistar setinggi mata kaki di langit malam (loop ke hook): sepuluh titik emas menyala satu per satu, seberkas cahaya naik; siluet kecil sujud di bawahnya.",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.95
+    }
+   ],
+   "type": "headline",
+   "pad_before_ms": 150,
+   "gap_after_ms": 450
+  }
+ ],
+ "caption": {
+  "hook": "10 kata ini menantang dunia 1.400 tahun… dan kamu membacanya hampir tiap hari.",
+  "penjelasan": "Al-Qur'an menurunkan tantangannya: seluruhnya, lalu 10 surah, lalu 1 surah. Para raja bahasa memilih perang daripada menulis 3 baris. Dan surah terpendeknya, Al-Kautsar, menyimpan nubuat: yang mengejek Nabi ﷺ \"terputus\" justru dialah yang terputus.",
+  "cta": "Surah apa yang paling sering kamu baca di rakaat terakhir? Tulis di komentar, lalu kirim ke teman yang hafal Al-Kautsar sejak kecil.",
+  "sumber": [
+   "QS. Al-Isra': 88 — tantangan membuat semisal seluruh Al-Qur'an",
+   "QS. Hud: 13 — tantangan sepuluh surah",
+   "QS. Yunus: 38 & QS. Al-Baqarah: 23–24 — tantangan satu surah, \"dan (pasti) tidak akan mampu\"",
+   "Tafsir Ibnu Katsir, QS. Yunus: 38 — tantangan diperingan: seluruh Al-Qur'an → 10 surah → 1 surah",
+   "HR. Al-Hakim, Al-Mustadrak no. 3872 & Al-Baihaqi, Dala'il an-Nubuwwah — Al-Walid bin Al-Mughirah: \"ia tinggi dan tak bisa diungguli\" (sahih menurut Al-Hakim, disetujui Adz-Dzahabi)",
+   "QS. Al-Kautsar: 1–3 — 3 ayat, 10 kata (Al-'Ashr 14, Al-Ikhlas 15)",
+   "Tafsir Ibnu Katsir, QS. Al-Kautsar: 3 — ejekan \"abtar\" oleh Al-'Ash bin Wa'il (riwayat Ibnu Ishaq dari Yazid bin Ruman; Ibnu Abbas, Mujahid, Qatadah)",
+   "Ibnu Rasyiq, Al-'Umdah 1/55 — kabilah Arab merayakan lahirnya seorang penyair"
+  ],
+  "hashtags": "#mukjizatalquran #alkautsar #alquran #renunganislami #reminderislam #creatorsearchinsights #videofypシ゚"
+ },
+ "verified": "2026-12-06: teks Arab QuranEnc Utsmani + terjemah Kemenag (npm quran-json 3.1.2); tafsir & riwayat via pencarian web"
+}
