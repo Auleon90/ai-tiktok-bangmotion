@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="id">
+<!-- "Tentang Hidup: Kapan Berhenti Susah?" — free style "Tinta & Pelita" (no template; owner rule 2026-11-30).
+     Night-indigo ink paper, gold lines that draw themselves, one oil-lamp light that runs from the hook to the loop at the end.
+     Nabi ﷺ and Fatimah are never drawn: a lamp, a room and drops of light stand for them. Other people = faceless silhouettes.
+     Voice = the source video's own audio. HyperFrames contract: one paused GSAP timeline at window.__timelines["root"];
+     one driver tween redraws one canvas as a pure function of timeline time (seeded noise only). Placeholder: __TOTAL_S__ -->
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="assets/bm/bm.css" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/bm/bm.js"></script>
+<style>
+@font-face{font-family:"Bar";font-weight:800;src:url("assets/fonts/lemo/barlowc-800.woff2")}
+@font-face{font-family:"Cor";font-style:italic;font-weight:500;src:url("assets/fonts/lemo/cormorant-500i.woff2")}
+@font-face{font-family:"Cin";font-weight:600;src:url("assets/fonts/lemo/cinzel-600.woff2")}
+@font-face{font-family:"Int";font-weight:500;src:url("assets/fonts/lemo/inter-500.woff2")}
+@font-face{font-family:"Ami";font-weight:700;src:url("assets/fonts/amiri-arabic-700-normal.woff2")}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b1022}
+#ink{position:absolute;left:0;top:0}
+.bm-captions{top:1400px!important}
+.bm-line{font-family:"Bar","Ami",sans-serif!important;font-weight:800!important;font-size:84px!important;text-transform:uppercase;letter-spacing:1px}
+.bm-word{-webkit-text-stroke:12px rgba(5,7,16,.92)!important;text-shadow:0 8px 22px rgba(0,0,0,.7)!important}
+</style></head><body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="__TOTAL_S__" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/audio.mp3" data-start="0" data-duration="__TOTAL_S__"></audio>
+  <canvas id="ink" width="1080" height="1920"></canvas>
+  <div id="caps" class="bm-captions"></div>
+</div>
+<script>
+(function () {
+const P = window.PROPS, W = 1080, H = 1920, TAU = Math.PI * 2;
+const tl = gsap.timeline({ paused: true });
+const cv = document.getElementById('ink'), X = cv.getContext('2d');
+const GOLD = '#e9b45a', GOLD2 = '#ffd98a', CREAM = '#f4e9d4', BLUE = '#6f97dc', RED = '#e0603f', NIGHT = '#0b1022', DEEP = '#05070f';
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3), eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const s = 1.7; return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, u) => a + (b - a) * u;
+const hash = (n, s = 0) => { const x = Math.sin(n * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+const nz = (x, s = 0) => Math.sin(x * 1.3 + s) * .5 + Math.sin(x * 2.7 + s * 2.1) * .3 + Math.sin(x * 5.1 + s * 3.7) * .2;   // smooth noise −1..1
+const A = (lt, a, b) => seg(lt, a, b);   // appear
+const fade = (lt, a, b, c, d) => seg(lt, a, b) * (1 - seg(lt, c, d));
+
+const SC = P.scenes.map((s, i) => { const t0 = s.startMs / 1000, d = s.durationMs / 1000; return { ...s, i, t0, d, t1: t0 + d }; });
+const T = P.totalMs / 1000;
+const VO_END = P.words.length ? P.words[P.words.length - 1].endMs / 1000 : T;
+const norm = x => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9-]/g, '');
+const WD = P.words.map(w => ({ t: w.startMs / 1000, k: norm(w.text) }));
+const wt = (s, word, n = 1, fb = .5) => { const q = norm(word); let c = 0;
+  for (const w of WD) { if (w.t < s.t0 - .05 || w.t > s.t1) continue; if (w.k.startsWith(q) && ++c === n) return w.t - s.t0; }
+  console.warn('word not found', s.id, word); return s.d * fb; };
+
+// ------------------------------------------------------------------ paper: night-indigo ink wash, speckles, vignette
+const BG = (() => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#121a38'); gr.addColorStop(.55, '#0c1229'); gr.addColorStop(1, '#070a18'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (let k = 0; k < 26; k++) { const x = hash(k, 1) * W, y = hash(k, 2) * H, r = 120 + hash(k, 3) * 380; const rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, `rgba(${k % 3 ? '40,56,110' : '8,10,24'},${.10 + hash(k, 4) * .12})`); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let k = 0; k < 5200; k++) { g.fillStyle = `rgba(${hash(k, 5) > .5 ? '230,210,170' : '0,0,0'},${hash(k, 6) * .07})`; g.fillRect(hash(k, 7) * W, hash(k, 8) * H, 1 + hash(k, 9) * 2, 1 + hash(k, 10) * 2); }
+  g.globalAlpha = .05; g.strokeStyle = '#c9b48a'; g.lineWidth = 1; for (let k = 0; k < 60; k++) { g.beginPath(); const y = hash(k, 11) * H; g.moveTo(0, y); for (let x = 0; x <= W; x += 60) g.lineTo(x, y + nz(x * .004, k) * 14); g.stroke(); }
+  g.globalAlpha = 1; const vg = g.createRadialGradient(W / 2, H * .46, 300, W / 2, H * .5, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.62)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  return c; })();
+
+// ------------------------------------------------------------------ primitives
+const lineP = (a, b, n = 12) => Array.from({ length: n + 1 }, (_, k) => [lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)]);
+const bez = (a, c1, c2, b, n = 30) => Array.from({ length: n + 1 }, (_, k) => { const u = k / n, v = 1 - u; return [v * v * v * a[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * b[0], v * v * v * a[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * b[1]]; });
+function lens(pts) { const L = [0]; for (let k = 1; k < pts.length; k++) L.push(L[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])); return L; }
+// progressive stroke with a glowing nib at the tip
+function stroke(pts, p, col = GOLD, w = 6, o = {}) {
+  if (p <= 0 || pts.length < 2) return null; const L = lens(pts), tot = L[L.length - 1], cut = tot * clamp(p);
+  X.save(); X.strokeStyle = col; X.lineWidth = w; X.lineCap = 'round'; X.lineJoin = 'round'; X.globalAlpha *= o.a ?? 1;
+  if (o.glow) { X.shadowColor = o.glowCol || col; X.shadowBlur = o.glow; }
+  if (o.dash) X.setLineDash(o.dash);
+  X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); let tip = pts[0];
+  for (let k = 1; k < pts.length; k++) { if (L[k] <= cut) { X.lineTo(pts[k][0], pts[k][1]); tip = pts[k]; } else { const u = (cut - L[k - 1]) / (L[k] - L[k - 1] || 1); tip = [lerp(pts[k - 1][0], pts[k][0], u), lerp(pts[k - 1][1], pts[k][1], u)]; X.lineTo(tip[0], tip[1]); break; } }
+  X.stroke(); X.restore();
+  if (p < 1 && !o.noNib) nib(tip[0], tip[1], col, w);
+  return tip;
+}
+function nib(x, y, col = GOLD2, w = 6) { X.save(); X.globalCompositeOperation = 'lighter'; const r = 10 + w * 3; const g = X.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255,240,200,.95)'); g.addColorStop(.3, 'rgba(255,200,110,.5)'); g.addColorStop(1, 'rgba(255,160,60,0)'); X.fillStyle = g; X.fillRect(x - r, y - r, 2 * r, 2 * r); X.restore(); }
+function glow(x, y, r, rgb = '255,190,100', a = .5) { if (a <= 0) return; X.save(); X.globalCompositeOperation = 'lighter'; const g = X.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(.4, `rgba(${rgb},${a * .35})`); g.addColorStop(1, `rgba(${rgb},0)`); X.fillStyle = g; X.fillRect(x - r, y - r, 2 * r, 2 * r); X.restore(); }
+
+// titles: letters rise out of the ink one by one
+function title(s, x, y, size, col, p, o = {}) {
+  if (p <= 0) return; X.save(); X.font = `800 ${size}px "Bar"`; X.textBaseline = 'alphabetic';
+  const ls = o.ls ?? size * .02, chars = [...s], ws = chars.map(c => X.measureText(c).width + ls), w = ws.reduce((a, b) => a + b, 0) - ls;
+  let cx = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+  chars.forEach((c, k) => {
+    const q = eo(clamp((p * (chars.length * .25 + 1)) - k * .25)); if (q > 0) {
+      X.save(); X.globalAlpha *= q * (o.a ?? 1); X.translate(cx, y + (1 - q) * size * .35);
+      if (o.shadow !== false) { X.fillStyle = 'rgba(0,0,0,.55)'; X.fillText(c, 4, 7); }
+      X.fillStyle = col; if (o.glow) { X.shadowColor = col; X.shadowBlur = o.glow; } X.fillText(c, 0, 0); X.restore(); }
+    cx += ws[k]; });
+  X.restore(); return w;
+}
+// italic serif line revealed left→right behind a nib
+function write(s, x, y, size, col, p, o = {}) {
+  if (p <= 0) return 0; X.save(); X.font = o.font || `italic 500 ${size}px "Cor"`; X.textBaseline = 'alphabetic';
+  const w = X.measureText(s).width, x0 = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+  X.globalAlpha *= o.a ?? 1; X.beginPath(); X.rect(x0 - 20, y - size * 1.2, (w + 40) * clamp(p), size * 1.8); X.clip();
+  X.fillStyle = 'rgba(0,0,0,.5)'; X.fillText(s, x0 + 2, y + 4); X.fillStyle = col; X.fillText(s, x0, y); X.restore();
+  if (p < 1 && !o.noNib) nib(x0 + w * p, y - size * .3, col, 3);
+  return w;
+}
+// Arabic in gold straight on the sky: soft black drop shadow per glyph, two gold rules with diamonds (owner's ayat look), rtl reveal
+function ayat(ar, tr, src, y, p, o = {}) {
+  if (p <= 0) return; const size = o.size || 78;
+  X.save(); X.globalAlpha *= clamp(p * 3) * (o.a ?? 1); X.font = `700 ${size}px "Ami"`; X.textBaseline = 'alphabetic'; X.direction = 'rtl';
+  const w = X.measureText(ar).width, x0 = W / 2 - w / 2;
+  const ru = eo(seg(p, 0, .35)); const rw = Math.min(460, w / 2 + 120) * ru;
+  [y - size * 1.05, y + size * .45].forEach((ry, k) => { X.strokeStyle = GOLD; X.lineWidth = 2.5; X.beginPath(); X.moveTo(W / 2 - rw, ry); X.lineTo(W / 2 - 22, ry); X.moveTo(W / 2 + 22, ry); X.lineTo(W / 2 + rw, ry); X.stroke();
+    X.fillStyle = GOLD; [W / 2, W / 2 - rw, W / 2 + rw].forEach((dx, j) => { const r = j ? 6 : 11; X.beginPath(); X.moveTo(dx, ry - r); X.lineTo(dx + r, ry); X.lineTo(dx, ry + r); X.lineTo(dx - r, ry); X.fill(); }); });
+  X.save(); X.beginPath(); const q = seg(p, .15, .75); X.rect(x0 + w + 20 - (w + 40) * q, y - size * 1.3, (w + 40) * q, size * 2); X.clip();
+  X.textAlign = 'center'; X.fillStyle = 'rgba(0,0,0,.75)'; X.shadowColor = 'rgba(0,0,0,.9)'; X.shadowBlur = 10; X.fillText(ar, W / 2 + 3, y + 7);
+  X.shadowBlur = 18; X.shadowColor = 'rgba(255,190,90,.55)'; const gg = X.createLinearGradient(0, y - size, 0, y + 10); gg.addColorStop(0, GOLD2); gg.addColorStop(1, '#c98f35'); X.fillStyle = gg; X.fillText(ar, W / 2, y); X.restore();
+  X.restore();
+  if (tr) { const a = seg(p, .55, .9); wrap(tr, W / 2, y + size * .45 + 62, o.trW || 900, 44, CREAM, a); }
+  if (src) { X.save(); X.globalAlpha *= seg(p, .75, 1) * (o.a ?? 1); X.font = '600 28px "Cin"'; X.textAlign = 'center'; X.fillStyle = GOLD; X.fillText(src, W / 2, y + size * .45 + 62 + (o.trLines || 2) * 52 + 10); X.restore(); }
+}
+function wrap(s, x, y, maxW, size, col, a = 1, font) {
+  if (a <= 0) return 0; X.save(); X.globalAlpha *= a; X.font = font || `italic 500 ${size}px "Cor"`; X.textAlign = 'center';
+  const lines = []; let cur = ''; s.split(' ').forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (X.measureText(t).width > maxW && cur) { lines.push(cur); cur = wd; } else cur = t; }); if (cur) lines.push(cur);
+  lines.forEach((ln, k) => { X.fillStyle = 'rgba(0,0,0,.6)'; X.fillText(ln, x + 2, y + k * size * 1.18 + 3); X.fillStyle = col; X.fillText(ln, x, y + k * size * 1.18); });
+  X.restore(); return lines.length;
+}
+function label(s, x, y, size, col, p, sub) {   // small caps label with a diamond pin
+  if (p <= 0) return; const q = back(p); X.save(); X.globalAlpha *= clamp(p * 2); X.translate(x, y); X.scale(.7 + .3 * q, .7 + .3 * q);
+  X.font = `600 ${size}px "Cin"`; X.textAlign = 'center'; X.fillStyle = 'rgba(0,0,0,.6)'; X.fillText(s, 2, 3); X.fillStyle = col; X.fillText(s, 0, 0);
+  X.fillStyle = col; X.beginPath(); X.moveTo(0, 14); X.lineTo(7, 21); X.lineTo(0, 28); X.lineTo(-7, 21); X.fill();
+  if (sub) { X.font = `italic 500 ${size * .9}px "Cor"`; X.fillStyle = CREAM; X.fillText(sub, 0, size + 34); }
+  X.restore();
+}
+// faint dust of light drifting up — always moving, so frame 0 is alive too
+function dust(t, n = 46, a = 1, warm = true) {
+  X.save(); X.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < n; k++) { const sp = 18 + hash(k, 21) * 40, y = (hash(k, 22) * (H + 200) - t * sp) % (H + 200); const yy = y < 0 ? y + H + 200 : y; const x = hash(k, 23) * W + nz(t * .3 + k, k) * 40;
+    const r = 1.5 + hash(k, 24) * 3.5, tw = .35 + .65 * (.5 + .5 * Math.sin(t * (1 + hash(k, 25) * 2) + k)); X.globalAlpha = a * tw * (.25 + hash(k, 26) * .5);
+    X.fillStyle = warm ? (k % 4 ? '#ffd28a' : '#fff1cf') : '#bcd2ff'; X.beginPath(); X.arc(x, yy - 100, r, 0, TAU); X.fill(); }
+  X.restore();
+}
+function stars(t, y0, y1, n = 70, a = 1) { X.save(); for (let k = 0; k < n; k++) { const x = hash(k, 31) * W, y = y0 + hash(k, 32) * (y1 - y0), tw = .4 + .6 * (.5 + .5 * Math.sin(t * (1.5 + hash(k, 33) * 2) + k * 3));
+  X.globalAlpha = a * tw * (.3 + hash(k, 34) * .7); X.fillStyle = k % 7 ? '#e9e2ff' : GOLD2; const r = .8 + hash(k, 35) * 2.2; X.beginPath(); X.arc(x, y, r, 0, TAU); X.fill(); } X.restore(); }
+
+// ------------------------------------------------------------------ the oil lamp (pelita): clay body, trembling flame, smoke
+function lamp(x, y, s, t, o = {}) {
+  const fl = o.flick ?? 1, dim = o.dim ?? 1;
+  glow(x + 40 * s, y - 120 * s, 620 * s * (0.9 + .1 * nz(t * 3, 1)) * dim, '255,170,80', .55 * dim);
+  // smoke wisps
+  X.save(); X.globalAlpha = .18 * dim; X.strokeStyle = '#d9cbb0'; X.lineWidth = 3 * s;
+  for (let k = 0; k < 3; k++) { X.beginPath(); for (let j = 0; j <= 30; j++) { const u = j / 30, yy = y - 150 * s - u * 420 * s, xx = x + 52 * s + nz(t * .8 - u * 3 + k * 2, k) * 50 * s * u + (k - 1) * 10 * s * u; j ? X.lineTo(xx, yy) : X.moveTo(xx, yy); } X.stroke(); }
+  X.restore();
+  // body
+  X.save(); X.translate(x, y); X.scale(s, s);
+  X.fillStyle = 'rgba(0,0,0,.45)'; X.beginPath(); X.ellipse(0, 40, 190, 26, 0, 0, TAU); X.fill();
+  const bg = X.createLinearGradient(0, -60, 0, 40); bg.addColorStop(0, '#c7813f'); bg.addColorStop(.5, '#8a4f22'); bg.addColorStop(1, '#4a2810');
+  X.fillStyle = bg; X.beginPath(); X.moveTo(-150, -10); X.bezierCurveTo(-150, -80, 60, -90, 110, -40); X.lineTo(170, -62); X.bezierCurveTo(190, -66, 196, -44, 176, -36); X.lineTo(120, 10);
+  X.bezierCurveTo(90, 40, -120, 50, -150, -10); X.fill();
+  X.strokeStyle = GOLD; X.lineWidth = 3; X.globalAlpha = .8; X.stroke(); X.globalAlpha = 1;
+  X.strokeStyle = '#8a4f22'; X.lineWidth = 16; X.beginPath(); X.arc(-165, -20, 34, Math.PI * .45, Math.PI * 1.55); X.stroke();   // handle
+  X.fillStyle = '#2a1608'; X.beginPath(); X.ellipse(-20, -58, 34, 10, 0, 0, TAU); X.fill();   // filler hole
+  X.strokeStyle = 'rgba(255,220,150,.5)'; X.lineWidth = 2; X.beginPath(); X.moveTo(-110, -40); X.bezierCurveTo(-60, -64, 20, -66, 70, -48); X.stroke();   // rim light
+  for (let k = 0; k < 5; k++) { X.fillStyle = GOLD; X.globalAlpha = .7; X.beginPath(); X.arc(-90 + k * 36, -8, 4, 0, TAU); X.fill(); } X.globalAlpha = 1;
+  // flame at the spout
+  const fx = 172, fy = -70, hgt = (150 + 26 * nz(t * 4.2, 3) * fl) * dim, sway = nz(t * 3.1, 7) * 16 * fl;
+  X.globalCompositeOperation = 'lighter';
+  const fg = X.createRadialGradient(fx, fy - hgt * .3, 2, fx, fy - hgt * .35, hgt * .8); fg.addColorStop(0, 'rgba(255,250,230,1)'); fg.addColorStop(.25, 'rgba(255,220,120,.95)'); fg.addColorStop(.6, 'rgba(255,140,40,.7)'); fg.addColorStop(1, 'rgba(255,90,20,0)');
+  X.fillStyle = fg; X.beginPath(); X.moveTo(fx - 30, fy); X.bezierCurveTo(fx - 44, fy - hgt * .45, fx + sway * .5, fy - hgt * .7, fx + sway, fy - hgt); X.bezierCurveTo(fx + sway * .4 + 20, fy - hgt * .6, fx + 46, fy - hgt * .35, fx + 30, fy); X.closePath(); X.fill();
+  X.fillStyle = 'rgba(255,255,245,.9)'; X.beginPath(); X.ellipse(fx + sway * .15, fy - hgt * .22, 11, hgt * .2, sway * .004, 0, TAU); X.fill();
+  X.restore();
+}
+
+// ------------------------------------------------------------------ faceless silhouette figure (bones → filled limbs)
+function figure(x, y, h, o = {}) {   // y = feet. pose: lean, armL/armR [angle], knee, crouch, headTurn
+  const s = h / 300, c = o.col || '#e6d8bc', a = o.a ?? 1; if (a <= 0) return;
+  X.save(); X.globalAlpha *= a; X.translate(x, y); X.scale(s * (o.dir || 1), s);
+  const cr = o.crouch || 0, lean = o.lean || 0;
+  const hip = [0, -150 + cr * 30], neck = [lean * 60, -255 + cr * 45], head = [neck[0] + (o.headTurn || 0) * 10, neck[1] - 36];
+  X.strokeStyle = c; X.fillStyle = c; X.lineCap = 'round'; X.lineJoin = 'round';
+  if (o.rim) { X.shadowColor = o.rim; X.shadowBlur = 22; }
+  const limb = (a0, len1, len2, ang1, ang2, w) => { const k = [a0[0] + Math.sin(ang1) * len1, a0[1] + Math.cos(ang1) * len1], e = [k[0] + Math.sin(ang2) * len2, k[1] + Math.cos(ang2) * len2];
+    X.lineWidth = w; X.beginPath(); X.moveTo(a0[0], a0[1]); X.lineTo(k[0], k[1]); X.lineTo(e[0], e[1]); X.stroke(); return e; };
+  const kn = o.knee || 0;
+  limb(hip, 78 - cr * 10, 78, .14 + kn, -.02 - kn * .4, 26); limb(hip, 78 - cr * 10, 78, -.14 - kn * .3, .02, 26);   // legs
+  X.lineWidth = 46; X.beginPath(); X.moveTo(hip[0], hip[1]); X.quadraticCurveTo(lean * 30, (hip[1] + neck[1]) / 2, neck[0], neck[1] + 10); X.stroke();   // torso
+  const sh = [neck[0], neck[1] + 18], aL = o.armL ?? .25, aR = o.armR ?? -.25;
+  const hL = limb(sh, 62, 62, -aL, -aL + (o.elbowL || 0), 20), hR = limb(sh, 62, 62, -aR, -aR + (o.elbowR || 0), 20);   // arm angle: 0 = hanging, + = out to its side
+  X.beginPath(); X.ellipse(head[0], head[1], 30, 35, (o.headTilt || 0), 0, TAU); X.fill();   // faceless head
+  X.restore();
+  return { hL: [x + hL[0] * s * (o.dir || 1), y + hL[1] * s], hR: [x + hR[0] * s * (o.dir || 1), y + hR[1] * s], head: [x + head[0] * s * (o.dir || 1), y + head[1] * s] };
+}
+
+// ------------------------------------------------------------------ scenes
+const S = {};
+
+// 1 — HOOK / thumbnail: the lamp in a dark room; complete at frame 0, already moving
+function room(t, lt, o = {}) {
+  const z = o.zoom || 1; X.save(); X.translate(W / 2, 1010); X.scale(z, z); X.translate(-W / 2, -1010);
+  // arched window with the night sky
+  const wx = 540, wy = 640, ww = 330, wh = 470;
+  X.save(); X.beginPath(); X.moveTo(wx - ww / 2, wy + wh); X.lineTo(wx - ww / 2, wy + ww / 2); X.arc(wx, wy + ww / 2, ww / 2, Math.PI, 0); X.lineTo(wx + ww / 2, wy + wh); X.closePath();
+  const sg = X.createLinearGradient(0, wy, 0, wy + wh); sg.addColorStop(0, '#1b2a5c'); sg.addColorStop(1, '#2c3d74'); X.fillStyle = sg; X.fill(); X.clip(); stars(t, wy, wy + wh, 40, 1);
+  X.fillStyle = '#f7ecd0'; X.beginPath(); X.arc(wx + 70, wy + 130, 34, 0, TAU); X.fill(); X.fillStyle = '#25356a'; X.beginPath(); X.arc(wx + 84, wy + 122, 30, 0, TAU); X.fill();
+  X.restore();
+  X.strokeStyle = GOLD; X.lineWidth = 5; X.globalAlpha = .85; X.beginPath(); X.moveTo(wx - ww / 2, wy + wh); X.lineTo(wx - ww / 2, wy + ww / 2); X.arc(wx, wy + ww / 2, ww / 2, Math.PI, 0); X.lineTo(wx + ww / 2, wy + wh); X.stroke();
+  X.lineWidth = 2; X.beginPath(); X.moveTo(wx, wy); X.lineTo(wx, wy + wh); X.moveTo(wx - ww / 2, wy + 300); X.lineTo(wx + ww / 2, wy + 300); X.stroke(); X.globalAlpha = 1;
+  // curtain: sways, opens a little on "Fatimah"
+  const op = o.open || 0, sw = nz(t * .7, 4) * 10;
+  X.fillStyle = '#3a1f2c'; X.globalAlpha = .92;
+  [[-1, wx - ww / 2 - 40], [1, wx + ww / 2 + 40]].forEach(([d, ex]) => { const inner = ex - d * (ww * .38) * (1 - op) - d * 10; X.beginPath(); X.moveTo(ex + d * 30, wy - 40); X.lineTo(inner, wy - 40);
+    X.bezierCurveTo(inner + sw, wy + 160, inner - d * 40 + sw, wy + 330, inner + d * (60 + 60 * op) + sw * .5, wy + wh + 20); X.lineTo(ex + d * 30, wy + wh + 20); X.fill();
+    X.strokeStyle = 'rgba(233,180,90,.35)'; X.lineWidth = 2; for (let k = 1; k < 4; k++) { X.beginPath(); const fx = lerp(ex, inner, k / 4); X.moveTo(fx, wy - 40); X.quadraticCurveTo(fx + sw * .6, wy + 220, fx + d * 20 * k * op + sw * .4, wy + wh + 20); X.stroke(); } });
+  X.globalAlpha = 1; X.fillStyle = GOLD; X.fillRect(wx - ww / 2 - 90, wy - 48, ww + 180, 8);
+  // floor shelf
+  X.fillStyle = '#1a1020'; X.fillRect(0, 1150, W, 770); const fg = X.createLinearGradient(0, 1150, 0, 1300); fg.addColorStop(0, 'rgba(233,180,90,.25)'); fg.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = fg; X.fillRect(0, 1150, W, 150);
+  X.strokeStyle = GOLD; X.globalAlpha = .6; X.lineWidth = 3; X.beginPath(); X.moveTo(0, 1150); X.lineTo(W, 1150); X.stroke(); X.globalAlpha = 1;
+  X.restore();
+}
+S.pelita = (s, lt, t) => {
+  room(t, lt, { zoom: 1 + lt * .006, open: eo(seg(lt, wt(s, 'fatimah') - .2, wt(s, 'fatimah') + 1.6)) });
+  lamp(520, 1110, .95 + lt * .004, t);
+  dust(t, 40, 1);
+  // thumbnail title — full at frame 0, breathing glow afterwards
+  const pulse = .5 + .5 * Math.sin(t * 2.2);
+  X.save(); const sub = 'Jawaban Nabi ﷺ kepada Fatimah';
+  X.fillStyle = 'rgba(5,7,15,.0)'; X.restore();
+  title('KAPAN HIDUP', 540, 395, 146, CREAM, 1, {});
+  title('BERHENTI SUSAH?', 540, 540, 128, GOLD2, 1, { glow: 12 + 10 * pulse });
+  X.save(); X.strokeStyle = GOLD; X.lineWidth = 3; X.beginPath(); X.moveTo(200, 590); X.lineTo(880, 590); X.stroke(); X.restore();
+  X.save(); X.font = 'italic 500 50px "Cor","Ami"'; X.textAlign = 'center'; X.fillStyle = 'rgba(0,0,0,.6)'; X.fillText(sub, 542, 656); X.fillStyle = CREAM; X.fillText(sub, 540, 652); X.restore();
+};
+
+// 2 — sakratul maut: close on the flame, drops of light fall into a bowl
+S.tetes = (s, lt, t) => {
+  const z = 1.25 + .1 * eio(lt / s.d); room(t, lt, { zoom: z, open: 1 });
+  const tS = wt(s, 'sakratul'), tB = wt(s, 'benar'), tN = wt(s, 'nabi'), tM = wt(s, 'menangis'), tP = wt(s, 'parah'), tG = wt(s, 'bilang');
+  const tremble = lt > tS ? .55 + .45 * Math.abs(nz(t * 5, 2)) : 1;
+  lamp(520, 1130, 1.15, t, { flick: lt > tS ? 2.2 : 1, dim: tremble });
+  X.save(); X.fillStyle = 'rgba(5,7,15,.35)'; X.fillRect(0, 0, W, H); X.restore();
+  // bowl of water
+  const bx = 540, by = 1290, bu = eo(seg(lt, tM - .6, tM + .2));
+  if (bu > 0) { X.save(); X.globalAlpha = bu; X.fillStyle = '#2b1a14'; X.beginPath(); X.ellipse(bx, by, 230, 46, 0, 0, Math.PI); X.lineTo(bx - 230, by); X.fill();
+    X.beginPath(); X.moveTo(bx - 230, by); X.bezierCurveTo(bx - 210, by + 110, bx + 210, by + 110, bx + 230, by); X.fill(); X.strokeStyle = GOLD; X.lineWidth = 3; X.stroke();
+    X.fillStyle = '#16244a'; X.beginPath(); X.ellipse(bx, by, 222, 40, 0, 0, TAU); X.fill(); X.strokeStyle = GOLD; X.lineWidth = 3; X.beginPath(); X.ellipse(bx, by, 230, 46, 0, 0, TAU); X.stroke(); X.restore(); }
+  // drops: start at "menangis", denser after "parah"
+  const drops = []; for (let k = 0; k < 18; k++) { const st = tM + k * (k < 4 ? .9 : .55) + (k >= 4 ? Math.max(0, tP - tM - 3.2) : 0); drops.push(st); }
+  drops.forEach((st, k) => { const u = (lt - st) / 1.1; const dx = bx + (hash(k, 41) - .5) * 160;
+    if (u > 0 && u < 1) { const yy = lerp(720, by, u * u); X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = 'rgba(255,225,150,.95)'; X.beginPath(); X.moveTo(dx, yy - 26); X.quadraticCurveTo(dx + 11, yy - 2, dx, yy + 6); X.quadraticCurveTo(dx - 11, yy - 2, dx, yy - 26); X.fill(); X.restore(); glow(dx, yy, 50, '255,200,120', .4); }
+    const r = (lt - st - 1.1); if (r > 0 && r < 2.4) for (let j = 0; j < 3; j++) { const rr = r - j * .25; if (rr <= 0) continue; X.save(); X.globalAlpha = (1 - rr / 2.4) * .8; X.strokeStyle = GOLD2; X.lineWidth = 2.5; X.beginPath(); X.ellipse(dx, by, 20 + rr * 110, 4 + rr * 20, 0, 0, TAU); X.stroke(); X.restore(); } });
+  dust(t, 30, .8);
+  // words
+  const out = 1 - seg(lt, tG - .2, tG + .3);
+  X.save(); X.globalAlpha = out;
+  title('SAKRATUL MAUT', 540, 400, 138, GOLD2, seg(lt, tS - .2, tS + .9), { glow: 14 });
+  write('itu nyata —', 540, 492, 60, CREAM, seg(lt, tB - .1, tB + .7));
+  write('bahkan bagi Nabi ﷺ', 540, 568, 66, GOLD2, seg(lt, tN - .6, tN + .4), { font: 'italic 500 66px "Cor","Ami"' });
+  X.restore();
+  // opening quote marks: Fatimah is about to speak
+  const q = eo(seg(lt, tG, tG + .5)); if (q > 0) { X.save(); X.globalAlpha = q; X.font = 'italic 500 300px "Cor"'; X.textAlign = 'center'; X.fillStyle = GOLD; X.shadowColor = GOLD; X.shadowBlur = 20; X.fillText('“', 540, 620 - (1 - q) * 40); X.restore(); }
+};
+
+// 3 — "garis hidup": from valley to valley
+const VAL = [700, 1500, 2300, 3100, 3900, 4700], VLAB = [['KESENGSARAAN', RED], ['KESENGSARAAN', RED], ['KESEDIHAN', BLUE], ['KESEDIHAN', BLUE], ['KESULITAN', GOLD2], ['KESULITAN', GOLD2]];
+const pathY = x => 1000 + 210 * Math.cos(TAU * (x - 700) / 800) + 14 * nz(x * .01, 2);
+function hills(camX, t, warm = 0) {
+  // far and mid ranges (parallax)
+  [[.25, 760, 120, '#18224a', 1.7], [.55, 880, 150, '#111a3a', 1.1]].forEach(([pf, base, amp, col, fq], k) => {
+    X.fillStyle = col; X.beginPath(); X.moveTo(0, H); for (let x = 0; x <= W; x += 12) { const wx = x + camX * pf; X.lineTo(x, base - amp * (.5 + .5 * Math.sin(wx * .0042 * fq + k * 2)) - 30 * nz(wx * .006, k + 3)); } X.lineTo(W, H); X.fill();
+    X.strokeStyle = `rgba(233,180,90,${.12 + k * .08})`; X.lineWidth = 2; X.beginPath(); for (let x = 0; x <= W; x += 12) { const wx = x + camX * pf; const yy = base - amp * (.5 + .5 * Math.sin(wx * .0042 * fq + k * 2)) - 30 * nz(wx * .006, k + 3); x ? X.lineTo(x, yy) : X.moveTo(x, yy); } X.stroke(); });
+  // near land under the life-line
+  X.fillStyle = '#080c1e'; X.beginPath(); X.moveTo(0, H); for (let x = 0; x <= W; x += 8) X.lineTo(x, pathY(x + camX) + 8); X.lineTo(W, H); X.fill();
+  // ink hatching in the valleys
+  X.save(); X.strokeStyle = 'rgba(111,151,220,.10)'; X.lineWidth = 2; for (let x = 0; x <= W; x += 14) { const yy = pathY(x + camX); X.beginPath(); X.moveTo(x, yy + 20); X.lineTo(x - 30, yy + 120); X.stroke(); } X.restore();
+}
+function lifePath(camX, x0, x1, p = 1, o = {}) { const pts = []; for (let x = x0; x <= x1; x += 10) pts.push([x - camX, pathY(x)]); return stroke(pts, p, o.col || GOLD, o.w || 7, { glow: 14, noNib: true, a: o.a }); }
+S.lembah = (s, lt, t) => {
+  stars(t, 220, 700, 60, .8);
+  const tA = wt(s, 'wahai'), tE = wt(s, 'enaknya'), tPin = wt(s, 'berpindah');
+  const keys = [[0, 250], [tPin, 330]], occ = [['kesengsaraan', 1], ['kesengsaraan', 2], ['kesedihan', 1], ['kesedihan', 2], ['kesulitan', 1], ['kesulitan', 2]];
+  occ.forEach(([wd, n], k) => keys.push([wt(s, wd, n) + .15, VAL[k]]));
+  keys.push([s.d, VAL[5] + 240]);
+  let dx = keys[0][1]; for (let k = 1; k < keys.length; k++) if (lt >= keys[k - 1][0]) { const u = eio(seg(lt, keys[k - 1][0], keys[k][0])); dx = lerp(keys[k - 1][1], keys[k][1], u); }
+  const camX = dx - 480;
+  hills(camX, t);
+  // future path faint (dashed), travelled path gold
+  X.save(); X.setLineDash([6, 16]); X.strokeStyle = 'rgba(233,180,90,.28)'; X.lineWidth = 3; X.beginPath(); for (let x = 0; x <= W; x += 10) { const yy = pathY(x + camX); x ? X.lineTo(x, yy) : X.moveTo(x, yy); } X.stroke(); X.restore();
+  lifePath(camX, Math.max(0, camX - 50), dx, 1);
+  // valley labels pop when each word is spoken
+  occ.forEach(([wd, n], k) => { const tw = wt(s, wd, n); const lx = VAL[k] - camX; if (lx < -200 || lx > W + 200) return; const u = seg(lt, tw - .1, tw + .5);
+    if (u > 0) { const [txt, col] = VLAB[k]; X.save(); X.globalAlpha = u * .8; X.strokeStyle = col; X.setLineDash([4, 8]); X.lineWidth = 2; X.beginPath(); X.moveTo(lx, pathY(VAL[k]) + 26); X.lineTo(lx, pathY(VAL[k]) + 112); X.stroke(); X.restore(); label(txt, lx, pathY(VAL[k]) + 160, 42, col, u); } });
+  // the travelling light
+  const dy = pathY(dx); glow(dx - camX, dy, 160, '255,200,120', .55); X.save(); X.fillStyle = '#fff3d6'; X.shadowColor = GOLD2; X.shadowBlur = 30; X.beginPath(); X.arc(dx - camX, dy, 14, 0, TAU); X.fill(); X.restore();
+  dust(t, 24, .6);
+  // header: Fatimah's words, then the verb of the whole life
+  const h1 = 1 - seg(lt, tPin - .5, tPin);
+  X.save(); X.globalAlpha = h1;
+  write('“Wahai ayahku…”', 540, 380, 84, CREAM, seg(lt, tA - .1, tA + .9));
+  write('tak pernah kulihat hidupmu ada enaknya', 540, 470, 50, GOLD2, seg(lt, tE - 1.2, tE + .6));
+  X.restore();
+  const h2 = seg(lt, tPin - .2, tPin + .6);
+  title('BERPINDAH', 540, 410, 140, CREAM, h2); write('dari satu lembah ke lembah berikutnya', 540, 490, 50, GOLD2, seg(lt, tPin + .3, tPin + 1.4));
+};
+
+// 4 — the answer: the line climbs out of the last valley into the dawn gate
+S.fajar = (s, lt, t) => {
+  const tW = wt(s, 'wahai'), tL = wt(s, 'lagi'), tNg = wt(s, 'nangis'), tM = wt(s, 'mati'), tLp = wt(s, 'lepas'), tM2 = wt(s, 'mati', 2);
+  const dawn = eo(seg(lt, tW, tL + 1));
+  const dg = X.createLinearGradient(0, 600, 0, 1200); dg.addColorStop(0, 'rgba(0,0,0,0)'); dg.addColorStop(1, `rgba(255,150,70,${.35 * dawn})`); X.fillStyle = dg; X.fillRect(0, 600, W, 600);
+  stars(t, 220, 700, 50, 1 - dawn * .6);
+  // gate of light
+  const gx = 700, gy = 1040, gw = 240, gh = 380, gl = dawn + .8 * seg(lt, tM - .2, tM + .8);
+  glow(gx, gy - gh * .55, 420, '255,200,120', .45 * gl);
+  X.save(); X.beginPath(); X.moveTo(gx - gw / 2, gy); X.lineTo(gx - gw / 2, gy - gh + gw / 2); X.arc(gx, gy - gh + gw / 2, gw / 2, Math.PI, 0); X.lineTo(gx + gw / 2, gy); X.closePath();
+  const ig = X.createLinearGradient(0, gy - gh, 0, gy); ig.addColorStop(0, `rgba(255,244,214,${.25 + .7 * gl})`); ig.addColorStop(1, `rgba(255,190,100,${.15 + .5 * gl})`); X.fillStyle = ig; X.fill();
+  X.strokeStyle = GOLD2; X.lineWidth = 6; X.shadowColor = GOLD2; X.shadowBlur = 24; X.stroke(); X.restore();
+  // land + the last valley on the left, a rising path to the gate
+  X.fillStyle = '#080c1e'; X.beginPath(); X.moveTo(0, H); X.lineTo(0, 1180); X.bezierCurveTo(200, 1300, 380, 1200, gx - 160, gy + 8); X.lineTo(W, gy + 8); X.lineTo(W, H); X.fill();
+  const path = bez([-40, 1150], [180, 1330], [420, 1150], [gx, gy - 4], 60);
+  stroke(path, 1, 'rgba(233,180,90,.25)', 3, { noNib: true, dash: [6, 14] });
+  const pu = eio(seg(lt, tW, tL + .4)); stroke(path, Math.max(.02, pu), GOLD, 7, { glow: 16, noNib: true });
+  const L = lens(path), cut = L[L.length - 1] * Math.max(.02, pu); let k = 1; while (k < L.length - 1 && L[k] < cut) k++; const dp = path[k];
+  const into = seg(lt, tM - .3, tM + .8); glow(dp[0], dp[1], 150, '255,210,130', .6 * (1 - into)); X.save(); X.globalAlpha = 1 - into; X.fillStyle = '#fff3d6'; X.shadowColor = GOLD2; X.shadowBlur = 30; X.beginPath(); X.arc(dp[0], dp[1], 14, 0, TAU); X.fill(); X.restore();
+  // a few more drops of light on "nangis"
+  for (let j = 0; j < 4; j++) { const u = (lt - tNg - j * .4) / 1.2; if (u > 0 && u < 1) { const x = 260 + j * 70, y = lerp(760, 1180, u * u); X.save(); X.globalCompositeOperation = 'lighter'; X.globalAlpha = 1 - u * .5; X.fillStyle = 'rgba(255,225,150,.95)'; X.beginPath(); X.moveTo(x, y - 22); X.quadraticCurveTo(x + 9, y, x, y + 5); X.quadraticCurveTo(x - 9, y, x, y - 22); X.fill(); X.restore(); } }
+  dust(t, 34, .9);
+  // hadith on the sky, then the conclusion
+  const hd = fade(lt, tW - .4, tW + 1.6, tLp - .6, tLp - .1);
+  ayat('لَيْسَ عَلَى أَبِيكِ كَرْبٌ بَعْدَ الْيَوْمِ', '“Tidak ada lagi penderitaan atas ayahmu setelah hari ini.”', 'HR. BUKHARI NO. 4462', 420, hd > 0 ? Math.min(hd, seg(lt, tW - .4, tW + 2)) : 0, { size: 76, a: hd > 0 ? 1 : 0, trW: 960, trLines: 1 });
+  if (lt < tW - .3) { title('“WAHAI ANAKKU…”', 540, 420, 120, CREAM, seg(lt, 0, .9) * (1 - seg(lt, tW - .8, tW - .3))); write('jawab Nabi ﷺ', 540, 500, 56, GOLD2, seg(lt, .8, 1.8) * (1 - seg(lt, tW - .8, tW - .3)), { font: 'italic 500 56px "Cor","Ami"' }); }
+  title('LEPAS DARI SUSAH', 540, 420, 120, CREAM, seg(lt, tLp - .1, tLp + .8));
+  write('hanya saat pulang kepada-Nya', 540, 512, 62, GOLD2, seg(lt, tM2 - .4, tM2 + .9));
+};
+
+// 5 — fī kabad: a small boat on a sea that never stops moving
+function sea(t, amp, y0) { const rows = [];
+  for (let r = 0; r < 4; r++) { const yb = y0 + r * 80, a = amp * (1 - r * .12), f = .009 - r * .0011, sp = 1.4 + r * .25; const pts = [];
+    for (let x = -20; x <= W + 20; x += 10) pts.push([x, yb + Math.sin(x * f - t * sp + r * 1.7) * a + nz(x * .01 + t * .5, r) * a * .35]); rows.push(pts); }
+  return rows; }
+S.kabad = (s, lt, t) => {
+  const tD = wt(s, 'dunia'), tK = wt(s, 'kesulitan'), tF = wt(s, 'fi'), tStr = wt(s, 'terus'), tKb2 = wt(s, 'kabad', 2);
+  stars(t, 220, 700, 50, .7);
+  // clouds
+  X.save(); X.globalAlpha = .55; X.fillStyle = '#1a2550'; for (let k = 0; k < 5; k++) { const cx = ((hash(k, 51) * 1400 + t * (14 + k * 4)) % 1500) - 200, cy = 720 + hash(k, 52) * 140; X.beginPath(); X.ellipse(cx, cy, 160, 34, 0, 0, TAU); X.ellipse(cx + 70, cy - 22, 90, 30, 0, 0, TAU); X.fill(); } X.restore();
+  const amp = 26 + 30 * eo(seg(lt, tStr - .5, tStr + 2)) + 6 * Math.sin(t * .7);
+  const rows = sea(t, amp, 1030);
+  // KABAD, huge outline letters behind the sea
+  const kb = seg(lt, tF + .2, tF + 1.6); if (kb > 0) { X.save(); X.globalAlpha = .9 * kb; X.font = '800 300px "Bar"'; X.textAlign = 'center'; X.lineWidth = 4; X.strokeStyle = GOLD; X.shadowColor = GOLD; X.shadowBlur = 16; X.strokeText('KABAD', 540, 960 - 20 * (1 - eo(kb))); X.globalAlpha = .12 * kb; X.fillStyle = GOLD; X.fillText('KABAD', 540, 960); X.restore(); }
+  rows.forEach((pts, r) => { X.fillStyle = ['#0e1840', '#0b1435', '#09102a', '#070c20'][r]; X.beginPath(); X.moveTo(-20, H); pts.forEach(p => X.lineTo(p[0], p[1])); X.lineTo(W + 20, H); X.fill();
+    X.save(); X.strokeStyle = `rgba(233,180,90,${.18 + r * .1})`; X.lineWidth = 2 + r; X.beginPath(); pts.forEach((p, k) => k ? X.lineTo(p[0], p[1]) : X.moveTo(p[0], p[1])); X.stroke(); X.restore();
+    if (r === 1) { // the boat rides row 1
+      const bxp = 540 + nz(t * .2, 9) * 30, i = Math.round((bxp + 20) / 10), p0 = pts[i - 2], p1 = pts[i + 2], by = pts[i][1], ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
+      X.save(); X.translate(bxp, by - 6); X.rotate(ang);
+      X.fillStyle = '#3a2214'; X.beginPath(); X.moveTo(-110, -10); X.lineTo(110, -10); X.lineTo(80, 34); X.lineTo(-80, 34); X.closePath(); X.fill(); X.strokeStyle = GOLD; X.lineWidth = 3; X.stroke();
+      X.strokeStyle = '#d9c7a0'; X.lineWidth = 6; X.beginPath(); X.moveTo(0, -10); X.lineTo(0, -230); X.stroke();
+      const bil = 30 + 16 * Math.sin(t * 2.3); X.fillStyle = '#efe2c6'; X.beginPath(); X.moveTo(6, -220); X.quadraticCurveTo(6 + bil * 2.4, -140, 6, -40); X.closePath(); X.fill(); X.strokeStyle = GOLD; X.lineWidth = 2; X.stroke();
+      X.restore(); glow(bxp, by - 120, 200, '255,200,120', .18);
+      // spray
+      for (let k = 0; k < 10; k++) { const u = ((t * 1.3 + hash(k, 61)) % 1); X.save(); X.globalAlpha = (1 - u) * .7; X.fillStyle = '#cfe0ff'; X.beginPath(); X.arc(bxp - 90 + hash(k, 62) * 180, by - u * 70 * (1 + amp / 40), 3, 0, TAU); X.fill(); X.restore(); } } });
+  dust(t, 18, .5, false);
+  // top text
+  const top1 = 1 - seg(lt, tF - .6, tF - .1);
+  X.save(); X.globalAlpha = top1; title('DUNIA INI', 540, 400, 130, CREAM, seg(lt, tD - .2, tD + .6)); title('TEMPAT KESULITAN', 540, 520, 110, GOLD2, seg(lt, tK - .3, tK + .6), { glow: 10 }); X.restore();
+  ayat('لَقَدْ خَلَقْنَا الْإِنسَانَ فِي كَبَدٍ', '“Sungguh, Kami telah menciptakan manusia berada dalam susah payah.”', 'QS. AL-BALAD : 4', 400, seg(lt, tF - .3, tF + 2.2), { size: 80 });
+  if (lt > tKb2 - .3) { X.save(); X.globalAlpha = seg(lt, tKb2 - .3, tKb2 + .3); X.font = '600 40px "Cin"'; X.textAlign = 'center'; X.fillStyle = CREAM; X.fillText('TERUS-MENERUS BERJUANG', 540, 1300); X.restore(); }
+};
+
+// 6 — halū‘ā: a puppet on strings held by its own giant shadow
+S.wayang = (s, lt, t) => {
+  const tH = wt(s, 'halu'), tD = wt(s, 'dikuasai'), tB = wt(s, 'bukan'), tK = wt(s, 'kebanyakan');
+  const ay = fade(lt, tH - .4, tH + 2, tD - .7, tD - .2);
+  if (ay > 0) ayat('إِنَّ الْإِنسَانَ خُلِقَ هَلُوعًا', '“Sungguh, manusia diciptakan bersifat suka mengeluh.”', "QS. AL-MA'ARIJ : 19", 420, Math.min(ay, seg(lt, tH - .4, tH + 2)), { size: 82 });
+  // spotlight on the stage
+  glow(540, 1100, 520, '255,190,110', .22);
+  X.save(); X.fillStyle = '#120c1c'; X.fillRect(0, 1260, W, 660); X.strokeStyle = GOLD; X.globalAlpha = .5; X.lineWidth = 3; X.beginPath(); X.moveTo(0, 1260); X.lineTo(W, 1260); X.stroke(); X.restore();
+  // the shadow rises behind
+  const sh = eo(seg(lt, tD - .4, tD + 1.4));
+  if (sh > 0) { X.save(); X.globalAlpha = .93 * sh; const sy = 640 + (1 - sh) * 300; X.fillStyle = DEEP; X.shadowColor = 'rgba(233,180,90,.5)'; X.shadowBlur = 30;
+    X.beginPath(); X.ellipse(540, sy, 118, 132, 0, 0, TAU); X.fill(); X.beginPath(); X.moveTo(300, 1260); X.bezierCurveTo(300, sy + 220, 380, sy + 140, 540, sy + 140); X.bezierCurveTo(700, sy + 140, 780, sy + 220, 780, 1260); X.fill(); X.restore(); }
+  // control bar (rocks), strings, puppet
+  const rock = .22 * Math.sin(t * 2.1) + .12 * nz(t * 3, 5) + (lt > tD ? .1 * Math.sin(t * 6) : 0), bx = 540 + 30 * Math.sin(t * 1.3), by = 780;
+  const ends = [-1, 1].map(d => [bx + Math.cos(rock) * 180 * d, by + Math.sin(rock) * 180 * d]);
+  X.save(); X.strokeStyle = '#7a5530'; X.lineWidth = 14; X.lineCap = 'round'; X.beginPath(); X.moveTo(ends[0][0], ends[0][1]); X.lineTo(ends[1][0], ends[1][1]); X.moveTo(bx, by - 60); X.lineTo(bx, by + 50); X.stroke();
+  if (sh > .3) { X.globalAlpha = sh; X.fillStyle = DEEP; X.beginPath(); X.ellipse(bx, by - 20, 54, 70, rock, 0, TAU); X.fill(); }   // the shadow's fist on the bar
+  X.restore();
+  const pull = lt > tD ? 1 : .4;
+  const fig = figure(540 + 20 * Math.sin(t * 1.3), 1255 - 10 * Math.abs(Math.sin(t * 2.1)), 290, { lean: rock * .5, armL: 2.1 + rock * 1.6 * pull, armR: -2.1 + rock * 1.6 * pull, elbowL: -.4, elbowR: .4, knee: .2 * Math.sin(t * 2.1), headTilt: rock * .6, rim: 'rgba(233,180,90,.6)' });
+  const strCol = lt > tD ? `rgba(224,96,63,${.6 + .4 * sh})` : 'rgba(244,233,212,.55)';
+  const sl = (a, b) => { X.save(); X.strokeStyle = strCol; X.lineWidth = lt > tD ? 2.5 : 1.5; if (lt > tD) { X.shadowColor = RED; X.shadowBlur = 8; } X.beginPath(); X.moveTo(a[0], a[1]); X.lineTo(b[0], b[1]); X.stroke(); X.restore(); };
+  sl(ends[0], fig.hL); sl(ends[1], fig.hR); sl([bx, by + 50], fig.head);
+  // crowd of puppets on "kebanyakan"
+  const cu = seg(lt, tK - .2, tK + 1.2);
+  if (cu > 0) for (let k = 0; k < 6; k++) { const side = k < 3 ? -1 : 1, kk = k % 3, x = 540 + side * (230 + kk * 120), a = clamp(cu * 3 - kk * .6) * .55; const r = .25 * Math.sin(t * 2 + k);
+    const f = figure(x, 1250, 170, { col: '#9d917c', a, lean: r * .4, armL: 2.1 + r, armR: -2.1 + r, elbowL: -.4, elbowR: .4 });
+    if (f && a > 0) { X.save(); X.globalAlpha = a; X.strokeStyle = 'rgba(224,96,63,.6)'; X.lineWidth = 1.3; [f.hL, f.hR, f.head].forEach(q => { X.beginPath(); X.moveTo(q[0], q[1]); X.lineTo(q[0] + r * 40, 560); X.stroke(); }); X.restore(); } }
+  dust(t, 20, .5);
+  // labels
+  const lb = seg(lt, tD - .2, tD + .7);
+  if (lb > 0) { title('DIKUASAI DIRINYA', 540, 400, 118, RED, lb, { glow: 8 }); }
+  const bu = seg(lt, tB - .2, tB + .6); if (bu > 0) { write('bukan menguasai dirinya', 540, 486, 58, CREAM, bu); }
+};
+
+// 7/8 — two directions: rain behind, storm ahead ... then the same world turned to gratitude and dawn
+function twoWays(s, lt, t, flipL, flipR) {
+  const gy = 1200;
+  // right: storm (future) → sunrise
+  const rgx = 830, rgy = 760;
+  if (flipR > 0) { const sg = X.createRadialGradient(rgx, gy, 0, rgx, gy, 520); sg.addColorStop(0, `rgba(255,190,100,${.55 * flipR})`); sg.addColorStop(1, 'rgba(255,150,60,0)'); X.fillStyle = sg; X.fillRect(rgx - 520, gy - 520, 1040, 520);
+    X.save(); X.beginPath(); X.rect(0, 0, W, gy); X.clip(); X.fillStyle = `rgba(255,214,140,${flipR})`; X.beginPath(); X.arc(rgx, gy + 40 - 120 * eo(flipR), 110, 0, TAU); X.fill();
+    X.strokeStyle = `rgba(255,214,140,${.6 * flipR})`; X.lineWidth = 4; for (let k = 0; k < 9; k++) { const a = Math.PI + (k + .5) * Math.PI / 9; X.beginPath(); X.moveTo(rgx + Math.cos(a) * 150, gy - 80 + Math.sin(a) * 150); X.lineTo(rgx + Math.cos(a) * (220 + 20 * Math.sin(t * 2 + k)), gy - 80 + Math.sin(a) * (220 + 20 * Math.sin(t * 2 + k))); X.stroke(); } X.restore(); }
+  if (flipR < 1) { X.save(); X.globalAlpha = 1 - flipR; for (let k = 0; k < 7; k++) { const cx = rgx + nz(t * .4 + k, k) * 120 + (k - 3) * 40, cy = rgy + (hash(k, 71) - .5) * 120; const g = X.createRadialGradient(cx, cy, 0, cx, cy, 170); g.addColorStop(0, 'rgba(20,16,30,.85)'); g.addColorStop(1, 'rgba(20,16,30,0)'); X.fillStyle = g; X.fillRect(cx - 170, cy - 170, 340, 340); }
+    const fl = Math.max(0, Math.sin(t * 5.3) * Math.sin(t * 1.7)), bolt = s._bolt || 0; if (fl > .6 || bolt > 0) { const a = Math.max(fl > .6 ? (fl - .6) * 2.5 : 0, bolt); X.strokeStyle = `rgba(255,120,90,${a})`; X.lineWidth = 5; X.shadowColor = RED; X.shadowBlur = 24; X.beginPath(); let x = rgx + 20, y = rgy - 60; X.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (hash(k + Math.floor(t * 3), 73) - .5) * 70; y += 60; X.lineTo(x, y); } X.stroke(); }
+    X.restore(); }
+  // left: rain cloud (past) → golden garden
+  const lcx = 250, lcy = 720;
+  if (flipL < 1) { X.save(); X.globalAlpha = 1 - flipL; X.fillStyle = '#2a3a6a'; X.beginPath(); X.ellipse(lcx, lcy, 170, 56, 0, 0, TAU); X.ellipse(lcx - 70, lcy - 30, 90, 56, 0, 0, TAU); X.ellipse(lcx + 60, lcy - 44, 100, 62, 0, 0, TAU); X.fill();
+    X.strokeStyle = 'rgba(111,151,220,.75)'; X.lineWidth = 3; for (let k = 0; k < 40; k++) { const x = lcx - 160 + hash(k, 81) * 320, y = lcy + 40 + ((t * 520 + hash(k, 82) * 500) % 460); X.beginPath(); X.moveTo(x, y); X.lineTo(x - 8, y + 30); X.stroke(); }
+    X.restore(); }
+  if (flipL > 0) { X.save(); X.globalAlpha = flipL; for (let k = 0; k < 14; k++) { const x = 70 + k * 30 + hash(k, 91) * 20, hgt = (60 + hash(k, 92) * 130) * eo(seg(flipL, k * .03, .6 + k * .03)), sw = Math.sin(t * 1.5 + k) * 6;
+      X.strokeStyle = '#7fa35a'; X.lineWidth = 4; X.beginPath(); X.moveTo(x, gy); X.quadraticCurveTo(x + sw, gy - hgt / 2, x + sw * 1.5, gy - hgt); X.stroke();
+      X.fillStyle = k % 3 ? GOLD2 : '#ffb36b'; for (let j = 0; j < 5; j++) { const a = j * TAU / 5 + t * .3; X.beginPath(); X.ellipse(x + sw * 1.5 + Math.cos(a) * 11, gy - hgt + Math.sin(a) * 11, 9, 5, a, 0, TAU); X.fill(); } X.fillStyle = '#8a4f22'; X.beginPath(); X.arc(x + sw * 1.5, gy - hgt, 6, 0, TAU); X.fill(); }
+    for (let k = 0; k < 16; k++) { const u = (t * .25 + hash(k, 93)) % 1; X.globalAlpha = flipL * (1 - u) * .8; X.fillStyle = GOLD2; X.beginPath(); X.ellipse(80 + hash(k, 94) * 380, 600 + u * 560, 7, 3.5, t + k, 0, TAU); X.fill(); }
+    X.restore(); }
+  // ground + road
+  X.fillStyle = '#080c1e'; X.fillRect(0, gy, W, H - gy); X.save(); X.strokeStyle = GOLD; X.globalAlpha = .55; X.lineWidth = 3; X.beginPath(); X.moveTo(0, gy); X.lineTo(W, gy); X.stroke(); X.restore();
+}
+S['dua-arah'] = (s, lt, t) => {
+  const tT = wt(s, 'takut'), tS = wt(s, 'sedih'), tT2 = wt(s, 'takut', 2), tS2 = wt(s, 'sedih', 2), tL3 = wt(s, 'lalu', 2), tD3 = wt(s, 'takut', 3);
+  stars(t, 220, 640, 40, .6);
+  s._bolt = [tT, tT2, tD3].reduce((m, x) => Math.max(m, lt >= x ? 1 - seg(lt, x, x + .5) : 0), 0);
+  twoWays(s, lt, t, 0, 0);
+  // the figure, squeezed: looks right on "takut", left on "sedih"
+  const look = [[tT, 1], [tS, -1], [tT2, 1], [tS2, -1], [tL3, -1], [tD3, 1]].reduce((v, [x, d]) => lt >= x ? d : v, 0);
+  const cr = .5 * eo(seg(lt, tT, s.d));
+  figure(540, 1200, 300, { dir: look >= 0 ? 1 : -1, lean: -.15 * cr, crouch: cr, armL: .55 + .3 * cr, armR: -.55 - .3 * cr, elbowL: 2.4 * cr, elbowR: -2.4 * cr, headTilt: .1 * Math.sin(t * 3) * cr, rim: 'rgba(233,180,90,.5)' });
+  // labels
+  label('MASA DEPAN', 810, 560, 46, RED, seg(lt, tT - .1, tT + .5), '→ takut');
+  label('MASA LALU', 270, 560, 46, BLUE, seg(lt, tS - .1, tS + .5), '→ sedih');
+  title('TERHIMPIT DUA ARAH', 540, 400, 108, CREAM, seg(lt, .2, 1.2) * (lt < tT - .3 ? 1 : 1));
+  dust(t, 16, .4, false);
+};
+S.balik = (s, lt, t) => {
+  const tO = wt(s, 'optimis'), tB = wt(s, 'bersyukur'), tH = wt(s, 'harusnya');
+  stars(t, 220, 640, 40, .6);
+  const fR = eo(seg(lt, tO - .6, tO + 1.2)), fL = eo(seg(lt, tB - .6, tB + 1.4));
+  twoWays(s, lt, t, fL, fR);
+  const up = Math.min(fR, fL) * .5 + .5 * Math.max(fR, fL);
+  figure(540, 1200, 300, { lean: .05 * up, crouch: .5 * (1 - up), armL: .55 + 1.2 * up * fL, armR: -.55 - 1.2 * up * fR, elbowL: 1.6 * (1 - up), elbowR: -1.6 * (1 - up), rim: `rgba(255,210,130,${.5 + .4 * up})` });
+  label('MASA DEPAN', 810, 560, 46, lerp(0, 1, fR) > .5 ? GOLD2 : RED, 1, fR > .5 ? '→ optimis' : '→ takut');
+  label('MASA LALU', 270, 560, 46, fL > .5 ? GOLD2 : BLUE, 1, fL > .5 ? '→ bersyukur' : '→ sedih');
+  const tt = 1 - seg(lt, .2, .6);
+  if (tt > 0) title('TERHIMPIT DUA ARAH', 540, 400, 108, CREAM, 1, { a: tt });
+  title('SEHARUSNYA BEGINI', 540, 400, 112, GOLD2, seg(lt, tH - .3, tH + .6), { glow: 12 });
+  if (lt < tH - .3) { write('kalau sebaliknya…', 540, 400, 72, CREAM, seg(lt, .4, 1.3) * (1 - seg(lt, tH - .8, tH - .3))); }
+  dust(t, 30 * up, .7);
+};
+
+// 9 — the runaway thread of thoughts; STOP signs it ignores
+const THREAD = (() => { const pts = []; let x = 0, y = 0, a = -.6; for (let k = 0; k < 520; k++) { a += .16 * nz(k * .045, 3) + .05 * Math.sin(k * .11); x += Math.cos(a) * 9; y += Math.sin(a) * 9;
+  const ax = 380 + x, ay = 880 + y; if (ax < 90 || ax > 990) a = Math.PI - a; if (ay < 620 || ay > 1220) a = -a; pts.push([clamp(380 + x, 90, 990), clamp(880 + y, 620, 1220)]); } return pts; })();
+S.benang = (s, lt, t) => {
+  const tH = wt(s, 'halu'), tNg = wt(s, 'ngendal'), tSt = [wt(s, 'stop', 1), wt(s, 'stop', 2), wt(s, 'jangan', 1), wt(s, 'jangan', 2)], tM = wt(s, 'manusia', 2), tDi = wt(s, 'diarahkan');
+  stars(t, 220, 600, 40, .5);
+  const ay = 1 - seg(lt, tDi - .8, tDi - .3);
+  X.save(); X.globalAlpha = ay;
+  X.font = '700 130px "Ami"'; X.textAlign = 'center'; X.direction = 'rtl'; const hu = seg(lt, tH - .3, tH + .8);
+  if (hu > 0) { X.globalAlpha = ay * hu; X.fillStyle = 'rgba(0,0,0,.7)'; X.fillText('هَلُوعًا', 543, 478); X.shadowColor = GOLD; X.shadowBlur = 18; X.fillStyle = GOLD2; X.fillText('هَلُوعًا', 540, 470); }
+  X.restore(); X.save(); X.globalAlpha = ay; write('halū‘ā: tak bisa mengendalikan pikirannya', 540, 560, 50, CREAM, seg(lt, tNg - 1.4, tNg + .4)); X.restore();
+  title('LALU, APA OBATNYA?', 540, 420, 118, GOLD2, seg(lt, tDi - .3, tDi + .7), { glow: 12 });
+  // the figure, side on, the thread leaves the head
+  const f = figure(250, 1250, 260, { dir: 1, armL: .4, armR: -.7, elbowR: -1.2, headTilt: .15, rim: 'rgba(233,180,90,.5)', lean: -.05 });
+  const speed = 6 + 10 * seg(lt, tNg - .5, tNg + 1), n = Math.min(THREAD.length - 1, Math.floor(clamp((lt - tH + 1) * speed * 8 / 9, 0, 9999) * 1));
+  const pts = [f.head, ...THREAD.slice(0, Math.max(2, Math.floor(n)))].map((p, k) => k ? [p[0] + Math.sin(t * 2 + k * .1) * 3, p[1] + Math.cos(t * 2.3 + k * .13) * 3] : p);
+  if (lt > tH - 1) { stroke(pts, 1, GOLD, 4, { glow: 10, noNib: true }); const tip = pts[pts.length - 1]; nib(tip[0], tip[1], GOLD2, 6); glow(tip[0], tip[1], 90, '255,200,120', .5); }
+  // STOP signs pop where the thread is heading, then get run through
+  tSt.forEach((ts, k) => { const u = seg(lt, ts - .1, ts + .3); if (u <= 0) return; const fadeOut = 1 - seg(lt, tM + .5, tM + 1.2); const idx = Math.min(THREAD.length - 1, 60 + k * 90); const p = THREAD[idx]; const shake = lt > ts + .6 ? Math.sin(t * 40) * 4 * (1 - seg(lt, ts + .6, ts + 1.4)) : 0;
+    X.save(); X.globalAlpha = fadeOut; X.translate(p[0] + shake, p[1] - 10); X.scale(.4 + .6 * back(u), .4 + .6 * back(u)); X.rotate((k - 1.5) * .12);
+    X.fillStyle = '#c2412c'; X.strokeStyle = '#f4e9d4'; X.lineWidth = 6; X.beginPath(); for (let j = 0; j < 8; j++) { const a = Math.PI / 8 + j * TAU / 8; X.lineTo(Math.cos(a) * 82, Math.sin(a) * 82); } X.closePath(); X.fill(); X.stroke();
+    X.fillStyle = '#fff'; X.font = `800 ${k < 2 ? 46 : 34}px "Bar"`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(k < 2 ? 'STOP' : 'JANGAN', 0, 2);
+    if (lt > ts + .7) { X.strokeStyle = '#1a0d0d'; X.lineWidth = 3; X.beginPath(); X.moveTo(-40, -50); X.lineTo(-6, -6); X.lineTo(-24, 20); X.lineTo(10, 60); X.stroke(); }
+    X.restore(); });
+  // big question at the end
+  const q = seg(lt, tDi - .2, tDi + .8); if (q > 0) { X.save(); X.globalAlpha = q; X.font = '800 360px "Bar"'; X.textAlign = 'center'; X.strokeStyle = GOLD2; X.lineWidth = 6; X.shadowColor = GOLD; X.shadowBlur = 24; X.strokeText('?', 760, 1080 - 30 * (1 - eo(q))); X.restore(); }
+  dust(t, 16, .5);
+};
+
+// 10 — connection: the prayer reconnects the line of light
+S.koneksi = (s, lt, t) => {
+  const tSh = wt(s, 'sholat'), tK1 = wt(s, 'koneksi'), tK2 = wt(s, 'koneksi', 2), tMg = wt(s, 'menghubungkan'), tU = wt(s, 'apa');
+  const on = eo(seg(lt, tK2 - .1, tK2 + .5)), rise = seg(lt, tK2 + .2, tK2 + 2.4);
+  // sky warms once connected
+  const sg = X.createLinearGradient(0, 0, 0, 1100); sg.addColorStop(0, `rgba(255,200,120,${.18 * rise})`); sg.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = sg; X.fillRect(0, 0, W, 1100);
+  stars(t, 220, 640, 70, .6 + .4 * rise);
+  // ground + prayer mat + prostrating figure
+  const gy = 1250; X.fillStyle = '#080c1e'; X.fillRect(0, gy, W, H - gy);
+  const mu = eo(seg(lt, tSh - .5, tSh + .6));
+  if (mu > 0) { X.save(); X.globalAlpha = mu; X.fillStyle = '#5a1f22'; X.beginPath(); X.roundRect(330, gy - 18, 420, 30, 6); X.fill(); X.strokeStyle = GOLD; X.lineWidth = 3; X.stroke();
+    X.beginPath(); X.moveTo(700, gy - 14); X.quadraticCurveTo(730, gy - 14, 740, gy + 6); X.stroke(); X.restore();
+    X.save(); X.globalAlpha = mu; X.fillStyle = '#e6d8bc'; X.shadowColor = `rgba(255,210,130,${.4 + .5 * on})`; X.shadowBlur = 20 + 30 * on;   // sujud, faceless, side view
+    X.beginPath(); X.ellipse(680, gy - 40, 30, 28, 0, 0, TAU); X.fill();
+    X.beginPath(); X.moveTo(660, gy - 50); X.bezierCurveTo(600, gy - 150, 470, gy - 170, 430, gy - 100); X.lineTo(420, gy - 30); X.lineTo(390, gy - 20); X.lineTo(390, gy - 2); X.lineTo(560, gy - 2); X.lineTo(470, gy - 40); X.bezierCurveTo(520, gy - 90, 600, gy - 80, 650, gy - 20); X.closePath(); X.fill();
+    X.lineWidth = 18; X.strokeStyle = '#e6d8bc'; X.lineCap = 'round'; X.beginPath(); X.moveTo(610, gy - 90); X.lineTo(660, gy - 20); X.lineTo(720, gy - 12); X.stroke(); X.restore(); }
+  // the line of light: from the figure up into the sky, broken at the plug until "koneksi"
+  const bx = 600, top = 640, mid = 930;
+  const sway = (1 - on) * Math.sin(t * 1.6) * 24;
+  const lower = bez([bx, gy - 150], [bx, gy - 220], [bx + 10, mid + 120], [bx, mid + 50], 30), upper = bez([bx, mid - 50], [bx - 6, mid - 160], [bx + 4, top + 100], [bx, top], 30);
+  stroke(lower, mu, on > 0 ? GOLD2 : 'rgba(233,180,90,.55)', 6, { glow: on * 18, noNib: true });
+  stroke(upper, 1, on > 0 ? GOLD2 : 'rgba(233,180,90,.35)', 6, { glow: on * 18, noNib: true, dash: on > 0 ? null : [8, 14] });
+  // socket (top part) and plug (bottom part) meet
+  const py = lerp(mid + 70 + sway * .2, mid + 6, on), px = bx + sway;
+  X.save(); X.fillStyle = '#2a3354'; X.strokeStyle = GOLD; X.lineWidth = 3; X.beginPath(); X.roundRect(bx - 50, mid - 70, 100, 64, 12); X.fill(); X.stroke();
+  X.fillStyle = DEEP; X.fillRect(bx - 24, mid - 24, 10, 18); X.fillRect(bx + 14, mid - 24, 10, 18); X.restore();
+  X.save(); X.translate(px, py); X.rotate(sway * .004); X.fillStyle = '#3a4468'; X.strokeStyle = GOLD; X.lineWidth = 3; X.beginPath(); X.roundRect(-44, 0, 88, 70, 12); X.fill(); X.stroke();
+  X.fillStyle = '#d9d9d9'; X.fillRect(-23, -26, 9, 28); X.fillRect(14, -26, 9, 28); X.restore();
+  if (on > 0) { glow(bx, mid, 260 * on, '255,210,130', .7 * (1 - .5 * seg(lt, tK2 + .5, tK2 + 2))); }
+  // pulses of light travelling up once connected
+  if (on >= 1) for (let k = 0; k < 4; k++) { const u = ((lt - tK2) * .5 + k * .25) % 1; const path = [...lower.slice().reverse(), ...upper]; const L = lens(path); const cut = L[L.length - 1] * u; let j = 1; while (j < L.length - 1 && L[j] < cut) j++; glow(path[j][0], path[j][1], 70, '255,230,160', .8 * (1 - u)); }
+  // the gap sparks while disconnected
+  if (on < 1 && lt > tK1 - .2) for (let k = 0; k < 6; k++) { const u = (t * 3 + hash(k, 101)) % 1; X.save(); X.globalCompositeOperation = 'lighter'; X.globalAlpha = (1 - u) * .7 * (1 - on); X.fillStyle = GOLD2; X.beginPath(); X.arc(bx + (hash(k, 102) - .5) * 60 * u, mid + 20 + (hash(k, 103) - .5) * 60 * u, 3, 0, TAU); X.fill(); X.restore(); }
+  dust(t, 20 + 30 * rise, .6);
+  // text
+  const tA = fade(lt, tSh - .5, tSh + 1.5, tMg - .5, tMg);
+  if (lt < tSh - .4) { title('DALAM KONDISI BEGITU…', 540, 420, 100, CREAM, seg(lt, .2, 1.2) * (1 - seg(lt, tSh - .9, tSh - .4))); }
+  if (tA > 0) ayat('إِلَّا الْمُصَلِّينَ', '“Kecuali orang-orang yang melaksanakan salat.”', "QS. AL-MA'ARIJ : 22", 430, Math.min(tA, seg(lt, tSh - .5, tSh + 1.5)), { size: 96, trLines: 1 });
+  label('TERPUTUS', bx + 210, mid + 30, 38, RED, seg(lt, tK1 - .1, tK1 + .4) * (1 - on));
+  label('TERHUBUNG', bx + 220, mid + 30, 38, GOLD2, on);
+  title('HIDUP UNTUK APA?', 540, 420, 124, GOLD2, seg(lt, tU - 1.1, tU - .2), { glow: 14 });
+};
+
+// 11 — self-mastery from awareness: the tangle is pulled straight and becomes the lamp again (loops to the hook)
+S.kendali = (s, lt, t) => {
+  const tMg = wt(s, 'menguasai'), tSd = wt(s, 'kesadaran'), tC = wt(s, 'consc'), tail = VO_END - s.t0;
+  stars(t, 220, 700, 60, .7);
+  const st = eio(seg(lt, tMg - .3, tSd)), toLamp = eio(seg(lt, tC + .2, tail + .4));
+  const N = 160; const pts = [];
+  for (let k = 0; k <= N; k++) { const src = THREAD[Math.floor(k / N * (THREAD.length - 1))]; const line = [140 + k / N * 800, 980];
+    const lamped = [lerp(540 - 200 * (1 - k / N) * 0, 692, toLamp) + (1 - toLamp) * 0, 0]; let x = lerp(src[0], line[0], st), y = lerp(src[1] + 60, line[1], st);
+    x = lerp(x, 692, toLamp); y = lerp(y, 1010, toLamp); pts.push([x + (1 - st) * Math.sin(t * 2 + k * .2) * 4, y + (1 - st) * Math.cos(t * 2.2 + k * .17) * 4]); }
+  if (toLamp < 1) { stroke(pts, 1, GOLD2, 5 + 2 * st, { glow: 12 + 10 * st, noNib: true, a: 1 - toLamp }); if (st >= 1) glow(540, 980, 520 * (1 - toLamp), '255,200,120', .25); }
+  if (toLamp > 0) { X.save(); X.globalAlpha = toLamp; lamp(520, 1110, .95, t); X.restore(); }
+  dust(t, 30 + 20 * st, .8);
+  // text
+  const tx = 1 - seg(lt, tail - .2, tail + .4);
+  X.save(); X.globalAlpha = tx;
+  write('menguasai diri dimulai dari', 540, 380, 60, CREAM, seg(lt, tMg - .2, tMg + 1));
+  title('KESADARAN', 540, 520, 160, GOLD2, seg(lt, tSd - .2, tSd + .8), { glow: 16 });
+  write('sadar untuk apa kamu hidup', 540, 600, 54, CREAM, seg(lt, tC - .1, tC + 1));
+  X.restore();
+  // CTA in the silent tail
+  const cta = seg(lt, tail - .1, tail + .8);
+  if (cta > 0) { title('KIRIM KE ORANG YANG', 540, 400, 92, CREAM, cta); title('SEDANG LELAH', 540, 520, 130, GOLD2, seg(lt, tail + .3, tail + 1.1), { glow: 14 }); write('dengan hidupnya.', 540, 600, 62, CREAM, seg(lt, tail + .8, tail + 1.6)); }
+};
+
+// ------------------------------------------------------------------ ink-bloom transition between scenes (skipped where the world continues)
+function blob(cx, cy, r, seed) { X.beginPath(); for (let k = 0; k <= 64; k++) { const a = k / 64 * TAU, rr = r * (1 + .12 * Math.sin(a * 5 + seed) + .07 * Math.sin(a * 9 + seed * 2)); const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr; k ? X.lineTo(x, y) : X.moveTo(x, y); } X.closePath(); }
+function drawScene(s, t) { const fn = S[s.motif]; if (fn) fn(s, t - s.t0, t); }
+const CREDIT = 'VO: Ustadz Felix Siauw';
+const drv = { t: 0, at(v) { if (v === undefined) return this.t; this.t = v; draw(); } };
+function draw() {
+  const t = drv.t; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over'; X.shadowBlur = 0;
+  const s = SC.find(x => t < x.t1) || SC[SC.length - 1];
+  const TR = .7, prev = SC[s.i - 1], u = (t - s.t0) / TR, cont = s.motif === 'balik';
+  X.drawImage(BG, 0, 0);
+  if (prev && u < 1 && !cont) {
+    drawScene(prev, t);
+    X.save(); const r = 1400 * eio(u); blob(540, 960, r, s.i * 3.1); X.clip(); X.drawImage(BG, 0, 0); drawScene(s, t); X.restore();
+    X.save(); blob(540, 960, 1400 * eio(u), s.i * 3.1); X.strokeStyle = GOLD2; X.lineWidth = 6; X.shadowColor = GOLD; X.shadowBlur = 20; X.globalAlpha = 1 - u; X.stroke(); X.restore();
+  } else drawScene(s, t);
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over';
+  // VO credit (owner request): faint, always on, under the @valsyz7 mark (added by produce.py at x 6%, y 8.5%)
+  X.save(); X.font = '500 26px "Int"'; X.fillStyle = 'rgba(0,0,0,.25)'; X.fillText(CREDIT, 67, 236); X.fillStyle = 'rgba(255,255,255,.40)'; X.fillText(CREDIT, 65, 234); X.restore();
+}
+tl.fromTo(drv, { at: 0 }, { at: T, duration: T, ease: 'none' }, 0);
+draw();
+BM.captions(tl, document.getElementById('caps'), P.words, { accent: GOLD2, text: CREAM, maxWords: 3 });
+window.__timelines = window.__timelines || {}; window.__timelines["root"] = tl;
+Promise.all(['800 60px "Bar"', 'italic 500 60px "Cor"', '600 60px "Cin"', '500 20px "Int"', '700 60px "Ami"'].map(f => document.fonts.load(f))).catch(() => {}).then(() => tl.progress(tl.progress()));
+})();
+</script></body></html>

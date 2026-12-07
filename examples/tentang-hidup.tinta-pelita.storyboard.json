@@ -1,0 +1,279 @@
+{
+ "title": "Tentang Hidup: Kapan Berhenti Susah?",
+ "slug": "tentang-hidup-kabad",
+ "source_audio": "output/src/vo.wav  (audio video sumber, tidak di-commit)",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "style": "bebas:tinta-pelita",
+ "style_note": "Gaya bebas tanpa template: 'Tinta & Pelita' — kertas malam biru-nila bertekstur tinta, garis emas yang menggambar dirinya sendiri, cahaya pelita hangat sebagai benang merah dari awal sampai akhir. Semua digambar kode (canvas), tanpa gambar tempel, tanpa wajah. Nabi ﷺ dan Fatimah TIDAK digambar sama sekali: diwakili pelita, kamar, tetes cahaya.",
+ "tail_ms": 3200,
+ "scenes": [
+  {
+   "id": 1,
+   "t0": 0.0,
+   "motif": "pelita",
+   "vo": "Ketika Rasulullah mau wafat. Jadi ketika Rasulullah mau wafat itu. Beliau pernah ngobrol sama anaknya Fatimah.",
+   "thumbnail": {
+    "title": "KAPAN HIDUP|BERHENTI SUSAH?",
+    "highlight": "BERHENTI SUSAH?",
+    "subtitle": "Jawaban Nabi ﷺ kepada Fatimah",
+    "visual": "pelita minyak menyala di kamar gelap, jendela malam berbintang, asap tipis naik"
+   },
+   "visual": "Frame 0 = thumbnail utuh. Pelita bergoyang, asap meliuk, debu cahaya melayang; jendela malam. Pada 'Fatimah' tirai jendela tersibak pelan.",
+   "sfx": [
+    {
+     "name": "boom",
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "t0": 6.84,
+   "motif": "tetes",
+   "vo": "Dan Fatimah itu ketika ngeliat Rasulullah dalam keadaan sakratul maut. Dan sakratul maut itu benar-benar ada ya. Dan terjadi juga pada nabi. Dan waktu itu Fatimah tuh sampai menangis. Menangisnya parah. Dan dia bilang gini.",
+   "visual": "Kamera mendekat ke pelita; nyala meredup-bergetar. Tulisan emas 'SAKRATUL MAUT' tergores, lalu 'nyata — bahkan bagi Nabi ﷺ'. Pada 'menangis' tetes-tetes cahaya jatuh ke mangkuk air, riak melingkar menyebar.",
+   "sfx": [
+    {
+     "name": "splash",
+     "at": 0.62
+    },
+    {
+     "name": "splash",
+     "at": 0.72
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "t0": 19.6,
+   "motif": "lembah",
+   "vo": "Wahai bapakku. Aku tuh gak pernah ngeliat seumur hidup kamu. Itu hidup kamu tuh. Ada enaknya. Jadi aku cuma melihat kamu tuh cuma berpindah dari satu kesengsaraan ke kesengsaraan yang lain. Atau satu kesedihan ke kesedihan yang lain. Atau satu kesulitan ke kesulitan yang lain.",
+   "visual": "'GARIS HIDUP': lanskap lembah bertumpuk (parallax 3 lapis) digores tinta; titik cahaya meluncur turun-naik dari lembah ke lembah; tiap lembah diberi label emas tepat saat diucapkan: KESENGSARAAN → KESEDIHAN → KESULITAN; kamera menggeser ke kanan.",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.45
+    },
+    {
+     "name": "swoosh",
+     "at": 0.68
+    },
+    {
+     "name": "swoosh",
+     "at": 0.86
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "t0": 36.03,
+   "motif": "fajar",
+   "vo": "Dan itu dikonfirmasi Rasulullah dengan kata-kata begini. Wahai anakku, setelah ini bapakmu gak akan susah lagi. Itu tambah nangis lagi. Karena kan setelah ini mati kan. Nah berarti manusia itu cuma bisa lepas daripada kesulitan itu ketika dia mati.",
+   "dalil": "لَيْسَ عَلَى أَبِيكِ كَرْبٌ بَعْدَ الْيَوْمِ — \"Tidak ada lagi penderitaan atas ayahmu setelah hari ini.\" (HR. Bukhari no. 4462)",
+   "visual": "Garis cahaya keluar dari lembah terakhir lalu naik ke cakrawala fajar. Teks Arab hadis emas di langit + terjemahan + sumber. Pada 'mati' garis berhenti di gerbang lengkung bercahaya; tulisan 'LEPAS DARI SUSAH = SAAT PULANG'.",
+   "sfx": [
+    {
+     "name": "bell",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "t0": 49.7,
+   "motif": "kabad",
+   "vo": "[walaupun kita … — bagian ini kurang jelas di audio sumber, subtitle disembunyikan] Artinya ya memang dunia ini adalah tempat kesulitan. Makanya Allah di dalam Alquran berkali-kali bilang bahwa bukan hanya Rasulullah, tapi hidup setiap manusia itu adalah dalam bahasa Alquran fī kabad. Di dalam sebuah keadaan konstan di mana dia terus-menerus struggling. Itulah kabad.",
+   "dalil": "لَقَدْ خَلَقْنَا الْإِنسَانَ فِي كَبَدٍ — \"Sungguh, Kami telah menciptakan manusia berada dalam susah payah.\" (QS. Al-Balad: 4)",
+   "visual": "Laut malam tak berujung; perahu kecil (tanpa orang) naik-turun ombak tanpa henti, layar ditarik angin. Kata besar 'KABAD' tergores emas; ayat Al-Balad: 4 muncul di langit saat 'fī kabad'.",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "t0": 67.85,
+   "motif": "wayang",
+   "vo": "Atau dalam keadaan halū‘ā dalam ayat yang lain. Halū‘ā ini adalah dalam kondisi dia tidak bisa untuk menguasai dirinya sendiri. Jadi dia dikuasai oleh dirinya. Oleh dirinya, bukan menguasai dirinya. Kebanyakan hidup manusia begitu, dikuasai oleh dirinya.",
+   "dalil": "إِنَّ الْإِنسَانَ خُلِقَ هَلُوعًا — \"Sungguh, manusia diciptakan bersifat suka mengeluh.\" (QS. Al-Ma'arij: 19)",
+   "visual": "Siluet manusia anonim tanpa wajah seperti wayang bertali; di belakangnya bayangannya sendiri membesar, tangan bayangan memegang tali dan menggerakkan sang siluet. Pada 'dikuasai' tali menegang; teks 'DIKUASAI DIRINYA' vs 'MENGUASAI DIRINYA' (dicoret).",
+   "sfx": [
+    {
+     "name": "bell",
+     "at": 0.12
+    },
+    {
+     "name": "cloth",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "t0": 81.1,
+   "motif": "dua-arah",
+   "vo": "Ya, jadi dikuasai oleh dirinya itu adalah pertama, dia takut akan masa depan dan dia sedih dengan masa lalu. Itu namanya dikuasai dirinya. Takut masa depan dan dia sedih akan masa lalu. Jadi masa lalu dia membuat dia sedih, masa depan membuat dia takut.",
+   "visual": "Siluet berdiri di tengah jalan: kiri (masa lalu) awan hujan biru, label 'MASA LALU → SEDIH'; kanan (masa depan) kabut gelap dengan petir merah, label 'MASA DEPAN → TAKUT'. Siluet terhimpit, menengok kiri-kanan mengikuti kata.",
+   "sfx": [
+    {
+     "name": "thunder",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "t0": 97.4,
+   "motif": "balik",
+   "vo": "Kalau sebaliknya kan adalah masa depan membuat dia optimis, masa lalu membuat dia merasa bersyukur, kan gitu kan ya. Nah itu kan harusnya seorang manusia.",
+   "visual": "Komposisi yang sama dibalik warnanya: hujan di kiri berubah jadi taman bunga emas 'BERSYUKUR', kabut di kanan tersibak jadi matahari terbit 'OPTIMIS'. Siluet menegakkan badan.",
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.05
+    },
+    {
+     "name": "ding",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "t0": 104.56,
+   "motif": "benang",
+   "vo": "Tapi kebanyakan, Allah katakan, manusia dalam kondisi halū‘ā. Halū‘ā itu dalam kondisi adalah dia gak bisa ngendaliin pikiran dia sendiri. Jadi pikiran dia ke mana, dia bilang stop, stop, jangan, jangan ke situ, tapi gak bisa. Itu manusia tuh. Terus diarahkan seperti apakah?",
+   "visual": "Pikiran = gulungan benang emas yang lepas dari kepala siluet dan berlari kusut ke segala arah. Pada tiap 'stop'/'jangan' rambu merah menyala, tapi benang tetap menembus. 'Terus diarahkan seperti apa?' tanda tanya besar.",
+   "sfx": [
+    {
+     "name": "error",
+     "at": 0.6
+    },
+    {
+     "name": "error",
+     "at": 0.66
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "t0": 119.81,
+   "motif": "koneksi",
+   "vo": "Ketika di kondisi begitu, dalam kondisi begitu Allah katakan, yang pertama adalah sholat. Jadi itu terjadi ketika kamu gak punya koneksi, kata Allah. Nah kalau kamu punya koneksi, kamu akan bisa menghubungkan kembali, bahwasanya kamu hidup untuk apa?",
+   "dalil": "إِلَّا الْمُصَلِّينَ — \"Kecuali orang-orang yang melaksanakan salat.\" (QS. Al-Ma'arij: 22)",
+   "visual": "Steker tercabut berayun di kegelapan; pada 'sholat' siluet anonim sujud di atas sajadah garis emas; pada 'koneksi' steker menancap, cahaya mengalir naik dari siluet ke langit. Ayat 'illal-mushallīn' muncul. 'HIDUP UNTUK APA?' tergores.",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 0.6
+    },
+    {
+     "name": "riser",
+     "at": 0.62
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "t0": 133.9,
+   "motif": "kendali",
+   "vo": "Nah ketika kamu hidup untuk apa dihubungkan kembali, kamu jadi setidaknya bisa menguasai diri. Jadi menguasai diri itu didapat daripada kesadaran. Consciousness sebenarnya.",
+   "visual": "Benang kusut dari scene 9 tertarik lurus menjadi satu garis emas tenang, lalu menyala kembali menjadi pelita scene 1 (loop). Kata 'KESADARAN' menyala. Ekor 3 detik tanpa suara: kartu CTA 'Kirim ke orang yang sedang lelah dengan hidupnya'.",
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.2
+    },
+    {
+     "name": "ding",
+     "at": 0.85
+    }
+   ]
+  }
+ ],
+ "caption": "[Hook] Kalau hidup terasa susah terus, mungkin kamu tidak sedang salah jalan.\n[Penjelasan] Menjelang wafat, Nabi ﷺ berkata kepada Fatimah: \"Tidak ada lagi penderitaan atas ayahmu setelah hari ini.\" Artinya, manusia paling mulia pun hidup dalam susah payah. Allah menyebut hidup manusia \"fī kabad\": susah itu bagian dari desainnya, bukan tanda kamu gagal. Yang membuat kita tumbang adalah susah yang tidak ada kendalinya: sedih karena masa lalu dan takut akan masa depan. Allah menyebut obat pertamanya: shalat, cara menyambung lagi dengan alasan kita hidup.\n[CTA] Kirim ke satu orang yang akhir-akhir ini lelah dengan hidupnya. Lalu tulis di komentar: yang paling sering menguasaimu, sedih masa lalu atau takut masa depan?\n📚 Sumber:\n• HR. Bukhari no. 4462 — \"Tidak ada lagi penderitaan atas ayahmu setelah hari ini\"\n• QS. Al-Balad: 4 — manusia diciptakan dalam susah payah (fī kabad)\n• QS. Al-Ma'arij: 19–23 — manusia diciptakan suka berkeluh kesah (halū‘ā), kecuali orang yang shalat\n• QS. Yunus: 62 — wali Allah: tidak ada rasa takut dan tidak bersedih hati\n• Suara: Ustadz Felix Siauw (audio asli video \"Tentang Hidup\")\n#tentanghidup #nasihatislami #reminderislam #katakatakehidupan #kesehatanmental #creatorsearchinsights #videofypシ゚",
+ "words": "output/src/stt.json",
+ "credit": "VO: Ustadz Felix Siauw",
+ "caption_fixes": [
+  [
+   12.28,
+   "benar -benar",
+   "benar-benar"
+  ],
+  [
+   30.41,
+   "kesengsaran",
+   "kesengsaraan"
+  ],
+  [
+   31.13,
+   "sesengsaran",
+   "kesengsaraan"
+  ],
+  [
+   38.34,
+   "kata -kata",
+   "kata-kata"
+  ],
+  [
+   56.19,
+   "berkali -kali",
+   "berkali-kali"
+  ],
+  [
+   57.23,
+   "saya bukannya",
+   "bukan hanya"
+  ],
+  [
+   61.81,
+   "fi kabat",
+   "fī kabad"
+  ],
+  [
+   65.5,
+   "terus -menerus",
+   "terus-menerus"
+  ],
+  [
+   67.45,
+   "kabat",
+   "kabad"
+  ],
+  [
+   69.39,
+   "halu 'a",
+   "halū‘ā"
+  ],
+  [
+   70.72,
+   "hal",
+   "halū‘ā"
+  ],
+  [
+   78.96,
+   "di rumah saya",
+   "hidup manusia"
+  ],
+  [
+   107.47,
+   "halu 'a.",
+   "halū‘ā."
+  ],
+  [
+   108.27,
+   "Halu 'a",
+   "Halū‘ā"
+  ]
+ ],
+ "caption_hide": [
+  [
+   49.7,
+   52.45
+  ]
+ ]
+}

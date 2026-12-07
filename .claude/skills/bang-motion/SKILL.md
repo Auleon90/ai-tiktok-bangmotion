@@ -616,6 +616,17 @@ To add a kit: copy one in `lemo/kits/`, read the demo's code in `.lemo/lemo-opus
 
 ---
 
+## Source-audio videos (owner request, 2026-12-07: "pakai suara dari video sumber, cukup buatkan motion graphics-nya")
+
+When the owner supplies a video/audio and asks for motion graphics over ITS voice (no Cartesia TTS):
+1. `ffmpeg` the voice to `output/src/vo.wav`; word timestamps with Cartesia STT (`POST api.cartesia.ai/stt`, `model=ink-whisper`,
+   `language=id`, `timestamp_granularities[]=word`) → `output/src/stt.json`. Re-run STT on short clips for doubtful spans.
+2. Storyboard: `"source_audio"`, `"words"`, scenes with `"t0"` (seconds, on sentence boundaries), `"tail_ms"` for a silent CTA card,
+   `"caption_fixes"` ([start_s, "misheard", "correct"]) and `"caption_hide"` ([t0, t1] where the audio is unclear — never guess words).
+   The storyboard shown for approval carries the full transcript per scene. Credit the speaker on screen and in the caption.
+3. `python3 scripts/source_audio_produce.py output/storyboard.json output/final.mp4 --html=<custom page> [--check-only]` — SFX via score.py,
+   voice + SFX mastered to −14 LUFS, HyperFrames build, pre-render QA, render, watermark, final QA. Example: `examples/tentang-hidup.tinta-pelita.*`.
+
 ## Error handling
 
 | Error | Action |
