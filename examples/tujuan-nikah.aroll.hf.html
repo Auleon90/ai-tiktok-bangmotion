@@ -135,8 +135,8 @@ const S = {};
 S[1] = (s, lt) => {   // thumbnail at frame 0 -> Syafi'i quote -> crack
   const c = s.c, out = seg(lt, c.musibah - .6, c.musibah);   // hook title holds ~1.8 s, then the quote takes over
   if (out < 1) { const y = -260 * eio(out), a = 1 - out;
-    shade(.3 * a); txt('TUJUAN NIKAH', 540, 560 + y, 136, CREAM, a, { f: '"Arc"' }); txt('BUKAN CINTA?', 540, 720 + y, 156, GOLD2, a, { glow: 26 });
-    rule(540, 790 + y, 300, a); txt('Lalu apa?  —  QS. Ar-Rum: 21', 540, 860 + y, 46, CREAM, a, { f: '"Jak"', w: 800, sw: 8 }); }
+    shade(.3 * a); txt('TUJUAN NIKAH', 540, 420 + y, 136, CREAM, a, { f: '"Arc"' }); txt('BUKAN CINTA?', 540, 575 + y, 156, GOLD2, a, { glow: 26 });
+    rule(540, 640 + y, 300, a); txt('Lalu apa?  —  QS. Ar-Rum: 21', 540, 705 + y, 46, CREAM, a, { f: '"Jak"', w: 800, sw: 8 }); }
   const q = seg(lt, c.musibah - .3, c.musibah + .3) * (1 - seg(lt, s.d - .3, s.d));
   txt('IMAM ASY-SYAFI\'I', 540, 420, 64, GOLD2, q, { f: '"Cin"', w: 600, ls: 4, sw: 10 });
   txt('(dinisbatkan — Diwan asy-Syafi\'i)', 540, 476, 32, CREAM, q * .85, { f: '"Int"', w: 500, sw: 6 });
@@ -282,8 +282,8 @@ S[11] = (s, lt) => {   // litaskunu ilaiha -> SAKINAH -> CTA in the silent tail 
   if (cta > 0) { shade(.55 * cta); const a = cta * (1 - loop);
     txt('KIRIM KE DIA', 540, 560, 104, CREAM, a); txt('YANG SEDANG', 540, 680, 104, CREAM, a * seg(lt, tail + .2, tail + .7)); txt('KAMU PERTIMBANGKAN', 540, 800, 92, GOLD2, a * seg(lt, tail + .4, tail + .9), { glow: 20 });
     rich('lalu tanyakan: *apa yang membuatmu damai?*', 540, 900, 42, a * seg(lt, tail + .7, tail + 1.2)); }
-  if (loop > 0) { txt('TUJUAN NIKAH', 540, 560, 136, CREAM, loop); txt('BUKAN CINTA?', 540, 720, 156, GOLD2, loop, { glow: 26 });
-    rule(540, 790, 300, loop); txt('Lalu apa?  —  QS. Ar-Rum: 21', 540, 860, 46, CREAM, loop, { f: '"Jak"', w: 800, sw: 8 }); }
+  if (loop > 0) { txt('TUJUAN NIKAH', 540, 420, 136, CREAM, loop); txt('BUKAN CINTA?', 540, 575, 156, GOLD2, loop, { glow: 26 });
+    rule(540, 640, 300, loop); txt('Lalu apa?  —  QS. Ar-Rum: 21', 540, 705, 46, CREAM, loop, { f: '"Jak"', w: 800, sw: 8 }); }
 };
 
 // ------------------------------------------------------------------ subtitles (phrases; “quoted” lines are shown as chat bubbles instead)
