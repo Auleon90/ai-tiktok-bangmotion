@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="id">
+<!-- "Orang Paling Bangkrut" — konten rumpang on a real whiteboard. Custom page for this video (owner rule 2026-11-30: no stock template).
+     A teacher's whiteboard: marker strokes that draw themselves with a pen tip, handwriting revealed as it is spoken, yellow post-its,
+     a felt eraser that wipes the board between scenes (leaving faint ghosts), faceless stick figures acting the hadith out.
+     HyperFrames contract: one paused GSAP timeline at window.__timelines["root"]; a single driver tween redraws one canvas as a pure
+     function of timeline time (seeded jitter, no Date/Math.random). Placeholder: __TOTAL_S__ -->
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="assets/bm/bm.css" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/bm/bm.js"></script>
+<script src="assets/bm/rough.js"></script>
+<style>
+@font-face{font-family:"Cav";font-weight:700;src:url("assets/fonts/lemo/caveat-700.woff2")}
+@font-face{font-family:"Cav";font-weight:600;src:url("assets/fonts/lemo/caveat-600.woff2")}
+@font-face{font-family:"Amiri";font-weight:700;src:url("assets/fonts/amiri-arabic-700-normal.woff2")}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#f3f2ec}
+#board{position:absolute;left:0;top:0}
+.bm-captions{top:1330px!important}
+.bm-line{font-family:"Cav",cursive!important;font-weight:700!important;font-size:86px!important}
+.bm-word{color:#1b1b1b!important;-webkit-text-stroke:0!important;text-shadow:0 0 14px #fff,0 0 6px #fff,0 0 2px #fff!important}
+</style></head><body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="__TOTAL_S__" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/audio.mp3" data-start="0" data-duration="__TOTAL_S__"></audio>
+  <canvas id="board" width="1080" height="1920"></canvas>
+  <div id="caps" class="bm-captions"></div>
+</div>
+<script>
+(function () {
+const P = window.PROPS, W = 1080, H = 1920, TAU = Math.PI * 2;
+const tl = gsap.timeline({ paused: true });
+const cv = document.getElementById('board'), X = cv.getContext('2d');
+const RC = rough.canvas(cv);
+const INK = '#1d1d22', RED = '#d8322a', BLUE = '#1f5fbf', GREEN = '#1f8a4a', HL = 'rgba(255,214,0,.55)', NOTE = '#ffe873', NOTE2 = '#ffd0dc', BOARD = '#f6f5ef';
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3), eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const s = 1.8; return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, u) => a + (b - a) * u;
+const hash = (n, s = 0) => { const x = Math.sin(n * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+
+const SC = P.scenes.map((s, i) => { const t0 = s.startMs / 1000, d = s.durationMs / 1000; return { ...s, i, t0, d, t1: t0 + d }; });
+const T = P.totalMs / 1000;
+const norm = x => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9-]/g, '');
+const WD = P.words.map(w => ({ t: w.startMs / 1000, k: norm(w.text) }));
+// scene-local time of the n-th word (1-based) starting with `word`
+const wt = (s, word, n = 1, fb = .5) => { const q = norm(word); let c = 0;
+  for (const w of WD) { if (w.t < s.t0 - .05 || w.t > s.t1) continue; if (w.k.startsWith(q) && ++c === n) return w.t - s.t0; }
+  console.warn('word not found', s.id, word); return s.d * fb; };
+
+// ------------------------------------------------------------------ board: aluminium frame, faint grid, old ghosts
+const BG = (() => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(540, 760, 100, 540, 900, 1300); gr.addColorStop(0, '#fbfbf8'); gr.addColorStop(1, '#e9e8e0'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.globalAlpha = .05; g.strokeStyle = '#33415a'; g.lineWidth = 1; for (let x = 0; x < W; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  // ghosts of older lessons, half wiped
+  g.globalAlpha = .045; g.strokeStyle = '#555'; g.lineWidth = 6; g.lineCap = 'round';
+  for (let k = 0; k < 14; k++) { g.beginPath(); let x = 80 + hash(k, 1) * 900, y = 200 + hash(k, 2) * 1500; g.moveTo(x, y); for (let j = 0; j < 6; j++) { x += 30 + hash(k * 9 + j, 3) * 60; y += (hash(k * 9 + j, 4) - .5) * 50; g.lineTo(x, y); } g.stroke(); }
+  g.globalAlpha = .06; g.fillStyle = '#9aa0a8'; for (let k = 0; k < 5; k++) { g.save(); g.translate(150 + hash(k, 7) * 780, 300 + hash(k, 8) * 1300); g.rotate(-.3 + hash(k, 9) * .6); g.fillRect(-180, -24, 360, 48); g.restore(); }
+  g.globalAlpha = 1;
+  // frame
+  const fr = 22; const mg = g.createLinearGradient(0, 0, W, 0); mg.addColorStop(0, '#b9bec6'); mg.addColorStop(.5, '#dfe2e6'); mg.addColorStop(1, '#a9aeb6');
+  g.fillStyle = mg; g.fillRect(0, 0, W, fr); g.fillRect(0, H - fr, W, fr); g.fillRect(0, 0, fr, H); g.fillRect(W - fr, 0, fr, H);
+  g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 2; g.strokeRect(fr, fr, W - 2 * fr, H - 2 * fr);
+  // marker tray at the bottom with three markers and an eraser
+  g.fillStyle = '#c7ccd3'; g.fillRect(fr, 1792, W - 2 * fr, 46); g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(fr, 1792, W - 2 * fr, 6);
+  [[RED, 240], [BLUE, 420], [INK, 600]].forEach(([c, x]) => { g.fillStyle = '#f4f4f4'; g.beginPath(); g.roundRect(x, 1770, 150, 26, 12); g.fill(); g.fillStyle = c; g.beginPath(); g.roundRect(x + 112, 1770, 38, 26, 10); g.fill(); g.fillRect(x + 20, 1775, 60, 4); });
+  g.fillStyle = '#3b4552'; g.beginPath(); g.roundRect(760, 1752, 180, 44, 8); g.fill(); g.fillStyle = '#d9d2c4'; g.fillRect(764, 1786, 172, 12);
+  return c; })();
+
+// ------------------------------------------------------------------ marker primitives (all progressive: p = 0..1 drawn)
+let TIP = null;   // pen tip of the stroke being drawn this frame
+function jit(pts, seed, amp = 2.2) { return pts.map(([x, y], k) => [x + (hash(k, seed) - .5) * amp, y + (hash(k, seed + 1) - .5) * amp]); }
+function lens(pts) { const L = [0]; for (let k = 1; k < pts.length; k++) L.push(L[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])); return L; }
+function stroke(pts, p, col = INK, w = 7, o = {}) {
+  if (p <= 0 || pts.length < 2) return; const L = lens(pts), tot = L[L.length - 1], cut = tot * clamp(p);
+  X.save(); X.strokeStyle = col; X.lineWidth = w; X.lineCap = 'round'; X.lineJoin = 'round'; X.globalAlpha *= o.a ?? .94;
+  X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); let tip = pts[0];
+  for (let k = 1; k < pts.length; k++) { if (L[k] <= cut) { X.lineTo(pts[k][0], pts[k][1]); tip = pts[k]; } else { const u = (cut - L[k - 1]) / (L[k] - L[k - 1] || 1); tip = [lerp(pts[k - 1][0], pts[k][0], u), lerp(pts[k - 1][1], pts[k][1], u)]; X.lineTo(tip[0], tip[1]); break; } }
+  X.stroke(); X.restore(); if (p < 1) TIP = { x: tip[0], y: tip[1], col };
+}
+const lineP = (a, b, n = 12) => Array.from({ length: n + 1 }, (_, k) => [lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)]);
+const ellP = (cx, cy, rx, ry, a0 = -Math.PI * .6, sweep = TAU * 1.06, n = 48) => Array.from({ length: n + 1 }, (_, k) => { const a = a0 + sweep * k / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+const rectP = (x, y, w, h) => [[x, y], ...lineP([x, y], [x + w, y], 8).slice(1), ...lineP([x + w, y], [x + w, y + h], 8).slice(1), ...lineP([x + w, y + h], [x, y + h], 8).slice(1), ...lineP([x, y + h], [x, y - 4], 8).slice(1)];
+const bez = (a, c1, c2, b, n = 24) => Array.from({ length: n + 1 }, (_, k) => { const u = k / n, v = 1 - u; return [v * v * v * a[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * b[0], v * v * v * a[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * b[1]]; });
+function arrow(a, b, p, col = INK, w = 6, bend = 0) {
+  const mx = (a[0] + b[0]) / 2 - (b[1] - a[1]) * bend, my = (a[1] + b[1]) / 2 + (b[0] - a[0]) * bend;
+  const pts = bez(a, [mx, my], [mx, my], b); stroke(jit(pts, 41), seg(p, 0, .8), col, w);
+  const an = Math.atan2(b[1] - pts[pts.length - 3][1], b[0] - pts[pts.length - 3][0]), hl = 26;
+  stroke([[b[0] - Math.cos(an - .45) * hl, b[1] - Math.sin(an - .45) * hl], b, [b[0] - Math.cos(an + .45) * hl, b[1] - Math.sin(an + .45) * hl]], seg(p, .8, 1), col, w);
+}
+function circleMark(cx, cy, rx, ry, p, col = RED, w = 6) { stroke(jit(ellP(cx, cy, rx, ry), 77, 3), p, col, w); }
+function xMark(cx, cy, r, p, col = RED, w = 9) { stroke(lineP([cx - r, cy - r], [cx + r, cy + r]), seg(p, 0, .5), col, w); stroke(lineP([cx + r, cy - r], [cx - r, cy + r]), seg(p, .5, 1), col, w); }
+function check(cx, cy, r, p, col = GREEN, w = 9) { stroke([[cx - r, cy], [cx - r * .3, cy + r * .7], [cx + r, cy - r * .8]], p, col, w); }
+// handwriting revealed left→right (rtl for Arabic); stays registered for nothing — captions are separate
+function hand(s, x, y, size, col, p, o = {}) {
+  if (p <= 0) return 0; X.save(); X.font = `${o.weight || 700} ${size}px ${o.font || '"Cav"'}`; X.textBaseline = 'alphabetic';
+  const w = X.measureText(s).width, al = o.align || 'left', x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
+  X.globalAlpha *= o.a ?? 1; X.beginPath(); const rw = (w + 30) * clamp(p);
+  if (o.rtl) X.rect(x0 + w + 15 - rw, y - size * 1.3, rw, size * 2); else X.rect(x0 - 15, y - size * 1.3, rw, size * 2); X.clip();
+  if (o.hl) { X.fillStyle = HL; X.fillRect(x0 - 8, y - size * .52, w + 16, size * .5); }
+  X.fillStyle = col; X.fillText(s, x0, y); X.restore();
+  if (p < 1) TIP = { x: o.rtl ? x0 + w - (w * p) : x0 + w * p, y: y - size * .3, col };
+  return w;
+}
+// rough.js fill (hachure), precomputed once per id with a fixed seed, faded in
+const RD = {};
+function rfill(id, kind, args, opt, a = 1) { if (a <= 0) return; if (!RD[id]) RD[id] = RC.generator[kind](...args, { seed: 7 + id.length * 13, roughness: 1.4, bowing: 1.2, ...opt }); X.save(); X.globalAlpha *= a; RC.draw(RD[id]); X.restore(); }
+// yellow post-it with tape, pops on
+function note(x, y, w, h, u, col = NOTE, rot = -.03) {
+  if (u <= 0) return; X.save(); X.translate(x + w / 2, y); X.rotate(rot); const s = .6 + .4 * back(u); X.scale(s, s); X.globalAlpha *= clamp(u * 2);
+  X.shadowColor = 'rgba(0,0,0,.18)'; X.shadowBlur = 14; X.shadowOffsetY = 8; X.fillStyle = col; X.beginPath(); X.moveTo(-w / 2, 0); X.lineTo(w / 2, 0); X.lineTo(w / 2, h - 24); X.lineTo(w / 2 - 30, h); X.lineTo(-w / 2, h); X.closePath(); X.fill();
+  X.shadowColor = 'transparent'; X.fillStyle = 'rgba(0,0,0,.07)'; X.beginPath(); X.moveTo(w / 2, h - 24); X.lineTo(w / 2 - 30, h); X.lineTo(w / 2 - 26, h - 20); X.fill();
+  X.fillStyle = 'rgba(255,255,255,.55)'; X.fillRect(-46, -16, 92, 30); X.restore();
+}
+function noteText(s, x, y, w, size, col, u, rot = -.03) { if (u <= 0) return; X.save(); X.translate(x + w / 2, y); X.rotate(rot); const sc = .6 + .4 * back(u); X.scale(sc, sc); X.globalAlpha *= clamp(u * 2); X.fillStyle = col; X.font = `700 ${size}px "Cav"`; X.textAlign = 'center';
+  s.split('\n').forEach((ln, k) => X.fillText(ln, 0, size * (1 + k * 1.05))); X.restore(); }
+// the marker that holds the tip
+function drawTip() {
+  if (!TIP) return; const { x, y, col } = TIP; X.save(); X.translate(x, y); X.rotate(-.65);
+  X.shadowColor = 'rgba(0,0,0,.25)'; X.shadowBlur = 12; X.shadowOffsetX = 8; X.shadowOffsetY = 10;
+  X.fillStyle = '#f5f5f5'; X.beginPath(); X.roundRect(10, -16, 190, 32, 12); X.fill(); X.shadowColor = 'transparent';
+  X.fillStyle = col; X.beginPath(); X.roundRect(150, -17, 56, 34, 10); X.fill(); X.fillRect(40, -6, 80, 5);
+  X.fillStyle = '#ddd'; X.beginPath(); X.moveTo(10, -12); X.lineTo(-4, -4); X.lineTo(-4, 4); X.lineTo(10, 12); X.fill(); X.fillStyle = col; X.fillRect(-9, -3, 7, 6); X.restore(); TIP = null;
+}
+
+// ------------------------------------------------------------------ faceless stick figure (feet at x,y; S height), drawn stroke by stroke
+// pose: stand walk carry sujud sit give point bent reach fold ; dir 1 faces right
+function fig(x, y, S, pose, p = 1, o = {}) {
+  if (p <= 0) return null; const d = o.dir || 1, col = o.col || INK, w = Math.max(5, S * .028), ph = o.ph || 0;
+  const P2 = (u, v) => [x + d * u * S, y - v * S], parts = []; let hand = null;
+  const head = (u, v, r = .085) => parts.push({ pts: ellP(x + d * u * S, y - v * S, r * S, r * S, -Math.PI / 2, TAU, 30) });
+  const L = (...q) => parts.push({ pts: q.map(([u, v]) => P2(u, v)) });
+  if (pose === 'sujud') { head(.36, .08, .075); L([.28, .14], [.05, .3], [-.18, .18], [-.2, 0]); L([-.18, .18], [.02, .02], [.3, 0]); L([.12, .25], [.34, .02], [.42, 0]); }
+  else if (pose === 'sit') { head(0, .62); L([0, .53], [0, .22]); L([0, .22], [.22, .2], [.26, 0]); L([0, .22], [-.2, .16], [-.12, 0]); L([0, .44], [.18, .34], [.3, .38]); L([0, .44], [-.12, .32], [-.02, .28]); hand = P2(.3, .38); }
+  else {
+    const b = (o.bend || (pose === 'bent' ? .5 : 0)), hip = [0, .42], nk = [b * .22, .76 - b * .1], hd = [b * .3, .87 - b * .12];
+    const sw = pose === 'walk' ? Math.sin(ph) * .1 : 0;
+    head(hd[0], hd[1]); L(nk, hip); L(hip, [.1 + sw, 0]); L(hip, [-.1 - sw, 0]);
+    const sh = [nk[0] * .95, nk[1] - .05];
+    if (pose === 'carry' || pose === 'bent') { L(sh, [sh[0] - .1, sh[1] + .06], [sh[0] - .16, sh[1] + .12]); L(sh, [sh[0] - .02, sh[1] - .1], [sh[0] - .14, sh[1] + .1]); hand = P2(sh[0] - .16, sh[1] + .12); }
+    else if (pose === 'give' || pose === 'reach') { const e = o.arm ?? 1; L(sh, [sh[0] + .14 + .08 * e, sh[1] - .1 + .04 * e], [sh[0] + .2 + .16 * e, sh[1] - .06 + .02 * e]); L(sh, [sh[0] - .08, sh[1] - .2], [sh[0] - .04, sh[1] - .32]); hand = P2(sh[0] + .2 + .16 * e, sh[1] - .06 + .02 * e); }
+    else if (pose === 'point') { L(sh, [sh[0] + .18, sh[1] + .02], [sh[0] + .34, sh[1] + .06]); L(sh, [sh[0] - .1, sh[1] - .18], [sh[0] - .06, sh[1] - .3]); hand = P2(sh[0] + .34, sh[1] + .06); }
+    else if (pose === 'fold') { L(sh, [sh[0] + .08, sh[1] - .18], [sh[0] - .1, sh[1] - .14]); L(sh, [sh[0] - .08, sh[1] - .18], [sh[0] + .1, sh[1] - .12]); }
+    else if (pose === 'hands') { L(sh, [sh[0] + .12, sh[1] - .1], [sh[0] + .12, sh[1] + .08]); L(sh, [sh[0] - .1, sh[1] - .1], [sh[0] - .1, sh[1] + .08]); }
+    else { const s2 = pose === 'walk' ? Math.sin(ph) * .08 : 0; L(sh, [sh[0] + .08 + s2, sh[1] - .2], [sh[0] + .1 + s2, sh[1] - .34]); L(sh, [sh[0] - .08 - s2, sh[1] - .2], [sh[0] - .1 - s2, sh[1] - .34]); }
+  }
+  const n = parts.length; parts.forEach((pt, k) => stroke(jit(pt.pts, 300 + k * 7 + (o.seed || 0), 1.6), seg(p, k / n, (k + 1) / n), col, w, { a: o.a }));
+  return hand;
+}
+// the sack of deeds: outline + gathered top + tie; gold hachure = pahala
+function sack(cx, cy, r, p, o = {}) {
+  if (p <= 0) return; const id = 'sk' + Math.round(r);
+  const body = [...bez([cx - r * .2, cy - r * .78], [cx - r * 1.2, cy - r * .3], [cx - r * 1.2, cy + r * .95], [cx, cy + r * .95]), ...bez([cx, cy + r * .95], [cx + r * 1.2, cy + r * .95], [cx + r * 1.2, cy - r * .3], [cx + r * .2, cy - r * .78]).slice(1)];
+  if (o.fill > 0) { X.save(); X.globalAlpha *= o.fill; X.fillStyle = o.dark ? 'rgba(40,40,40,.25)' : 'rgba(255,200,40,.35)'; X.beginPath(); body.forEach(([a, b], k) => k ? X.lineTo(a, b) : X.moveTo(a, b)); X.fill();
+    X.translate(cx, cy); rfill(id + (o.dark ? 'd' : ''), 'polygon', [body.filter((_, k) => k % 3 === 0).map(([a, b]) => [a - cx, b - cy])], { fill: o.dark ? '#555' : '#e6a700', fillStyle: 'hachure', hachureGap: 11, fillWeight: 2.5, stroke: 'none' }, 1); X.restore(); }
+  stroke(jit(body, 500, 2), seg(p, 0, .7), INK, 7);
+  stroke([[cx - r * .22, cy - r * .78], [cx - r * .45, cy - r * 1.12], [cx, cy - r * .96], [cx + r * .45, cy - r * 1.12], [cx + r * .22, cy - r * .78]], seg(p, .7, .9), INK, 6);
+  stroke(lineP([cx - r * .3, cy - r * .76], [cx + r * .3, cy - r * .76], 4), seg(p, .9, 1), RED, 8);
+  if (o.label && p >= 1) hand(o.label, cx, cy + r * .35, r * .5, o.dark ? '#555' : '#9a6a00', 1, { align: 'center' });
+}
+function coin(x, y, r, a = 1) { if (a <= 0) return; X.save(); X.globalAlpha *= a; X.fillStyle = '#ffd21f'; X.strokeStyle = '#a97a00'; X.lineWidth = 3; X.beginPath(); X.arc(x, y, r, 0, TAU); X.fill(); X.stroke(); X.fillStyle = '#a97a00'; X.font = `700 ${r * 1.3}px "Cav"`; X.textAlign = 'center'; X.fillText('+', x, y + r * .45); X.restore(); }
+function stone(x, y, r, a = 1, rot = 0) { if (a <= 0) return; X.save(); X.globalAlpha *= a; X.translate(x, y); X.rotate(rot); X.fillStyle = '#2a2a30'; X.beginPath(); for (let k = 0; k < 7; k++) { const an = k / 7 * TAU, rr = r * (.78 + .22 * Math.sin(k * 2.3)); X.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } X.closePath(); X.fill(); X.fillStyle = '#d8322a'; X.font = `700 ${r * .9}px "Cav"`; X.textAlign = 'center'; X.fillText('−', 0, r * .3); X.restore(); }
+const arcPt = (a, b, h, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - h * Math.sin(Math.PI * u)];
+function eraser(s, t) {   // wipes the board in a zig-zag during the last .55 s of the scene; returns true when wiping
+  const e0 = s.t1 - .6, u = seg(t, e0, s.t1 - .02); if (u <= 0 || s.i === SC.length - 1) return;
+  const path = []; const rows = 5; for (let r = 0; r <= rows; r++) { const y = 240 + r * (1060 / rows); path.push(r % 2 ? [960, y] : [120, y]); if (r < rows) path.push(r % 2 ? [960, y + 1060 / rows] : [120, y + 1060 / rows]); }
+  X.save(); X.globalAlpha = 1; X.strokeStyle = BOARD; X.lineWidth = 260; X.lineCap = 'round'; X.lineJoin = 'round';
+  const L = lens(path), cut = L[L.length - 1] * u; X.beginPath(); X.moveTo(...path[0]); let tip = path[0];
+  for (let k = 1; k < path.length; k++) { if (L[k] <= cut) { X.lineTo(...path[k]); tip = path[k]; } else { const v = (cut - L[k - 1]) / (L[k] - L[k - 1]); tip = [lerp(path[k - 1][0], path[k][0], v), lerp(path[k - 1][1], path[k][1], v)]; X.lineTo(...tip); break; } }
+  X.stroke(); X.globalAlpha = .06; X.fillStyle = '#888'; X.fillRect(0, 0, W, H); X.restore();
+  X.save(); X.translate(tip[0], tip[1]); X.rotate(.2); X.shadowColor = 'rgba(0,0,0,.3)'; X.shadowBlur = 16; X.shadowOffsetY = 10; X.fillStyle = '#3b4552'; X.beginPath(); X.roundRect(-150, -60, 300, 90, 14); X.fill(); X.shadowColor = 'transparent'; X.fillStyle = '#d9d2c4'; X.fillRect(-146, 24, 292, 26); X.restore();
+}
+const A = (lt, a, b) => eo(seg(lt, a, b));
+
+// ================================================================== scenes
+const S = {};
+
+// 1 — hook; frame 0 already complete (title, blank, figure, sack)
+S.hook = (s, lt, t) => {
+  const tD = wt(s, 'dosa'), tU = wt(s, 'utang'), tTb = wt(s, 'tebak'), on = 1;
+  hand('ORANG PALING', 540, 330, 112, INK, on, { align: 'center' });
+  X.save(); X.translate(540, 470); X.rotate(-.025); hand('BANGKRUT', 0, 0, 200, RED, on, { align: 'center' }); X.restore();
+  stroke(jit(bez([180, 500], [400, 528], [700, 512], [905, 494]), 3), 1, RED, 9);
+  const wd = hand('datang membawa', 470, 610, 86, BLUE, on, { align: 'center' });
+  // the blank
+  const bx = 470 + wd / 2 + 26, pulse = .5 + .5 * Math.sin(t * 6);
+  X.save(); X.setLineDash([18, 12]); X.strokeStyle = RED; X.lineWidth = 6; X.beginPath(); X.roundRect(bx, 540, 200, 92, 10); X.stroke(); X.restore();
+  hand('?', bx + 100, 612, 90 + 8 * pulse * (lt > tTb ? 1 : .4), RED, 1, { align: 'center' });
+  hand('hampir semua salah tebak', 540, 706, 54, '#5a5f68', 1, { align: 'center', weight: 600 });
+  // traveller with a huge sack, light leaking from a rip
+  const gy = 1215, bob = Math.sin(t * 2.4) * 4;
+  stroke(jit(lineP([170, gy], [910, gy], 20), 9), 1, '#8a8f98', 5);
+  sack(470, 985 + bob, 118, 1, { fill: 1, id: 'h' });
+  for (let k = 0; k < 6; k++) { const u = (lt * .5 + k / 6) % 1; coin(400 - u * 30, 1040 + u * 170, 11, (1 - u)); }
+  fig(590, gy, 330, 'carry', 1, { bend: .25 });
+  // the wrong guesses on post-its, crossed out on the word
+  note(110, 790, 230, 120, A(lt, tD - .3, tD + .1), NOTE, -.06); noteText('DOSA', 110, 790, 230, 64, INK, A(lt, tD - .3, tD + .1), -.06);
+  if (lt > tD + .25) xMark(225, 850, 62, seg(lt, tD + .25, tD + .7));
+  note(740, 790, 240, 120, A(lt, tU - .3, tU + .1), NOTE2, .05); noteText('UTANG', 740, 790, 240, 64, INK, A(lt, tU - .3, tU + .1), .05);
+  if (lt > tU + .25) xMark(860, 850, 62, seg(lt, tU + .25, tU + .7));
+  if (lt > tTb - .1) { circleMark(bx + 100, 586, 140, 78, seg(lt, tTb - .1, tTb + .6), RED, 7); arrow([880, 1000], [bx + 140, 660], seg(lt, tTb + .4, tTb + 1.1), RED, 6, -.2); hand('tulis di komentar!', 820, 1080, 50, RED, seg(lt, tTb + .6, tTb + 1.3), { align: 'center' }); }
+};
+
+// 2 — hint; three acts drawn one by one, each gets a ✓ and an arrow into the sack; 3-2-1
+S.ibadah = (s, lt, t) => {
+  note(150, 250, 780, 200, A(lt, 0, .5), NOTE, -.02);
+  noteText('PETUNJUK:\ndia RAJIN ibadah', 150, 250, 780, 72, INK, A(lt, .1, .6), -.02);
+  const T3 = [wt(s, 'shalat'), wt(s, 'puasa'), wt(s, 'zakat')], XS = [220, 540, 860], gy = 1000, LB = ['shalat', 'puasa', 'zakat'], COL = [GREEN, BLUE, '#b8860b'];
+  T3.forEach((tk, k) => {
+    const u = seg(lt, tk - .4, tk + .9); if (u <= 0) return; const x = XS[k];
+    if (k === 0) { stroke(jit(lineP([x - 120, gy], [x + 120, gy]), 11), u, GREEN, 8); fig(x - 30, gy - 6, 240, lt < tk + .5 ? 'hands' : 'sujud', u); }
+    if (k === 1) { fig(x - 40, gy, 240, 'sit', u); circleMark(x + 70, gy - 12, 40, 14, u, '#8a5a2a', 5); const mu = seg(lt, tk, tk + .8); stroke(jit(ellP(x + 80, gy - 250, 42, 42, -1.2, 4.2, 30), 13), mu, '#b8860b', 7); stroke(jit(ellP(x + 100, gy - 260, 34, 34, -1.4, 3.6, 24), 14), mu, '#b8860b', 5); }
+    if (k === 2) { const h = fig(x - 50, gy, 250, 'give', u, { arm: eo(seg(lt, tk, tk + 1)) }); fig(x + 80, gy, 190, 'sit', u, { dir: -1, seed: 5 }); if (h && u >= 1) sack(h[0] + 8, h[1] + 20, 24, 1, { fill: 1, id: 'z' }); }
+    hand(LB[k], x, gy + 80, 64, COL[k], seg(lt, tk - .2, tk + .5), { align: 'center' });
+    check(x + 70, gy + 64, 26, seg(lt, tk + .7, tk + 1.1));
+    const f = seg(lt, tk + 1, tk + 1.9); if (f > 0 && f < 1) { const q = arcPt([x, gy - 240], [540, 640], 120, eio(f)); coin(q[0], q[1], 18); }
+  });
+  const got = T3.filter(tk => lt > tk + 1.9).length;
+  sack(540, 625, 58 + got * 9, A(lt, T3[0] - .2, T3[0] + .6), { fill: got / 3, id: 'i' + got, label: got ? 'AMAL' : '' });
+  const t3 = wt(s, 'tiga'), cd = lt - t3;
+  if (cd > -.1) { const n = Math.max(1, 3 - Math.floor(cd / .48)); circleMark(880, 600, 80, 80, seg(lt, t3 - .1, t3 + .3), RED, 7); hand(String(n), 880, 640, 120, RED, 1, { align: 'center' }); }
+};
+
+// 3 — the answer fills the blank; the deeds orbit; BANGKRUT stamped; "kok bisa?"
+S.reveal = (s, lt, t) => {
+  const tP = wt(s, 'pahala'), tB = wt(s, 'bangkrut'), tK = wt(s, 'kok');
+  hand('ORANG PALING', 540, 330, 112, INK, 1, { align: 'center' });
+  X.save(); X.translate(540, 470); X.rotate(-.025); hand('BANGKRUT', 0, 0, 200, RED, 1, { align: 'center' }); X.restore();
+  const wd = hand('datang membawa', 400, 610, 86, BLUE, 1, { align: 'center' }), bx = 400 + wd / 2 + 22;
+  hand('PAHALA', bx, 615, 110, GREEN, seg(lt, tP - .1, tP + .7), { hl: true });
+  circleMark(bx + 175, 585, 210, 78, seg(lt, tP + .7, tP + 1.4), GREEN, 7);
+  const gy = 1215; stroke(jit(lineP([170, gy], [910, gy], 20), 9), 1, '#8a8f98', 5);
+  sack(470, 1010, 112, 1, { fill: 1, id: 'r' }); fig(590, gy, 320, 'carry', 1, { bend: .2 });
+  [['shalat', wt(s, 'shalat'), [190, 800]], ['puasa', wt(s, 'puasa'), [470, 760]], ['zakat', wt(s, 'zakat'), [770, 820]]].forEach(([w, tk, q], k) => {
+    const u = seg(lt, tk - .2, tk + .5) * (1 - seg(lt, tK - .6, tK - .2)); hand('+ ' + w, q[0], q[1], 66, GREEN, u, { a: u > 0 ? 1 : 0 }); });
+  // the stamp
+  const st = eo(seg(lt, tB - .05, tB + .25)); if (st > 0) { X.save(); X.translate(540, 1000); X.rotate(-.14); const k = 1 + (1 - st) * 1.5; X.scale(k, k); X.globalAlpha *= st * .92;
+    X.strokeStyle = RED; X.lineWidth = 10; X.strokeRect(-300, -80, 600, 160); X.lineWidth = 4; X.strokeRect(-284, -64, 568, 128);
+    X.fillStyle = RED; X.font = '700 128px "Cav"'; X.textAlign = 'center'; X.fillText('BANGKRUT!', 0, 42); X.restore(); }
+  const ku = seg(lt, tK - .2, tK + .6); hand('Kok bisa?', 540, 780, 100, INK, ku, { align: 'center' }); if (ku >= 1) circleMark(540, 748, 230, 72, seg(lt, tK + .6, tK + 1.1), BLUE, 6);
+};
+
+// 4 — the hadith written out, the dialogue as speech bubbles, then the ledger of claims and the queue
+S.muflis = (s, lt, t) => {
+  const tQ = wt(s, 'tahukah'), tJ = wt(s, 'menjawab'), tS = wt(s, 'bersabda'), tC = wt(s, 'mencaci');
+  const ar1 = 'إِنَّ الْمُفْلِسَ مِنْ أُمَّتِي يَأْتِي يَوْمَ الْقِيَامَةِ', ar2 = 'بِصَلَاةٍ وَصِيَامٍ وَزَكَاةٍ';
+  hand(ar1, 540, 330, 66, INK, seg(lt, 0, 2.2), { align: 'center', font: '"Amiri"', rtl: true });
+  hand(ar2, 540, 430, 66, INK, seg(lt, 2, 3.2), { align: 'center', font: '"Amiri"', rtl: true });
+  hand('HR. Muslim no. 2581', 540, 505, 50, RED, seg(lt, 2.8, 3.6), { align: 'center' });
+  stroke(jit(lineP([300, 525], [780, 525], 10), 21), seg(lt, 3.4, 3.9), RED, 5);
+  // dialogue
+  const qa = 1 - seg(lt, tS + .6, tS + 1.1);
+  if (lt > tQ - .3 && qa > 0) { X.save(); X.globalAlpha *= qa;
+    rfill('bq', 'rectangle', [110, 580, 860, 150], { stroke: INK, strokeWidth: 5, fill: 'rgba(31,95,191,.08)', fillStyle: 'solid' }, A(lt, tQ - .3, tQ));
+    stroke([[300, 730], [260, 790], [360, 730]], seg(lt, tQ - .2, tQ + .1), INK, 5);
+    hand('"Tahukah kalian, siapa orang', 540, 645, 56, BLUE, seg(lt, tQ, tQ + 1), { align: 'center' }); hand('yang bangkrut?"', 540, 705, 56, BLUE, seg(lt, tQ + .9, tQ + 1.5), { align: 'center' });
+    if (lt > tJ - .3) { rfill('bj', 'rectangle', [170, 830, 740, 110], { stroke: INK, strokeWidth: 5, fill: 'rgba(0,0,0,.04)', fillStyle: 'solid' }, A(lt, tJ - .3, tJ));
+      stroke([[760, 940], [810, 990], [720, 940]], seg(lt, tJ - .2, tJ + .1), INK, 5);
+      hand('"Yang tak punya uang dan harta."', 540, 902, 54, INK, seg(lt, tJ + .4, tJ + 2.2), { align: 'center' });
+      const pu = seg(lt, tJ + 1.8, tJ + 2.6); stroke(jit([...bez([480, 1060], [450, 1160], [630, 1160], [600, 1060])], 31), pu, INK, 6); stroke(jit(lineP([480, 1060], [600, 1060], 6), 32), pu, INK, 6);
+      if (pu >= 1) hand('kosong', 540, 1220, 48, '#777', seg(lt, tJ + 2.4, tJ + 3), { align: 'center' }); }
+    X.restore(); }
+  // the man with his deeds
+  const gy = 1215, bu = seg(lt, tS + 1, tS + 2.4);
+  if (bu > 0) {
+    stroke(jit(lineP([110, gy], [970, gy], 22), 9), bu, '#8a8f98', 5);
+    const drain = 1 - seg(lt, tC + .3, tC + 7.5) * .7;
+    sack(160, 990, 78 * drain + 10, bu, { fill: drain, id: 'm' + Math.round(drain * 10) });
+    fig(250, gy, 300, 'carry', bu, { bend: .2 });
+    ['shalat', 'puasa', 'zakat'].forEach((w, k) => { const tk = wt(s, w); const u = seg(lt, tk - .1, tk + .5) * (1 - seg(lt, tC - .5, tC)); hand('+ ' + w, 150, 640 + k * 70, 56, GREEN, u, { a: u > 0 ? 1 : 0 }); });
+  }
+  // ledger + queue
+  const claims = [['mencaci', 'dicaci'], ['menuduh', 'dituduh'], ['memakan', 'hartanya dimakan'], ['menumpahkan', 'darahnya ditumpahkan'], ['memukul', 'dipukul']];
+  if (lt > tC - .6) {
+    note(450, 570, 520, 400, A(lt, tC - .6, tC - .2), NOTE, .02);
+    noteText('TUNTUTAN', 450, 570, 520, 58, RED, A(lt, tC - .5, tC), .02);
+    claims.forEach(([w, lab], k) => { const tk = wt(s, w); hand(`${k + 1}. ${lab}`, 500, 708 + k * 54, 46, INK, seg(lt, tk - .1, tk + .8));
+      fig(520 + k * 92, gy, 200, k % 2 ? 'point' : 'fold', seg(lt, tk, tk + .7), { dir: -1, seed: k * 3 }); });
+  }
+};
+
+// 5 — the account on the board: a balance line falls to zero and below; stones move onto his back
+S.saldo = (s, lt, t) => {
+  hand('Pahala dibagi,', 300, 330, 92, GREEN, seg(lt, 0, .9), { align: 'center' }); hand('dosa dipikul', 780, 330, 92, RED, seg(lt, .7, 1.6), { align: 'center' });
+  const tH = wt(s, 'habis'), tD = wt(s, 'dosa'), tL = wt(s, 'dilemparkan'), tR = wt(s, 'rekening'), tM = wt(s, 'minus');
+  // axes: x = tuntutan, y = saldo pahala
+  const ox = 170, oy = 680, aw = 760, top = 420, bottom = 900, ax = seg(lt, .5, 1.3);
+  stroke(lineP([ox, top], [ox, bottom], 10), ax, INK, 6); stroke(lineP([ox, oy], [ox + aw, oy], 14), ax, INK, 6);
+  hand('saldo', ox - 10, top - 10, 44, '#555', ax, { align: 'center', weight: 600 }); hand('0', ox - 30, oy + 14, 46, INK, ax, { align: 'center' });
+  // zero → red zone hatched below
+  const neg = seg(lt, tD, tD + 1.5); if (neg > 0) rfill('neg', 'rectangle', [ox + 4, oy + 4, aw - 4, bottom - oy - 8], { stroke: 'none', fill: 'rgba(216,50,42,.55)', fillStyle: 'hachure', hachureGap: 16, fillWeight: 2 }, neg);
+  // the line: 1000 at start, a step down per claimant, then down into the red
+  const pts = [[ox, top + 20]]; for (let k = 1; k <= 5; k++) { const x = ox + k * 110, y = lerp(top + 20, oy, k / 5); pts.push([x - 30, pts[pts.length - 1][1]], [x, y]); } pts.push([ox + 640, oy + 60], [ox + 730, bottom - 30]);
+  const tk = seg(lt, .8, tH + .8) * .78 + seg(lt, tD, tM) * .22; stroke(jit(pts, 61, 1.5), tk, lt > tD ? RED : BLUE, 8);
+  for (let k = 1; k <= 5; k++) { const u = seg(lt, .8 + (k - 1) * (tH / 5), .8 + k * (tH / 5)); if (u > 0 && u < 1) coin(lerp(ox + k * 110, ox + k * 110 + 40, u), lerp(lerp(top + 20, oy, (k - .5) / 5), 1000, eio(u)), 15); }
+  if (lt > tH) hand('habis!', ox + 560, oy - 30, 56, INK, seg(lt, tH, tH + .7));
+  if (lt > tR - .3) { hand('rekening amal', ox + 300, top + 20, 52, BLUE, seg(lt, tR - .3, tR + .5)); }
+  if (lt > tM - .2) { hand('MINUS', ox + 580, bottom + 70, 84, RED, seg(lt, tM - .2, tM + .4)); circleMark(ox + 680, bottom + 42, 150, 60, seg(lt, tM + .3, tM + .8), RED, 7); }
+  // stage
+  const gy = 1215; stroke(jit(lineP([110, gy], [970, gy], 22), 9), 1, '#8a8f98', 5);
+  const burden = seg(lt, tD, tD + 2.2), sink = eo(seg(lt, tL, tL + 1.2));
+  const sackF = 1 - seg(lt, .8, tH + .6); sack(150, 1010 + 30 * burden, 52 + 26 * sackF, 1, { fill: Math.max(sackF, burden * .9), dark: burden > 0, id: 's' + (burden > 0 ? 'd' : '') + Math.round(sackF * 8) });
+  if (sink > 0) rfill('pit', 'ellipse', [240, gy + 18, 300, 40], { stroke: RED, strokeWidth: 4, fill: 'rgba(216,50,42,.6)', fillStyle: 'zigzag', hachureGap: 10 }, sink);
+  fig(240, gy + 30 * sink, 290, burden > 0 ? 'bent' : 'carry', 1, { bend: .2 + .45 * burden });
+  for (let k = 0; k < 5; k++) fig(560 + k * 92, gy, 200, 'stand', 1, { dir: -1, seed: k * 3 });
+  for (let k = 0; k < 5; k++) { const f = seg(lt, tD + k * .3, tD + k * .3 + .8); if (f <= 0) continue; const q = arcPt([560 + k * 92, 1000], [190 + (k % 3) * 24, 960 - Math.floor(k / 3) * 34 + 50 * burden], 200, eio(f)); stone(q[0], q[1], 24, 1, k + (1 - f) * 3); }
+};
+
+// 6 — the scale: feathers of kindness vs one stone of hurt
+S.timbangan = (s, lt, t) => {
+  hand('Satu luka', 540, 320, 110, RED, seg(lt, 0, .8), { align: 'center' }); hand('lebih berat', 540, 420, 96, INK, seg(lt, .6, 1.4), { align: 'center' });
+  const tR = wt(s, 'roy'), tL = wt(s, 'luka'), tD = wt(s, 'dunia'), tH = wt(s, 'ditimbang');
+  const nu = A(lt, tR - .3, tR + .1) * (1 - A(lt, tD - .8, tD - .3));
+  note(560, 470, 420, 170, nu, NOTE, .03); noteText('Baumeister dkk.\n2001 · Rev. Gen. Psych.', 560, 470, 420, 42, INK, nu, .03);
+  const nF = Math.min(10, Math.floor(seg(lt, 1.2, tL - .5) * 10) + (lt > 1.2 ? 1 : 0)), drop = seg(lt, tL - .2, tL + .3), slam = back(seg(lt, tL + .25, tL + 1));
+  const tilt = -.07 * nF / 10 + (drop >= 1 ? .07 + .3 * slam : 0) + Math.sin(t * 1.3) * .006;
+  const px = 540, py = 800, arm = 320, du = seg(lt, .4, 1.6);
+  stroke(jit(lineP([px, py], [px, 1195], 10), 81), du, INK, 9); stroke(jit(lineP([px - 140, 1200], [px + 140, 1200], 10), 82), du, INK, 9); stroke(jit(lineP([px, 1180], [px - 100, 1200], 4), 83), du, INK, 7); stroke(jit(lineP([px, 1180], [px + 100, 1200], 4), 84), du, INK, 7);
+  const ex = Math.cos(tilt) * arm, ey = Math.sin(tilt) * arm, Lp = [px - ex, py - ey], Rp = [px + ex, py + ey];
+  stroke([Lp, Rp], du, INK, 10); circleMark(px, py, 18, 18, du, INK, 6);
+  const pan = (Q, k) => { const cy = Q[1] + 190; stroke([[Q[0], Q[1]], [Q[0] - 110, cy]], du, '#555', 4); stroke([[Q[0], Q[1]], [Q[0] + 110, cy]], du, '#555', 4); stroke(jit(bez([Q[0] - 130, cy], [Q[0] - 60, cy + 70], [Q[0] + 60, cy + 70], [Q[0] + 130, cy]), 90 + k), du, INK, 8); stroke(lineP([Q[0] - 130, cy], [Q[0] + 130, cy], 8), du, INK, 6); return [Q[0], cy]; };
+  const pl = pan(Lp, 0), pr = pan(Rp, 1);
+  for (let k = 0; k < nF; k++) { const fx = pl[0] - 90 + (k % 5) * 45, fy = pl[1] - 14 - Math.floor(k / 5) * 26; X.save(); X.translate(fx, fy); X.rotate(-.8 + Math.sin(t * 2 + k) * .15); stroke([[-28, 0], [28, 0]], 1, '#b8860b', 4); stroke(jit(ellP(0, 0, 28, 9, 0, TAU, 20), 120 + k), 1, '#b8860b', 4); X.restore(); }
+  hand('banyak kebaikan', pl[0], pl[1] + 100, 50, GREEN, seg(lt, 1.4, 2.4), { align: 'center' });
+  if (drop > 0) stone(pr[0], drop < 1 ? lerp(560, pr[1] - 30, drop * drop) : pr[1] - 30, 44, 1, .3);
+  hand('1 kata kasar', pr[0], pr[1] + 100, 50, RED, seg(lt, tL + .2, tL + 1), { align: 'center' });
+  if (lt > tL + 1) arrow([pr[0] + 150, pr[1] - 160], [pr[0] + 40, pr[1] - 40], seg(lt, tL + 1, tL + 1.6), RED, 6, .2);
+  if (lt > tD - .2) { hand('di dunia saja seberat ini...', 540, 560, 58, BLUE, seg(lt, tD - .2, tD + 1), { align: 'center' }); hand('apalagi saat semua ditimbang', 540, 625, 62, RED, seg(lt, tD + 1.6, tD + 3), { align: 'center' }); }
+};
+
+// 7 — CTA: he turns back, offers his hand; the queue thins; the sack is filled again
+S.damai = (s, lt, t) => {
+  hand('Siapa yang perlu', 540, 320, 96, INK, seg(lt, 0, .9), { align: 'center' });
+  hand('kamu minta maafkan', 540, 425, 96, RED, seg(lt, .7, 1.7), { align: 'center' }); hand('hari ini?', 540, 525, 96, INK, seg(lt, 1.5, 2.2), { align: 'center' });
+  stroke(jit(bez([270, 445], [450, 462], [650, 458], [830, 440]), 5), seg(lt, 1.8, 2.4), RED, 7);
+  const tJ = wt(s, 'jujur'), tT = wt(s, 'tulis'), tS2 = wt(s, 'simpan'), tM = wt(s, 'minta'), tB = wt(s, 'sebelum');
+  const n1 = A(lt, tJ - .2, tJ + .2) * (1 - A(lt, tS2 - .4, tS2 - .1)), n2 = A(lt, tS2 - .1, tS2 + .3);
+  note(170, 590, 740, 150, n1, NOTE, -.02); noteText('Tadi tebakanmu apa?\ntulis di komentar ↓', 170, 590, 740, 54, INK, n1, -.02);
+  note(170, 590, 740, 150, n2, NOTE2, .02); noteText('simpan video ini, lalu\nminta maaf ke 1 orang', 170, 590, 740, 54, INK, n2, .02);
+  const gy = 1215; stroke(jit(lineP([110, gy], [970, gy], 22), 9), 1, '#8a8f98', 5);
+  const sh = eo(seg(lt, tM, tM + 1)), heal = seg(lt, tM + .6, tB + 1.4);
+  sack(270, 1000, 60 + 22 * heal, 1, { fill: .25 + .75 * heal, id: 'c' + Math.round(heal * 6) });
+  fig(430, gy, 310, 'reach', 1, { arm: .2 + .8 * sh });
+  fig(660, gy, 300, sh < .5 ? 'fold' : 'reach', 1, { dir: sh < .5 ? 1 : -1, arm: sh, seed: 8 });
+  if (sh > .6) { for (let k = 0; k < 3; k++) { const u = seg(lt, tM + .8 + k * .3, tM + 1.6 + k * .3); const hx = 545 + (k - 1) * 70, hy = 860 - 60 * u; X.save(); X.globalAlpha *= (1 - seg(lt, tM + 2.5, tM + 3.2)); stroke(jit([[hx, hy + 14], [hx - 18, hy - 2], [hx - 10, hy - 14], [hx, hy - 6], [hx + 10, hy - 14], [hx + 18, hy - 2], [hx, hy + 14]], 140 + k), u, RED, 6); X.restore(); } }
+  for (let k = 0; k < 3; k++) { const a = 1 - seg(lt, tM + 1 + k * .5, tM + 1.6 + k * .5); if (a > 0) fig(800 + k * 66, gy, 180, 'stand', 1, { dir: -1, a, seed: 20 + k }); }
+};
+
+// ------------------------------------------------------------------ driver
+const drv = { t: 0, at(v) { if (v === undefined) return this.t; this.t = v; draw(); } };
+function draw() {
+  const t = drv.t; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.drawImage(BG, 0, 0); TIP = null;
+  let s = SC.find(x => t < x.t1) || SC[SC.length - 1]; const lt = t - s.t0;
+  const fn = S[s.motif]; if (fn) fn(s, lt, t);
+  eraser(s, t);
+  drawTip();
+}
+tl.fromTo(drv, { at: 0 }, { at: T, duration: T, ease: 'none' }, 0);
+draw();
+BM.captions(tl, document.getElementById('caps'), P.words, { accent: RED, text: INK, maxWords: 3 });
+window.__timelines = window.__timelines || {}; window.__timelines["root"] = tl;
+Promise.all([document.fonts.load('700 60px "Cav"'), document.fonts.load('600 60px "Cav"'), document.fonts.load('700 60px "Amiri"')]).catch(() => {}).then(() => tl.progress(tl.progress()));
+})();
+</script></body></html>

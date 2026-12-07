@@ -1,7 +1,7 @@
 # Caption — "Isi yang Kosong: Orang Paling Bangkrut" (2026-12-07)
 
 Video: konten rumpang (penonton menebak dulu, baru dalil), VO Galang + SFX tanpa musik/ambience, ±108 s, 7 scene,
-Lemo native Gilded Illumination + scene custom `examples/custom/muflis.js`. Storyboard: `examples/orang-bangkrut.gilded.storyboard.json`.
+Papan tulis bebas (halaman HyperFrames custom, bukan template): `examples/orang-bangkrut.papan-tulis.hf.html`. Storyboard: `examples/orang-bangkrut.papan-tulis.storyboard.json`.
 
 ## Siap copy
 
