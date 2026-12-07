@@ -534,7 +534,7 @@ Engine: `lemo/` — portrait kits whose drawing code, palettes, fonts and motion
 (MIT, see `lemo/LICENSE-lemo-opuscar-MIT.txt`). Each kit is designed natively for 1080×1920 (not a crop of the 16:9 demo) and draws every
 frame with `window.render(t)` on one canvas; `lemo/render.mjs` renders it frame by frame (4 workers, ~35 s per 15 s of video).
 
-Kits (tilt-shift and brick-toy are disabled: too heavy without a GPU; their code stays in `lemo/kits/` but they are not offered) (`python3 scripts/styles.py native`, manifest `lemo/kits/kits.json`; ⚔ = has the battle scene `clash`):
+Kits (tilt-shift and brick-toy are disabled: too heavy without a GPU; gilded-illumination is removed by owner decision 2026-12-07 (looks cluttered) — never offer or auto-pick it; their code stays in `lemo/kits/` but they are not offered) (`python3 scripts/styles.py native`, manifest `lemo/kits/kits.json`; ⚔ = has the battle scene `clash`):
 
 | slug | look | use for |
 |---|---|---|
@@ -543,7 +543,6 @@ Kits (tilt-shift and brick-toy are disabled: too heavy without a GPU; their code
 | `stick-explainer` | warm paper, one-line stick figures holding hands, signal red | psikologi, perilaku, pengetahuan umum |
 | `flat-space-explainer` | navy night, flat planets, dashed orbits, progress HUD | sains, astronomi, skala |
 | ⚔ `paper-lantern` | a backlit paper-cut shadow box: 5 cut sheets in a value ladder (`"ladder"`: night/dusk/winter/desert/green), pulp glowing near the light, burning windows and moon, soft inter-sheet shadows, slow dolly + parallax, front-sheet wipes; text on paper strips, ayat cut out of a dark sheet so the light burns through; battle = jointed silhouettes on the near ridge | motivasi, renungan, Qur'an/hadits, sirah |
-| ⚔ `gilded-illumination` | the demo's own painted world full-screen (lapis sky, gold sun, spires, river, castles, gold-leaf glints, red/blue border); text on vellum plaques, photos in a gold roundel, banderole captions | Qur'an/hadits, sejarah Islam, sirah |
 | `memphis-diorama` | a Memphis-colour diorama seen from a model-maker's high three-quarter view (2D isometric): three tones per surface, hard violet shadows with halftone, indigo outlines, patterns; places `"place"`: village/market/farm/harbor/mosque, `"time"`: day/dusk/night, `"walkers"`; alive with tiny faceless walkers, boats, birds, cloud shadows, lights; numbers/points/quotes as callout pills from the model; three lines of type under three marks; plain subtitles. No photos, no clash, no character acting | aktivitas penduduk, kehidupan desa/kota/pasar/pelabuhan |
 | ⚔ `paper-popup` | a pop-up book on a lamp-lit desk; each scene is a spread (one hue family, `"spread"`: meadow/market/desert/sea/night/sketch); the demo's cut-paper cards pop up back→front and fold before a page turn; text lives in the paper world (sign on strings, typing bubble, pull-tab slats, hanging tags, scroll); cream/brown subtitles. Keep on-screen text short | kisah, dongeng, sejarah ringan |
 | ⚔ `urban-sketch` | fineliner that draws itself, off-register washes, skyline, Caveat | tempat & kota, psikologi sehari-hari |
@@ -568,7 +567,7 @@ Landscape kits (paper-popup, paper-lantern, colored-pencil, urban-sketch, waterc
 produce.py: a photo pasted into a paper box / pencil plate / sketchbook reads as a cut-out). Tell the story by acting it out: `action`
 (terrain + groups of faceless figures or coordinate dots moving between places, e.g. the archers coming down Jabal Rumat at Uhud as dots
 with trails, then the cavalry riding round the hill as figures), `clash` for fights, `custom` for anything else. Photos remain fine in
-kino-montage, newsreel, gilded-illumination, flat-space-explainer and stick-explainer.
+kino-montage, newsreel, flat-space-explainer and stick-explainer.
 
 Battle scene `clash` (⚔ kits): two sides march in, trade arrow volleys, charge, meet with sparks and dust, some figures fall (more on the
 losing side) and, with `winner`, the loser routs. Figure counts follow the ratio of `count` (6–14 drawn per side), `cavalry` adds riders,
