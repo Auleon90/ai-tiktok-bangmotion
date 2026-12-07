@@ -135,7 +135,7 @@ const S = {};
 S[1] = (s, lt) => {   // thumbnail at frame 0 -> Syafi'i quote -> crack
   const c = s.c, out = seg(lt, c.musibah - .6, c.musibah);   // hook title holds ~1.8 s, then the quote takes over
   if (out < 1) { const y = -260 * eio(out), a = 1 - out;
-    shade(.5 * a); txt('TUJUAN NIKAH', 540, 560 + y, 136, CREAM, a, { f: '"Arc"' }); txt('BUKAN CINTA?', 540, 720 + y, 156, GOLD2, a, { glow: 26 });
+    shade(.3 * a); txt('TUJUAN NIKAH', 540, 560 + y, 136, CREAM, a, { f: '"Arc"' }); txt('BUKAN CINTA?', 540, 720 + y, 156, GOLD2, a, { glow: 26 });
     rule(540, 790 + y, 300, a); txt('Lalu apa?  —  QS. Ar-Rum: 21', 540, 860 + y, 46, CREAM, a, { f: '"Jak"', w: 800, sw: 8 }); }
   const q = seg(lt, c.musibah - .3, c.musibah + .3) * (1 - seg(lt, s.d - .3, s.d));
   txt('IMAM ASY-SYAFI\'I', 540, 420, 64, GOLD2, q, { f: '"Cin"', w: 600, ls: 4, sw: 10 });
@@ -254,11 +254,11 @@ S[9] = (s, lt) => {   // red flags covered by a heart, the heart breaks
   flag(470, 980, 'TEMPERAMEN', seg(lt, c.temper - .2, c.temper + .3));
   const hv = seg(lt, c.ignoring - .1, c.ignoring + .45), br = seg(lt, c.peace - .3, c.peace + .5);
   if (hv > 0) { const k = lerp(.2, 1, back(hv)), sep = 90 * eo(br), fall = 260 * br * br;
-    const heart = (side) => { X.save(); X.globalAlpha = a * (1 - br * .85); X.translate(470 + side * sep, 640 + fall); X.rotate(side * .25 * br); X.scale(k * 6.2, k * 6.2);
+    const heart = (side) => { X.save(); X.globalAlpha = a * (1 - br * .85); X.translate(480 + side * sep, 620 + fall); X.rotate(side * .25 * br); X.scale(k * 8.5, k * 8.5);
       X.beginPath(); X.rect(side < 0 ? -80 : 0, -80, 80, 160); X.clip(); X.fillStyle = PINK; X.shadowColor = 'rgba(242,122,160,.7)'; X.shadowBlur = 20;
       X.beginPath(); X.moveTo(0, 30); X.bezierCurveTo(-60, -10, -40, -60, 0, -30); X.bezierCurveTo(40, -60, 60, -10, 0, 30); X.fill(); X.restore(); };
     heart(-1); heart(1);
-    txt('terlalu cinta', 470, 600 + fall * .3, 64, CREAM, a * hv * (1 - br), { f: '"Pla"', w: 700, sw: 9 });
+    txt('terlalu cinta', 480, 560 + fall * .3, 72, CREAM, a * hv * (1 - br), { f: '"Pla"', w: 700, sw: 9 });
     if (br > 0) crack(470, 440, 470, 820, 31, seg(lt, c.peace - .3, c.peace), 1 - br); }
 };
 S[10] = (s, lt) => {
