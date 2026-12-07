@@ -1,0 +1,1042 @@
+{
+ "title": "Tujuan Nikah Bukan Cinta",
+ "slug": "tujuan-nikah-sakinah",
+ "format": "A-roll sinematik (klip video sumber 2:10, full-screen 9:16, satu klip per waktu) + overlay motion graphic + transisi MG/B-roll. Tanpa split atas-bawah, tanpa picture-in-picture.",
+ "style": "bebas:aroll-sinematik",
+ "style_note": "Footage di-crop penuh 9:16 (1080x1920) dari 1080x1352, fokus crop per shot. Grade hangat sinematik, grain halus, vinyet, push-in pelan (Ken Burns), light-leak/flash emas di transisi. Overlay: subtitle Indonesia besar (kata kunci emas), angka/label/ayat yang menggambar diri, bendera merah, meter stres, gelembung obrolan. Semua MG digambar kode, tanpa gambar AI.",
+ "vo_sources": {
+  "R": "output/src/aroll.mp4  (video 2:10 dari pemilik, tidak di-commit)",
+  "N": "output/src/ceramah.mp4  (video 2:51 dari pemilik, tidak di-commit)"
+ },
+ "vo_edit": [
+  [
+   "R",
+   1.65,
+   10.4,
+   1.3
+  ],
+  [
+   "N",
+   0.0,
+   8.45,
+   0.25
+  ],
+  [
+   "N",
+   8.75,
+   15.2,
+   0.15
+  ],
+  [
+   "N",
+   24.2,
+   26.95,
+   0.35
+  ],
+  [
+   "N",
+   34.25,
+   42.0,
+   0.35
+  ],
+  [
+   "N",
+   48.2,
+   51.95,
+   0.2
+  ],
+  [
+   "N",
+   60.7,
+   69.0,
+   0.4
+  ],
+  [
+   "N",
+   70.05,
+   78.15,
+   0.15
+  ],
+  [
+   "N",
+   79.35,
+   84.05,
+   0.3
+  ],
+  [
+   "N",
+   88.1,
+   91.25,
+   0.45
+  ],
+  [
+   "N",
+   101.35,
+   109.9,
+   0.4
+  ],
+  [
+   "N",
+   121.55,
+   128.65,
+   0.1
+  ],
+  [
+   "N",
+   135.45,
+   138.4,
+   0.15
+  ],
+  [
+   "N",
+   140.2,
+   142.6,
+   0.45
+  ],
+  [
+   "N",
+   148.45,
+   155.3,
+   0.25
+  ],
+  [
+   "N",
+   158.25,
+   159.85,
+   0.4
+  ],
+  [
+   "N",
+   162.74,
+   170.05,
+   0.0
+  ]
+ ],
+ "source_audio": "output/src/vo.wav",
+ "aroll": "output/src/aroll.mp4  (video 2:10 dari pemilik, tidak di-commit)",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "tail_ms": 2600,
+ "credit": "Suara: Nouman Ali Khan",
+ "scenes": [
+  {
+   "id": 1,
+   "t0": 0.0,
+   "name": "hook-syafii",
+   "thumbnail": {
+    "title": "TUJUAN NIKAH|BUKAN CINTA?",
+    "highlight": "BUKAN CINTA?",
+    "subtitle": "Lalu apa? — QS. Ar-Rum: 21",
+    "visual": "A-roll: tangan memotret Danau Segara Anak dari puncak Rinjani (shot 0), grade hangat, judul besar 2 baris"
+   },
+   "vo_src": "R 1.65–10.40 (suara asli video 2:10)",
+   "vo": "Imam Syafi'i itu pernah berkata, di antara musibah terbesar ialah kamu jatuh cinta, tetapi orang itu tidak jatuh cinta padamu.",
+   "subs": [
+    "Imam Syafi'i pernah berkata,",
+    "di antara MUSIBAH terbesar",
+    "ialah kamu JATUH CINTA,",
+    "tetapi dia TIDAK jatuh cinta padamu."
+   ],
+   "aroll": "shot 0 (memotret danau dari puncak) → shot 3 (chat 'An, dapat salam dari Rinjani') → shot 5 (dia tersenyum menatap HP) → shot 51 (lelaki lain membawa buket bunga mendekati si gadis) → shot 66 (gadis membelakangi)",
+   "mg": "Frame 0 = thumbnail utuh, push-in sudah bergerak. Pada 'Imam Syafi'i' judul melipat ke atas jadi label kecil; kutipan muncul sebagai subtitle; label kecil '— dinisbatkan kepada Imam asy-Syafi'i (Diwan)'. Pada 'tidak jatuh cinta padamu' gambar retak tipis + desaturasi.",
+   "sfx": "boom di 0, whoosh tiap potongan, retak kaca di akhir",
+   "cues_src": {
+    "syafii": [
+     "R",
+     1.76
+    ],
+    "musibah": [
+     "R",
+     4.0
+    ],
+    "cinta": [
+     "R",
+     5.44
+    ],
+    "tidak": [
+     "R",
+     7.8
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "t0": 8.75,
+   "name": "jembatan",
+   "vo": "(hening 1,3 detik)",
+   "subs": [],
+   "aroll": "B-roll shot 15 (lautan awan) dengan flash emas",
+   "mg": "Teks sinematik: 'Tapi... cinta yang BERBALAS pun belum cukup.' Light-leak transisi ke scene 3."
+  },
+  {
+   "id": 3,
+   "t0": 10.05,
+   "name": "satu-hal",
+   "vo_src": "N 0.00–8.45",
+   "vo": "Allah mentioned one thing about marriage that is on top. Number one. Everything else is later.",
+   "subs": [
+    "Allah menyebut SATU HAL tentang pernikahan",
+    "yang paling utama. NOMOR SATU.",
+    "Yang lain menyusul."
+   ],
+   "aroll": "shot 13 (rombongan mendaki punggung bukit) → shot 14 (pendaki menengadah) → shot 17 (menatap langit di puncak)",
+   "mg": "Lower-third 'Nouman Ali Khan'. Angka '1' emas raksasa menggambar dirinya di langit pada 'Number one'; tiga baris kosong '2… 3…' samar di bawahnya (open loop).",
+   "sfx": "whoosh, hit pada 'Number one'",
+   "cues_src": {
+    "one": [
+     "N",
+     0.66
+    ],
+    "number": [
+     "N",
+     4.88
+    ],
+    "later": [
+     "N",
+     6.82
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "t0": 18.6,
+   "name": "ayat",
+   "vo_src": "N 8.75–15.20 + 24.20–26.95",
+   "vo": "Wa min āyātihī an khalaqa lakum min anfusikum azwājan litaskunū ilaihā … that you could find peace.",
+   "subs": [
+    "(ayat dibaca)",
+    "agar kalian menemukan KEDAMAIAN."
+   ],
+   "aroll": "shot 16 (puncak gunung) → shot 70 (punggungan emas) → shot 73 (puncak berbatu), push-in pelan",
+   "mg": "Teks Arab QS. Ar-Rum 21 (bagian awal) muncul per kata mengikuti bacaan, diapit garis emas; terjemahan Kemenag di bawahnya: 'Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa TENTERAM kepadanya.' Kata 'litaskunū' bercahaya.",
+   "sfx": "whoosh lembut, shimmer pada 'litaskunu'",
+   "cues_src": {
+    "w0": [
+     "N",
+     8.94
+    ],
+    "w1": [
+     "N",
+     9.26
+    ],
+    "w2": [
+     "N",
+     9.92
+    ],
+    "w3": [
+     "N",
+     10.22
+    ],
+    "w4": [
+     "N",
+     10.58
+    ],
+    "w5": [
+     "N",
+     10.92
+    ],
+    "w6": [
+     "N",
+     11.1
+    ],
+    "w7": [
+     "N",
+     11.66
+    ],
+    "w8": [
+     "N",
+     12.4
+    ],
+    "w9": [
+     "N",
+     14.62
+    ],
+    "peace": [
+     "N",
+     26.17
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "t0": 28.3,
+   "name": "peringkat",
+   "vo_src": "N 34.25–42.00",
+   "vo": "And then two and three: wa ja'ala bainakum mawaddatan wa rahmah. That's two and three. Number one is peace.",
+   "subs": [
+    "Lalu yang kedua dan ketiga:",
+    "mawaddah dan rahmah.",
+    "Itu nomor dua dan tiga.",
+    "Nomor satu: KEDAMAIAN."
+   ],
+   "aroll": "shot 35 (berboncengan motor, helm) → shot 40 (tertawa di motor) → shot 46 (gadis tersenyum) → shot 63 (bergandengan tangan)",
+   "mg": "Tangga peringkat: '2 MAWADDAH · cinta' dan '3 RAHMAH · kasih sayang' masuk; pada 'Number one is peace' plakat '1 SAKINAH · ketenangan' menghantam ke posisi teratas dengan kilat emas (menjawab open loop scene 3).",
+   "sfx": "tick, tick, hit besar",
+   "cues_src": {
+    "two": [
+     "N",
+     34.84
+    ],
+    "mawaddah": [
+     "N",
+     37.3
+    ],
+    "rahmah": [
+     "N",
+     38.5
+    ],
+    "three2": [
+     "N",
+     39.3
+    ],
+    "one": [
+     "N",
+     41.0
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "t0": 36.4,
+   "name": "cinta-tanpa",
+   "vo_src": "N 48.20–51.95 + 60.70–69.00",
+   "vo": "But sometimes you can love someone without respecting them. You can love someone but hate their family. And all of these things, you know what they do? They take away the peace.",
+   "subs": [
+    "Kadang kamu bisa mencintai seseorang",
+    "tanpa MENGHORMATINYA.",
+    "Kamu bisa mencintai seseorang",
+    "tapi MEMBENCI keluarganya.",
+    "Dan semua itu, tahu apa akibatnya?",
+    "Semua itu MERENGGUT kedamaian."
+   ],
+   "aroll": "shot 56 (lelaki bicara tegang) → shot 57 (gadis menatap kaget) → shot 58 (berdiri di meja makan keluarga) → shot 59 (ibu menatap) → shot 60 (ayah menatap) → shot 65 (gadis memalingkan wajah)",
+   "mg": "Checklist bertinta: 'CINTA ✓' lalu 'HORMAT ✗', 'KELUARGANYA ✗' dicap merah. Pada 'take away the peace' kata 'SAKINAH' emas retak dan runtuh jadi debu.",
+   "sfx": "stempel ×2, retak",
+   "cues_src": {
+    "respect": [
+     "N",
+     50.83
+    ],
+    "love2": [
+     "N",
+     61.5
+    ],
+    "hate": [
+     "N",
+     62.41
+    ],
+    "family": [
+     "N",
+     63.01
+    ],
+    "things": [
+     "N",
+     66.0
+    ],
+    "take": [
+     "N",
+     67.85
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "t0": 49.0,
+   "name": "bukan-cinta",
+   "vo_src": "N 70.05–78.15 + 79.35–84.05 + 88.10–91.25",
+   "vo": "So even if love is there, peace is not there. And when peace is not there, the purpose of the marriage is gone. The purpose is not love. That comes from Allah. Your purpose is to find peace.",
+   "subs": [
+    "Jadi meski CINTA ada,",
+    "KEDAMAIAN tidak ada.",
+    "Dan saat kedamaian hilang,",
+    "tujuan pernikahan ikut HILANG.",
+    "Tujuannya BUKAN CINTA.",
+    "Cinta itu datang dari Allah.",
+    "Tujuanmu: menemukan KEDAMAIAN."
+   ],
+   "aroll": "shot 64 (lelaki termenung) → shot 67 (sendirian di ruang kaca kosong) → shot 69 (menunduk) → shot 71 (cahaya matahari di punggung bukit) → shot 15 (lautan awan) → shot 47 (pasangan memandang lembah, tenang)",
+   "mg": "Payoff hook: judul thumbnail 'TUJUAN NIKAH BUKAN CINTA' kembali sebagai stempel 'TERJAWAB'. Persamaan menggambar diri: 'CINTA = pemberian Allah' (panah ke langit) · 'TUJUAN = SAKINAH' (kotak emas).",
+   "sfx": "whoosh, hit pada 'not love', ding pada 'find peace'",
+   "cues_src": {
+    "love": [
+     "N",
+     70.78
+    ],
+    "notthere": [
+     "N",
+     72.6
+    ],
+    "gone": [
+     "N",
+     77.41
+    ],
+    "notlove": [
+     "N",
+     80.9
+    ],
+    "allah": [
+     "N",
+     83.25
+    ],
+    "peace": [
+     "N",
+     90.0
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "t0": 66.0,
+   "name": "ketenangan",
+   "vo_src": "N 101.35–109.90",
+   "vo": "My wife, my husband, they should be my calm. When I talk to them, my stress goes down.",
+   "subs": [
+    "Istriku, suamiku,",
+    "seharusnya jadi KETENANGANKU.",
+    "Saat bicara dengannya,",
+    "STRESKU TURUN."
+   ],
+   "aroll": "shot 63 (bergandengan tangan) → shot 55 (berdua di dek kapal) → shot 72 (menarik tangan pasangan saat mendaki)",
+   "mg": "Meter stres melengkung: jarum turun dari merah ke hijau pada 'stress goes down'; garis detak jantung yang kacau melandai jadi gelombang tenang.",
+   "sfx": "swoosh turun",
+   "cues_src": {
+    "calm": [
+     "N",
+     105.3
+    ],
+    "stress": [
+     "N",
+     108.43
+    ],
+    "down": [
+     "N",
+     109.25
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "t0": 74.9,
+   "name": "bendera-merah",
+   "vo_src": "N 121.55–128.65 + 135.45–138.40 + 140.20–142.60",
+   "vo": "Now if you're talking to someone and already there's drama, there's already a temper problem, and you're ignoring it because you love him too much, then you're not going to have peace later.",
+   "subs": [
+    "Kalau kamu sedang dekat dengan seseorang",
+    "dan sudah ada DRAMA,",
+    "sudah ada masalah TEMPERAMEN,",
+    "lalu kamu MENGABAIKANNYA karena terlalu cinta,",
+    "kamu TIDAK AKAN DAMAI nantinya."
+   ],
+   "aroll": "shot 52 (HP berdering, panggilan diabaikan) → shot 53 (gadis menatap HP di kaca spion) → shot 56 → shot 65 (memalingkan wajah) → shot 61 (lelaki berdiri sendiri di lobi)",
+   "mg": "Bendera merah digambar kode berkibar: '🚩 DRAMA', '🚩 TEMPERAMEN'; pada 'ignoring it' stiker hati pink menutupi bendera-bendera; pada 'not going to have peace' hati retak, bendera terlihat lagi.",
+   "sfx": "pop ×2, retak",
+   "cues_src": {
+    "drama": [
+     "N",
+     124.52
+    ],
+    "temper": [
+     "N",
+     127.3
+    ],
+    "ignoring": [
+     "N",
+     135.88
+    ],
+    "peace": [
+     "N",
+     141.58
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "t0": 88.0,
+   "name": "obrolan",
+   "vo_src": "N 148.45–155.30 + 158.25–159.85",
+   "vo": "And young men and women, when you get married, the most important conversation is going to be: what gives you peace? How can I give you that peace?",
+   "subs": [
+    "Anak muda, saat kalian menikah,",
+    "obrolan paling penting adalah:",
+    "“APA YANG MEMBUATMU DAMAI?”",
+    "“BAGAIMANA AKU memberimu kedamaian itu?”"
+   ],
+   "aroll": "shot 32 (gadis tersenyum) → shot 33 (lelaki tersenyum) → shot 34 (gadis tertawa) → shot 38 (berdua berbincang di depan toko)",
+   "mg": "Dua gelembung obrolan sinematik bergantian kiri/kanan sesuai shot-reverse-shot (bukan layar terbelah).",
+   "sfx": "pop lembut ×2",
+   "cues_src": {
+    "q1": [
+     "N",
+     154.2
+    ],
+    "q2": [
+     "N",
+     158.3
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "t0": 97.1,
+   "name": "penutup",
+   "vo_src": "N 162.74–170.05",
+   "vo": "Litaskunū ilaihā. So you can give each other peace. You give each other sakinah. That's it.",
+   "subs": [
+    "(ayat dibaca)",
+    "Supaya kalian saling memberi kedamaian.",
+    "Saling memberi SAKINAH.",
+    "Itu saja."
+   ],
+   "aroll": "shot 74 (pendaki di jalur berbatu) → shot 72 (saling menarik tangan) → shot 76 (berdua di kaki gunung) — tahan + tail 2,6 detik",
+   "mg": "Teks Arab لِتَسْكُنُوا إِلَيْهَا emas di langit. Tail (tanpa VO): kartu CTA di atas shot 76: 'Kirim ke dia yang sedang kamu pertimbangkan.' + baris loop 'Tujuan nikah bukan cinta…' kembali ke hook.",
+   "sfx": "shimmer, ding akhir",
+   "cues_src": {
+    "ar": [
+     "N",
+     162.76
+    ],
+    "give": [
+     "N",
+     165.4
+    ],
+    "sakinah": [
+     "N",
+     167.97
+    ],
+    "itsaja": [
+     "N",
+     168.78
+    ]
+   }
+  }
+ ],
+ "caption": "[Hook] Cinta yang berbalas pun belum tentu menyelamatkan pernikahan.\n[Penjelasan] Di QS. Ar-Rum: 21, Allah menyebut \"litaskunū ilaihā\" (agar kamu tenteram) lebih dulu, baru mawaddah dan rahmah. Cinta dan kasih sayang itu Allah yang menanamkan; ketenangan adalah yang kalian bangun berdua. Kalau sejak sekarang kamu sering cemas, takut salah bicara, atau dia gampang meledak, cinta tidak akan menutupinya setelah akad.\n[CTA] Simpan sebelum ta'aruf atau lamaran. Lalu jawab di komentar: satu hal apa yang paling membuatmu tenang?\n📚 Sumber:\n• QS. Ar-Rum: 21 — \"agar kamu merasa tenteram kepadanya\", lalu mawaddah dan rahmah\n• Diwan al-Imam asy-Syafi'i (dinisbatkan) — \"di antara musibah: engkau mencintai, tapi yang kau cintai tidak mencintaimu\"\n• Suara: Nouman Ali Khan (ceramah tentang tujuan pernikahan)\n#tujuanmenikah #sakinah #nasihatpernikahan #reminderislam #katakatakehidupan #creatorsearchinsights #videofypシ゚",
+ "shots": [
+  [
+   0.0,
+   1.65,
+   0.55
+  ],
+  [
+   2.2,
+   10.2,
+   0.5
+  ],
+  [
+   4.0,
+   18.4,
+   0.45
+  ],
+  [
+   5.6,
+   95.6,
+   0.5
+  ],
+  [
+   7.2,
+   114.4,
+   0.32,
+   0.6
+  ],
+  [
+   8.75,
+   38.55,
+   0.5
+  ],
+  [
+   10.05,
+   36.85,
+   0.45
+  ],
+  [
+   12.45,
+   41.35,
+   0.5
+  ],
+  [
+   15.05,
+   35.7,
+   0.5
+  ],
+  [
+   16.85,
+   47.05,
+   0.5
+  ],
+  [
+   18.6,
+   39.55,
+   0.5
+  ],
+  [
+   21.2,
+   121.9,
+   0.5
+  ],
+  [
+   23.0,
+   124.7,
+   0.5
+  ],
+  [
+   25.3,
+   86.7,
+   0.5
+  ],
+  [
+   28.3,
+   68.7,
+   0.5
+  ],
+  [
+   30.3,
+   80.05,
+   0.5
+  ],
+  [
+   32.05,
+   85.8,
+   0.5
+  ],
+  [
+   33.55,
+   77.3,
+   0.5
+  ],
+  [
+   36.4,
+   93.45,
+   0.5
+  ],
+  [
+   38.4,
+   102.15,
+   0.5
+  ],
+  [
+   40.4,
+   103.72,
+   0.5
+  ],
+  [
+   41.6,
+   104.4,
+   0.5
+  ],
+  [
+   42.5,
+   105.0,
+   0.5
+  ],
+  [
+   43.3,
+   110.85,
+   0.5,
+   0.5
+  ],
+  [
+   46.9,
+   108.65,
+   0.5
+  ],
+  [
+   49.0,
+   66.75,
+   0.5
+  ],
+  [
+   50.9,
+   120.75,
+   0.5
+  ],
+  [
+   52.7,
+   105.55,
+   0.5
+  ],
+  [
+   54.6,
+   116.35,
+   0.5
+  ],
+  [
+   57.3,
+   122.85,
+   0.5
+  ],
+  [
+   58.5,
+   38.55,
+   0.5
+  ],
+  [
+   59.7,
+   121.9,
+   0.5
+  ],
+  [
+   62.3,
+   86.75,
+   0.5
+  ],
+  [
+   64.3,
+   100.45,
+   0.5
+  ],
+  [
+   66.0,
+   107.55,
+   0.5
+  ],
+  [
+   68.2,
+   72.65,
+   0.5
+  ],
+  [
+   70.6,
+   71.75,
+   0.5
+  ],
+  [
+   72.0,
+   99.15,
+   0.5
+  ],
+  [
+   73.4,
+   123.65,
+   0.5
+  ],
+  [
+   74.9,
+   97.3,
+   0.5
+  ],
+  [
+   76.8,
+   98.25,
+   0.5
+  ],
+  [
+   78.6,
+   90.55,
+   0.5
+  ],
+  [
+   80.6,
+   102.15,
+   0.5
+  ],
+  [
+   82.1,
+   27.05,
+   0.5
+  ],
+  [
+   83.7,
+   24.6,
+   0.5
+  ],
+  [
+   85.4,
+   113.4,
+   0.5
+  ],
+  [
+   88.0,
+   65.7,
+   0.5
+  ],
+  [
+   89.9,
+   66.75,
+   0.5
+  ],
+  [
+   91.5,
+   84.7,
+   0.5
+  ],
+  [
+   93.5,
+   67.85,
+   0.5
+  ],
+  [
+   95.2,
+   74.0,
+   0.5
+  ],
+  [
+   97.1,
+   125.95,
+   0.5
+  ],
+  [
+   99.3,
+   123.65,
+   0.5
+  ],
+  [
+   101.3,
+   6.8,
+   0.5
+  ],
+  [
+   103.5,
+   128.35,
+   0.5
+  ]
+ ],
+ "subs_src": [
+  [
+   "R",
+   1.76,
+   3.5,
+   "Imam Syafi'i pernah berkata,"
+  ],
+  [
+   "R",
+   3.5,
+   5.04,
+   "di antara *MUSIBAH* terbesar"
+  ],
+  [
+   "R",
+   5.04,
+   6.44,
+   "ialah kamu *JATUH CINTA*,"
+  ],
+  [
+   "R",
+   6.44,
+   8.95,
+   "tetapi dia *TIDAK* jatuh cinta padamu."
+  ],
+  [
+   "N",
+   0.0,
+   2.84,
+   "Allah menyebut *SATU HAL* tentang pernikahan"
+  ],
+  [
+   "N",
+   2.84,
+   5.82,
+   "yang paling utama. *NOMOR SATU.*"
+  ],
+  [
+   "N",
+   5.82,
+   8.45,
+   "Yang lain menyusul."
+  ],
+  [
+   "N",
+   24.25,
+   26.95,
+   "agar kalian menemukan *KEDAMAIAN*."
+  ],
+  [
+   "N",
+   34.4,
+   36.0,
+   "Lalu yang kedua dan ketiga:"
+  ],
+  [
+   "N",
+   36.0,
+   39.2,
+   "*mawaddah* dan *rahmah*."
+  ],
+  [
+   "N",
+   39.2,
+   40.6,
+   "Itu nomor dua dan tiga."
+  ],
+  [
+   "N",
+   40.6,
+   42.0,
+   "Nomor satu: *KEDAMAIAN*."
+  ],
+  [
+   "N",
+   48.2,
+   50.0,
+   "Kadang kamu bisa mencintai seseorang"
+  ],
+  [
+   "N",
+   50.0,
+   51.95,
+   "tanpa *MENGHORMATINYA*."
+  ],
+  [
+   "N",
+   60.7,
+   62.1,
+   "Kamu bisa mencintai seseorang"
+  ],
+  [
+   "N",
+   62.1,
+   63.9,
+   "tapi *MEMBENCI* keluarganya."
+  ],
+  [
+   "N",
+   63.95,
+   67.6,
+   "Dan semua itu, tahu apa akibatnya?"
+  ],
+  [
+   "N",
+   67.65,
+   69.0,
+   "Semua itu *MERENGGUT* kedamaian."
+  ],
+  [
+   "N",
+   70.05,
+   71.85,
+   "Jadi meski *CINTA* ada,"
+  ],
+  [
+   "N",
+   71.85,
+   73.5,
+   "*KEDAMAIAN* tidak ada."
+  ],
+  [
+   "N",
+   73.5,
+   75.4,
+   "Dan saat kedamaian hilang,"
+  ],
+  [
+   "N",
+   75.4,
+   78.15,
+   "tujuan pernikahan ikut *HILANG*."
+  ],
+  [
+   "N",
+   79.35,
+   81.9,
+   "Tujuannya *BUKAN CINTA*."
+  ],
+  [
+   "N",
+   81.9,
+   84.05,
+   "Cinta itu datang dari Allah."
+  ],
+  [
+   "N",
+   88.1,
+   91.25,
+   "Tujuanmu: menemukan *KEDAMAIAN*."
+  ],
+  [
+   "N",
+   101.75,
+   104.6,
+   "Istriku, suamiku,"
+  ],
+  [
+   "N",
+   104.6,
+   106.3,
+   "seharusnya jadi *KETENANGANKU*."
+  ],
+  [
+   "N",
+   106.3,
+   108.1,
+   "Saat bicara dengannya,"
+  ],
+  [
+   "N",
+   108.1,
+   109.9,
+   "*STRESKU TURUN*."
+  ],
+  [
+   "N",
+   121.6,
+   124.0,
+   "Kalau kamu sedang dekat dengan seseorang"
+  ],
+  [
+   "N",
+   124.0,
+   125.2,
+   "dan sudah ada *DRAMA*,"
+  ],
+  [
+   "N",
+   125.2,
+   128.65,
+   "sudah ada masalah *TEMPERAMEN*,"
+  ],
+  [
+   "N",
+   135.45,
+   138.4,
+   "lalu kamu *MENGABAIKANNYA* karena terlalu cinta,"
+  ],
+  [
+   "N",
+   140.2,
+   142.6,
+   "kamu *TIDAK AKAN DAMAI* nantinya."
+  ],
+  [
+   "N",
+   148.45,
+   150.9,
+   "Anak muda, saat kalian menikah,"
+  ],
+  [
+   "N",
+   151.4,
+   154.1,
+   "obrolan paling penting adalah:"
+  ],
+  [
+   "N",
+   154.1,
+   155.3,
+   "“*APA YANG MEMBUATMU DAMAI?*”"
+  ],
+  [
+   "N",
+   158.25,
+   159.85,
+   "“*BAGAIMANA AKU* memberimu kedamaian itu?”"
+  ],
+  [
+   "N",
+   165.25,
+   166.8,
+   "Supaya kalian saling memberi kedamaian."
+  ],
+  [
+   "N",
+   166.85,
+   168.6,
+   "Saling memberi *SAKINAH*."
+  ],
+  [
+   "N",
+   168.7,
+   170.05,
+   "Itu saja."
+  ]
+ ]
+}

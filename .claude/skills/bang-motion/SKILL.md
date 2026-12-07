@@ -627,6 +627,22 @@ When the owner supplies a video/audio and asks for motion graphics over ITS voic
 3. `python3 scripts/source_audio_produce.py output/storyboard.json output/final.mp4 --html=<custom page> [--check-only]` — SFX via score.py,
    voice + SFX mastered to −14 LUFS, HyperFrames build, pre-render QA, render, watermark, final QA. Example: `examples/tentang-hidup.tinta-pelita.*`.
 
+## A-roll videos (owner request, 2026-12-07: "klip video sumber sebagai A-roll + VO dari video lain, bebas dikombinasi MG/B-roll")
+
+When the owner supplies footage to cut as A-roll and a voice (from the same or another video):
+- Layout rule (owner): footage FULL-SCREEN 9:16, ONE clip at a time — never stacked, split top/bottom or picture-in-picture.
+  Motion graphics/B-roll as transitions are fine; MG over the A-roll is for a cinematic look (push-in, grain, vignette,
+  flash/light leak, text and drawn props). Use MANY short A-roll cuts (±1.5–2.5 s) synced to the words.
+- Voice: `"vo_sources"` + `"vo_edit"` (source pieces, cut on silences; check each piece's first/last word with STT) →
+  `scripts/vo_edit.py`. A foreign-language voice gets Indonesian PHRASE subtitles: `"subs_src"` [src, start, end, "*KEYWORD* gold"].
+- Footage: `"shots"` [[timeline_s, src_in_s, focus_x, speed?]] — detect source cuts (ffmpeg scene > 0.3), make a numbered
+  per-shot contact sheet, pick shots per line; a shot shorter than its beat is slowed (frame-blended). Check the cut track's
+  contact sheet for dark/back-of-head frames and readable brand/institution signage before rendering.
+- MG cues: scenes[].cues_src {"name": [src, source_s]} → scene-local seconds in the page.
+- `python3 scripts/aroll_produce.py output/storyboard.json output/final.mp4 --html=<page> [--check-only|--track-only|--draft]`
+  (track → subtitles/cues → `source_audio_produce.py`). Then `npx hyperframes snapshot output/hf --at ...` to look at the canvas.
+  Example: `examples/tujuan-nikah.aroll.*`. Credit the speaker on screen and in the caption; footage owned by others may be claimed.
+
 ## Error handling
 
 | Error | Action |

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="id">
+<!-- "Tujuan Nikah Bukan Cinta" — A-roll sinematik (owner request 2026-12-07): footage of the owner's 2:10 video, full-screen 9:16,
+     ONE clip at a time (never stacked / split top-bottom / picture-in-picture), cut by scripts/aroll_produce.py into assets/aroll.mp4.
+     Over it: cinematic treatment (push-in per shot, grain, vignette, flash + light leak on cuts) and motion graphics drawn on one
+     canvas (ayat, ranking, checklist, meter, red flags, chat bubbles), Indonesian phrase subtitles (the voice is English).
+     HyperFrames contract: one paused GSAP timeline at window.__timelines["root"]; one driver tween redraws the canvas and sets the
+     video's transform/filter as a pure function of timeline time (seeded noise only). Placeholder: __TOTAL_S__ -->
+<head>
+<meta charset="utf-8">
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/props.js"></script>
+<style>
+@font-face{font-family:"Bar";font-weight:800;src:url("assets/fonts/lemo/barlowc-800.woff2")}
+@font-face{font-family:"Arc";font-weight:900;src:url("assets/fonts/lemo/archivo-900.woff2")}
+@font-face{font-family:"Jak";font-weight:800;src:url("assets/fonts/lemo/jakarta-800.woff2")}
+@font-face{font-family:"Pla";font-style:italic;font-weight:700;src:url("assets/fonts/lemo/playfair-700i.woff2")}
+@font-face{font-family:"Cin";font-weight:600;src:url("assets/fonts/lemo/cinzel-600.woff2")}
+@font-face{font-family:"Int";font-weight:500;src:url("assets/fonts/lemo/inter-500.woff2")}
+@font-face{font-family:"Ami";font-weight:700;src:url("assets/fonts/amiri-arabic-700-normal.woff2")}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#05070c}
+#ar{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 45%}
+#fx{position:absolute;left:0;top:0}
+</style></head><body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="__TOTAL_S__" data-width="1080" data-height="1920">
+  <video id="ar" src="assets/aroll.mp4" muted playsinline data-start="0" data-duration="__TOTAL_S__"></video>
+  <audio id="vo" src="assets/audio.mp3" data-start="0" data-duration="__TOTAL_S__"></audio>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+</div>
+<script>
+(function () {
+const P = window.PROPS, W = 1080, H = 1920, TAU = Math.PI * 2;
+const tl = gsap.timeline({ paused: true });
+const cv = document.getElementById('fx'), X = cv.getContext('2d'), VID = document.getElementById('ar');
+const GOLD = '#f2c063', GOLD2 = '#ffe0a0', CREAM = '#fbf3e4', RED = '#e8503a', PINK = '#f27aa0', GREEN = '#7fd59a', INK = '#07090f';
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3), eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const s = 1.7; return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, u) => a + (b - a) * u;
+const hash = (n, s = 0) => { const x = Math.sin(n * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+const fade = (lt, a, b, c, d) => seg(lt, a, b) * (1 - seg(lt, c, d));
+
+const SC = P.scenes.map((s, i) => { const t0 = s.startMs / 1000, d = s.durationMs / 1000; return { ...s, i, t0, d, t1: t0 + d, c: s.cues || {} }; });
+const T = P.totalMs / 1000;
+const SUBS = P.words.map(w => ({ a: w.startMs / 1000, b: w.endMs / 1000, text: w.text }));
+const VO_END = SUBS.length ? SUBS[SUBS.length - 1].b : T;
+const SHOTS = (P.theme.shots || []).map((s, i, A) => ({ at: s[0], to: i + 1 < A.length ? A[i + 1][0] : T, i }));
+const SCENE_CUTS = new Set(SC.map(s => s.t0.toFixed(2)));
+
+// ------------------------------------------------------------------ static layers: vignette + 6 grain frames
+const VIG = (() => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const r = g.createRadialGradient(W / 2, H * .46, H * .28, W / 2, H * .5, H * .78); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,.62)');
+  g.fillStyle = r; g.fillRect(0, 0, W, H);
+  const b = g.createLinearGradient(0, H * .58, 0, H); b.addColorStop(0, 'rgba(0,0,0,0)'); b.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = b; g.fillRect(0, 0, W, H);
+  return c; })();
+const TONE = (() => { const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffb46a'); g.addColorStop(.45, '#f0a868'); g.addColorStop(.8, '#3a5a86'); g.addColorStop(1, '#2a4a7a'); return g; })();
+const GRAIN = [0, 1, 2, 3, 4, 5].map(k => { const c = document.createElement('canvas'); c.width = 270; c.height = 480; const g = c.getContext('2d');
+  const im = g.createImageData(270, 480); for (let i = 0; i < im.data.length; i += 4) { const v = hash(i * .37 + k * 91.3, k) * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0); return c; });
+
+// ------------------------------------------------------------------ text helpers
+function txt(s, x, y, size, color, a = 1, o = {}) {
+  if (a <= 0) return; X.save(); X.globalAlpha *= a; X.font = `${o.w || 900} ${size}px ${o.f || '"Arc"'}`; X.textAlign = o.al || 'center'; X.textBaseline = 'alphabetic';
+  if (o.ls) X.letterSpacing = o.ls + 'px';
+  const mw = o.max || 940, tw = X.measureText(s).width;   // never wider than the safe area
+  if (tw > mw) { size *= mw / tw; X.font = `${o.w || 900} ${size}px ${o.f || '"Arc"'}`; }
+  if (o.stroke !== false) { X.lineJoin = 'round'; X.lineWidth = o.sw || size * .16; X.strokeStyle = 'rgba(4,5,9,.85)'; X.strokeText(s, x, y); }
+  X.shadowColor = o.glow ? color : 'rgba(0,0,0,.6)'; X.shadowBlur = o.glow || 18; X.shadowOffsetY = o.glow ? 0 : 6;
+  X.fillStyle = color; X.fillText(s, x, y); X.restore();
+}
+// line with *gold* keywords, centred at x; returns width
+function rich(s, x, y, size, a = 1, o = {}) {
+  if (a <= 0) return 0; const font = `${o.w || 800} ${size}px ${o.f || '"Jak"'}`; X.save(); X.font = font;
+  const parts = s.split('*').map((p, i) => ({ p, k: i % 2 === 1 })).filter(q => q.p);
+  const widths = parts.map(q => X.measureText(q.p).width); const tw = widths.reduce((u, v) => u + v, 0);
+  let cx = x - tw / 2; X.globalAlpha *= a; X.textAlign = 'left'; X.lineJoin = 'round';
+  parts.forEach((q, i) => { X.lineWidth = size * .2; X.strokeStyle = 'rgba(3,4,8,.9)'; X.strokeText(q.p, cx, y);
+    X.shadowColor = q.k ? 'rgba(242,192,99,.75)' : 'rgba(0,0,0,.7)'; X.shadowBlur = q.k ? 22 : 14; X.fillStyle = q.k ? GOLD2 : CREAM; X.fillText(q.p, cx, y); X.shadowBlur = 0; cx += widths[i]; });
+  X.restore(); return tw;
+}
+function wrapRich(s, maxW, size, o = {}) {   // split a phrase into lines (keeps *…* pairs balanced)
+  X.save(); X.font = `${o.w || 800} ${size}px ${o.f || '"Jak"'}`; const words = s.split(' '); const lines = []; let cur = '', open = false;
+  for (const w of words) { const test = cur ? cur + ' ' + w : w; if (X.measureText(test.replace(/\*/g, '')).width > maxW && cur) {
+      lines.push(open ? cur + '*' : cur); cur = (open ? '*' : '') + w; } else cur = test;
+    if ((w.match(/\*/g) || []).length % 2) open = !open; }
+  lines.push(cur); X.restore(); return lines;
+}
+function glass(x, y, w, h, a, border = GOLD, r = 22) {
+  if (a <= 0) return; X.save(); X.globalAlpha *= a; X.fillStyle = 'rgba(8,10,18,.62)'; X.strokeStyle = border; X.lineWidth = 3;
+  X.shadowColor = 'rgba(0,0,0,.5)'; X.shadowBlur = 30; X.beginPath(); X.roundRect(x, y, w, h, r); X.fill(); X.shadowBlur = 0; X.stroke(); X.restore();
+}
+function glow(x, y, r, rgb, a) { if (a <= 0) return; X.save(); X.globalCompositeOperation = 'lighter'; const g = X.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); X.fillStyle = g; X.fillRect(x - r, y - r, r * 2, r * 2); X.restore(); }
+function shade(a, top = .0) { if (a <= 0) return; X.save(); const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(3,4,8,${a})`); g.addColorStop(.62, `rgba(3,4,8,${a * .75})`); g.addColorStop(1, `rgba(3,4,8,${a * .4 + top})`); X.fillStyle = g; X.fillRect(0, 0, W, H); X.restore(); }
+function rule(cx, y, half, a, u = 1) {   // gold rule with diamond ornaments, drawn from the centre
+  if (a <= 0) return; const L = half * eo(u); X.save(); X.globalAlpha *= a; X.strokeStyle = GOLD; X.lineWidth = 3; X.shadowColor = GOLD; X.shadowBlur = 10;
+  X.beginPath(); X.moveTo(cx - L, y); X.lineTo(cx + L, y); X.stroke(); X.fillStyle = GOLD2;
+  for (const dx of [-L, 0, L]) { X.beginPath(); X.moveTo(cx + dx, y - 11); X.lineTo(cx + dx + 11, y); X.lineTo(cx + dx, y + 11); X.lineTo(cx + dx - 11, y); X.closePath(); X.fill(); }
+  X.restore();
+}
+function arabic(s, x, y, size, a, u = 1, color = GOLD2) {   // RTL reveal from the right
+  if (a <= 0) return; X.save(); X.globalAlpha *= a; X.font = `700 ${size}px "Ami"`; X.direction = 'rtl'; X.textAlign = 'center';
+  const w = X.measureText(s).width + 40; const r = x + w / 2; X.beginPath(); X.rect(r - w * eio(u), y - size * 1.5, w * eio(u), size * 2.4); X.clip();
+  X.fillStyle = 'rgba(0,0,0,.75)'; X.fillText(s, x + 3, y + 7); X.shadowColor = 'rgba(255,200,110,.7)'; X.shadowBlur = 24; X.fillStyle = color; X.fillText(s, x, y); X.restore();
+}
+function stamp(s, x, y, size, color, u, rot = -.12) {   // slams in from big
+  if (u <= 0) return; const k = lerp(2.2, 1, back(u)); X.save(); X.translate(x, y); X.rotate(rot); X.scale(k, k); X.globalAlpha *= clamp(u * 3);
+  X.font = `900 ${size}px "Arc"`; X.textAlign = 'center'; X.textBaseline = 'middle'; const w = X.measureText(s).width + size * .7;
+  X.strokeStyle = color; X.lineWidth = 7; X.beginPath(); X.roundRect(-w / 2, -size * .78, w, size * 1.5, 12); X.stroke();
+  X.fillStyle = color; X.shadowColor = color; X.shadowBlur = 16; X.fillText(s, 0, 4); X.restore();
+}
+function chip(label, mark, x, y, a, ok, sl = 0) {
+  if (a <= 0) return; X.save(); X.translate(x - 60 * (1 - eo(a)) + sl, y); X.globalAlpha *= clamp(a * 2); X.font = '900 54px "Arc"';
+  const w = X.measureText(label).width + 140; glass(0, -50, w, 92, 1, ok ? GREEN : RED, 46);
+  X.fillStyle = ok ? GREEN : RED; X.beginPath(); X.arc(48, -4, 28, 0, TAU); X.fill(); X.fillStyle = INK; X.font = '900 40px "Arc"'; X.textAlign = 'center'; X.fillText(mark, 48, 10);
+  X.textAlign = 'left'; X.fillStyle = CREAM; X.font = '900 54px "Arc"'; X.fillText(label, 96, 16); X.restore();
+}
+function crack(x0, y0, x1, y1, seed, u, a = 1) {   // jagged white crack drawn along a line
+  if (u <= 0) return; const n = 14; X.save(); X.globalAlpha *= a; X.strokeStyle = 'rgba(255,255,255,.9)'; X.lineWidth = 4; X.shadowColor = '#fff'; X.shadowBlur = 12; X.beginPath();
+  for (let k = 0; k <= n * u; k++) { const f = k / n, px = lerp(x0, x1, f) + (hash(k, seed) - .5) * 70, py = lerp(y0, y1, f) + (hash(k, seed + 1) - .5) * 40; k ? X.lineTo(px, py) : X.moveTo(px, py); }
+  X.stroke(); X.restore();
+}
+function bubble(s, x, y, w, a, left, col = CREAM) {
+  if (a <= 0) return; const lines = wrapRich(s, w - 80, 54); const h = 60 + lines.length * 66; const k = lerp(.6, 1, back(a));
+  X.save(); X.translate(x + w / 2, y + h / 2); X.scale(k, k); X.globalAlpha *= clamp(a * 2); X.translate(-w / 2, -h / 2);
+  X.fillStyle = 'rgba(251,243,228,.96)'; X.shadowColor = 'rgba(0,0,0,.45)'; X.shadowBlur = 30; X.beginPath(); X.roundRect(0, 0, w, h, 40); X.fill();
+  X.beginPath(); const tx = left ? 70 : w - 70; X.moveTo(tx - 26, h - 4); X.lineTo(tx + (left ? -40 : 40), h + 44); X.lineTo(tx + 26, h - 4); X.fill(); X.shadowBlur = 0;
+  X.fillStyle = INK; X.font = '800 54px "Jak"'; X.textAlign = 'center'; lines.forEach((l, i) => X.fillText(l.replace(/\*/g, ''), w / 2, 92 + i * 66)); X.restore();
+}
+
+// ------------------------------------------------------------------ per-scene motion graphics (lt = seconds into the scene)
+const S = {};
+S[1] = (s, lt) => {   // thumbnail at frame 0 -> Syafi'i quote -> crack
+  const c = s.c, out = seg(lt, c.musibah - .6, c.musibah);   // hook title holds ~1.8 s, then the quote takes over
+  if (out < 1) { const y = -260 * eio(out), a = 1 - out;
+    shade(.5 * a); txt('TUJUAN NIKAH', 540, 560 + y, 136, CREAM, a, { f: '"Arc"' }); txt('BUKAN CINTA?', 540, 720 + y, 156, GOLD2, a, { glow: 26 });
+    rule(540, 790 + y, 300, a); txt('Lalu apa?  —  QS. Ar-Rum: 21', 540, 860 + y, 46, CREAM, a, { f: '"Jak"', w: 800, sw: 8 }); }
+  const q = seg(lt, c.musibah - .3, c.musibah + .3) * (1 - seg(lt, s.d - .3, s.d));
+  txt('IMAM ASY-SYAFI\'I', 540, 420, 64, GOLD2, q, { f: '"Cin"', w: 600, ls: 4, sw: 10 });
+  txt('(dinisbatkan — Diwan asy-Syafi\'i)', 540, 476, 32, CREAM, q * .85, { f: '"Int"', w: 500, sw: 6 });
+  rule(540, 512, 170, q, seg(lt, c.musibah - .3, c.musibah + .6));
+  const k = seg(lt, c.tidak + .35, c.tidak + 1.0);
+  crack(80, 300, 1000, 1500, 7, k, .9); crack(1000, 500, 200, 1650, 13, seg(lt, c.tidak + .55, c.tidak + 1.1), .7);
+};
+S[2] = (s, lt) => {   // bridge: silent beat
+  shade(.45 * fade(lt, 0, .3, s.d - .25, s.d));
+  txt('Tapi…', 540, 760, 70, CREAM, seg(lt, .05, .35), { f: '"Pla"', w: 700, sw: 10 });
+  txt('cinta yang BERBALAS', 540, 880, 86, GOLD2, seg(lt, .25, .6), { glow: 20 });
+  txt('pun belum cukup.', 540, 980, 70, CREAM, seg(lt, .45, .8), { f: '"Pla"', w: 700, sw: 10 });
+};
+S[3] = (s, lt) => {
+  const c = s.c, lb = fade(lt, .3, .8, 5.2, 5.8);
+  if (lb > 0) { X.save(); X.translate(-80 * (1 - eo(lb)), 0); X.globalAlpha = lb; X.fillStyle = GOLD; X.fillRect(70, 1130, 8, 108);
+    txt('NOUMAN ALI KHAN', 96, 1180, 60, CREAM, 1, { al: 'left', f: '"Bar"', w: 800, ls: 2, sw: 10 }); txt('ceramah · tujuan pernikahan', 96, 1228, 34, GOLD2, 1, { al: 'left', f: '"Int"', w: 500, sw: 6 }); X.restore(); }
+  const one = seg(lt, c.number - .1, c.number + .5);
+  if (one > 0) { const k = lerp(1.6, 1, back(one)); X.save(); X.translate(540, 700); X.scale(k, k); X.globalAlpha = clamp(one * 2);
+    X.font = '900 520px "Arc"'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.lineWidth = 10; X.strokeStyle = GOLD2; X.shadowColor = GOLD; X.shadowBlur = 40;
+    X.setLineDash([2200]); X.lineDashOffset = 2200 * (1 - eo(seg(lt, c.number, c.number + 1.2))); X.strokeText('1', 0, 0); X.setLineDash([]);
+    X.globalAlpha *= .9 * seg(lt, c.number + .3, c.number + 1); X.fillStyle = 'rgba(242,192,99,.35)'; X.fillText('1', 0, 0); X.restore();
+    glow(540, 700, 420, '255,210,130', .25 * one); }
+  const g = seg(lt, c.later - .2, c.later + .5);
+  txt('2', 380, 1050, 120, 'rgba(251,243,228,.55)', g, { sw: 10 }); txt('3', 700, 1050, 120, 'rgba(251,243,228,.55)', g, { sw: 10 });
+  txt('menyusul…', 540, 1050, 44, CREAM, g * .8, { f: '"Pla"', w: 700, sw: 8 });
+};
+S[4] = (s, lt) => {   // QS Ar-Rum 21, word by word with the recitation
+  const c = s.c, endA = s.d - .2, a = fade(lt, 0, .5, endA, s.d);
+  shade(.42 * a);
+  const L = [['وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم', c.w0, c.w4 + .45, 92, 470], ['مِّنْ أَنفُسِكُمْ أَزْوَاجًا', c.w5, c.w7 + .7, 92, 600], ['لِّتَسْكُنُوا إِلَيْهَا', c.w8, c.w9 + .55, 128, 760]];
+  rule(540, 340, 360, a, seg(lt, 0, 1));
+  L.forEach(([t, a0, a1, sz, y], i) => arabic(t, 540, y, sz, a, seg(lt, a0 - .1, a1), i === 2 ? GOLD2 : CREAM));
+  glow(540, 740, 380, '255,205,120', .22 * seg(lt, c.w8, c.w8 + 1) * a);
+  rule(540, 850, 360, a, seg(lt, c.w8, c.w9 + 1));
+  const tr = a * seg(lt, c.w2, c.w2 + .8);
+  ['Di antara tanda-tanda (kebesaran)-Nya ialah', 'Dia menciptakan pasangan-pasangan untukmu', 'dari (jenis) dirimu sendiri agar kamu merasa *TENTERAM*', 'kepadanya.'].forEach((l, i) =>
+    rich(l, 540, 940 + i * 54, 38, tr * seg(lt, c.w2 + i * .5, c.w2 + .8 + i * .5), { w: 800 }));
+  txt('QS. AR-RUM : 21', 540, 1180, 40, GOLD2, tr, { f: '"Cin"', w: 600, ls: 5, sw: 8 });
+};
+S[5] = (s, lt) => {   // ranking: 2 & 3 first, then SAKINAH slams into the top slot
+  const c = s.c, a = 1 - seg(lt, s.d - .3, s.d);
+  const slot = (y, u) => { if (u <= 0) return; X.save(); X.globalAlpha = u * a; X.setLineDash([16, 12]); X.strokeStyle = 'rgba(251,243,228,.7)'; X.lineWidth = 3; X.beginPath(); X.roundRect(150, y - 62, 780, 112, 24); X.stroke(); X.restore(); };
+  const plate = (n, name, sub, y, u, col) => { if (u <= 0) return; X.save(); X.globalAlpha = a; X.translate(120 * (1 - eo(u)), 0); X.globalAlpha *= clamp(u * 2);
+    glass(150, y - 62, 780, 112, 1, col, 24); txt(n, 220, y + 22, 76, col, 1, { sw: 8 }); txt(name, 290, y + 18, 64, CREAM, 1, { al: 'left', sw: 8 });
+    txt(sub, 900, y + 14, 34, col, 1, { al: 'right', f: '"Int"', w: 500, sw: 5 }); X.restore(); };
+  slot(380, seg(lt, c.two - .2, c.two + .4));
+  plate('2', 'MAWADDAH', 'cinta', 530, seg(lt, c.mawaddah - .3, c.mawaddah + .3), CREAM);
+  plate('3', 'RAHMAH', 'kasih sayang', 670, seg(lt, c.rahmah - .3, c.rahmah + .3), CREAM);
+  const one = seg(lt, c.one - .15, c.one + .35);
+  if (one > 0) { const k = lerp(1.7, 1, back(one)); X.save(); X.globalAlpha = a; X.translate(540, 380); X.scale(k, k); X.translate(-540, -380); X.globalAlpha *= clamp(one * 2.5);
+    glass(150, 318, 780, 124, 1, GOLD2, 24); txt('1', 220, 410, 90, GOLD2, 1, { glow: 22 }); txt('SAKINAH', 290, 406, 76, GOLD2, 1, { al: 'left', glow: 18 });
+    txt('ketenangan', 900, 400, 36, GOLD2, 1, { al: 'right', f: '"Int"', w: 500, sw: 5 }); X.restore();
+    glow(540, 380, 600, '255,210,130', .5 * (1 - seg(lt, c.one + .1, c.one + 1.2))); }
+};
+S[6] = (s, lt) => {   // love ✓, respect ✗, family ✗ -> SAKINAH cracks and falls
+  const c = s.c, a = 1 - seg(lt, s.d - .3, s.d);
+  X.save(); X.globalAlpha = a;
+  chip('CINTA', '✓', 110, 420, seg(lt, .4, 1), true);
+  chip('HORMAT', '✕', 110, 540, seg(lt, c.respect - .1, c.respect + .4), false);
+  chip('KELUARGANYA', '✕', 110, 660, seg(lt, c.family - .1, c.family + .4), false);
+  const sk = seg(lt, c.take - .4, c.take + .1), br = seg(lt, c.take + .45, c.take + 1.6);
+  if (sk > 0) { const dy = 300 * br * br;
+    X.save(); X.beginPath(); X.rect(0, 0, 540, H); X.clip(); X.translate(-30 * br, dy * .8); X.rotate(-.06 * br); txt('SAKINAH', 540, 900, 150, GOLD2, sk * (1 - br * .8), { glow: 26 }); X.restore();
+    X.save(); X.beginPath(); X.rect(540, 0, 540, H); X.clip(); X.translate(30 * br, dy); X.rotate(.06 * br); txt('SAKINAH', 540, 900, 150, GOLD2, sk * (1 - br * .8), { glow: 26 }); X.restore();
+    crack(540, 760, 540, 960, 21, seg(lt, c.take + .1, c.take + .5));
+    for (let k = 0; k < 26; k++) { const u = br; if (u <= 0) break; X.fillStyle = `rgba(255,224,160,${.8 * (1 - u)})`; X.beginPath(); X.arc(340 + hash(k, 5) * 400 + (hash(k, 6) - .5) * 200 * u, 900 + u * u * (300 + hash(k, 7) * 500), 3 + hash(k, 8) * 4, 0, TAU); X.fill(); } }
+  X.restore();
+};
+S[7] = (s, lt) => {   // the hook's question answered
+  const c = s.c, a = 1 - seg(lt, s.d - .3, s.d);
+  X.save(); X.globalAlpha = a;
+  const p1 = fade(lt, c.love - .2, c.love + .3, c.gone + .2, c.gone + .6);
+  chip('CINTA', '✓', 110, 440, seg(lt, c.love - .2, c.love + .3) * (p1 > 0 ? 1 : 0), true);
+  chip('KEDAMAIAN', '✕', 110, 560, seg(lt, c.notthere - .1, c.notthere + .4) * (1 - seg(lt, c.gone + .2, c.gone + .6)), false);
+  const q = fade(lt, c.notlove - .5, c.notlove, c.allah - .3, c.allah + .2);
+  if (q > 0) { shade(.35 * q); txt('TUJUAN NIKAH', 540, 560, 120, CREAM, q); txt('BUKAN CINTA', 540, 700, 138, GOLD2, q, { glow: 24 });
+    stamp('TERJAWAB', 760, 820, 64, RED, seg(lt, c.notlove + .5, c.notlove + .9) * q, -.16); }
+  const al = fade(lt, c.allah - .1, c.allah + .4, c.peace - .6, c.peace - .2);
+  if (al > 0) { glow(540, 300, 520, '255,225,170', .35 * al); txt('CINTA', 540, 640, 110, CREAM, al);
+    txt('= pemberian Allah', 540, 730, 60, GOLD2, al * seg(lt, c.allah + .2, c.allah + .7), { f: '"Pla"', w: 700, sw: 10 });
+    X.save(); X.globalAlpha = al; X.strokeStyle = GOLD2; X.lineWidth = 5; X.shadowColor = GOLD; X.shadowBlur = 14; const u = eo(seg(lt, c.allah, c.allah + .9));
+    X.beginPath(); X.moveTo(540, 540); X.lineTo(540, 540 - 180 * u); X.moveTo(518, 540 - 180 * u + 26); X.lineTo(540, 540 - 180 * u); X.lineTo(562, 540 - 180 * u + 26); X.stroke(); X.restore(); }
+  const pz = seg(lt, c.peace - .4, c.peace + .3);
+  if (pz > 0) { const k = lerp(.7, 1, back(pz)); X.save(); X.translate(540, 640); X.scale(k, k); X.translate(-540, -640);
+    glass(140, 520, 800, 230, pz, GOLD2, 28); txt('TUJUAN NIKAH =', 540, 610, 60, CREAM, pz, { sw: 8 }); txt('SAKINAH', 540, 718, 112, GOLD2, pz, { glow: 24 }); X.restore();
+    glow(540, 640, 600, '255,210,130', .3 * pz * (1 - seg(lt, c.peace + .3, c.peace + 1.6))); }
+  X.restore();
+};
+S[8] = (s, lt) => {   // stress meter falls, heartbeat calms
+  const c = s.c, a = fade(lt, .2, .7, s.d - .35, s.d);
+  if (a <= 0) return; X.save(); X.globalAlpha = a;
+  const cx = 540, cy = 640, R = 230;
+  for (let k = 0; k < 40; k++) { const f = k / 39, ang = Math.PI + f * Math.PI; X.strokeStyle = `hsl(${lerp(130, 2, f)},75%,60%)`; X.lineWidth = 16;
+    X.beginPath(); X.arc(cx, cy, R, ang, ang + Math.PI / 40 * .8); X.stroke(); }
+  const v = lerp(.9, .12, eio(seg(lt, c.stress, c.down + .6))) + .03 * Math.sin(lt * 9) * (1 - seg(lt, c.stress, c.down + .6));
+  const ang = Math.PI + v * Math.PI; X.strokeStyle = CREAM; X.lineWidth = 9; X.lineCap = 'round'; X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 12;
+  X.beginPath(); X.moveTo(cx, cy); X.lineTo(cx + Math.cos(ang) * (R - 40), cy + Math.sin(ang) * (R - 40)); X.stroke(); X.fillStyle = CREAM; X.beginPath(); X.arc(cx, cy, 16, 0, TAU); X.fill();
+  txt('STRES', cx, cy + 80, 56, CREAM, 1, { sw: 8 });
+  // heartbeat: jagged -> calm
+  const calm = eio(seg(lt, c.calm - .5, c.down + .4)); X.strokeStyle = lerp(0, 1, calm) > .5 ? GREEN : RED; X.lineWidth = 6; X.shadowColor = X.strokeStyle; X.shadowBlur = 14; X.beginPath();
+  for (let x = 100; x <= 980; x += 6) { const ph = (x - 100) / 880; const sp = Math.sin((x * .045) - lt * 6); const spike = Math.pow(Math.max(0, Math.sin(x * .02 - lt * 4)), 18) * 160;
+    const y = 900 + (1 - calm) * (sp * 30 + spike * (hash(Math.floor(x / 60), 3) > .4 ? 1 : -1)) + calm * Math.sin(x * .02 - lt * 2) * 18; x === 100 ? X.moveTo(x, y) : X.lineTo(x, y); }
+  X.stroke(); X.restore();
+};
+S[9] = (s, lt) => {   // red flags covered by a heart, the heart breaks
+  const c = s.c, a = 1 - seg(lt, s.d - .3, s.d);
+  const flag = (x, y, label, u) => { if (u <= 0) return; X.save(); X.globalAlpha = a * clamp(u * 2); X.translate(x, y + 80 * (1 - eo(u)));
+    X.strokeStyle = '#d9d2c4'; X.lineWidth = 9; X.lineCap = 'round'; X.beginPath(); X.moveTo(0, 0); X.lineTo(0, -320); X.stroke();
+    X.font = '900 50px "Arc"'; const w = X.measureText(label).width + 70; X.fillStyle = RED; X.shadowColor = 'rgba(0,0,0,.5)'; X.shadowBlur = 20; X.beginPath(); X.moveTo(0, -320);
+    for (let k = 0; k <= 20; k++) { const f = k / 20; X.lineTo(f * w, -320 + Math.sin(f * 5 + lt * 7) * 10 * f); }
+    for (let k = 20; k >= 0; k--) { const f = k / 20; X.lineTo(f * w, -200 + Math.sin(f * 5 + lt * 7 + .4) * 10 * f); } X.closePath(); X.fill(); X.shadowBlur = 0;
+    X.fillStyle = CREAM; X.textAlign = 'left'; X.fillText(label, 34, -242 + Math.sin(.5 * 5 + lt * 7) * 5); X.restore(); };
+  flag(150, 780, 'DRAMA', seg(lt, c.drama - .2, c.drama + .3));
+  flag(470, 980, 'TEMPERAMEN', seg(lt, c.temper - .2, c.temper + .3));
+  const hv = seg(lt, c.ignoring - .1, c.ignoring + .45), br = seg(lt, c.peace - .3, c.peace + .5);
+  if (hv > 0) { const k = lerp(.2, 1, back(hv)), sep = 90 * eo(br), fall = 260 * br * br;
+    const heart = (side) => { X.save(); X.globalAlpha = a * (1 - br * .85); X.translate(470 + side * sep, 640 + fall); X.rotate(side * .25 * br); X.scale(k * 6.2, k * 6.2);
+      X.beginPath(); X.rect(side < 0 ? -80 : 0, -80, 80, 160); X.clip(); X.fillStyle = PINK; X.shadowColor = 'rgba(242,122,160,.7)'; X.shadowBlur = 20;
+      X.beginPath(); X.moveTo(0, 30); X.bezierCurveTo(-60, -10, -40, -60, 0, -30); X.bezierCurveTo(40, -60, 60, -10, 0, 30); X.fill(); X.restore(); };
+    heart(-1); heart(1);
+    txt('terlalu cinta', 470, 600 + fall * .3, 64, CREAM, a * hv * (1 - br), { f: '"Pla"', w: 700, sw: 9 });
+    if (br > 0) crack(470, 440, 470, 820, 31, seg(lt, c.peace - .3, c.peace), 1 - br); }
+};
+S[10] = (s, lt) => {
+  const c = s.c, a = 1 - seg(lt, s.d - .3, s.d);
+  X.save(); X.globalAlpha = a;
+  const h = fade(lt, .3, .8, c.q1 - .3, c.q1);
+  txt('OBROLAN PALING PENTING', 540, 470, 66, GOLD2, h, { f: '"Bar"', w: 800, ls: 3, glow: 14 }); rule(540, 510, 250, h, seg(lt, .3, 1.1));
+  bubble('Apa yang membuatmu *damai*?', 90, 380, 720, seg(lt, c.q1 - .15, c.q1 + .3), true);
+  bubble('Bagaimana aku memberimu kedamaian itu?', 270, 640, 720, seg(lt, c.q2 - .15, c.q2 + .3), false);
+  X.restore();
+};
+S[11] = (s, lt) => {   // litaskunu ilaiha -> SAKINAH -> CTA in the silent tail -> back to the hook (loop)
+  const c = s.c, tail = VO_END - s.t0;
+  const ar = fade(lt, c.ar - .1, c.ar + 1.4, tail - .2, tail + .3);
+  rule(540, 420, 330, ar, seg(lt, c.ar, c.ar + 1));
+  arabic('لِتَسْكُنُوا إِلَيْهَا', 540, 580, 130, ar, seg(lt, c.ar - .1, c.ar + 1.4));
+  rule(540, 680, 330, ar, seg(lt, c.ar + .3, c.ar + 1.3));
+  const sk = fade(lt, c.sakinah - .2, c.sakinah + .4, tail - .2, tail + .3);
+  txt('SAKINAH', 540, 840, 150, GOLD2, sk, { glow: 30 }); glow(540, 800, 520, '255,210,130', .3 * sk);
+  const cta = seg(lt, tail, tail + .6), loop = seg(lt, s.d - .9, s.d - .35);
+  if (cta > 0) { shade(.55 * cta); const a = cta * (1 - loop);
+    txt('KIRIM KE DIA', 540, 560, 104, CREAM, a); txt('YANG SEDANG', 540, 680, 104, CREAM, a * seg(lt, tail + .2, tail + .7)); txt('KAMU PERTIMBANGKAN', 540, 800, 92, GOLD2, a * seg(lt, tail + .4, tail + .9), { glow: 20 });
+    rich('lalu tanyakan: *apa yang membuatmu damai?*', 540, 900, 42, a * seg(lt, tail + .7, tail + 1.2)); }
+  if (loop > 0) { txt('TUJUAN NIKAH', 540, 560, 136, CREAM, loop); txt('BUKAN CINTA?', 540, 720, 156, GOLD2, loop, { glow: 26 });
+    rule(540, 790, 300, loop); txt('Lalu apa?  —  QS. Ar-Rum: 21', 540, 860, 46, CREAM, loop, { f: '"Jak"', w: 800, sw: 8 }); }
+};
+
+// ------------------------------------------------------------------ subtitles (phrases; “quoted” lines are shown as chat bubbles instead)
+function subtitles(t) {
+  const cur = SUBS.find(p => t >= p.a - .05 && t < p.b + .25);
+  if (!cur || cur.text.startsWith('“')) return;
+  const inn = seg(t, cur.a - .05, cur.a + .18), out = seg(t, cur.b + .05, cur.b + .25), a = inn * (1 - out);
+  const lines = wrapRich(cur.text, 860, 62); const k = lerp(.9, 1, back(inn));
+  X.save(); X.translate(540, 1395); X.scale(k, k);
+  lines.forEach((l, i) => rich(l, 0, (i - (lines.length - 1) / 2) * 76, 62, a)); X.restore();
+}
+
+// ------------------------------------------------------------------ frame
+const CREDIT = 'Suara: Nouman Ali Khan';
+const drv = { t: 0, at(v) { if (v === undefined) return this.t; this.t = v; draw(); } };
+function draw() {
+  const t = drv.t; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over'; X.shadowBlur = 0; X.clearRect(0, 0, W, H);
+  const sh = SHOTS.find(x => t < x.to) || SHOTS[SHOTS.length - 1];
+  const u = sh ? (t - sh.at) / Math.max(.1, sh.to - sh.at) : 0;
+  const s = SC.find(x => t < x.t1) || SC[SC.length - 1];
+  // camera: slow push-in per shot (alternating drift), punch-in on scene cuts
+  const sceneCut = sh && SCENE_CUTS.has(sh.at.toFixed(2)) && sh.at > 0;
+  const punch = sceneCut ? .05 * (1 - eo(seg(t - sh.at, 0, .35))) : 0;
+  const z = 1.035 + .055 * u + punch, dx = sh ? (sh.i % 2 ? 1 : -1) * 14 * (u - .5) : 0;
+  let filt = 'contrast(1.04) saturate(1.04)';
+  if (s.id === 1) { const g = seg(t - s.t0, s.c.tidak + .3, s.c.tidak + 1.1); filt = `contrast(1.04) saturate(${1.04 - .8 * g}) brightness(${1 - .15 * g})`; }
+  if (s.id === 2) filt = 'contrast(1.02) saturate(.85) brightness(.9)';
+  VID.style.transform = `translate(${dx}px,0) scale(${z})`; VID.style.filter = filt;
+  // grade layers
+  X.drawImage(VIG, 0, 0);
+  X.save(); X.globalCompositeOperation = 'soft-light'; X.globalAlpha = .22; X.fillStyle = TONE; X.fillRect(0, 0, W, H); X.restore();
+  // scene graphics
+  const fn = S[s.id]; if (fn) fn(s, t - s.t0);
+  subtitles(t);
+  // cut accents: soft flash on every cut, warm light leak sweeping on scene cuts
+  if (sh && sh.at > 0) { const f = 1 - seg(t - sh.at, 0, .16); if (f > 0) { X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = `rgba(255,236,205,${.16 * f})`; X.fillRect(0, 0, W, H); X.restore(); }
+    if (sceneCut) { const l = seg(t - sh.at, -.0, .7); if (l < 1) { const x = lerp(-300, W + 300, eio(l)); glow(x, 700, 900, '255,170,90', .55 * Math.sin(Math.PI * l)); glow(x + 200, 1300, 700, '255,120,60', .35 * Math.sin(Math.PI * l)); } } }
+  // grain
+  X.save(); X.globalCompositeOperation = 'overlay'; X.globalAlpha = .10; X.imageSmoothingEnabled = false; X.drawImage(GRAIN[Math.floor(t * 24) % 6], 0, 0, W, H); X.restore();
+  // voice credit (faint, under the @valsyz7 mark that produce.py adds at x 6%, y 8.5%) once the lecture voice starts
+  const ca = seg(t, SC[2] ? SC[2].t0 : 10, (SC[2] ? SC[2].t0 : 10) + .6);
+  if (ca > 0) { X.save(); X.globalAlpha = ca; X.font = '500 26px "Int"'; X.fillStyle = 'rgba(0,0,0,.3)'; X.fillText(CREDIT, 67, 236); X.fillStyle = 'rgba(255,255,255,.5)'; X.fillText(CREDIT, 65, 234); X.restore(); }
+}
+tl.fromTo(drv, { at: 0 }, { at: T, duration: T, ease: 'none' }, 0);
+draw();
+window.__timelines = window.__timelines || {}; window.__timelines["root"] = tl;
+Promise.all(['800 60px "Bar"', '900 60px "Arc"', '800 60px "Jak"', 'italic 700 60px "Pla"', '600 60px "Cin"', '500 20px "Int"', '700 60px "Ami"'].map(f => document.fonts.load(f))).catch(() => {}).then(() => tl.progress(tl.progress()));
+})();
+</script></body></html>

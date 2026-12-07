@@ -83,6 +83,9 @@ os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
 props = {"fps": P.FPS, "totalFrames": P.ms2f(total_ms), "theme": sb.get("theme", {}), "scenes": scenes, "words": words_ms}
 json.dump(props, open(os.path.join(OUT, "props.json"), "w"), ensure_ascii=False, indent=1)
 proj = P.build_hyperframes(opts["html"], props, audio, total_ms)
+if sb.get("aroll_track"):   # A-roll footage track (scripts/aroll_produce.py) -> assets/aroll.mp4 for the page's <video>
+    import shutil
+    shutil.copy(rel(sb["aroll_track"]), os.path.join(proj, "assets", "aroll.mp4"))
 print("STEP  pre-render QA -> output/qa_precheck.md")
 block = Q.qa_thumbnail_sb(sb_path)
 txt, vblock = Q.qa_visual_full(proj, tuple(sb.get("qa_allow", [])))
