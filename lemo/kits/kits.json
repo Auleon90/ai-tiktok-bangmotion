@@ -67,7 +67,8 @@
     ],
     "image_style": "illuminated manuscript miniature painting, lapis blue sky, gold leaf, flat pigments, ornamental detail, no people, no figures, no text, no letters",
     "music": "sacred",
-    "clash": true
+    "clash": true,
+    "disabled": "owner decision 2026-12-07: looks cluttered (berantakan); code kept in lemo/kits/gilded-illumination, not offered"
   },
   "paper-popup": {
     "name": "Paper Pop-up Book",

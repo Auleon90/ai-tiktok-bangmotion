@@ -40,14 +40,6 @@
   "image": "docs/styles/lemo-paper-lantern.jpg"
  },
  {
-  "id": "lemo-gilded-illumination",
-  "engine": "lemo",
-  "style": "gilded-illumination",
-  "name": "Gilded Illumination",
-  "themes": "inspirasi Qur'an & hadits, sejarah Islam, kisah & hikmah, adegan perang (clash)",
-  "image": "docs/styles/lemo-gilded-illumination.jpg"
- },
- {
   "id": "lemo-paper-popup",
   "engine": "lemo",
   "style": "paper-popup",

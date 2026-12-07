@@ -13,7 +13,7 @@ DIAGRAM = [{"shape": "circle", "cx": 500, "cy": 220, "r": 120, "role": "fireSoft
  {"shape": "arrow", "pts": [[440, 350], [260, 560]], "role": "accent", "at": .25}, {"shape": "arrow", "pts": [[560, 350], [740, 560]], "role": "accent", "at": .3},
  {"shape": "circle", "cx": 240, "cy": 680, "r": 120, "role": "airSoft", "at": .35}, {"shape": "text", "x": 240, "y": 695, "text": "kemudahan", "size": 46, "at": .38},
  {"shape": "circle", "cx": 760, "cy": 680, "r": 120, "role": "airSoft", "at": .45}, {"shape": "text", "x": 760, "y": 695, "text": "kemudahan", "size": 46, "at": .48}]
-DISABLED_LEMO = {"tilt-shift", "brick-toy"}
+DISABLED_LEMO = {"tilt-shift", "brick-toy", "gilded-illumination"}
 
 def styles():
     L = []
