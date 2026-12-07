@@ -1,0 +1,198 @@
+{
+  "title": "Doa yang Dibuat Khusus untuk Jam Pagimu",
+  "style": "paper-popup",
+  "music": "none",
+  "ambience": "none",
+  "sfx": true,
+  "scenes": [
+    {
+      "id": 1,
+      "type": "custom",
+      "code": "custom/pagi.js",
+      "part": "hook",
+      "spread": "night",
+      "thumbnail": {
+        "judul": "ADA DOA KHUSUS / UNTUK JAM PAGIMU",
+        "subjudul": "dan kebanyakan kita melewatkannya",
+        "visual": "rumah diorama Memphis pop-up saat fajar, siluet tanpa wajah tidur berselimut di jendela, matahari separuh terbit"
+      },
+      "headline": "ADA DOA KHUSUS",
+      "headline2": "UNTUK JAM PAGIMU",
+      "sub": "dan kebanyakan kita melewatkannya",
+      "vo": "Ada satu doa Nabi yang dibuat khusus untuk jam pagimu. Dan kebanyakan dari kita, melewatkannya, sambil tidur.",
+      "sfx": [
+        {
+          "name": "clock_tick",
+          "at": 0.55,
+          "gain": 0.7
+        },
+        {
+          "name": "bell",
+          "at": 0.71,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "custom",
+      "code": "custom/pagi.js",
+      "part": "doa",
+      "spread": "sketch",
+      "chapter": "1/3",
+      "arabic": "اللَّهُمَّ بَارِكْ لِأُمَّتِي فِي بُكُورِهَا",
+      "translation": "Ya Allah, berkahilah umatku di waktu paginya",
+      "ref": "HR. Abu Dawud 2606 · Tirmidzi 1212",
+      "vo": "Rasulullah berdoa: Ya Allah, berkahilah umatku di waktu paginya. Dari dua puluh empat jam, yang beliau sebut khusus dalam doa ini: pagi.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.02
+        },
+        {
+          "name": "magic",
+          "at": 0.15,
+          "gain": 0.7
+        },
+        {
+          "name": "pop",
+          "at": 0.5
+        },
+        {
+          "name": "ding",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "custom",
+      "code": "custom/pagi.js",
+      "part": "kafilah",
+      "spread": "desert",
+      "chapter": "2/3",
+      "headline": "SHAKHR AL-GHAMIDI",
+      "sub": "seorang pedagang",
+      "vo": "Perawi hadits ini, Shakhr al-Ghamidi, adalah seorang pedagang. Ia selalu memberangkatkan kafilah dagangnya di awal pagi. Hasilnya, hartanya bertambah banyak, dan ia menjadi kaya.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.02
+        },
+        {
+          "name": "footsteps",
+          "at": 0.44,
+          "gain": 0.6
+        },
+        {
+          "name": "coin",
+          "at": 0.68
+        },
+        {
+          "name": "coin",
+          "at": 0.8
+        },
+        {
+          "name": "magic",
+          "at": 0.94,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "custom",
+      "code": "custom/pagi.js",
+      "part": "pasar",
+      "spread": "market",
+      "headline": "PASAR DIBUKA SAAT SUBUH",
+      "arabic": "وَجَعَلْنَا النَّهَارَ مَعَاشًا",
+      "translation": "Dan Kami jadikan siang untuk mencari penghidupan",
+      "ref": "QS. An-Naba: 11",
+      "vo": "Bayangkan pasar yang dibuka saat subuh. Penjual yang datang pagi, dapat pembeli pertama, tempat terbaik, dan harga terbaik. Yang datang siang? Kebagian sisa. Allah berfirman: Kami jadikan siang, untuk mencari penghidupan. Dan jam pertamanya, sudah didoakan keberkahannya.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.02
+        },
+        {
+          "name": "pop",
+          "at": 0.26
+        },
+        {
+          "name": "swoosh",
+          "at": 0.47
+        },
+        {
+          "name": "pop",
+          "at": 0.58
+        },
+        {
+          "name": "ding",
+          "at": 0.91
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "custom",
+      "code": "custom/pagi.js",
+      "part": "kortisol",
+      "spread": "meadow",
+      "chapter": "3/3",
+      "headline": "30–45 MENIT SETELAH BANGUN",
+      "label": "kortisol naik ke puncak",
+      "ref": "Fries dkk. 2009 · Stalder dkk. 2016",
+      "vo": "Tubuhmu pun dirancang untuk ini. Tiga puluh sampai empat puluh lima menit setelah bangun, hormon kortisol naik ke puncaknya, menyiapkan fokus dan tenaga untuk memulai hari.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.02
+        },
+        {
+          "name": "riser",
+          "at": 0.2,
+          "gain": 0.6
+        },
+        {
+          "name": "powerup",
+          "at": 0.62
+        },
+        {
+          "name": "pop",
+          "at": 0.82
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "custom",
+      "code": "custom/pagi.js",
+      "part": "penutup",
+      "spread": "meadow",
+      "headline": "JANGAN TIDUR",
+      "headline2": "DI JAM YANG DIDOAKAN",
+      "quote": "Tidur di awal pagi menghalangi rezeki, kecuali karena uzur atau darurat.",
+      "ref": "Ibnul Qayyim · Zadul Ma'ad",
+      "vo": "Ibnul Qayyim menulis: tidur di awal pagi menghalangi rezeki, kecuali karena uzur atau darurat. Jadi kalau pagimu sudah didoakan langsung oleh Rasulullah, jangan kamu habiskan sambil tidur. Kirim video ini, ke orang yang paling susah bangun pagi.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.02
+        },
+        {
+          "name": "cloth",
+          "at": 0.7
+        },
+        {
+          "name": "swoosh",
+          "at": 0.8
+        },
+        {
+          "name": "ding",
+          "at": 0.95
+        }
+      ]
+    }
+  ]
+}
