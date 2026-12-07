@@ -1,0 +1,201 @@
+{
+ "title": "Isi yang Kosong: Orang Paling Bangkrut",
+ "slug": "rumpang-orang-bangkrut",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "style": "gilded-illumination",
+ "scenes": [
+  {
+   "id": 1,
+   "type": "custom",
+   "code": "custom/muflis.js",
+   "vo": "Orang yang paling bangkrut di hari kiamat, justru datang membawa banyak... apa? Bukan dosa. Bukan utang. Jawabannya bikin aku merinding. Tebak dulu di komentar.",
+   "eyebrow": "ISI YANG KOSONG",
+   "visual": "Frame 0 = thumbnail. Kotak kosong berkedip; pada 'bukan dosa', 'bukan utang' dua tebakan dicoret merah; jam pasir berputar.",
+   "motif": "hook",
+   "role": "hook",
+   "thumbnail": {
+    "title": "ORANG PALING BANGKRUT|DATANG MEMBAWA ____",
+    "highlight": "BANGKRUT",
+    "subtitle": "Hampir semua salah tebak",
+    "visual": "siluet tanpa wajah memikul karung besar bercahaya, karungnya robek dan isinya berhamburan"
+   },
+   "pad_before_ms": 0,
+   "sfx": [
+    {
+     "name": "boom",
+     "at": 0.0
+    },
+    {
+     "name": "error",
+     "at": 0.42
+    },
+    {
+     "name": "error",
+     "at": 0.55
+    },
+    {
+     "name": "clock_tick",
+     "at": 0.85
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "custom",
+   "code": "custom/muflis.js",
+   "vo": "Satu petunjuk. Orang ini rajin ibadah. Shalatnya jalan. Puasanya jalan. Zakatnya jalan. Masih belum ketemu? Tiga detik lagi.",
+   "eyebrow": "PETUNJUK",
+   "visual": "Siluet sujud, berbuka, menyerahkan karung zakat — tiap ibadah jadi koin cahaya masuk karungnya; hitung mundur 3-2-1.",
+   "motif": "ibadah",
+   "headline": "Petunjuk: dia rajin ibadah",
+   "sfx": [
+    {
+     "name": "coin",
+     "at": 0.28
+    },
+    {
+     "name": "coin",
+     "at": 0.42
+    },
+    {
+     "name": "coin",
+     "at": 0.56
+    },
+    {
+     "name": "clock_tick",
+     "at": 0.82
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "custom",
+   "code": "custom/muflis.js",
+   "vo": "Jawabannya: pahala. Dia datang membawa pahala shalat, puasa, dan zakat. Tapi tetap bangkrut. Kok bisa?",
+   "eyebrow": "JAWABAN",
+   "visual": "Kotak kosong terisi 'PAHALA' emas; panggung tiba-tiba miring, karung cahaya bergoyang. Twist.",
+   "motif": "reveal",
+   "headline": "PAHALA",
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.0
+    },
+    {
+     "name": "boom",
+     "at": 0.12
+    },
+    {
+     "name": "swoosh",
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "custom",
+   "code": "custom/muflis.js",
+   "vo": "Rasulullah bertanya kepada para sahabat: tahukah kalian siapa orang yang bangkrut? Mereka menjawab: yang tidak punya uang dan harta. Beliau bersabda: orang bangkrut dari umatku datang membawa shalat, puasa, dan zakat, tapi dia pernah mencaci orang ini, menuduh orang itu, memakan harta orang ini, menumpahkan darah, dan memukul orang lain.",
+   "eyebrow": "DALIL 1/3",
+   "visual": "Teks Arab emas di langit panggung; satu per satu siluet korban muncul di antrean pada kata 'mencaci', 'menuduh', 'memakan harta', 'memukul'.",
+   "motif": "muflis",
+   "arabic": "إِنَّ الْمُفْلِسَ مِنْ أُمَّتِي يَأْتِي يَوْمَ الْقِيَامَةِ بِصَلَاةٍ وَصِيَامٍ وَزَكَاةٍ",
+   "ref": "HR. Muslim no. 2581",
+   "sfx": [
+    {
+     "name": "bell",
+     "at": 0.02
+    },
+    {
+     "name": "page_turn",
+     "at": 0.55
+    },
+    {
+     "name": "impact",
+     "at": 0.92
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "custom",
+   "code": "custom/muflis.js",
+   "vo": "Maka pahalanya diberikan kepada orang-orang itu satu per satu. Kalau pahalanya habis sebelum tuntutannya lunas, dosa mereka dipindahkan kepadanya, lalu dia dilemparkan ke neraka. Seperti rekening besar yang dikuras tagihan, sampai minus.",
+   "eyebrow": "DALIL 2/3",
+   "visual": "Analogi rekening: saldo besar di papan kayu, tiap antrean menarik koin cahaya, saldo merosot ke nol lalu merah minus; karung batu hitam dipindahkan ke punggung siluet.",
+   "motif": "saldo",
+   "headline": "Pahala dibagi, dosa dipikul",
+   "sfx": [
+    {
+     "name": "coin",
+     "at": 0.12
+    },
+    {
+     "name": "coin",
+     "at": 0.22
+    },
+    {
+     "name": "coin",
+     "at": 0.32
+    },
+    {
+     "name": "impact",
+     "at": 0.62
+    },
+    {
+     "name": "heartbeat",
+     "at": 0.75
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "custom",
+   "code": "custom/muflis.js",
+   "vo": "Psikologi melihat pola yang mirip. Roy Baumeister dan timnya, tahun dua ribu satu, menyimpulkan: yang buruk lebih kuat daripada yang baik. Luka dari satu perlakuan buruk membekas lebih dalam dan lebih lama daripada banyak kebaikan. Di dunia saja begitu beratnya, apalagi di hari ketika semuanya ditimbang.",
+   "eyebrow": "SAINS 3/3",
+   "visual": "Timbangan: banyak bulu cahaya (kebaikan) di kiri, satu batu hitam (kata kasar) di kanan — timbangan jatuh ke kanan.",
+   "motif": "timbangan",
+   "headline": "Satu luka lebih berat",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 0.2
+    },
+    {
+     "name": "wood_hit",
+     "at": 0.5
+    },
+    {
+     "name": "impact",
+     "at": 0.52
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "custom",
+   "code": "custom/muflis.js",
+   "vo": "Jadi yang perlu kita jaga bukan cuma ibadah, tapi juga orang-orang yang pernah kita sakiti. Jujur, tadi tebakanmu apa? Tulis di komentar. Dan simpan video ini, lalu minta maaf ke satu orang hari ini, sebelum tagihannya datang di hari yang tidak ada uangnya.",
+   "eyebrow": "GILIRANMU",
+   "visual": "Antrean menyusut saat siluet mengulurkan tangan berdamai; karung pahala kembali bercahaya; panah ke kolom komentar.",
+   "motif": "damai",
+   "role": "cta",
+   "headline": "Siapa yang perlu kamu minta maafkan hari ini?",
+   "sfx": [
+    {
+     "name": "magic",
+     "at": 0.3
+    },
+    {
+     "name": "ding",
+     "at": 0.95
+    }
+   ]
+  }
+ ],
+ "caption": "[Hook] Orang paling bangkrut di akhirat justru membawa banyak… apa? Hampir semua salah tebak.\n\n[Penjelasan] Jawabannya pahala. Shalat, puasa, zakatnya ada, tapi habis dibagikan kepada orang yang pernah dia caci, tuduh, dan zalimi. Ibadah kita seperti tabungan; lisan dan tangan kita bisa jadi tagihan yang mengurasnya.\n\n[CTA] Jawab jujur: tadi tebakanmu apa? Lalu sebut dalam hati satu nama yang perlu kamu minta maafkan hari ini, dan simpan video ini sebagai pengingat.\n\n📚 Sumber:\n• HR. Muslim no. 2581 (dari Abu Hurairah) — hadits al-muflis: \"Tahukah kalian siapa orang yang bangkrut?\"\n• Baumeister, Bratslavsky, Finkenauer & Vohs (2001), \"Bad Is Stronger Than Good\", Review of General Psychology 5(4): 323–370\n\n#nasihatislami #reminderislam #katakatakehidupan #motivasiislami #creatorsearchinsights #videofypシ゚",
+ "style_note": "Bebas berkreasi: scene custom per video (antrean korban, timbangan pahala, saldo minus) dalam palet iluminasi emas."
+}
