@@ -5,3 +5,7 @@ Read both before any task. When the user asks for a video (or types `/bang-motio
 idea → storyboard (`output/storyboard.json`) → approval in chat → ask the render mode → pre-render QA (`--check-only`) → render → report
 `output/final.mp4`. Where SKILL.md names Claude Code tools, use chat instead: `AskUserQuestion` = ask the choices in chat,
 `SendUserFile` = give the path. Local setup and keys: `LOCAL_SETUP.md` (`.env`).
+
+**Local Windows laptop (Antigravity):** also follow `.agent/rules/00-baca-dulu.md` — every command through `.\bm.cmd <linux command>`
+(WSL Ubuntu), never commit/push/change git, never edit source code (write only `output/` and `content/captions/`).
+Those local rules override CLAUDE.md on the laptop.

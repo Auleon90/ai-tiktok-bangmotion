@@ -1,0 +1,9 @@
+# Semua file teks memakai LF (supaya bash di WSL tidak error "set: pipefail" setelah clone dari Windows)
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.wav binary
+*.mp3 binary
