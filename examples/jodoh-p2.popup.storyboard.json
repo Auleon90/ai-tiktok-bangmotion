@@ -1,202 +1,202 @@
 {
- "title": "Wafat Sebelum Menikah, Nggak Punya Jodoh? (Part 2)",
- "style": "paper-popup",
- "music": "none",
- "ambience": "none",
- "sfx": true,
- "scenes": [
-  {
-   "id": 1,
-   "type": "custom",
-   "code": "custom/jodoh.js",
-   "part": "p2hook",
-   "spread": "night",
-   "thumbnail": {
-    "judul": "WAFAT SEBELUM MENIKAH, / NGGAK PUNYA JODOH?",
-    "subjudul": "Part 2 · Ayat Jodoh yang Sering Disalahpahami",
-    "visual": "buku pop-up malam, satu siluet tanpa wajah sendirian dengan benang merah yang ujungnya menghilang ke cahaya"
-   },
-   "headline": "WAFAT SEBELUM MENIKAH,",
-   "headline2": "NGGAK PUNYA JODOH?",
-   "sub": "Part 2 · Ayat Jodoh yang Sering Disalahpahami",
-   "label": "PART 2",
-   "vo": "Yang wafat sebelum menikah, nggak punya jodoh? Yang memilih jomblo seumur hidup, apakah calon pasangannya ikut jomblo? Dan katanya, semua manusia diciptakan berpasang-pasangan? Ini part dua, kita jawab pakai dalil.",
-   "sfx": [
+  "title": "Wafat Sebelum Menikah, Nggak Punya Jodoh? (Part 2)",
+  "style": "paper-popup",
+  "music": "none",
+  "ambience": "none",
+  "sfx": true,
+  "scenes": [
     {
-     "name": "page_turn",
-     "at": 0.02,
-     "gain": 0.6
+      "id": 1,
+      "type": "custom",
+      "code": "custom/jodoh2.js",
+      "part": "p2hook",
+      "spread": "night",
+      "thumbnail": {
+        "judul": "WAFAT SEBELUM MENIKAH, / NGGAK PUNYA JODOH?",
+        "subjudul": "Part 2 · Ayat Jodoh yang Sering Disalahpahami",
+        "visual": "buku pop-up malam, satu siluet tanpa wajah sendirian dengan benang merah yang ujungnya menghilang ke cahaya"
+      },
+      "headline": "WAFAT SEBELUM MENIKAH,",
+      "headline2": "NGGAK PUNYA JODOH?",
+      "sub": "Part 2 · Ayat Jodoh yang Sering Disalahpahami",
+      "label": "PART 2",
+      "vo": "Yang wafat sebelum menikah, nggak punya jodoh? Yang memilih jomblo seumur hidup, apakah calon pasangannya ikut jomblo? Dan katanya, semua manusia diciptakan berpasang-pasangan? Ini part dua, kita jawab pakai dalil.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.02,
+          "gain": 0.6
+        },
+        {
+          "name": "magic",
+          "at": 0.3,
+          "gain": 0.5
+        },
+        {
+          "name": "ding",
+          "at": 0.92
+        }
+      ]
     },
     {
-     "name": "magic",
-     "at": 0.3,
-     "gain": 0.5
+      "id": 2,
+      "type": "custom",
+      "code": "custom/jodoh2.js",
+      "part": "maryam",
+      "spread": "night",
+      "chapter": "3/4",
+      "headline": "WAFAT SEBELUM MENIKAH?",
+      "arabic": "إِنَّ ٱللَّهَ ٱصْطَفَىٰكِ وَطَهَّرَكِ وَٱصْطَفَىٰكِ عَلَىٰ نِسَآءِ ٱلْعَٰلَمِينَ",
+      "translation": "Allah memilihmu di atas wanita seluruh alam",
+      "ref": "QS. Ali 'Imran: 42",
+      "hadith": "Tidak ada di surga orang yang membujang",
+      "href": "HR. Muslim 2834",
+      "vo": "Maryam, ibunda Nabi Isa, tidak pernah menikah. Tapi Al-Qur'an menyebutnya dipilih Allah di atas wanita seluruh alam. Tidak menikah di dunia bukan berarti hidupmu kurang, atau takdirmu tidak lengkap. Rasulullah shallallahu alaihi wasallam bersabda, tidak ada di surga orang yang membujang. Para ulama menjelaskan, termasuk mereka yang wafat sebelum sempat menikah. Kalau jodohmu tidak datang di dunia, Allah tidak lupa. Ia disimpan di tempat yang jauh lebih baik.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.01
+        },
+        {
+          "name": "magic",
+          "at": 0.12,
+          "gain": 0.6
+        },
+        {
+          "name": "bell",
+          "at": 0.5,
+          "gain": 0.5
+        },
+        {
+          "name": "pop",
+          "at": 0.82
+        },
+        {
+          "name": "ding",
+          "at": 0.94
+        }
+      ]
     },
     {
-     "name": "ding",
-     "at": 0.92
+      "id": 3,
+      "type": "custom",
+      "code": "custom/jodoh2.js",
+      "part": "nawawi",
+      "spread": "desert",
+      "chapter": "4/4",
+      "headline": "IMAM NAWAWI",
+      "sub": "631–676 H · tidak menikah",
+      "q1": "Nikah adalah sunnahku, siapa yang tidak mengamalkan sunnahku bukan golonganku",
+      "r1": "HR. Ibnu Majah 1846",
+      "q2": "Siapa yang MEMBENCI sunnahku, bukan golonganku",
+      "r2": "HR. Bukhari 5063 · Muslim 1401",
+      "vo": "Kamu pasti kenal kitab Arba'in Nawawi atau Riyadhus Shalihin. Penulisnya, Imam Nawawi, wafat di usia sekitar empat puluh lima tahun, dan tidak pernah menikah. Hidupnya habis untuk ilmu. Lalu apakah ada seseorang di luar sana yang ikut jomblo karena menunggunya? Tidak. Takdir tidak bekerja seperti antrean. Tidak ada orang yang dihukum menunggu karena pilihan orang lain. Allah sudah tahu siapa yang akan menikah dengan siapa, dan siapa yang tidak. Tapi bukankah Nabi shallallahu alaihi wasallam bersabda, nikah adalah sunnahku, siapa yang tidak mengamalkan sunnahku bukan golonganku? Hadis ini memang ada. Tapi lihat kisah lengkapnya dalam riwayat Bukhari dan Muslim. Ada tiga orang yang ingin lebih saleh dari Nabi. Salah satunya bersumpah tidak akan menikah. Lalu Nabi bersabda, siapa yang membenci sunnahku, bukan golonganku. Kata kuncinya, membenci. Imam Nawawi sendiri menjelaskan hadis ini. Yang dimaksud adalah orang yang meremehkan cara hidup Nabi. Seperti orang yang bilang, ngapain ikut cara Nabi, itu sudah ketinggalan zaman, caraku lebih baik. Itu yang diancam. Bukan orang yang belum ketemu jodoh. Bukan juga orang yang tidak menikah karena alasan yang benar. Imam Nawawi tidak meremehkan sunnah. Dalam kitabnya, beliau menulis, menikah dianjurkan bagi yang membutuhkannya dan mampu. Bagi yang tidak membutuhkan, menyibukkan diri dengan ibadah lebih utama. Dan lebih dari tujuh ratus tahun kemudian, kitab-kitabnya masih dibaca di hampir setiap masjid.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.01
+        },
+        {
+          "name": "fire",
+          "at": 0.03,
+          "gain": 0.3
+        },
+        {
+          "name": "swoosh",
+          "at": 0.2
+        },
+        {
+          "name": "page_turn",
+          "at": 0.5,
+          "gain": 0.6
+        },
+        {
+          "name": "error",
+          "at": 0.7,
+          "gain": 0.5
+        },
+        {
+          "name": "ding",
+          "at": 0.76
+        },
+        {
+          "name": "swoosh",
+          "at": 0.92
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "custom",
+      "code": "custom/jodoh2.js",
+      "part": "pasangan",
+      "spread": "night",
+      "headline": "BERPASANG-PASANGAN",
+      "arabic": "وَمِن كُلِّ شَىْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُونَ",
+      "translation": "Segala sesuatu Kami ciptakan berpasang-pasangan, agar kalian mengingat",
+      "ref": "QS. Adz-Dzariyat: 49 · Tafsir Ibnu Katsir",
+      "vo": "Lalu ayat, Kami ciptakan segala sesuatu berpasang-pasangan? Para mufassir seperti Ibnu Katsir dan Al-Qurthubi menjelaskan, langit dan bumi, siang dan malam, matahari dan bulan, laki-laki dan perempuan. Lanjutan ayatnya, agar kalian mengingat. Supaya kalian tahu, Penciptanya hanya satu. Semua ciptaan berpasangan, dan hanya Allah yang tidak membutuhkan pasangan. Ayat ini tanda keesaan-Nya, bukan janji bahwa setiap orang pasti menikah di dunia.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.01
+        },
+        {
+          "name": "pop",
+          "at": 0.3
+        },
+        {
+          "name": "pop",
+          "at": 0.36
+        },
+        {
+          "name": "pop",
+          "at": 0.42
+        },
+        {
+          "name": "pop",
+          "at": 0.48
+        },
+        {
+          "name": "gong",
+          "at": 0.66,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "custom",
+      "code": "custom/jodoh2.js",
+      "part": "penutup",
+      "spread": "meadow",
+      "headline": "JEMPUT DENGAN IKHTIAR",
+      "headline2": "TENANG DENGAN TAKDIR",
+      "ref": "HR. Muslim 2664",
+      "vo": "Jadi sebenarnya hidup ini tentang dua wilayah. Wilayahmu, berdoa, memperbaiki diri, memilih dengan benar, lalu melangkah. Wilayah Allah, siapa, kapan, dan berapa lama. Rasulullah shallallahu alaihi wasallam merangkumnya dalam satu nasihat. Bersemangatlah pada yang bermanfaat. Mintalah pertolongan kepada Allah. Dan jangan lemah. Kalau hasilnya tidak seperti yang kamu mau, jangan berkata: seandainya. Katakan, Allah sudah menakdirkan. Menikah, bercerai, menunggu, atau tidak menikah, semuanya ladang ibadah dan ujian. Dunia ini sebentar, seperti permainan, kata Al-Qur'an. Yang dinilai bukan statusmu, tapi bagaimana kamu menjalaninya. Kamu di posisi mana sekarang?",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.01
+        },
+        {
+          "name": "pop",
+          "at": 0.1
+        },
+        {
+          "name": "pop",
+          "at": 0.2
+        },
+        {
+          "name": "magic",
+          "at": 0.86,
+          "gain": 0.6
+        },
+        {
+          "name": "ding",
+          "at": 0.97
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": 2,
-   "type": "custom",
-   "code": "custom/jodoh.js",
-   "part": "maryam",
-   "spread": "night",
-   "chapter": "3/4",
-   "headline": "WAFAT SEBELUM MENIKAH?",
-   "arabic": "إِنَّ ٱللَّهَ ٱصْطَفَىٰكِ وَطَهَّرَكِ وَٱصْطَفَىٰكِ عَلَىٰ نِسَآءِ ٱلْعَٰلَمِينَ",
-   "translation": "Allah memilihmu di atas wanita seluruh alam",
-   "ref": "QS. Ali 'Imran: 42",
-   "hadith": "Tidak ada di surga orang yang membujang",
-   "href": "HR. Muslim 2834",
-   "vo": "Maryam, ibunda Nabi Isa, tidak pernah menikah. Tapi Al-Qur'an menyebutnya dipilih Allah di atas wanita seluruh alam. Tidak menikah di dunia bukan berarti hidupmu kurang, atau takdirmu tidak lengkap. Rasulullah shallallahu alaihi wasallam bersabda, tidak ada di surga orang yang membujang. Para ulama menjelaskan, termasuk mereka yang wafat sebelum sempat menikah. Kalau jodohmu tidak datang di dunia, Allah tidak lupa. Ia disimpan di tempat yang jauh lebih baik.",
-   "sfx": [
-    {
-     "name": "page_turn",
-     "at": 0.01
-    },
-    {
-     "name": "magic",
-     "at": 0.12,
-     "gain": 0.6
-    },
-    {
-     "name": "bell",
-     "at": 0.5,
-     "gain": 0.5
-    },
-    {
-     "name": "pop",
-     "at": 0.82
-    },
-    {
-     "name": "ding",
-     "at": 0.94
-    }
-   ]
-  },
-  {
-   "id": 3,
-   "type": "custom",
-   "code": "custom/jodoh.js",
-   "part": "nawawi",
-   "spread": "desert",
-   "chapter": "4/4",
-   "headline": "IMAM NAWAWI",
-   "sub": "631–676 H · tidak menikah",
-   "q1": "Nikah adalah sunnahku, siapa yang tidak mengamalkan sunnahku bukan golonganku",
-   "r1": "HR. Ibnu Majah 1846",
-   "q2": "Siapa yang MEMBENCI sunnahku, bukan golonganku",
-   "r2": "HR. Bukhari 5063 · Muslim 1401",
-   "vo": "Kamu pasti kenal kitab Arba'in Nawawi atau Riyadhus Shalihin. Penulisnya, Imam Nawawi, wafat di usia sekitar empat puluh lima tahun, dan tidak pernah menikah. Hidupnya habis untuk ilmu. Lalu apakah ada seseorang di luar sana yang ikut jomblo karena menunggunya? Tidak. Takdir tidak bekerja seperti antrean. Tidak ada orang yang dihukum menunggu karena pilihan orang lain. Allah sudah tahu siapa yang akan menikah dengan siapa, dan siapa yang tidak. Tapi bukankah Nabi shallallahu alaihi wasallam bersabda, nikah adalah sunnahku, siapa yang tidak mengamalkan sunnahku bukan golonganku? Hadis ini memang ada. Tapi lihat kisah lengkapnya dalam riwayat Bukhari dan Muslim. Ada tiga orang yang ingin lebih saleh dari Nabi. Salah satunya bersumpah tidak akan menikah. Lalu Nabi bersabda, siapa yang membenci sunnahku, bukan golonganku. Kata kuncinya, membenci. Imam Nawawi sendiri menjelaskan hadis ini. Yang dimaksud adalah orang yang meremehkan cara hidup Nabi. Seperti orang yang bilang, ngapain ikut cara Nabi, itu sudah ketinggalan zaman, caraku lebih baik. Itu yang diancam. Bukan orang yang belum ketemu jodoh. Bukan juga orang yang tidak menikah karena alasan yang benar. Imam Nawawi tidak meremehkan sunnah. Dalam kitabnya, beliau menulis, menikah dianjurkan bagi yang membutuhkannya dan mampu. Bagi yang tidak membutuhkan, menyibukkan diri dengan ibadah lebih utama. Dan lebih dari tujuh ratus tahun kemudian, kitab-kitabnya masih dibaca di hampir setiap masjid.",
-   "sfx": [
-    {
-     "name": "page_turn",
-     "at": 0.01
-    },
-    {
-     "name": "fire",
-     "at": 0.03,
-     "gain": 0.3
-    },
-    {
-     "name": "swoosh",
-     "at": 0.2
-    },
-    {
-     "name": "page_turn",
-     "at": 0.5,
-     "gain": 0.6
-    },
-    {
-     "name": "error",
-     "at": 0.7,
-     "gain": 0.5
-    },
-    {
-     "name": "ding",
-     "at": 0.76
-    },
-    {
-     "name": "swoosh",
-     "at": 0.92
-    }
-   ]
-  },
-  {
-   "id": 4,
-   "type": "custom",
-   "code": "custom/jodoh.js",
-   "part": "pasangan",
-   "spread": "night",
-   "headline": "BERPASANG-PASANGAN",
-   "arabic": "وَمِن كُلِّ شَىْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُونَ",
-   "translation": "Segala sesuatu Kami ciptakan berpasang-pasangan, agar kalian mengingat",
-   "ref": "QS. Adz-Dzariyat: 49 · Tafsir Ibnu Katsir",
-   "vo": "Lalu ayat, Kami ciptakan segala sesuatu berpasang-pasangan? Para mufassir seperti Ibnu Katsir dan Al-Qurthubi menjelaskan, langit dan bumi, siang dan malam, matahari dan bulan, laki-laki dan perempuan. Lanjutan ayatnya, agar kalian mengingat. Supaya kalian tahu, Penciptanya hanya satu. Semua ciptaan berpasangan, dan hanya Allah yang tidak membutuhkan pasangan. Ayat ini tanda keesaan-Nya, bukan janji bahwa setiap orang pasti menikah di dunia.",
-   "sfx": [
-    {
-     "name": "page_turn",
-     "at": 0.01
-    },
-    {
-     "name": "pop",
-     "at": 0.3
-    },
-    {
-     "name": "pop",
-     "at": 0.36
-    },
-    {
-     "name": "pop",
-     "at": 0.42
-    },
-    {
-     "name": "pop",
-     "at": 0.48
-    },
-    {
-     "name": "gong",
-     "at": 0.66,
-     "gain": 0.5
-    }
-   ]
-  },
-  {
-   "id": 5,
-   "type": "custom",
-   "code": "custom/jodoh.js",
-   "part": "penutup",
-   "spread": "meadow",
-   "headline": "JEMPUT DENGAN IKHTIAR",
-   "headline2": "TENANG DENGAN TAKDIR",
-   "ref": "HR. Muslim 2664",
-   "vo": "Jadi sebenarnya hidup ini tentang dua wilayah. Wilayahmu, berdoa, memperbaiki diri, memilih dengan benar, lalu melangkah. Wilayah Allah, siapa, kapan, dan berapa lama. Rasulullah shallallahu alaihi wasallam merangkumnya dalam satu nasihat. Bersemangatlah pada yang bermanfaat. Mintalah pertolongan kepada Allah. Dan jangan lemah. Kalau hasilnya tidak seperti yang kamu mau, jangan berkata: seandainya. Katakan, Allah sudah menakdirkan. Menikah, bercerai, menunggu, atau tidak menikah, semuanya ladang ibadah dan ujian. Dunia ini sebentar, seperti permainan, kata Al-Qur'an. Yang dinilai bukan statusmu, tapi bagaimana kamu menjalaninya. Kamu di posisi mana sekarang?",
-   "sfx": [
-    {
-     "name": "page_turn",
-     "at": 0.01
-    },
-    {
-     "name": "pop",
-     "at": 0.1
-    },
-    {
-     "name": "pop",
-     "at": 0.2
-    },
-    {
-     "name": "magic",
-     "at": 0.86,
-     "gain": 0.6
-    },
-    {
-     "name": "ding",
-     "at": 0.97
-    }
-   ]
-  }
- ]
+  ]
 }
