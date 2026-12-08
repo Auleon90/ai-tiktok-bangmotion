@@ -1,0 +1,152 @@
+{
+  "title": "Jodoh Dijemput atau Nggak Akan Ke Mana? (Part 1)",
+  "style": "paper-popup",
+  "music": "none",
+  "ambience": "none",
+  "sfx": true,
+  "scenes": [
+    {
+      "id": 1,
+      "type": "custom",
+      "code": "custom/jodoh1.js",
+      "part": "hook",
+      "spread": "night",
+      "thumbnail": {
+        "judul": "JODOH DIJEMPUT ATAU / NGGAK AKAN KE MANA?",
+        "subjudul": "Lalu yang cerai, bukan jodohnya?",
+        "visual": "dua siluet tanpa wajah di dua sisi buku pop-up, dihubungkan benang merah yang tergulung tanda tanya"
+      },
+      "headline": "JODOH DIJEMPUT ATAU",
+      "headline2": "NGGAK AKAN KE MANA?",
+      "sub": "Lalu yang cerai, bukan jodohnya?",
+      "vo": "Ada yang bilang jodoh harus dijemput. Ada yang bilang jodoh nggak akan ke mana. Terus yang cerai, berarti bukan jodohnya? Yang meninggal sebelum menikah, nggak punya jodoh? Empat pertanyaan. Dua kita jawab sekarang, pakai dalil.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.02,
+          "gain": 0.6
+        },
+        {
+          "name": "pop",
+          "at": 0.45
+        },
+        {
+          "name": "pop",
+          "at": 0.62
+        },
+        {
+          "name": "ding",
+          "at": 0.9
+        }
+      ],
+      "label": "PART 1"
+    },
+    {
+      "id": 2,
+      "type": "custom",
+      "code": "custom/jodoh1.js",
+      "part": "tulis",
+      "spread": "sketch",
+      "chapter": "1/4",
+      "headline": "DUA-DUANYA BENAR",
+      "book": "SUDAH TERTULIS",
+      "ref": "HR. Muslim 2653 · QS. Al-Hadid: 22",
+      "vo": "Rasulullah shallallahu alaihi wasallam bersabda, Allah telah menuliskan takdir seluruh makhluk lima puluh ribu tahun sebelum menciptakan langit dan bumi. Semua urusan, termasuk jodoh, ada dalam catatan itu. Jadi benar, jodoh nggak akan ke mana. Tapi catatan itu ada di sisi Allah, bukan di tanganmu. Kamu tidak pernah melihat petanya. Jalannya baru terlihat saat kamu melangkah. Karena itu Nabi shallallahu alaihi wasallam menyuruh pemuda yang mampu untuk menikah, dan mengajarkan cara memilih. Jadi dua-duanya benar. Salahnya kalau cuma pegang satu. Yang cuma pegang 'nggak akan ke mana', akhirnya rebahan, nggak berusaha. Yang cuma pegang 'harus dijemput', akhirnya cemas, merasa semuanya tergantung dirinya. Yang benar, berusaha sebaik mungkin, lalu tenang, karena hasilnya sudah Allah atur.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.01
+        },
+        {
+          "name": "magic",
+          "at": 0.06,
+          "gain": 0.6
+        },
+        {
+          "name": "footsteps",
+          "at": 0.3,
+          "gain": 0.5
+        },
+        {
+          "name": "error",
+          "at": 0.74,
+          "gain": 0.5
+        },
+        {
+          "name": "error",
+          "at": 0.84,
+          "gain": 0.5
+        },
+        {
+          "name": "ding",
+          "at": 0.93
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "custom",
+      "code": "custom/jodoh1.js",
+      "part": "cerai",
+      "spread": "sea",
+      "chapter": "2/4",
+      "headline": "CERAI = BUKAN JODOH?",
+      "ref": "QS. Al-Ahzab: 37 · QS. An-Nisa: 130",
+      "vo": "Orang yang bercerai bukan berarti salah jodoh. Selama menikah, dialah jodohmu. Perceraiannya juga takdir. Dan kalau menikah lagi, yang berikutnya pun jodohmu. Jodoh bukan selalu satu nama seumur hidup. Al-Qur'an sendiri mengisahkan Zaid bin Haritsah, yang bercerai dengan Zainab binti Jahsy. Setelah itu Zainab menjadi istri Rasulullah shallallahu alaihi wasallam, atas perintah Allah. Cerai memang bukan hal yang disukai. Tapi Allah mengaturnya dalam aturan yang jelas, dan berjanji, jika keduanya berpisah, Allah akan mencukupi masing-masing dari karunia-Nya.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.01
+        },
+        {
+          "name": "cloth",
+          "at": 0.2,
+          "gain": 0.7
+        },
+        {
+          "name": "wind",
+          "at": 0.22,
+          "gain": 0.4
+        },
+        {
+          "name": "pop",
+          "at": 0.3
+        },
+        {
+          "name": "magic",
+          "at": 0.9,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "custom",
+      "code": "custom/jodoh1.js",
+      "part": "p1end",
+      "spread": "sea",
+      "q1": "WAFAT SEBELUM MENIKAH?",
+      "q2": "PILIH JOMBLO SEUMUR HIDUP?",
+      "label": "PART 2",
+      "vo": "Lalu bagaimana dengan yang wafat sebelum sempat menikah? Dan yang memilih tidak menikah seumur hidup, apakah calon pasangannya ikut jomblo? Itu kita jawab di part dua. Tulis di komentar, pertanyaan mana yang paling ingin kamu tahu jawabannya.",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.02
+        },
+        {
+          "name": "pop",
+          "at": 0.2
+        },
+        {
+          "name": "pop",
+          "at": 0.45
+        },
+        {
+          "name": "ding",
+          "at": 0.95
+        }
+      ]
+    }
+  ]
+}
