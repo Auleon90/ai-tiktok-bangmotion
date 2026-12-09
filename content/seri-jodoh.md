@@ -22,7 +22,8 @@ Seri berpart tentang jodoh, takdir dan nikah. Format setiap part:
 - **Ibnu Hajar, Fathul Bari 9/105–106**: bila ditinggalkan dengan takwil yang dimaklumi → "laisa 'ala thariqati" (tidak di atas jalanku);
   bila karena berpaling dan meyakini amalnya lebih utama → "laisa 'ala millati". Bagian dua-kasus ini TIDAK dipakai di VO (revisi pemilik 9 Des 2026):
   "takwil yang dimaklumi" mudah disangka "alasan yang sah", dan bahasan keluar-Islam rawan dipotong.
-  Yang dipakai (keputusan pemilik): hanya definisinya — «السنة» = jalan hidup, bukan lawan fardhu; «المراد من ترك طريقتي وأخذ
+  Yang dipakai (keputusan pemilik): hanya definisinya — «السنة» = jalan hidup (di VO: "bukan istilah fikih"; JANGAN tulis
+  "bukan lawan dari wajib", terdengar seperti "berarti wajib" — revisi pemilik 9 Des 2026); «المراد من ترك طريقتي وأخذ
   بطريقة غيري فليس مني». Kesimpulan "yang belum mampu tidak termasuk" disandarkan ke teks Ibnu Majah 1846 sendiri, bukan ke ulama.
   (Dicek lewat ringkasan halaman Islamweb Fathul Bari; shamela/islamweb diblokir jaringan sesi — teks cetak belum dibuka langsung.)
 - **Nawawi, Syarah Shahih Muslim 9/176**: «من رغب عنها إعراضا عنها غير معتقد لها على ما هي عليه» → yang berpaling dari sunnah,
