@@ -1,0 +1,30 @@
+# Seri "Jodoh yang Sering Disalahpahami"
+
+Seri berpart tentang jodoh, takdir dan nikah. Format setiap part:
+- Hook keresahan yang relatable (kalimat yang sering didengar) → teks dalil lengkap → latar belakang/konteks → penjelasan ulama
+  dengan analogi sehari-hari → penutup yang menenangkan + CTA.
+- Gaya: **Paper Pop-up Book buatan sendiri** (Lemo native `paper-popup` + scene custom per part, bukan template): dunia kertas guntingan,
+  figur berhijab/peci tanpa wajah yang memeragakan setiap kalimat VO, papan kardus bertali, balon teks, halaman dibalik di dalam scene,
+  suasana/cuaca berubah. Nabi ﷺ tidak pernah digambar (sabda hanya di papan + cahaya); tokoh sejarah perempuan (Maryam) tidak digambar.
+- Audio: VO Cartesia + SFX, tanpa musik & ambience. Watermark @valsyz7. Frame 0 = thumbnail.
+- Dalil & kutipan ulama wajib dicek ke sumber sebelum storyboard.
+
+| Part | Judul / hook | Dalil utama | Storyboard · kode | Durasi | Status |
+|---|---|---|---|---|---|
+| 1 | Jodoh dijemput atau nggak akan ke mana? | HR. Muslim 2653; QS. Al-Hadid 22; Bukhari 5065/Muslim 1400; Bukhari 5090; QS. Al-Ahzab 37; QS. An-Nisa 130 | `examples/jodoh-p1.popup.storyboard.json` · `examples/custom/jodoh1.js` | 122 s | selesai 8 Des 2026 |
+| 2 | Wafat sebelum menikah, nggak punya jodoh? | QS. Ali 'Imran 42; HR. Muslim 2834; Ibnu Majah 1846; Bukhari 5063/Muslim 1401; Syarah Muslim 9/176; Minhaj; QS. Adz-Dzariyat 49; HR. Muslim 2664; QS. Al-Hadid 20 | `examples/jodoh-p2.popup.storyboard.json` · `examples/custom/jodoh2.js` | 224 s | selesai 8 Des 2026 |
+| 3 | Nikah itu wajib? Yang belum nikah berdosa? | Ibnu Majah 1846 (teks lengkap: "yang mampu menikahlah, yang belum mampu berpuasalah"); Bukhari 5063/Muslim 1401; Fathul Bari 9/105–106; Al-Mughni (3 golongan); Minhaj ath-Thalibin; Al-Muhalla masalah 1819 | `output/jodoh-p3.storyboard.json` · `custom/jodoh3.js` | ±200 s | storyboard, menunggu approval |
+
+## Catatan dalil (sudah dicek)
+- **Ibnu Majah 1846** (Aisyah): «النكاح من سنتي، فمن لم يعمل بسنتي فليس مني، وتزوجوا فإني مكاثر بكم الأمم، ومن كان ذا طول فلينكح،
+  ومن لم يجد فعليه بالصيام فإن الصوم له وجاء». Al-Albani: hasan (Shahih Ibnu Majah 1508), shahih (Ash-Shahihah 2383, Shahih al-Jami' 6807).
+- **Bukhari 5063 / Muslim 1401** (Anas): kisah tiga orang; «فمن رغب عن سنتي فليس مني».
+- **Ibnu Hajar, Fathul Bari 9/105–106**: bila ditinggalkan dengan takwil yang dimaklumi → "laisa 'ala thariqati" (tidak di atas jalanku);
+  bila karena berpaling dan meyakini amalnya lebih utama → "laisa 'ala millati".
+- **Ibnu Qudamah, Al-Mughni, Kitab an-Nikah**: tiga golongan — khawatir zina → wajib "menurut kebanyakan fuqaha"; punya syahwat & aman →
+  lebih utama dari ibadah sunnah; tanpa syahwat → dua pendapat.
+- **Nawawi, Minhaj ath-Thalibin**: mustahab bagi yang butuh & punya biaya; tidak punya biaya → dianjurkan meninggalkan & meredam dengan puasa.
+- **Ibnu Hazm, Al-Muhalla, masalah 1819**: wajib bagi yang mampu (nikah atau tasarri); yang tidak mampu → perbanyak puasa. Pendapat minoritas.
+
+## Janji part berikutnya
+Part 3 ditutup tanpa janji part 4. Ide lanjutan bila diminta: "Menunda nikah demi karier/kuliah, boleh?", "Nikah muda vs nikah siap".
