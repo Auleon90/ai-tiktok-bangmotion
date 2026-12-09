@@ -13,7 +13,7 @@ Seri berpart tentang jodoh, takdir dan nikah. Format setiap part:
 |---|---|---|---|---|---|
 | 1 | Jodoh dijemput atau nggak akan ke mana? | HR. Muslim 2653; QS. Al-Hadid 22; Bukhari 5065/Muslim 1400; Bukhari 5090; QS. Al-Ahzab 37; QS. An-Nisa 130 | `examples/jodoh-p1.popup.storyboard.json` · `examples/custom/jodoh1.js` | 122 s | selesai 8 Des 2026 |
 | 2 | Wafat sebelum menikah, nggak punya jodoh? | QS. Ali 'Imran 42; HR. Muslim 2834; Ibnu Majah 1846; Bukhari 5063/Muslim 1401; Syarah Muslim 9/176; Minhaj; QS. Adz-Dzariyat 49; HR. Muslim 2664; QS. Al-Hadid 20 | `examples/jodoh-p2.popup.storyboard.json` · `examples/custom/jodoh2.js` | 224 s | selesai 8 Des 2026 |
-| 3 | Nikah itu wajib? Yang belum nikah berdosa? | Ibnu Majah 1846 (teks lengkap: "yang mampu menikahlah, yang belum mampu berpuasalah"); Bukhari 5063/Muslim 1401; Fathul Bari (Kitab an-Nikah, definisi sunnah & raghiba 'an); Al-Mughni (3 golongan); Minhaj ath-Thalibin; Al-Muhalla masalah 1819 | `examples/jodoh-p3.popup.storyboard.json` · `examples/custom/jodoh3.js` | ±265 s | render |
+| 3 | Nikah itu wajib? Yang belum nikah berdosa? | Ibnu Majah 1846 (teks lengkap: "yang mampu menikahlah, yang belum mampu berpuasalah"); Bukhari 5063/Muslim 1401; Fathul Bari (Kitab an-Nikah, definisi sunnah & raghiba 'an); Al-Mughni (3 golongan); Minhaj ath-Thalibin; Al-Muhalla masalah 1819 | `examples/jodoh-p3.popup.storyboard.json` · `examples/custom/jodoh3.js` | 266 s | selesai 9 Des 2026 |
 
 ## Catatan dalil (sudah dicek)
 - **Ibnu Majah 1846** (Aisyah): «النكاح من سنتي، فمن لم يعمل بسنتي فليس مني، وتزوجوا فإني مكاثر بكم الأمم، ومن كان ذا طول فلينكح،
