@@ -1,0 +1,255 @@
+{
+  "title": "Nikah Itu Wajib? (Part 3)",
+  "style": "paper-popup",
+  "music": "none",
+  "ambience": "none",
+  "sfx": true,
+  "series": "Jodoh yang Sering Disalahpahami",
+  "part": 3,
+  "scenes": [
+    {
+      "id": 1,
+      "type": "custom",
+      "code": "custom/jodoh3.js",
+      "part": "p3hook",
+      "spread": "dusk",
+      "thumbnail": {
+        "judul": "NIKAH ITU WAJIB? / YANG BELUM NIKAH BERDOSA?",
+        "subjudul": "Part 3 · Bedah hadis \"Nikah adalah sunnahku\"",
+        "visual": "gadis berhijab tanpa wajah di tengah, dua kerabat menunjuk dengan balon \"Kapan nikah?\", stempel merah WAJIB? di atas cincin"
+      },
+      "headline": "NIKAH ITU WAJIB?",
+      "headline2": "YANG BELUM NIKAH BERDOSA?",
+      "sub": "Part 3 · Bedah hadis \"Nikah adalah sunnahku\"",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.02,
+          "gain": 0.6
+        },
+        {
+          "name": "pop",
+          "at": 0.15
+        },
+        {
+          "name": "error",
+          "at": 0.45,
+          "gain": 0.5
+        },
+        {
+          "name": "ding",
+          "at": 0.92
+        }
+      ],
+      "vo": "\"Kapan nikah? Nikah itu sunnah Nabi, lho. Yang nggak ikut sunnahnya, bukan golongan beliau.\" Pernah dengar kalimat ini? Jadi, yang belum menikah itu berdosa? Apakah nikah itu wajib? Di part tiga ini, kita bedah hadisnya, dari teks lengkapnya sampai kisah di baliknya."
+    },
+    {
+      "id": 2,
+      "type": "custom",
+      "code": "custom/jodoh3.js",
+      "part": "teks",
+      "spread": "parch",
+      "chapter": "1/4",
+      "headline": "HADISNYA SERING DIPOTONG",
+      "q1": "Nikah adalah sunnahku. Siapa yang tidak mengamalkan sunnahku, bukan golonganku.",
+      "q2": "Siapa yang punya kemampuan, menikahlah. Siapa yang belum mampu, berpuasalah, karena puasa itu peredam baginya.",
+      "ref": "HR. Ibnu Majah 1846, dari Aisyah · dihasankan Al-Albani",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.01
+        },
+        {
+          "name": "swoosh",
+          "at": 0.25
+        },
+        {
+          "name": "magic",
+          "at": 0.45,
+          "gain": 0.5
+        },
+        {
+          "name": "pop",
+          "at": 0.6
+        },
+        {
+          "name": "pop",
+          "at": 0.66
+        },
+        {
+          "name": "ding",
+          "at": 0.9
+        }
+      ],
+      "vo": "Hadis ini diriwayatkan Ibnu Majah dari Aisyah, dan dinilai hasan oleh Syaikh Al-Albani. Biasanya, yang dikutip hanya kalimat pertamanya. Padahal lanjutannya begini. Menikahlah, karena aku akan berbangga dengan banyaknya umatku. Siapa yang punya kemampuan, hendaklah ia menikah. Dan siapa yang belum mampu, hendaklah ia berpuasa, karena puasa itu peredam baginya. Perhatikan. Di hadis yang sama, Nabi sendiri membedakan dua orang: yang mampu, dan yang belum mampu. Untuk yang belum mampu, perintahnya bukan menikah, tapi berpuasa dan menjaga diri. Jadi hadis ini tidak sedang berkata, semua orang wajib menikah sekarang juga."
+    },
+    {
+      "id": 3,
+      "type": "custom",
+      "code": "custom/jodoh3.js",
+      "part": "sikap",
+      "spread": "dusk",
+      "chapter": "2/4",
+      "headline": "YANG DITEGUR: SIKAPNYA",
+      "q1": "Siapa yang membenci sunnahku, bukan golonganku.",
+      "r1": "HR. Bukhari 5063 (Muslim 1401 dengan redaksi berbeda)",
+      "q2": "SUNNAH di hadis ini = JALAN HIDUP NABI (bukan istilah hukum fikih) · Raghiba 'an = meninggalkan jalan Nabi, mengambil jalan orang lain",
+      "r2": "Ibnu Hajar, Fathul Bari, Kitab an-Nikah",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.01
+        },
+        {
+          "name": "pop",
+          "at": 0.18
+        },
+        {
+          "name": "pop",
+          "at": 0.23
+        },
+        {
+          "name": "pop",
+          "at": 0.28
+        },
+        {
+          "name": "error",
+          "at": 0.45,
+          "gain": 0.5
+        },
+        {
+          "name": "error",
+          "at": 0.5,
+          "gain": 0.5
+        },
+        {
+          "name": "swoosh",
+          "at": 0.62
+        },
+        {
+          "name": "magic",
+          "at": 0.7,
+          "gain": 0.5
+        },
+        {
+          "name": "ding",
+          "at": 0.92
+        }
+      ],
+      "vo": "Lalu bagaimana dengan kalimat, siapa yang tidak mengikuti sunnahku, bukan golonganku? Di part dua kita sudah melihat kisahnya dalam riwayat Bukhari. Tiga orang menganggap ibadah Nabi terlalu sedikit untuk ukuran mereka, karena Nabi sudah diampuni dosanya. Satu berkata: aku akan shalat malam terus, tanpa tidur. Satu berkata: aku akan puasa terus, tanpa berbuka. Satu berkata: aku tidak akan menikah selamanya. Nabi menegur ketiganya: aku shalat dan tidur, aku puasa dan berbuka, dan aku menikah. Sekarang perhatikan. Masalah utamanya bukan soal tidur, puasa, atau nikahnya. Masalahnya ada di sikap mereka: merasa cara Nabi kurang, lalu membuat cara sendiri yang lebih berat, supaya merasa lebih saleh. Ibaratnya murid yang berkata kepada gurunya: \"Cara Bapak terlalu ringan, saya pakai cara saya sendiri.\" Yang paling salah bukan rajinnya, tapi merasa lebih tahu dari gurunya. Ibnu Hajar menjelaskan dua kata kuncinya. Kata sunnah di hadis ini bukan istilah fikih, yang artinya berpahala kalau dikerjakan dan tidak berdosa kalau ditinggalkan. Sunnah di sini artinya jalan hidup Nabi, yang isinya shalat dan tidur, puasa dan berbuka, juga menikah. Jadi hadis ini bicara tentang jalan hidup Nabi, bukan sedang menetapkan hukum nikah. Dan raghiba 'an artinya meninggalkan jalan Nabi, lalu mengambil jalan orang lain, seperti tiga orang tadi yang merasa caranya lebih saleh. Lalu bagaimana dengan yang belum mampu? Hadisnya sendiri sudah menjawab, seperti tadi: yang belum mampu, berpuasalah. Jadi yang belum menikah karena belum mampu, atau belum bertemu, tidak sedang meninggalkan jalan Nabi.",
+      "cards": [
+        "CARA NABI KURANG",
+        "CARAKU LEBIH SALEH"
+      ],
+      "analogy": "Cara Bapak terlalu ringan, saya pakai cara saya sendiri."
+    },
+    {
+      "id": 4,
+      "type": "custom",
+      "code": "custom/jodoh3.js",
+      "part": "hukum",
+      "spread": "meadow",
+      "chapter": "3/4",
+      "headline": "HUKUMNYA IKUT KEADAANMU",
+      "ref": "Ibnu Qudamah, Al-Mughni, Kitab an-Nikah · Imam Nawawi, Minhaj ath-Thalibin",
+      "rows": [
+        [
+          "WAJIB",
+          "mampu, dan khawatir terjatuh ke zina"
+        ],
+        [
+          "SANGAT DIANJURKAN",
+          "ingin menikah, tapi aman dari zina"
+        ],
+        [
+          "DIANJURKAN MENUNDA",
+          "belum mampu menunaikan hak pasangan"
+        ],
+        [
+          "HARAM",
+          "yakin akan menzalimi pasangan"
+        ]
+      ],
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.01
+        },
+        {
+          "name": "pop",
+          "at": 0.12
+        },
+        {
+          "name": "pop",
+          "at": 0.2
+        },
+        {
+          "name": "error",
+          "at": 0.3,
+          "gain": 0.4
+        },
+        {
+          "name": "swoosh",
+          "at": 0.4
+        },
+        {
+          "name": "ding",
+          "at": 0.5
+        },
+        {
+          "name": "pop",
+          "at": 0.62
+        },
+        {
+          "name": "pop",
+          "at": 0.74
+        },
+        {
+          "name": "error",
+          "at": 0.88,
+          "gain": 0.5
+        }
+      ],
+      "vo": "Lalu apa sebenarnya hukum nikah? Para ulama tidak menjawab dengan satu kata, karena hukumnya mengikuti keadaanmu. Mirip seperti makan. Orang yang kelaparan sampai bisa mati, wajib makan. Orang yang lapar biasa, dianjurkan makan. Orang yang sudah kenyang lalu memaksakan diri makan, justru sakit. Nikah juga begitu. Ibnu Qudamah dalam kitab Al-Mughni menulis: orang yang khawatir terjatuh ke zina kalau tidak menikah, wajib menikah, menurut kebanyakan ahli fikih. Orang yang punya keinginan tapi aman dari zina, sangat dianjurkan menikah. Imam Nawawi menambahkan: yang belum mampu menanggung biayanya, dianjurkan menunda, dan meredam keinginannya dengan puasa. Dan para ulama menegaskan: orang yang yakin akan menzalimi pasangannya, haram menikah."
+    },
+    {
+      "id": 5,
+      "type": "custom",
+      "code": "custom/jodoh3.js",
+      "part": "p3end",
+      "spread": "night",
+      "chapter": "4/4",
+      "headline": "KAMU TIDAK SEDANG MELAWAN SUNNAH",
+      "ref": "Ibnu Hazm, Al-Muhalla, masalah 1819",
+      "sfx": [
+        {
+          "name": "page_turn",
+          "at": 0.01
+        },
+        {
+          "name": "swoosh",
+          "at": 0.15
+        },
+        {
+          "name": "pop",
+          "at": 0.4
+        },
+        {
+          "name": "magic",
+          "at": 0.6,
+          "gain": 0.5
+        },
+        {
+          "name": "bell",
+          "at": 0.8,
+          "gain": 0.5
+        },
+        {
+          "name": "ding",
+          "at": 0.96
+        }
+      ],
+      "vo": "Ada juga ulama yang berpendapat lebih tegas. Ibnu Hazm dari mazhab Zhahiri mewajibkan nikah bagi siapa pun yang mampu. Tapi ini pendapat minoritas. Dan bahkan menurut beliau, yang belum mampu tidak berdosa; ia diperintahkan memperbanyak puasa. Jadi, kalau kamu mampu dan sudah ada yang cocok, jangan menunda tanpa alasan. Tapi kalau kamu belum mampu, atau belum bertemu, kamu tidak sedang melawan sunnah. Tugasmu menjaga diri, memperbaiki diri, dan terus berdoa. Dan untuk yang suka bertanya, kapan nikah, mungkin pertanyaan yang lebih baik adalah: ada yang bisa aku bantu? Kirim video ini ke temanmu yang paling sering ditanya, kapan nikah."
+    }
+  ]
+}
