@@ -94,7 +94,12 @@ def qa_visual_full(proj, allow=()):
     if not (os.path.exists(hf) and os.path.isdir(proj)):
         return "### Visual\n- skipped (HyperFrames project not found)", blocking
     proj = os.path.abspath(proj)
-    r = sh([hf, "check", proj, "--json"], cwd=os.path.join(ROOT, "hyperframes"), timeout=600)
+    tmo = int(os.environ.get("HF_CHECK_TIMEOUT", "600"))
+    try:
+        r = sh([hf, "check", proj, "--json"], cwd=os.path.join(ROOT, "hyperframes"), timeout=tmo)
+    except subprocess.TimeoutExpired:   # heavy canvas/3D pages: report it, never crash the gate silently
+        return (f"### Visual\n- hyperframes check timed out after {tmo}s (set HF_CHECK_TIMEOUT higher, or review the contact sheet"
+                " and re-run with --accept-qa)"), [f"hyperframes check timed out ({tmo}s)"]
     try:
         d = json.loads(r.stdout[r.stdout.index("{"):])
     except Exception:
