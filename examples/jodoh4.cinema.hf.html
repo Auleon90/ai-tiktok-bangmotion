@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<!--
+  Jodoh Part 4 — "Usaha gak usaha, jodoh tetap datang?" — custom cinematic page (no template).
+  Look: "Sinematik Kertas Malam": cut-paper night world, warm lamp light, faceless paper silhouettes,
+  film grain + vignette, camera moves, page-wipe / light-dip transitions, and a three.js paper labyrinth
+  (helicopter view, dive into the corridor, POV, tracking shot, crane-up) for the maze scenes.
+  Everything is a pure function of the timeline time (HyperFrames seeks frame by frame).
+-->
+<link rel="stylesheet" href="assets/bm/bm.css" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/bm/bm.js"></script>
+<style>
+  @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/lemo/oswald-700.woff2"); }
+  @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/lemo/oswald-500.woff2"); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/lemo/caveat-700.woff2"); }
+  html, body { margin: 0; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b1024; }
+  #cv { position: absolute; inset: 0; }
+  .bm-captions { top: 1335px; left: 80px; right: 120px; }
+  .bm-line { font-family: "Inter", "Amiri", sans-serif; font-weight: 800; font-size: 62px; line-height: 1.12; gap: 0 18px; }
+  .bm-word { color: #f6efe2; -webkit-text-stroke: 11px rgba(8,10,24,.92); paint-order: stroke fill; text-shadow: 0 6px 22px rgba(0,0,0,.7); }
+</style>
+<!-- three.js labyrinth (module: runs after the main script; the main draw() picks it up lazily) -->
+<script type="module">
+import * as THREE from "./assets/lib3d/three.module.min.js";
+const W3 = 540, H3 = 960;
+const cv3 = document.createElement("canvas"); cv3.width = W3; cv3.height = H3;
+const R = new THREE.WebGLRenderer({ canvas: cv3, antialias: true, preserveDrawingBuffer: true, powerPreference: "low-power" });
+R.setPixelRatio(1); R.setSize(W3, H3, false); R.outputColorSpace = THREE.SRGBColorSpace;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
+const S = new THREE.Scene(); const BG = new THREE.Color("#0b1130"); S.background = BG;
+S.fog = new THREE.FogExp2("#0d1434", 0.02);
+const cam = new THREE.PerspectiveCamera(50, W3 / H3, 0.1, 500);
+
+const mul = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function paperTex(base, seed, n = 256, amt = 26) {
+  const c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d"); const r = mul(seed);
+  g.fillStyle = base; g.fillRect(0, 0, n, n);
+  const im = g.getImageData(0, 0, n, n), d = im.data;
+  for (let k = 0; k < d.length; k += 4) { const v = (r() - 0.5) * amt; d[k] += v; d[k + 1] += v; d[k + 2] += v * 0.9; }
+  g.putImageData(im, 0, 0);
+  g.globalAlpha = 0.18; g.strokeStyle = "#000";
+  for (let k = 0; k < 60; k++) { g.lineWidth = 0.6 + r(); g.beginPath(); const x = r() * n, y = r() * n; g.moveTo(x, y); g.quadraticCurveTo(x + (r() - .5) * 40, y + (r() - .5) * 40, x + (r() - .5) * 70, y + (r() - .5) * 70); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+function glowTex() {
+  const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.25, "rgba(255,255,255,.55)"); r.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const GLOW = glowTex();
+
+// ---------- maze (deterministic DFS) ----------
+const COLS = 7, ROWS = 11, CS = 3, WH = 2.9, WT = 0.34;
+const rnd = mul(424242);
+const N = COLS * ROWS, open = Array.from({ length: N }, () => ({ n: false, s: false, e: false, w: false }));
+const idx = (r, c) => r * COLS + c;
+(function carve() {
+  const seen = new Array(N).fill(false), st = [[0, 3]]; seen[idx(0, 3)] = true;
+  while (st.length) {
+    const [r, c] = st[st.length - 1];
+    const nb = [[r + 1, c, "n", "s"], [r - 1, c, "s", "n"], [r, c + 1, "e", "w"], [r, c - 1, "w", "e"]].filter(([rr, cc]) => rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && !seen[idx(rr, cc)]);
+    if (!nb.length) { st.pop(); continue; }
+    const [rr, cc, a, b] = nb[Math.floor(rnd() * nb.length)];
+    open[idx(r, c)][a] = true; open[idx(rr, cc)][b] = true; seen[idx(rr, cc)] = true; st.push([rr, cc]);
+  }
+})();
+const ENT = [0, 3], EXT = [ROWS - 1, 3];
+open[idx(...ENT)].s = true; open[idx(...EXT)].n = true;
+// world: r=0 nearest (z positive), r=ROWS-1 farthest (z negative)
+const cx = (c) => (c - (COLS - 1) / 2) * CS, cz = (r) => ((ROWS - 1) / 2 - r) * CS;
+function neighbours(r, c) { const o = open[idx(r, c)], L = []; if (o.n && r + 1 < ROWS) L.push([r + 1, c]); if (o.s && r - 1 >= 0) L.push([r - 1, c]); if (o.e && c + 1 < COLS) L.push([r, c + 1]); if (o.w && c - 1 >= 0) L.push([r, c - 1]); return L; }
+function bfs(from, to) {
+  const prev = new Map(), q = [from], key = (p) => p[0] + "," + p[1]; prev.set(key(from), null);
+  while (q.length) { const p = q.shift(); if (p[0] === to[0] && p[1] === to[1]) break; for (const nb of neighbours(...p)) if (!prev.has(key(nb))) { prev.set(key(nb), p); q.push(nb); } }
+  const path = []; let p = to; while (p) { path.unshift(p); p = prev.get(key(p)); } return path;
+}
+const SOL = bfs(ENT, EXT);
+// detour for the walker: a dead-end branch off the solution (wrong turn), 2..4 cells deep, early in the path
+function deadEnd(start, avoid) {   // walk the branch: follow single neighbours until a dead end
+  let best = null;
+  (function dfs(p, prevp, trail) {
+    const nbs = neighbours(...p).filter((q) => !(prevp && q[0] === prevp[0] && q[1] === prevp[1]) && !avoid.has(q[0] + "," + q[1]));
+    if (!nbs.length) { if (!best || trail.length > best.length) best = trail.slice(); return; }
+    if (trail.length >= 4) { if (!best || trail.length > best.length) best = trail.slice(); return; }
+    for (const q of nbs) { trail.push(q); dfs(q, p, trail); trail.pop(); }
+  })(start, null, [start]);
+  return best;
+}
+const solSet = new Set(SOL.map((p) => p[0] + "," + p[1]));
+let DET = null, DETK = 0;
+for (let k = 2; k < SOL.length - 3 && !DET; k++) {
+  for (const nb of neighbours(...SOL[k])) {
+    if (solSet.has(nb[0] + "," + nb[1])) continue;
+    const de = deadEnd(nb, solSet); if (de && de.length >= 2) { DET = de.slice(0, Math.min(3, de.length)); DETK = k; break; }
+  }
+}
+const ROUTE = [];   // walker route in cells
+SOL.forEach((p, k) => { ROUTE.push(p); if (k === DETK && DET) { DET.forEach((q) => ROUTE.push(q)); DET.slice(0, -1).reverse().forEach((q) => ROUTE.push(q)); ROUTE.push(p); } });
+const pts = [new THREE.Vector3(cx(ENT[1]), 0, cz(ENT[0]) + CS * 1.1)];
+ROUTE.forEach((p) => pts.push(new THREE.Vector3(cx(p[1]), 0, cz(p[0]))));
+pts.push(new THREE.Vector3(cx(EXT[1]), 0, cz(EXT[0]) - CS * 1.2));
+// arc length table
+const segL = [0]; for (let k = 1; k < pts.length; k++) segL.push(segL[k - 1] + pts[k].distanceTo(pts[k - 1]));
+const TOTAL = segL[segL.length - 1];
+// fraction where the walker hits the dead end and where he is back
+const deadIdx = 1 + ROUTE.findIndex((p, k) => k > DETK && DET && p[0] === DET[DET.length - 1][0] && p[1] === DET[DET.length - 1][1]);
+const backIdx = deadIdx + (DET ? DET.length : 0);
+const U_DEAD = DET ? segL[deadIdx] / TOTAL : 0.3, U_BACK = DET ? segL[backIdx] / TOTAL : 0.35;
+function routeAt(u) {
+  const L = Math.max(0, Math.min(1, u)) * TOTAL; let k = 1; while (k < segL.length - 1 && segL[k] < L) k++;
+  const a = pts[k - 1], b = pts[k], f = (L - segL[k - 1]) / Math.max(1e-6, segL[k] - segL[k - 1]);
+  return new THREE.Vector3().lerpVectors(a, b, f);
+}
+function routeDir(u) { const a = routeAt(u - 0.03), b = routeAt(u + 0.012); const d = b.sub(a); d.y = 0; if (d.length() < 1e-4) return new THREE.Vector3(0, 0, -1); return d.normalize(); }
+
+// ---------- geometry ----------
+const wallMat = new THREE.MeshStandardMaterial({ map: paperTex("#e6d6b4", 3), roughness: 0.95, metalness: 0 });
+const walls = [];
+function addWall(x, z, w, d) { walls.push([x, z, w, d]); }
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+  const o = open[idx(r, c)], x = cx(c), z = cz(r);
+  if (!o.n) addWall(x, z - CS / 2, CS + WT, WT);
+  if (!o.w) addWall(x - CS / 2, z, WT, CS + WT);
+  if (r === 0 && !o.s) addWall(x, z + CS / 2, CS + WT, WT);
+  if (c === COLS - 1 && !o.e) addWall(x + CS / 2, z, WT, CS + WT);
+}
+const box = new THREE.BoxGeometry(1, 1, 1);
+const wallMesh = new THREE.InstancedMesh(box, wallMat, walls.length);
+const M4 = new THREE.Matrix4();
+walls.forEach(([x, z, w, d], k) => { M4.compose(new THREE.Vector3(x, WH / 2, z), new THREE.Quaternion(), new THREE.Vector3(w, WH * (0.96 + 0.08 * rnd()), d)); wallMesh.setMatrixAt(k, M4); });
+wallMesh.castShadow = true; wallMesh.receiveShadow = true; S.add(wallMesh);
+// gold edge on the wall tops (paper rim catching the light)
+const capMat = new THREE.MeshBasicMaterial({ color: "#f7e6c0" });
+const caps = new THREE.InstancedMesh(box, capMat, walls.length);
+walls.forEach(([x, z, w, d], k) => { M4.compose(new THREE.Vector3(x, WH + 0.01, z), new THREE.Quaternion(), new THREE.Vector3(w + 0.02, 0.04, d + 0.02)); caps.setMatrixAt(k, M4); });
+S.add(caps);
+const floorTex = paperTex("#3a2f4a", 9, 256, 30); floorTex.repeat.set(10, 14);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(COLS * CS + 60, ROWS * CS + 80), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
+// lights
+const hemi = new THREE.HemisphereLight("#a9b8ff", "#1a1328", 0.9); S.add(hemi);
+const key = new THREE.DirectionalLight("#ffe1b3", 2.0); key.position.set(9, 40, 14); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024); const sc = key.shadow.camera; sc.left = -22; sc.right = 22; sc.top = 26; sc.bottom = -26; sc.near = 5; sc.far = 90; key.shadow.bias = -0.0008;
+S.add(key); S.add(key.target);
+// exit glow
+const EXP = new THREE.Vector3(cx(EXT[1]), 0, cz(EXT[0]) - CS * 0.9);
+const exitLight = new THREE.PointLight("#ffcf7a", 30, 16, 1.6); exitLight.position.set(EXP.x, 2.2, EXP.z - 0.6); S.add(exitLight);
+const exitGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: "#ffd890", blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+exitGlow.position.set(EXP.x, 2.0, EXP.z - 1.2); exitGlow.scale.set(9, 9, 1); S.add(exitGlow);
+const gateMat = new THREE.MeshBasicMaterial({ color: "#fff2cf" });
+const gate = new THREE.Mesh(new THREE.PlaneGeometry(CS - WT, WH), gateMat); gate.position.set(EXP.x, WH / 2, cz(EXT[0]) - CS / 2 - 0.05); S.add(gate);
+// sky glow above the maze ("Yang mengetahui seluruh labirin")
+const skyGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: "#ffe7b8", blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
+skyGlow.position.set(0, 70, -6); skyGlow.scale.set(140, 140, 1); S.add(skyGlow);
+// stars
+{ const n = 1400, pos = new Float32Array(n * 3); for (let k = 0; k < n; k++) { const th = rnd() * Math.PI * 2, ph = rnd() * 1.2, rr = 220; pos[k * 3] = Math.cos(th) * Math.sin(ph) * rr; pos[k * 3 + 1] = Math.cos(ph) * rr * 0.7 + 20; pos[k * 3 + 2] = Math.sin(th) * Math.sin(ph) * rr; }
+  const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  S.add(new THREE.Points(gg, new THREE.PointsMaterial({ color: "#dfe6ff", size: 1.1, map: GLOW, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }))); }
+// route glow (tube) + footprints
+const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.05);
+const tubeGeo = new THREE.TubeGeometry(curve, 600, 0.09, 6, false);
+const tube = new THREE.Mesh(tubeGeo, new THREE.MeshBasicMaterial({ color: "#ffe2a0" })); tube.position.y = 0.06; S.add(tube);
+const haloGeo = new THREE.TubeGeometry(curve, 600, 0.34, 6, false);
+const halo = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ color: "#ffb84d", transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false })); halo.position.y = 0.06; S.add(halo);
+const FP = [], fpGeo = new THREE.CircleGeometry(0.22, 12);
+for (let L = 0.8; L < TOTAL - 0.5; L += 0.75) {
+  const u = L / TOTAL, p = routeAt(u), d = routeDir(u), side = (FP.length % 2 ? 1 : -1) * 0.16;
+  const m = new THREE.Mesh(fpGeo, new THREE.MeshBasicMaterial({ color: "#ffd27a", transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.scale.set(0.7, 1.15, 1); m.position.set(p.x + d.z * side, 0.04, p.z - d.x * side); m.rotation.z = Math.atan2(d.x, -d.z) * -1;
+  m.userData.u = u; S.add(m); FP.push(m);
+}
+// spotlight answering the prayer (scene 7): a cone of light down into one corridor
+const spot = new THREE.SpotLight("#ffe6b0", 0, 30, 0.35, 0.6, 1.2); S.add(spot); S.add(spot.target);
+const coneMat = new THREE.MeshBasicMaterial({ color: "#ffe2a6", transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 2.6, 18, 24, 1, true), coneMat); S.add(cone);
+// lanterns along the route (scene 8)
+const LANT = [];
+for (let L = 3; L < TOTAL - 2; L += 4.2) { const u = L / TOTAL, p = routeAt(u), d = routeDir(u), side = (LANT.length % 2 ? 1 : -1) * (CS / 2 - WT);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: "#ffb860", blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
+  sp.position.set(p.x + d.z * side, 2.1, p.z - d.x * side); sp.scale.set(1.6, 1.6, 1); sp.userData.u = u; S.add(sp); LANT.push(sp);
+  const core = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.34, 0.22), new THREE.MeshBasicMaterial({ color: "#ffdca0", transparent: true, opacity: 0 })); core.position.copy(sp.position); S.add(core); sp.userData.core = core; }
+const camLamp = new THREE.PointLight("#ffbd70", 0, 9, 1.4); S.add(camLamp);
+
+// ---------- faceless figures ----------
+const figMat = new THREE.MeshStandardMaterial({ color: "#121731", roughness: 0.7, emissive: "#0a0d1c" });
+function makeFigure(opt = {}) {
+  const g = new THREE.Group(), cap = (r, l) => new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 4, 10), figMat);
+  const torso = cap(0.26, 0.5); torso.position.y = 1.12; g.add(torso);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), figMat); head.position.y = 1.66; g.add(head);
+  if (opt.peci) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.18, 0.13, 16), figMat); p.position.y = 1.8; g.add(p); }
+  const limb = (x, y, r, l) => { const piv = new THREE.Group(); piv.position.set(x, y, 0); const m = cap(r, l); m.position.y = -l / 2 - r * 0.4; piv.add(m); g.add(piv); return piv; };
+  const legL = limb(-0.12, 0.82, 0.1, 0.62), legR = limb(0.12, 0.82, 0.1, 0.62);
+  const armL = limb(-0.33, 1.4, 0.075, 0.5), armR = limb(0.33, 1.4, 0.075, 0.5);
+  g.userData = { torso, head, legL, legR, armL, armR };
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
+  return g;
+}
+function pose(f, kind, ph = 0) {
+  const u = f.userData; u.torso.rotation.set(0, 0, 0); u.head.position.set(0, 1.66, 0); u.torso.position.set(0, 1.12, 0);
+  [u.legL, u.legR, u.armL, u.armR].forEach((l) => l.rotation.set(0, 0, 0));
+  u.legL.position.y = u.legR.position.y = 0.82; u.armL.position.y = u.armR.position.y = 1.4; f.children.forEach((c) => { if (c.geometry && c.geometry.type === "CylinderGeometry") c.position.y = 1.8; });
+  if (kind === "walk") { const s = Math.sin(ph); u.legL.rotation.x = s * 0.55; u.legR.rotation.x = -s * 0.55; u.armL.rotation.x = -s * 0.45; u.armR.rotation.x = s * 0.45; f.position.y = Math.abs(Math.cos(ph)) * 0.05; }
+  else if (kind === "sit") {   // sitting on the ground, knees up, arms on knees
+    const dy = -0.62; u.torso.position.y += dy; u.head.position.y += dy; u.legL.position.y += dy; u.legR.position.y += dy; u.armL.position.y += dy; u.armR.position.y += dy;
+    f.children.forEach((c) => { if (c.geometry && c.geometry.type === "CylinderGeometry") c.position.y = 1.8 + dy; });
+    u.legL.rotation.x = -1.25; u.legR.rotation.x = -1.25; u.armL.rotation.x = -0.9; u.armR.rotation.x = -0.9; u.torso.rotation.x = 0.12; f.position.y = 0;
+  } else if (kind === "pray") {   // kneeling, hands raised
+    const dy = -0.5; u.torso.position.y += dy; u.head.position.y += dy - 0.02; u.legL.position.y += dy; u.legR.position.y += dy; u.armL.position.y += dy; u.armR.position.y += dy;
+    f.children.forEach((c) => { if (c.geometry && c.geometry.type === "CylinderGeometry") c.position.y = 1.78 + dy; });
+    u.legL.rotation.x = -1.45; u.legR.rotation.x = -1.45; u.armL.rotation.x = -1.25; u.armR.rotation.x = -1.25; u.armL.rotation.z = 0.32; u.armR.rotation.z = -0.32; u.torso.rotation.x = 0.1; u.head.position.z = 0.06; f.position.y = 0;
+  } else { f.position.y = 0; u.armL.rotation.z = 0.06; u.armR.rotation.z = -0.06; }
+}
+const A = makeFigure({ peci: true }), B = makeFigure({ peci: true });
+S.add(A); S.add(B);
+const ENTP = new THREE.Vector3(cx(ENT[1]), 0, cz(ENT[0]) + CS * 1.25);
+A.position.copy(ENTP); A.position.x -= 0.9; A.rotation.y = 0.35;
+
+function V(a) { return new THREE.Vector3(a[0], a[1], a[2]); }
+window.MAZE = {
+  canvas: cv3, routeAt, routeDir, U_DEAD, U_BACK, TOTAL, CS, ENTP, EXP, ROWS, COLS,
+  center: new THREE.Vector3(0, 0, 0),
+  // st: {cam, look, fov, roll, Aon, Apose, Bon, Bu, Bpose, Bph, Bface, route, foot, sky, spot:{k,u}, lant, fog, exit, expo, key}
+  draw(st) {
+    cam.position.copy(V(st.cam)); cam.fov = st.fov || 50; cam.updateProjectionMatrix(); cam.lookAt(V(st.look));
+    if (st.roll) cam.rotateZ(st.roll);
+    S.fog.density = st.fog ?? 0.02;
+    R.toneMappingExposure = st.expo ?? 1.05;
+    { const sk = st.sky || 0; hemi.intensity = 0.9 + sk * 0.9; hemi.color.setRGB(0.66 + 0.34 * sk, 0.72 + 0.16 * sk, 1 - 0.3 * sk); } key.intensity = st.key ?? 2.0;
+    skyGlow.material.opacity = (st.sky || 0) * 0.9;
+    exitLight.intensity = 30 * (st.exit ?? 1); exitGlow.material.opacity = 0.85 * (st.exit ?? 1); { const e = Math.min(0.78, 0.3 + 0.3 * (st.exit ?? 1)); gateMat.color.setRGB(e, e * 0.86, e * 0.6); }
+    A.visible = !!st.Aon; if (A.visible) pose(A, st.Apose || "sit");
+    B.visible = !!st.Bon;
+    if (B.visible) { const p = st.Bpos ? V(st.Bpos) : routeAt(st.Bu || 0); B.position.x = p.x; B.position.z = p.z;
+      const d = st.Bface != null ? null : routeDir(st.Bu || 0); B.rotation.y = st.Bface != null ? st.Bface : Math.atan2(-d.x, -d.z); pose(B, st.Bpose || "walk", st.Bph || 0); B.rotation.y += Math.PI; }
+    const ru = st.route || 0; tube.visible = halo.visible = ru > 0.001;
+    if (tube.visible) { const ic = tubeGeo.index.count, hc = haloGeo.index.count; tubeGeo.setDrawRange(0, Math.floor(ic * ru / 6) * 6); haloGeo.setDrawRange(0, Math.floor(hc * ru / 6) * 6); }
+    const fu = st.foot || 0; FP.forEach((m) => { const k = Math.max(0, Math.min(1, (fu - m.userData.u) * 14)); m.material.opacity = k * 0.9; m.visible = k > 0; });
+    const sk = st.spot ? st.spot.k : 0; spot.intensity = 160 * sk; coneMat.opacity = 0.16 * sk;
+    if (st.spot) { const p = routeAt(st.spot.u); spot.position.set(p.x, 16, p.z); spot.target.position.set(p.x, 0, p.z); cone.position.set(p.x, 9, p.z); }
+    const lk = st.lant || 0; LANT.forEach((s) => { const k = lk > 0 ? Math.max(0, Math.min(1, (lk * 1.15 - s.userData.u) * 6)) : 0; s.material.opacity = k; s.userData.core.material.opacity = k; s.visible = s.userData.core.visible = k > 0; });
+    camLamp.intensity = lk > 0 ? 6 : 0; camLamp.position.copy(cam.position); if (st.lamp) { camLamp.position.set(st.lamp[0], st.lamp[1], st.lamp[2]); camLamp.intensity = st.lamp[3]; }
+    R.render(S, cam); return cv3;
+  },
+};
+</script>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="__TOTAL_S__" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/audio.mp3" data-start="0" data-duration="__TOTAL_S__"></audio>
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="caps" class="bm-captions"></div>
+</div>
+<script src="assets/jodoh4.js"></script><!-- build: python3 examples/custom/build_j4.py inlines examples/custom/jodoh4.js -->
+</body>
+</html>

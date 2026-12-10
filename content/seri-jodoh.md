@@ -14,6 +14,7 @@ Seri berpart tentang jodoh, takdir dan nikah. Format setiap part:
 | 1 | Jodoh dijemput atau nggak akan ke mana? | HR. Muslim 2653; QS. Al-Hadid 22; Bukhari 5065/Muslim 1400; Bukhari 5090; QS. Al-Ahzab 37; QS. An-Nisa 130 | `examples/jodoh-p1.popup.storyboard.json` · `examples/custom/jodoh1.js` | 122 s | selesai 8 Des 2026 |
 | 2 | Wafat sebelum menikah, nggak punya jodoh? | QS. Ali 'Imran 42; HR. Muslim 2834; Ibnu Majah 1846; Bukhari 5063/Muslim 1401; Syarah Muslim 9/176; Minhaj; QS. Adz-Dzariyat 49; HR. Muslim 2664; QS. Al-Hadid 20 | `examples/jodoh-p2.popup.storyboard.json` · `examples/custom/jodoh2.js` | 224 s | selesai 8 Des 2026 |
 | 3 | Nikah itu wajib? Yang belum nikah berdosa? | Ibnu Majah 1846 (teks lengkap: "yang mampu menikahlah, yang belum mampu berpuasalah"); Bukhari 5063/Muslim 1401; Fathul Bari (Kitab an-Nikah, definisi sunnah & raghiba 'an); Al-Mughni (3 golongan); Minhaj ath-Thalibin; Al-Muhalla masalah 1819 | `examples/jodoh-p3.popup.storyboard.json` · `examples/custom/jodoh3.js` | 266 s | selesai 9 Des 2026 |
+| 4 | Usaha gak usaha, jodoh tetap datang? (balas komentar @dhulko) | QS. Al-Munafiqun 11; HR. Abu Dawud 3855; Bukhari 4949/Muslim 2647; QS. At-Taubah 105; At-Takwir 28–29; Ghafir 60; HR. Ahmad 11133; QS. Ali 'Imran 195 | `examples/jodoh-p4.cinema.storyboard.json` · `examples/jodoh4.cinema.hf.html` + `examples/custom/jodoh4.js` (gaya sinematik + labirin 3D, BUKAN paper-popup — permintaan pemilik) | 255 s | selesai 10 Des 2026 |
 
 ## Catatan dalil (sudah dicek)
 - **Ibnu Majah 1846** (Aisyah): «النكاح من سنتي، فمن لم يعمل بسنتي فليس مني، وتزوجوا فإني مكاثر بكم الأمم، ومن كان ذا طول فلينكح،
@@ -39,8 +40,17 @@ Seri berpart tentang jodoh, takdir dan nikah. Format setiap part:
 - **Nawawi, Minhaj ath-Thalibin**: mustahab bagi yang butuh & punya biaya; tidak punya biaya → dianjurkan meninggalkan & meredam dengan puasa.
 - **Ibnu Hazm, Al-Muhalla, masalah 1819**: wajib bagi yang mampu (nikah atau tasarri); yang tidak mampu → perbanyak puasa. Pendapat minoritas.
 
+## Catatan dalil part 4 (sudah dicek, 10 Des 2026)
+- **Bukhari 4949 / Muslim 2647** (Ali): «ما منكم من أحد إلا وقد كتب مقعده من النار أو من الجنة» — «أفلا نتكل على كتابنا وندع العمل؟» —
+  «اعملوا فكل ميسر لما خلق له». Konteksnya tempat di surga/neraka; di VO dipakai qiyas "apalagi urusan jodoh".
+- **Abu Dawud 3855** (Usamah bin Syarik): «تداووا فإن الله لم يضع داء إلا وضع له دواء» — sahih (Al-Albani; Nawawi).
+- **Ahmad 11133** (Abu Sa'id): doa yang bukan dosa/memutus silaturahim dibalas salah satu dari tiga — dikabulkan segera, disimpan untuk
+  akhirat, atau dijauhkan keburukan yang setara. Hasan sahih (Al-Albani, Shahih at-Targhib 1633; Adab al-Mufrad 547).
+- Dibuang atas permintaan pemilik: Tirmidzi 2139 «لا يرد القضاء إلا الدعاء» (hasan gharib, sebagian menilai sanadnya lemah; frasa
+  "menolak takdir" rawan disalahpahami); An-Najm 39 (konteks pahala akhirat) diganti; Al-A'raf 34 (ajal umat) diganti Al-Munafiqun 11.
+
 ## Janji part berikutnya
-Part 3 ditutup tanpa janji part 4. Ide lanjutan bila diminta: "Menunda nikah demi karier/kuliah, boleh?", "Nikah muda vs nikah siap".
+Part 4 (balasan komentar @dhulko) ditutup tanpa janji part 5. Part 3 ditutup tanpa janji part 4. Ide lanjutan bila diminta: "Menunda nikah demi karier/kuliah, boleh?", "Nikah muda vs nikah siap".
 
 ## Koreksi dalil part 3 sebelum render (disetujui pemilik, 9 Des 2026)
 - **Al-Mughni**: golongan kedua (punya syahwat, aman dari zina) = *mustahab* — «النكاح في حقه أولى من التخلي لنوافل العبادة».

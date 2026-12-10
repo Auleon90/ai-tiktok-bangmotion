@@ -1,0 +1,91 @@
+{
+ "title": "Usaha Gak Usaha, Jodoh Tetap Datang? (Part 4 · Balas Komentar)",
+ "style": "paper-popup",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "series": "Jodoh yang Sering Disalahpahami",
+ "part": 4,
+ "scenes": [
+  {
+   "id": 1,
+   "type": "custom",
+   "code": "custom/jodoh4.js",
+   "part": "p4hook",
+   "thumbnail": {
+    "judul": "USAHA GAK USAHA, / JODOH TETAP DATANG?",
+    "highlight": "TETAP DATANG?",
+    "subjudul": "Part 4 · Balas komentar @dhulko",
+    "visual": "pemuda berpeci tanpa wajah rebahan di kasur kertas, balon 'Nunggu aja, nanti juga datang', kartu komentar melayang"
+   },
+   "visual": "Kartu komentar @dhulko pop-up; jam pasir (maut) dan dua cincin (jodoh) dihubungkan tanda '=', pemuda rebahan.",
+   "vo": "Ada pertanyaan dari @dhulko. Kalau maut itu takdir, usaha atau nggak usaha, kalau waktunya meninggal, ya meninggal. Berarti jodoh juga begitu dong? Usaha atau nggak usaha, kalau waktunya, ya tetap dapat? Jawabannya: tidak. Dan logika ini, kalau dipakai, bisa bikin kamu duduk menunggu seumur hidup."
+  },
+  {
+   "id": 2,
+   "type": "custom",
+   "code": "custom/jodoh4.js",
+   "part": "sahabat",
+   "visual": "Papan kardus bertali berisi sabda (cahaya, tanpa sosok Nabi ﷺ); dua siluet sahabat duduk bertanya; kata 'BERAMALLAH' tercap besar; siluet-siluet bangun dan bekerja: bertani, berdagang, shalat.",
+   "dalil": "HR. Bukhari 4949, Muslim 2647",
+   "vo": "Pertanyaan @dhulko ini ternyata bukan pertanyaan baru. Para sahabat pernah menanyakannya langsung kepada Rasulullah. Saat itu beliau bersabda, tidak ada seorang pun dari kalian, kecuali sudah ditulis tempatnya di surga atau di neraka. Para sahabat bertanya, ya Rasulullah, kalau begitu, kenapa kita tidak bersandar saja pada catatan itu, dan meninggalkan amal? Jawaban beliau: beramallah. Kalau urusan surga dan neraka saja jawabannya beramal, apalagi urusan jodoh. Lalu kenapa jodoh tidak bisa disamakan dengan maut? Ada tiga hal yang perlu kamu tahu."
+  },
+  {
+   "id": 3,
+   "type": "custom",
+   "code": "custom/jodoh4.js",
+   "part": "salah-banding",
+   "chapter": "1/3",
+   "visual": "Halaman dibalik jadi dua kolom. Kiri MAUT: jam pasir, figur tidak melakukan apa-apa tapi pasirnya tetap habis. Kanan NIKAH: meja akad kosong; selama tidak ada yang melamar dan tidak ada ijab kabul, kursinya tetap kosong. Tanda '=' retak lalu jadi '≠'.",
+   "dalil": "QS. Al-Munafiqun: 11; HR. Abu Dawud 3855",
+   "vo": "Satu. Soal waktu kematian, benar. Allah tidak akan menunda kematian seseorang, apabila ajalnya sudah datang. Tapi bahkan soal maut pun, Rasulullah tetap memerintahkan kita berobat. Dan coba perhatikan bedanya. Mati itu pasti datang kepada setiap orang. Sedangkan menikah itu sesuatu yang harus dilakukan. Harus ada yang melamar, ada wali, ada saksi, ada ijab kabul. Kalau semua itu tidak pernah dilakukan, pernikahan itu tidak akan pernah ada. Jadi maut dan jodoh tidak bisa disamakan."
+  },
+  {
+   "id": 4,
+   "type": "custom",
+   "code": "custom/jodoh4.js",
+   "part": "dua-cabang",
+   "chapter": "2/3",
+   "visual": "Jalan kertas bercabang dua. Cabang kiri: pemuda tetap rebahan, kalender sobek terus, ia menua sendirian di kursi. Cabang kanan: pemuda bangun, berusaha, sampai di rumah bercahaya. Di ujung KEDUA cabang ada cap yang sama: 'TAKDIR'. Pemuda berdiri di persimpangan.",
+   "vo": "Dua. Ini yang sering dilupakan. Kalau kamu tidak berusaha, lalu tidak menikah, itu juga takdir. Kalau kamu berusaha, lalu menikah, itu juga takdir. Dua-duanya tertulis. Masalahnya, kamu tidak tahu kamu ada di jalan yang mana. Tidak ada satu orang pun yang pernah mengintip catatan takdirnya. Jadi kalimat, nggak usaha juga pasti dapat, itu bukan iman kepada takdir. Itu menebak takdir, lalu bertaruh dengan hidupmu sendiri."
+  },
+  {
+   "id": 5,
+   "type": "custom",
+   "code": "custom/jodoh4.js",
+   "part": "labirin",
+   "visual": "Labirin kertas dilihat dari atas, di bawah langit bercahaya (tidak ada sosok, hanya cahaya). Dari atas, semua lorong & jalan keluar terlihat. Di dalam, pemuda A duduk di pintu masuk: 'Jalan keluarnya kan sudah ada.' Pemuda B berjalan, salah belok, balik lagi, terus mencoba sampai keluar. Kamera turun ke dalam: dinding tinggi, si pemuda tidak bisa melihat ujungnya.",
+   "vo": "Bayangkan sebuah labirin. Dari atas, semua lorongnya terlihat jelas, termasuk jalan keluarnya. Tapi kamu ada di dalam. Yang kamu lihat cuma dinding. Ada orang yang duduk di pintu masuk dan berkata, jalan keluarnya kan sudah ada, nanti juga sampai. Ia tidak akan pernah keluar. Ada juga yang berjalan, salah belok, putar balik, mencoba lagi, sampai akhirnya keluar. Jalan keluar itu memang sudah ada sejak awal. Tapi kamu tidak akan sampai ke sana kalau tidak melangkah. Begitulah takdir. Allah mengetahui seluruh labirin hidupmu. Kamu diberi kehendak untuk melangkah, dan kehendakmu itu pun tetap di bawah kehendak Allah.",
+   "dalil": "QS. At-Takwir: 28–29"
+  },
+  {
+   "id": 6,
+   "type": "ayat",
+   "arabic": "وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ",
+   "translation": "Dan katakanlah: bekerjalah kamu, maka Allah akan melihat pekerjaanmu, …",
+   "ref": "QS. At-Taubah: 105",
+   "visual": "Ayat di papan pop-up di atas labirin; jejak langkah pemuda B di lorong menyala satu per satu.",
+   "vo": "Allah tidak meminta kita menebak isi catatan takdir. Allah meminta kita bekerja, dan Dia yang melihat setiap langkahnya."
+  },
+  {
+   "id": 7,
+   "type": "custom",
+   "code": "custom/jodoh4.js",
+   "part": "doa",
+   "chapter": "3/3",
+   "visual": "Pemuda di persimpangan labirin menengadah berdoa; papan kardus: «ادْعُونِي أَسْتَجِبْ لَكُمْ» — 'Berdoalah kepada-Ku, niscaya Aku kabulkan.' (QS. Ghafir: 60) Tiga panel pop-up: obat → sembuh, belajar → paham, tangan berdoa → cahaya turun menerangi lorong. Lalu tiga pintu kertas terbuka satu per satu: DIKABULKAN · DISIMPAN UNTUK AKHIRAT · DIJAUHKAN DARI KEBURUKAN. Penutup: orang-orang berdoa di banyak jendela rumah (sakit, utang, anak, kerja), satu di antaranya gadis berhijab tanpa wajah.",
+   "dalil": "QS. Ghafir: 60; HR. Ahmad 11133 (Al-Albani: hasan sahih)",
+   "vo": "Tiga. Lalu untuk apa berdoa, kalau semuanya sudah ditakdirkan? Karena Allah sendiri yang berfirman, berdoalah kepada-Ku, niscaya Aku kabulkan. Allah menetapkan segala sesuatu terjadi lewat jalannya. Sembuh lewat obat. Paham lewat belajar. Dan banyak kebaikan, Allah tetapkan datang lewat doa. Kesembuhan, utang yang lunas, keluarga yang rukun, pekerjaan, juga jodoh. Kata Rasulullah, doa yang baik tidak pernah sia-sia. Kalau tidak dikabulkan di dunia, disimpan untuk akhirat, atau kamu dijauhkan dari keburukan. Jadi jangan pernah berhenti berdoa, hanya karena merasa semuanya sudah ditakdirkan. Bisa jadi, yang ditakdirkan untukmu memang datang lewat doa-doamu."
+  },
+  {
+   "id": 8,
+   "type": "custom",
+   "code": "custom/jodoh4.js",
+   "part": "penutup",
+   "visual": "Pemuda dari scene 1 bangun dari kasur, berwudhu, lalu melangkah masuk ke labirin yang lorongnya diterangi lentera. Teks: 'Takdir itu urusan Allah. Melangkah itu urusanmu.'",
+   "vo": "Jadi, takdir itu urusan Allah. Usaha dan doa itu urusanmu. Jangan menukar keduanya. Dan kalau kamu sudah berusaha dan berdoa, tapi hasilnya belum seperti harapan, usahamu tidak sia-sia. Allah berfirman, Aku tidak menyia-nyiakan amal orang yang beramal di antara kalian. Perbaiki dirimu, berikhtiar dengan cara yang halal, lalu berdoa. Kalau kamu punya teman yang masih bilang, nunggu aja, nanti juga datang, kirim video ini ke dia. Dan @dhulko, terima kasih untuk pertanyaannya.",
+   "dalil": "QS. Ali 'Imran: 195"
+  }
+ ],
+ "caption": "[Hook] Kalau maut datang tanpa usaha, kenapa jodoh nggak?\n\n[Penjelasan] Mati terjadi padamu; menikah harus kamu lakukan. Tidak berusaha lalu tidak menikah juga takdir — dan tidak ada yang tahu dirinya di jalan yang mana. Karena itu Rasulullah ﷺ menjawab sahabat yang bertanya hal yang sama dengan satu kata: beramallah.\n\n[CTA] Di labirin hidupmu, kamu sekarang yang mana: duduk di pintu masuk, atau sudah melangkah? Jawab jujur di komentar, lalu kirim ke teman yang masih bilang \"nunggu aja\".\n\n📚 Sumber:\n• QS. Al-Munafiqun: 11 — Allah tidak menunda ajal yang sudah datang\n• HR. Abu Dawud 3855 (dinilai sahih oleh Al-Albani) — \"Berobatlah, karena Allah tidak menurunkan penyakit kecuali menurunkan obatnya\"\n• HR. Bukhari 4949, Muslim 2647 — tempat di surga/neraka sudah ditulis; \"Beramallah\"\n• QS. At-Taubah: 105 — bekerjalah, Allah akan melihat pekerjaanmu\n• QS. At-Takwir: 28–29 — kehendak manusia di bawah kehendak Allah\n• QS. Ghafir: 60 — berdoalah kepada-Ku, niscaya Aku kabulkan\n• HR. Ahmad 11133 (dinilai hasan sahih oleh Al-Albani) — setiap doa dibalas: dikabulkan, disimpan, atau dijauhkan dari keburukan\n• QS. Ali 'Imran: 195 — Allah tidak menyia-nyiakan amal\n\n#jodohdalamislam #takdir #kekuatandoa #nasihatislami #creatorsearchinsights #videofypシ゚"
+}
