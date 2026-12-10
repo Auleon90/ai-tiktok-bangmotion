@@ -1,0 +1,841 @@
+{
+ "title": "Asal-Usul Kehidupan #1: LUCA & Tanah Nabi Adam",
+ "series": "asal-usul-kehidupan",
+ "part": 1,
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "style": "cinema:asal-usul",
+ "scenes": [
+  {
+   "vo": "Kucing, pohon mangga, bakteri di ususmu, bahkan kamu. Kata sains, semuanya berasal dari satu sel purba bernama LUCA. Lalu, di mana posisi Nabi Adam yang diciptakan dari tanah?",
+   "thumbnail": {
+    "title": "LUCA ATAU *TANAH*\nNABI ADAM?",
+    "subtitle": "Asal-usul kehidupan · Part 1",
+    "visual": "pohon kehidupan terukir: satu sel di akar yang tertanam di tanah"
+   },
+   "plate": {
+    "title": "L.U.C.A.",
+    "latin": "Last Universal Common Ancestor",
+    "ref": "Part 1 / 5"
+   },
+   "subject": {
+    "preset": "tree"
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": 420,
+     "label": "LUCA",
+     "note": "± 4,2 miliar tahun lalu",
+     "detail": "cells"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.8
+    }
+   ],
+   "id": 1,
+   "type": "plate",
+   "eyebrow": "1/3 · LUCA"
+  },
+  {
+   "vo": "Kenapa ilmuwan seyakin itu? Karena di dalam setiap sel ada DNA, semacam buku resep. Dan anehnya, bakteri, pohon, sampai tubuhmu, menulis resep itu dengan bahasa yang sama. Gen insulin manusia saja bisa dibaca oleh bakteri.",
+   "plate": {
+    "title": "Satu Bahasa",
+    "latin": "kode genetik",
+    "ref": "DNA = buku resep"
+   },
+   "subject": {
+    "parts": [
+     {
+      "shape": "line",
+      "pts": [
+       [
+        -200,
+        -460
+       ],
+       [
+        200,
+        -300
+       ],
+       [
+        -200,
+        -140
+       ],
+       [
+        200,
+        20
+       ],
+       [
+        -200,
+        180
+       ],
+       [
+        200,
+        340
+       ]
+      ]
+     },
+     {
+      "shape": "line",
+      "pts": [
+       [
+        200,
+        -460
+       ],
+       [
+        -200,
+        -300
+       ],
+       [
+        200,
+        -140
+       ],
+       [
+        -200,
+        20
+       ],
+       [
+        200,
+        180
+       ],
+       [
+        -200,
+        340
+       ]
+      ]
+     },
+     {
+      "shape": "line",
+      "pts": [
+       [
+        -150,
+        -380
+       ],
+       [
+        150,
+        -380
+       ]
+      ]
+     },
+     {
+      "shape": "line",
+      "pts": [
+       [
+        -150,
+        -220
+       ],
+       [
+        150,
+        -220
+       ]
+      ]
+     },
+     {
+      "shape": "line",
+      "pts": [
+       [
+        -150,
+        -60
+       ],
+       [
+        150,
+        -60
+       ]
+      ]
+     },
+     {
+      "shape": "line",
+      "pts": [
+       [
+        -150,
+        100
+       ],
+       [
+        150,
+        100
+       ]
+      ]
+     },
+     {
+      "shape": "line",
+      "pts": [
+       [
+        -150,
+        260
+       ],
+       [
+        150,
+        260
+       ]
+      ]
+     }
+    ]
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": -60,
+     "label": "Insulin manusia",
+     "note": "dibuat oleh bakteri",
+     "detail": "veins"
+    }
+   ],
+   "id": 2,
+   "type": "plate",
+   "eyebrow": "1/3 · LUCA"
+  },
+  {
+   "vo": "Ilmuwan merekonstruksi LUCA dari gen yang dimiliki hampir semua makhluk. Ia hidup sekitar empat koma dua miliar tahun lalu: satu sel tanpa inti, terlalu kecil untuk dilihat mata. Tapi bahan sel itu, datang dari mana? Kita harus mundur, jauh sebelum bumi ada.",
+   "plate": {
+    "title": "Sel Pertama",
+    "latin": "prokariota purba",
+    "ref": "Moody dkk., 2024"
+   },
+   "subject": {
+    "parts": [
+     {
+      "shape": "ell",
+      "x": 0,
+      "y": 0,
+      "rx": 330,
+      "ry": 200,
+      "tone": "sphere",
+      "v": 0.35
+     },
+     {
+      "shape": "ell",
+      "x": 0,
+      "y": 0,
+      "rx": 300,
+      "ry": 172,
+      "tone": "flat",
+      "v": 0.1
+     },
+     {
+      "shape": "line",
+      "pts": [
+       [
+        -200,
+        -20
+       ],
+       [
+        -80,
+        60
+       ],
+       [
+        40,
+        -40
+       ],
+       [
+        160,
+        30
+       ]
+      ],
+      "taper": "end"
+     },
+     {
+      "shape": "dots",
+      "n": 60,
+      "r": 150
+     },
+     {
+      "shape": "line",
+      "pts": [
+       [
+        330,
+        0
+       ],
+       [
+        460,
+        -60
+       ],
+       [
+        420,
+        -160
+       ]
+      ],
+      "taper": "end"
+     }
+    ]
+   },
+   "figs": [
+    {
+     "x": -60,
+     "y": 20,
+     "label": "Tanpa inti",
+     "note": "± 2.600 protein",
+     "detail": "cells"
+    }
+   ],
+   "id": 3,
+   "type": "plate",
+   "eyebrow": "1/3 · LUCA",
+   "sfx": [
+    {
+     "name": "glitch",
+     "at": 0.86
+    }
+   ]
+  },
+  {
+   "vo": "Putar waktu mundur, seperti video balon yang mengempis. Alam semesta mengecil, makin panas, makin padat, sampai satu titik yang disebut singularitas. Di titik itu rumus fisika berhenti bekerja. Sains belum tahu apa yang terjadi di sana.",
+   "plate": {
+    "title": "Singularitas",
+    "latin": "putar mundur",
+    "ref": "Penrose & Hawking, 1970"
+   },
+   "subject": {
+    "parts": [
+     {
+      "shape": "ell",
+      "x": 0,
+      "y": 0,
+      "rx": 420,
+      "ry": 420,
+      "tone": "flat",
+      "v": 0.15
+     },
+     {
+      "shape": "ell",
+      "x": 0,
+      "y": 0,
+      "rx": 260,
+      "ry": 260,
+      "tone": "flat",
+      "v": 0.3
+     },
+     {
+      "shape": "ell",
+      "x": 0,
+      "y": 0,
+      "rx": 120,
+      "ry": 120,
+      "tone": "sphere",
+      "v": 0.5
+     },
+     {
+      "shape": "ell",
+      "x": 0,
+      "y": 0,
+      "rx": 14,
+      "ry": 14,
+      "tone": "sphere",
+      "v": 0.95
+     }
+    ]
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "Titik awal",
+     "note": "rumus → tak terhingga",
+     "detail": "rings"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.6
+    },
+    {
+     "name": "glitch",
+     "at": 0.78
+    }
+   ],
+   "id": 4,
+   "type": "plate",
+   "eyebrow": "2/3 · DARI BINTANG"
+  },
+  {
+   "vo": "Lalu, tiga belas koma delapan miliar tahun lalu, alam semesta mengembang dari keadaan sangat panas itu. Dalam menit-menit pertama, lahirlah unsur paling sederhana: hidrogen dan helium.",
+   "plate": {
+    "title": "Ledakan Awal",
+    "latin": "hidrogen & helium",
+    "ref": "Planck, 2020"
+   },
+   "subject": {
+    "preset": "sun"
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "H · He",
+     "note": "± 3 menit pertama",
+     "detail": "dots"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "boom",
+     "at": 0.31
+    }
+   ],
+   "id": 5,
+   "type": "plate",
+   "eyebrow": "2/3 · DARI BINTANG"
+  },
+  {
+   "vo": "Empat belas abad lalu, Al-Qur'an bertanya: tidakkah orang-orang kafir melihat, bahwa langit dan bumi dahulu menyatu, lalu Kami pisahkan keduanya?",
+   "plate": {
+    "title": "Ratqan, Fafataqnā",
+    "latin": "menyatu, lalu dipisahkan",
+    "ref": "Al-Anbiya · 30"
+   },
+   "subject": {
+    "preset": "cosmos",
+    "split": 1
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "رَتْقًا",
+     "note": "padu, lalu dipisah",
+     "detail": "layers"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.84
+    }
+   ],
+   "id": 6,
+   "type": "plate",
+   "eyebrow": "2/3 · DARI BINTANG"
+  },
+  {
+   "vo": "Tapi hidrogen saja belum cukup untuk hidup. Bintang-bintang pertama menjadi tungku: di perutnya hidrogen ditempa menjadi karbon, oksigen, nitrogen, sampai besi. Saat bintang meledak, bahan kehidupan itu ditebar ke angkasa.",
+   "plate": {
+    "title": "Tungku Bintang",
+    "latin": "nukleosintesis",
+    "ref": "Burbidge dkk., 1957"
+   },
+   "subject": {
+    "preset": "sun"
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "C · O · N · Fe",
+     "note": "ditempa di bintang",
+     "detail": "rings"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "explosion",
+     "at": 0.8
+    }
+   ],
+   "id": 7,
+   "type": "plate",
+   "eyebrow": "2/3 · DARI BINTANG"
+  },
+  {
+   "vo": "Dari debu bintang itulah bumi terbentuk, empat koma lima miliar tahun lalu, lalu air memenuhi lautnya. Dan lanjutan ayat yang sama berbunyi: dan Kami jadikan dari air segala sesuatu yang hidup.",
+   "plate": {
+    "title": "Minal Mā'",
+    "latin": "bumi & air",
+    "ref": "Al-Anbiya · 30"
+   },
+   "subject": {
+    "preset": "globe"
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": 60,
+     "label": "كُلَّ شَيْءٍ حَيٍّ",
+     "note": "segala yang hidup",
+     "detail": "cells"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "splash",
+     "at": 0.7
+    }
+   ],
+   "id": 8,
+   "type": "plate",
+   "eyebrow": "2/3 · DARI BINTANG"
+  },
+  {
+   "vo": "Di laut itulah, gen LUCA bercerita tentang rumahnya: air panas di dasar laut purba, mengalir dari celah batuan, kaya besi, belerang, dan hidrogen dari dalam bumi.",
+   "plate": {
+    "title": "Rumah LUCA",
+    "latin": "ventilasi hidrotermal",
+    "ref": "Weiss dkk., 2016"
+   },
+   "subject": {
+    "preset": "mountain"
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": -120,
+     "label": "Celah batuan",
+     "note": "besi · belerang · H₂",
+     "detail": "grain"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "splash",
+     "at": 0.3
+    }
+   ],
+   "id": 9,
+   "type": "plate",
+   "eyebrow": "3/3 · DARI TANAH"
+  },
+  {
+   "vo": "Sebagian ilmuwan menduga, sebelum ada sel, butiran tanah liat menjadi cetakan pertama yang merangkai molekul kehidupan. Ini masih hipotesis, tapi di laboratorium, lempung terbukti merangkai rantai RNA sampai puluhan mata rantai.",
+   "plate": {
+    "title": "Lempung",
+    "latin": "montmorillonit",
+    "ref": "Ferris dkk., 1996"
+   },
+   "subject": {
+    "parts": [
+     {
+      "shape": "poly",
+      "pts": [
+       [
+        -420,
+        -80
+       ],
+       [
+        420,
+        -80
+       ],
+       [
+        420,
+        40
+       ],
+       [
+        -420,
+        40
+       ]
+      ],
+      "v": 0.45,
+      "ang": 10
+     },
+     {
+      "shape": "poly",
+      "pts": [
+       [
+        -420,
+        60
+       ],
+       [
+        420,
+        60
+       ],
+       [
+        420,
+        180
+       ],
+       [
+        -420,
+        180
+       ]
+      ],
+      "v": 0.35,
+      "ang": -10
+     },
+     {
+      "shape": "poly",
+      "pts": [
+       [
+        -420,
+        200
+       ],
+       [
+        420,
+        200
+       ],
+       [
+        420,
+        320
+       ],
+       [
+        -420,
+        320
+       ]
+      ],
+      "v": 0.45,
+      "ang": 10
+     },
+     {
+      "shape": "line",
+      "pts": [
+       [
+        -300,
+        -140
+       ],
+       [
+        -150,
+        -150
+       ],
+       [
+        0,
+        -140
+       ],
+       [
+        150,
+        -150
+       ],
+       [
+        300,
+        -140
+       ]
+      ]
+     },
+     {
+      "shape": "dots",
+      "n": 40,
+      "r": 380
+     }
+    ]
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": -140,
+     "label": "Rantai RNA",
+     "note": "rantai hingga 55 unit",
+     "detail": "layers"
+    }
+   ],
+   "id": 10,
+   "type": "plate",
+   "eyebrow": "3/3 · DARI TANAH"
+  },
+  {
+   "vo": "Air, mineral, dan tanah. Tentang manusia pertama, Allah berfirman: Sungguh, Kami telah menciptakan manusia dari tanah liat kering, dari lumpur hitam yang diberi bentuk.",
+   "plate": {
+    "title": "Shalshāl",
+    "latin": "min ḥama'in masnūn",
+    "ref": "Al-Hijr · 26"
+   },
+   "subject": {
+    "parts": [
+     {
+      "shape": "poly",
+      "smooth": true,
+      "pts": [
+       [
+        -400,
+        120
+       ],
+       [
+        -200,
+        40
+       ],
+       [
+        0,
+        80
+       ],
+       [
+        200,
+        30
+       ],
+       [
+        400,
+        120
+       ],
+       [
+        400,
+        420
+       ],
+       [
+        -400,
+        420
+       ]
+      ],
+      "v": 0.5,
+      "ang": 20
+     },
+     {
+      "shape": "poly",
+      "smooth": true,
+      "pts": [
+       [
+        -260,
+        120
+       ],
+       [
+        -120,
+        -60
+       ],
+       [
+        120,
+        -60
+       ],
+       [
+        260,
+        120
+       ]
+      ],
+      "v": 0.4,
+      "ang": -30
+     },
+     {
+      "shape": "line",
+      "pts": [
+       [
+        -60,
+        -60
+       ],
+       [
+        -30,
+        -200
+       ],
+       [
+        30,
+        -200
+       ],
+       [
+        60,
+        -60
+       ]
+      ]
+     }
+    ]
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": 200,
+     "label": "حَمَإٍ مَسْنُونٍ",
+     "note": "lumpur hitam berbentuk",
+     "detail": "grain"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "boom",
+     "at": 0.5
+    }
+   ],
+   "id": 11,
+   "type": "plate",
+   "eyebrow": "3/3 · DARI TANAH"
+  },
+  {
+   "vo": "Rasulullah bersabda: Allah menciptakan Adam dari segenggam tanah yang diambil dari seluruh bumi. Maka anak Adam datang sesuai tanahnya: ada yang merah, putih, hitam, dan di antaranya.",
+   "plate": {
+    "title": "Qabdhah",
+    "latin": "segenggam tanah seluruh bumi",
+    "ref": "HR. Abu Dawud · 4693"
+   },
+   "subject": {
+    "preset": "globe"
+   },
+   "figs": [
+    {
+     "x": -120,
+     "y": -60,
+     "label": "Merah · putih · hitam",
+     "note": "Tirmidzi 2955, sahih",
+     "detail": "grain"
+    }
+   ],
+   "id": 12,
+   "type": "plate",
+   "eyebrow": "3/3 · DARI TANAH"
+  },
+  {
+   "vo": "Di sinilah garisnya. Sains menarik garis keturunan semua makhluk ke LUCA. Tapi bagi kita, Adam diciptakan langsung oleh Allah, dengan kedua tangan-Nya, bukan keturunan sel mana pun. Kode yang sama di tubuh kita dan bakteri bukan tanda satu keturunan, tapi tanda satu Pencipta, dengan bahan yang sama: air dan tanah bumi.",
+   "plate": {
+    "title": "Bukan Keturunan",
+    "latin": "penciptaan khusus",
+    "ref": "Shad · 75 · Ali 'Imran · 59"
+   },
+   "subject": {
+    "preset": "seed"
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": 40,
+     "label": "Satu kode",
+     "note": "satu Pencipta, bukan satu keturunan",
+     "detail": "veins"
+    }
+   ],
+   "id": 13,
+   "type": "plate",
+   "eyebrow": "3/3 · DARI TANAH",
+   "sfx": [
+    {
+     "name": "riser",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "vo": "Oksigen, karbon, kalsium, besi di tubuhmu, ditempa di bintang, lalu menjadi tanah yang kamu injak. Dari tanah yang sama tumbuh bakteri dan pohon, tapi hanya manusia yang ditiupkan ruh dan dimuliakan.",
+   "plate": {
+    "title": "Dari Turāb",
+    "latin": "tanah yang dimuliakan",
+    "ref": "Ar-Rum · 20 · Al-Isra · 70"
+   },
+   "subject": {
+    "preset": "tree"
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": 380,
+     "label": "Unsur tubuh",
+     "note": "O · C · Ca · Fe",
+     "detail": "dots"
+    }
+   ],
+   "id": 14,
+   "type": "plate",
+   "eyebrow": "3/3 · DARI TANAH"
+  },
+  {
+   "vo": "Kirim ini ke temanmu yang merasa dirinya rendah. Kita memang dari tanah, tapi Allah memuliakan tanah itu. Lalu, bagaimana molekul di lempung itu bisa menjadi sel yang hidup?",
+   "plate": {
+    "title": "Part 2",
+    "latin": "dari molekul ke sel",
+    "ref": "Al-Isra · 70"
+   },
+   "subject": {
+    "preset": "cosmos",
+    "split": 1
+   },
+   "figs": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "Selanjutnya",
+     "note": "dari molekul ke sel",
+     "detail": "stars"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.95
+    }
+   ],
+   "id": 15,
+   "type": "plate",
+   "eyebrow": "3/3 · DARI TANAH"
+  }
+ ],
+ "caption": "Kata sains, semua makhluk dari satu sel bernama LUCA. Lalu manusia?\n\nSemua makhluk hidup membaca DNA dengan kode yang nyaris sama, jejak satu akar bernama LUCA, sel purba ±4,2 miliar tahun lalu yang hidup di air panas dasar laut, kaya mineral bumi. Bahannya ditempa di bintang setelah langit dan bumi yang dulu menyatu dipisahkan. Al-Qur'an menyebut kehidupan dari air dan manusia pertama dari tanah liat. Tapi Adam bukan keturunan LUCA: ia diciptakan langsung. Kode DNA yang sama bukan tanda satu keturunan, melainkan satu Pencipta dan satu bahan.\n\nKirim ke satu teman yang sedang merasa dirinya rendah. Lalu jawab di komentar: warna tanah apa yang paling mirip dengan kulitmu? 🙂\n\n📚 Sumber:\n• QS. Al-Anbiya: 30 (dari air segala yang hidup)\n• QS. Al-Hijr: 26 (tanah liat kering, lumpur hitam)\n• QS. Ar-Rum: 20 (diciptakan dari tanah)\n• QS. Shad: 75 (diciptakan dengan kedua tangan-Ku)\n• QS. Ali 'Imran: 59 (Adam diciptakan dari tanah, lalu \"Jadilah\")\n• QS. Al-Isra: 70 (Kami muliakan anak Adam)\n• HR. Abu Dawud no. 4693 & Tirmidzi no. 2955, sahih (Adam dari segenggam tanah seluruh bumi)\n• Planck Collaboration (2020), A&A 641 (usia semesta 13,8 miliar tahun)\n• Penrose & Hawking (1970), Proc. Royal Society A 314 (singularitas)\n• Burbidge, Burbidge, Fowler & Hoyle (1957), Rev. Mod. Phys. 29 (unsur ditempa di bintang)\n• Moody dkk. (2024), Nature Ecology & Evolution 8 (LUCA ±4,2 miliar tahun, ±2.600 protein)\n• Weiss dkk. (2016), Nature Microbiology 1 (LUCA di lingkungan hidrotermal)\n• Ferris dkk. (1996), Nature 381 (rantai RNA hingga 55 unit di lempung)\n• Crick (1968), J. Mol. Biol. 38 (kode genetik hampir universal)\n• Goeddel dkk. (1979), PNAS 76 (insulin manusia diproduksi bakteri E. coli)\n\n#asalusulkehidupan #LUCA #bigbang #nabiadam #sainsdanislam #renunganislami #creatorsearchinsights #videofypシ゚"
+}

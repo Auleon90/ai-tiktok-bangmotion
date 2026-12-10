@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<!--
+  Asal-Usul Kehidupan #1 — "LUCA & Tanah Nabi Adam" — custom cinematic page (no template, no mode).
+  Look: "Dari Bintang ke Tanah": deep-space navy and gold light for chapters 1–2, warm clay/ochre for chapter 3;
+  one continuous journey (tree of life → cell → DNA → rewind → singularity → Big Bang → star furnace → young Earth →
+  deep-sea vent → clay → mud → handful of soil → back to the tree) with match cuts, light flashes, grain and vignette.
+  three.js layer (examples/custom/asal1-3d.js) for helix, cell, cosmos, star and earth; 2D compositor (asal1.js) for everything else.
+  Pure function of time (HyperFrames seeks frame by frame). No AI images, no figure of Nabi Adam.
+-->
+<link rel="stylesheet" href="assets/bm/bm.css" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/bm/bm.js"></script>
+<style>
+  @font-face { font-family: "Archivo"; font-weight: 900; src: url("assets/fonts/lemo/archivo-900.woff2"); }
+  @font-face { font-family: "Cinzel"; font-weight: 600; src: url("assets/fonts/lemo/cinzel-600.woff2"); }
+  @font-face { font-family: "Cormorant"; font-weight: 500; src: url("assets/fonts/lemo/cormorant-500.woff2"); }
+  @font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; src: url("assets/fonts/lemo/cormorant-500i.woff2"); }
+  @font-face { font-family: "Oswald"; font-weight: 700; src: url("assets/fonts/lemo/oswald-700.woff2"); }
+  @font-face { font-family: "Oswald"; font-weight: 500; src: url("assets/fonts/lemo/oswald-500.woff2"); }
+  html, body { margin: 0; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #04050b; }
+  #cv { position: absolute; inset: 0; }
+  .bm-captions { top: 1345px; left: 80px; right: 120px; }
+  .bm-line { font-family: "Inter", "Amiri", sans-serif; font-weight: 800; font-size: 60px; line-height: 1.12; gap: 0 18px; }
+  .bm-word { color: #f6efe2; -webkit-text-stroke: 10px rgba(4,5,12,.9); paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,.8); }
+</style>
+<script type="module" src="assets/asal1-3d.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="__TOTAL_S__" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/audio.mp3" data-start="0" data-duration="__TOTAL_S__"></audio>
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="caps" class="bm-captions"></div>
+</div>
+<script src="assets/asal1.js"></script><!-- build: python3 examples/custom/build_asal1.py inlines asal1.js and asal1-3d.js -->
+</body>
+</html>
