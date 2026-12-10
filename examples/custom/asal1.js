@@ -189,7 +189,7 @@
     const flow = win(t, cue(0, "semuanya") - 0.2, 3.2);
     drawTree(c, t, { a: 1, flowDown: t > cue(0, "semuanya") - 0.3 ? flow : null, root: 0.35 + 0.65 * win(t, cue(0, "luca") - 0.3, 0.8) });
     ic.forEach(([k, tw], i) => { const p = TIPN[i]; const on = Math.max(0.35, winb(t, tw - 0.05, 0.45)) - 0.0, hl = band(t, tw - 0.05, tw + 1.6, 0.3);
-      glow(c, p.x, p.y - 60, 120, 0.3 + hl * 0.7); c.save(); shadowOn(c, 18, 4, 0.9); c.fillStyle = hl > 0.1 ? "#fff1c8" : "rgba(255,228,170,.9)"; const s = 96 * (0.9 + 0.3 * hl); ICON[k](c, p.x, p.y - 66, s, t); c.restore(); });
+      glow(c, k === "bact" ? p.x + 80 : p.x, k === "bact" ? p.y - 10 : p.y - 60, 120, 0.3 + hl * 0.7); c.save(); shadowOn(c, 18, 4, 0.9); c.fillStyle = hl > 0.1 ? "#fff1c8" : "rgba(255,228,170,.9)"; const s = 96 * (0.9 + 0.3 * hl); ICON[k](c, k === "bact" ? p.x + 80 : p.x, k === "bact" ? p.y - 10 : p.y - 66, s, t); c.restore(); });
     ground(c, t, 1270, 1, { lit: 0.3 + 0.7 * win(t, cue(0, "tanah") - 0.4, 0.8) });
     c.restore();
     scrim(c, 330, 680, Math.max(win(t, cue(0, "luca") - 0.3, 0.5), 0) * 0.8);
@@ -311,7 +311,7 @@
   // SCENE 4 — rewind the universe like a deflating balloon → singularity → the formula breaks
   // =====================================================================
   function scene4(c, t, d) {
-    space(c, t, { stars: 0.25 });
+    space(c, t, { stars: 0.6, neb: NEB_A, nebA: 0.18 });
     const cA = cue(3, "alam"), cS = cue(3, "singularitas");
     const k = ei((t - cA + 2.6) / (cS - cA + 2.6));   // contraction progress (starts during the balloon line)
     const scale = Math.max(0.004, 1 - k), heat = ss((t - cA) / (cS - cA));
@@ -319,7 +319,7 @@
     draw3D(c, { set: "cosmos", t, cam: [0, 10, 150], look: [0, 0, 0], fov: 48, scale, heat, a: post ? 1 - win(t, cS, 0.25) : 1, core: post ? 0.9 + 0.1 * Math.sin(t * 6) : heat * 0.8, coreS: post ? 5 + Math.sin(t * 3) : 4 + heat * 6, field: 0.4, size: 1 });
     if (post) { c.save(); const p = 1 - win(t, cS, 0.6); if (p > 0) { c.globalAlpha = p; c.fillStyle = "#fff7e8"; c.fillRect(0, 0, W, H); } c.restore(); glow(c, 540, 900, 120 + 30 * Math.sin(t * 5), 0.9, "white"); glow(c, 540, 900, 420, 0.35); }
     // balloon: thin gold circle around the cloud, galaxies as dots on its skin, deflating with it
-    const bl = band(t, cue(3, "seperti") - 0.3, cS - 0.1, 0.4);
+    const bl = band(t, 0.02, cS - 0.1, 0.35);   // visible from the cut: no dark beat at the start of the scene
     if (bl > 0) { const R0 = 420 * scale + 6; c.save(); c.globalAlpha = bl; c.strokeStyle = C.gold; c.lineWidth = 3; c.setLineDash([10, 8]); c.beginPath(); c.ellipse(540, 900, R0, R0 * 1.05, 0, 0, TAU); c.stroke(); c.setLineDash([]);
       c.beginPath(); c.moveTo(540, 900 + R0 * 1.05); c.lineTo(530, 900 + R0 * 1.05 + 22); c.lineTo(550, 900 + R0 * 1.05 + 22); c.closePath(); c.fillStyle = C.gold; c.fill();
       c.beginPath(); c.moveTo(540, 900 + R0 * 1.05 + 22); c.bezierCurveTo(520, 900 + R0 + 80, 560, 900 + R0 + 120, 540, 900 + R0 + 170); c.stroke(); c.restore();
