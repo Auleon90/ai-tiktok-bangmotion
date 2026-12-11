@@ -1,0 +1,189 @@
+{
+ "title": "Takdir itu Labirin",
+ "slug": "takdir-labirin",
+ "music": "none",
+ "ambience": "none",
+ "sfx": true,
+ "style": "bang:sketsa-diagram",
+ "caption": "[Hook] Doa & usaha itu takdir? Lalu takdir ada dua?\n\n[Penjelasan] Dua pertanyaan netizen, dijawab dengan satu labirin. Diam atau melangkah, kita tetap di dalamnya, dan Allah mengetahui semuanya bahkan sebelum kita melangkah. Usaha dan doa pun bagian dari takdir: takdir mu'allaq. Jalan yang tidak kita pilih ada dalam ilmu-Nya, tapi bukan bagian dari hidup kita.\n\n[CTA] Jalan mana yang masih sering kamu \"seandainya\"-kan? Simpan, lalu kirim ke teman yang masih menyesali pilihannya.\n\n📚 Sumber:\n• QS. Ar-Ra'd: 39 (Allah menghapus dan menetapkan; di sisi-Nya Ummul Kitab)\n• QS. Al-Insan: 3 · QS. At-Takwir: 29\n• QS. Al-An'am: 28, 59 & 153 · QS. Al-Hadid: 22\n• QS. Al-Baqarah: 216 · QS. Ali 'Imran: 185 · QS. Asy-Syura: 7 & 11 · QS. Al-Fatihah: 6\n• HR. Bukhari 5729 & Muslim 2219 (Umar: lari dari takdir menuju takdir)\n• HR. Bukhari 1162 (doa istikharah)\n• HR. Bukhari 1385 & Muslim 2658 (setiap anak lahir di atas fitrah)\n• HR. Tirmidzi 2139 (tidak ada yang menolak qadha kecuali doa; hasan menurut al-Albani, sebagian ulama menilai dhaif)\n• HR. Muslim 2664 (jangan berkata \"seandainya\")\n• HR. Ahmad 4142, hasan (Nabi ﷺ menggambar satu garis lurus dan garis-garis di sisinya)\n\n#takdir #takdirmuallaq #ikhtiardandoa #reminderislam #creatorsearchinsights #videofypシ゚",
+ "style_note": "Sketsa Diagram (Excalidraw) halaman custom output/hf_labirin.html: labirin raksasa tak berujung digambar kode, kamera turun/naik, siluet tanpa wajah.",
+ "scenes": [
+  {
+   "id": 1,
+   "type": "headline",
+   "vo": "Ada dua pertanyaan netizen. Pertama: usaha dan doa kita, termasuk takdir Allah juga, nggak sih? Kedua: berarti kemungkinan takdir ada dua, dong? Yang cuma menunggu sampai tidak menikah, dan yang berikhtiar sampai menikah.",
+   "motif": "hook",
+   "eyebrow": "2 PERTANYAAN NETIZEN",
+   "thumbnail": {
+    "title": "DOA & USAHA = TAKDIR?|TAKDIR ADA DUA?",
+    "highlight": "DUA",
+    "subtitle": "simulasi labirin takdir",
+    "visual": "labirin raksasa dari atas, titik diam & titik berikhtiar, dua kartu komentar ① ②"
+   },
+   "visual": "Frame 0 = thumbnail: labirin raksasa memenuhi layar, judul 2 baris. Kartu komentar ① lalu ② muncul; titik abu diam, titik emas berjalan menyusuri lorong.",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 0.12
+    },
+    {
+     "name": "pop",
+     "at": 0.45
+    },
+    {
+     "name": "riser",
+     "at": 0.78
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "headline",
+   "vo": "Pertanyaan pertama. Usaha dan doa termasuk bentuk ikhtiar. Bayangkan kita berada di labirin besar. Kita masuk lewat pintu kelahiran, tanpa pernah memilih di mana dan kapan, membawa fitrah. Dan sejak itu, kita tidak pernah tahu seberapa luasnya, seberapa banyak percabangannya, berapa banyak rintangan di tiap cabang, dan berapa banyak jalan keluarnya.",
+   "motif": "masuk",
+   "eyebrow": "① DOA & USAHA = TAKDIR?",
+   "visual": "Pintu kelahiran bercahaya (fitrah) di dinding labirin, siluet masuk; kamera turun ke lorong berkabut, tanda ? di tiap belokan, labirin meluas tanpa ujung.",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.35
+    }
+   ],
+   "hadis": "Setiap anak dilahirkan di atas fitrah (HR. Bukhari no. 1385, Muslim no. 2658)"
+  },
+  {
+   "id": 3,
+   "type": "headline",
+   "vo": "Usaha itu langkah kakinya. Doa adalah permohonan kepada Sang Pemilik labirin, meminta petunjuk jalan mana yang benar, karena di tiap percabangan rintangannya berbeda-beda. Inilah yang disebut ulama takdir mu'allaq: takdir yang Allah kaitkan dengan sebab, seperti usaha dan doa. Dan sebabnya pun bagian dari takdir. Seperti kata Umar: kita lari dari takdir Allah menuju takdir Allah.",
+   "motif": "ikhtiar",
+   "eyebrow": "TAKDIR MU'ALLAQ",
+   "visual": "Siluet berjalan (jejak kaki), di persimpangan menengadah, satu arah diterangi; label TAKDIR MU'ALLAQ + QS Ar-Ra'd 39; kata Umar: dua cabang ternyata di labirin yang sama.",
+   "note": "*Perumpamaan. Allah tidak serupa dengan makhluk-Nya (QS. Asy-Syura: 11)",
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0.05
+    },
+    {
+     "name": "magic",
+     "at": 0.33
+    }
+   ],
+   "ayat": {
+    "ref": "QS. Ar-Ra'd: 39",
+    "translation": "Allah menghapus dan menetapkan apa yang Dia kehendaki, dan di sisi-Nya terdapat Ummul Kitab."
+   },
+   "hadis": "Umar: 'Kita lari dari takdir Allah menuju takdir Allah' (HR. Bukhari no. 5729, Muslim no. 2219) · doa istikharah (HR. Bukhari no. 1162) · 'Tidak ada yang menolak qadha kecuali doa' (HR. Tirmidzi no. 2139; hasan menurut al-Albani, sebagian ulama menilai dhaif)"
+  },
+  {
+   "id": 4,
+   "type": "headline",
+   "vo": "Dan kalau takdir itu labirinnya, apa pun yang kita lakukan di dalamnya diketahui semuanya. Pertanyaan kedua. Apa pun yang manusia lakukan, Allah sudah tahu, bahkan sebelum kita melangkah, meskipun skenarionya jauh lebih banyak dari yang kita bayangkan. Manusia diberi kebebasan memilih, tapi pilihan itu tetap di bawah kehendak Allah.",
+   "motif": "godview",
+   "eyebrow": "② TAKDIR ADA DUA?",
+   "visual": "Kamera naik terus (zoom out) — labirin makin luas tanpa tepi; cabang-cabang skenario menyala satu per satu, penghitung kemungkinan naik.",
+   "note": "*Perumpamaan. Allah tidak serupa dengan makhluk-Nya (QS. Asy-Syura: 11)",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.02
+    },
+    {
+     "name": "riser",
+     "at": 0.3
+    }
+   ],
+   "ayat": {
+    "ref": "QS. Al-Insan: 3 · QS. At-Takwir: 29",
+    "translation": "Kami telah menunjukkan jalan… · Kamu tidak dapat menghendaki kecuali bila dikehendaki Allah."
+   }
+  },
+  {
+   "id": 5,
+   "type": "headline",
+   "vo": "Yang diam saja menunggu, atau yang terus bergerak ke percabangan dan menemui rintangan, semuanya tetap di dalam labirin yang sama. Dari atas, apa pun yang dilakukan pasti tetap diketahui. Jadi bukan dua takdir, melainkan satu labirin dengan banyak kemungkinan jalan.",
+   "motif": "satu",
+   "eyebrow": "JAWABAN ②",
+   "visual": "Dua titik dari hook: yang diam & yang bergerak melewati rintangan; batas labirin menyala melingkupi keduanya: SATU LABIRIN.",
+   "sfx": [
+    {
+     "name": "boom",
+     "at": 0.72
+    }
+   ],
+   "ayat": {
+    "ref": "QS. Al-An'am: 59 · QS. Al-Hadid: 22",
+    "translation": "…tidak ada sehelai daun pun yang gugur melainkan Dia mengetahuinya."
+   }
+  },
+  {
+   "id": 6,
+   "type": "headline",
+   "vo": "Allah bukan hanya mengetahui jalan yang akhirnya kita jalani, tapi juga semua jalan yang tidak kita pilih. Kamu memilih menikah dengan A, bukan B. Allah tahu kamu akan memilih A, dan Allah juga tahu apa yang terjadi seandainya kamu memilih B.",
+   "motif": "ab",
+   "eyebrow": "JALAN A · JALAN B",
+   "visual": "Persimpangan: titik masuk jalur A (garis hijau tegas); jalur B merah putus-putus sampai ujung, tetap terlihat dari atas.",
+   "sfx": [
+    {
+     "name": "swoosh",
+     "at": 0.4
+    }
+   ],
+   "ayat": {
+    "ref": "QS. Al-An'am: 28",
+    "translation": "Sekiranya mereka dikembalikan, tentu mereka akan mengulangi apa yang telah dilarang."
+   }
+  },
+  {
+   "id": 7,
+   "type": "headline",
+   "vo": "Tapi bukan berarti kita bisa memastikan hidup bersama B pasti lebih baik, atau lebih buruk. Jalan yang tidak kita pilih tetap ada dalam ilmu Allah, tapi bukan bagian dari kejadian hidup kita.",
+   "motif": "kabut",
+   "eyebrow": "B LEBIH BAIK?",
+   "visual": "Dari mata siluet lorong B tertutup kabut arsir; jalur bayangan B memudar dari peta.",
+   "sfx": []
+  },
+  {
+   "id": 8,
+   "type": "headline",
+   "vo": "Karena itu Rasulullah mengajarkan kita agar tidak terjebak dalam kalimat: seandainya dulu aku memilih yang lain, mungkin hidupku berbeda. Kita tidak tahu skenario yang tidak terjadi.",
+   "motif": "seandainya",
+   "eyebrow": "JANGAN \"SEANDAINYA\"",
+   "visual": "Siluet menoleh ke lorong B; balon 'seandainya…' muncul berulang lalu pecah.",
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.3
+    },
+    {
+     "name": "pop",
+     "at": 0.78
+    }
+   ],
+   "hadis": "Bersemangatlah pada yang bermanfaat, mintalah pertolongan Allah, jangan lemah. Jangan katakan 'seandainya'… (HR. Muslim no. 2664)"
+  },
+  {
+   "id": 9,
+   "type": "headline",
+   "vo": "Tugas kita: berusaha memilih yang terbaik, meminta petunjuk Allah, lalu ketika pilihan itu sudah terjadi, belajar menerima dan memperbaikinya. Jangan habiskan hidup meratapi jalan yang tidak kita ambil. Bisa jadi jalan itu menyimpan ujian yang tidak pernah kita tahu. Dan seluas apa pun labirinnya, gerbang terakhirnya cuma satu untuk semua orang. Yang menentukan bukan lorong mana yang kita lewati, tapi apakah kita berjalan di atas jalan yang lurus. Wallahu a'lam.",
+   "motif": "gerbang",
+   "eyebrow": "TUGAS KITA",
+   "visual": "Siluet melangkah maju; kamera naik tertinggi; semua jalur bermuara ke satu gerbang bercahaya; garis lurus emas dengan cabang di sisinya; kembali ke labirin hook (loop).",
+   "sfx": [
+    {
+     "name": "magic",
+     "at": 0.72
+    },
+    {
+     "name": "ding",
+     "at": 0.97
+    }
+   ],
+   "ayat": {
+    "ref": "QS. Al-Baqarah: 216 · QS. Ali 'Imran: 185 · QS. Al-An'am: 153",
+    "translation": "Inilah jalan-Ku yang lurus, maka ikutilah; jangan ikuti jalan-jalan lain."
+   },
+   "hadis": "Rasulullah ﷺ menggambar satu garis lurus dan garis-garis di sisinya (HR. Ahmad no. 4142, hasan)"
+  }
+ ]
+}

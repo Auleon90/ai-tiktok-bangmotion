@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="id">
+<!-- "Takdir itu Labirin" — custom page in the Sketsa Diagram look (Excalidraw: white paper, dot grid, hand-drawn ink, yellow
+     highlighter, sticky notes, Bricolage + Caveat). One endless maze (seeded, ~560k cells) drawn by code; a single camera glides
+     over it: down into the corridors (question 1), up to the view from above (question 2), to the A/B fork, and finally to the one
+     last gate. Faceless stick figure only. HyperFrames contract: one paused GSAP timeline at window.__timelines["root"]; a single
+     driver tween redraws one canvas as a pure function of timeline time (seeded, no Date/Math.random). Placeholder: __TOTAL_S__ -->
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="assets/bm/bm.css" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/bm/bm.js"></script>
+<style>
+@font-face{font-family:"Cav";font-weight:700;src:url("assets/fonts/lemo/caveat-700.woff2")}
+@font-face{font-family:"Cav";font-weight:600;src:url("assets/fonts/lemo/caveat-600.woff2")}
+@font-face{font-family:"Brico";font-weight:800;src:url("assets/fonts/lemo/bricolage-800.woff2")}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff}
+#cv{position:absolute;left:0;top:0}
+.bm-captions{top:1350px!important}
+.bm-line{font-family:"Brico",sans-serif!important;font-weight:800!important;font-size:62px!important}
+.bm-word{-webkit-text-stroke:0!important;text-shadow:0 0 16px #fff,0 0 8px #fff,0 0 3px #fff!important}
+</style></head><body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="__TOTAL_S__" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/audio.mp3" data-start="0" data-duration="__TOTAL_S__"></audio>
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="caps" class="bm-captions"></div>
+</div>
+<script>
+(function () {
+const P = window.PROPS, W = 1080, H = 1920, TAU = Math.PI * 2;
+const tl = gsap.timeline({ paused: true });
+const cv = document.getElementById('cv'), X = cv.getContext('2d');
+const INK = '#1e1e1e', MUTE = '#868e96', DIM = '#495057', BLUE = '#1971c2', RED = '#e03131', GREEN = '#2f9e44', GOLD = '#f08c00',
+  VIO = '#9c36b5', YEL = '#ffec99', NOTE = '#fff3bf', NOTE2 = '#d3f9d8', NOTE3 = '#e7f5ff', PAPER = '#ffffff';
+const PAL = ['#1971c2', '#2f9e44', '#e03131', '#9c36b5', '#f08c00', '#0c8599', '#d6336c', '#5c940d', '#e8590c', '#3b5bdb', '#099268', '#ae3ec9'];
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const s = 1.7; return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const hash = (a, b = 0) => { let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+const mulberry = seed => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const CL = (x, m = 270) => Math.min(Math.max(x, m), 1080 - m);
+const fade = (t, a, b, f = .35) => seg(t, a, a + f) * (1 - seg(t, b - f, b));   // 0→1 at a, 1→0 at b
+
+// ------------------------------------------------------------------ timing
+const SC = P.scenes.map((s, i) => ({ ...s, i, t0: s.startMs / 1000, d: s.durationMs / 1000, t1: (s.startMs + s.durationMs) / 1000 }));
+const T = P.totalMs / 1000;
+const norm = x => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9-]/g, '');
+const WD = P.words.map(w => ({ t: w.startMs / 1000, k: norm(w.text) }));
+const S = id => SC.find(s => s.id === id);
+function at(id, word, n = 1, exact = false) {
+  const s = S(id), q = norm(word); let c = 0;
+  for (const w of WD) { if (w.t < s.t0 - .05 || w.t > s.t1) continue; if ((exact ? w.k === q : w.k.startsWith(q)) && ++c === n) return w.t; }
+  console.warn('word not found', id, word, n); return s.t0 + s.d * .5;
+}
+const S1 = S(1), S2 = S(2), S3 = S(3), S4 = S(4), S5 = S(5), S6 = S(6), S7 = S(7), S8 = S(8), S9 = S(9);
+
+// ------------------------------------------------------------------ the maze (growing tree + a few loops), seeded
+const MW = 560, MH = 1000, N = MW * MH;
+const R = new Uint8Array(N).fill(1), D = new Uint8Array(N).fill(1);   // wall on the right / below of each cell
+(function gen() {
+  const rnd = mulberry(20261211), vis = new Uint8Array(N), act = new Int32Array(N); let n = 0;
+  const st = (MH >> 1) * MW + (MW >> 1); vis[st] = 1; act[n++] = st; const nb = new Int32Array(4), nd = new Int8Array(4);
+  while (n > 0) {
+    const k = rnd() < .6 ? n - 1 : Math.floor(rnd() * n), c = act[k], x = c % MW, y = (c / MW) | 0; let m = 0;
+    if (x < MW - 1 && !vis[c + 1]) { nb[m] = c + 1; nd[m++] = 0; }
+    if (y < MH - 1 && !vis[c + MW]) { nb[m] = c + MW; nd[m++] = 1; }
+    if (x > 0 && !vis[c - 1]) { nb[m] = c - 1; nd[m++] = 2; }
+    if (y > 0 && !vis[c - MW]) { nb[m] = c - MW; nd[m++] = 3; }
+    if (!m) { act[k] = act[n - 1]; n--; continue; }
+    const j = Math.floor(rnd() * m), o = nb[j], d = nd[j];
+    if (d === 0) R[c] = 0; else if (d === 1) D[c] = 0; else if (d === 2) R[o] = 0; else D[o] = 0;
+    vis[o] = 1; act[n++] = o;
+  }
+  for (let i = 0; i < N * .045; i++) { const c = Math.floor(rnd() * N), x = c % MW, y = (c / MW) | 0; if (rnd() < .5) { if (x < MW - 1) R[c] = 0; } else if (y < MH - 1) D[c] = 0; }
+})();
+function nbr(c, d) { const x = c % MW, y = (c / MW) | 0;
+  if (d === 0) return (x < MW - 1 && !R[c]) ? c + 1 : -1; if (d === 1) return (y < MH - 1 && !D[c]) ? c + MW : -1;
+  if (d === 2) return (x > 0 && !R[c - 1]) ? c - 1 : -1; return (y > 0 && !D[c - MW]) ? c - MW : -1; }
+const deg = c => { let k = 0; for (let d = 0; d < 4; d++) if (nbr(c, d) >= 0) k++; return k; };
+function bfs(src) { const dist = new Int32Array(N).fill(-1), par = new Int32Array(N).fill(-1), q = new Int32Array(N); let h = 0, tq = 0; dist[src] = 0; q[tq++] = src;
+  while (h < tq) { const c = q[h++]; for (let d = 0; d < 4; d++) { const o = nbr(c, d); if (o >= 0 && dist[o] < 0) { dist[o] = dist[c] + 1; par[o] = c; q[tq++] = o; } } } return { dist, par }; }
+const pathTo = (par, tgt) => { const p = []; for (let c = tgt; c >= 0; c = par[c]) p.push(c); return p.reverse(); };
+const cX = c => c % MW + .5, cY = c => ((c / MW) | 0) + .5, idx = (x, y) => y * MW + x;
+function near(c0, pred, rmax = 60) { const x0 = c0 % MW, y0 = (c0 / MW) | 0;
+  for (let r = 0; r < rmax; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+    const x = x0 + dx, y = y0 + dy; if (x < 2 || y < 2 || x >= MW - 2 || y >= MH - 2) continue; const c = idx(x, y); if (pred(c)) return c; } return c0; }
+
+// ---- landmarks
+let E = -1, be = null, J = -1, A = null, B = null;
+const kids = c => { const k = []; for (let d = 0; d < 4; d++) { const o = nbr(c, d); if (o >= 0 && be.par[o] === c) k.push(o); } return k; };
+function deepest(root, L, box) {   // a descendant of `root` (BFS tree from E) at depth dist[root]+L-1, staying inside box around root
+  const want = be.dist[root] + L - 1, x0 = root % MW, y0 = (root / MW) | 0;
+  for (let y = Math.max(0, y0 - box); y <= Math.min(MH - 1, y0 + box); y++) for (let x = Math.max(0, x0 - box); x <= Math.min(MW - 1, x0 + box); x++) {
+    const c = idx(x, y); if (be.dist[c] !== want) continue; let a = c; while (a >= 0 && be.dist[a] > be.dist[root]) a = be.par[a]; if (a === root) return c; }
+  return -1; }
+function branchLen(root, maxL) { for (const L of [90, 70, 55, 40, 30, 20, 12]) { if (L > maxL) continue; if (deepest(root, L, L + 2) >= 0) return L; } return 1; }
+// E (birth gate): a dead end opening downward, close to the middle, whose corridor soon reaches a junction with two long branches (J)
+{ const x0 = 280, y0 = 430, ends = [];
+  for (let r = 0; r < 60 && ends.length < 60; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; const c = idx(x0 + dx, y0 + dy); if (deg(c) === 1 && nbr(c, 1) >= 0) ends.push(c); }
+  search: for (const e of ends) { be = bfs(e); const cand = [], ex = e % MW, ey = (e / MW) | 0;
+    for (let y = ey - 24; y <= ey + 24; y++) for (let x = ex - 24; x <= ex + 24; x++) { const c = idx(x, y), dd = be.dist[c]; if (dd >= 5 && dd <= 22 && kids(c).length >= 2) cand.push(c); }
+    cand.sort((a, b) => be.dist[a] - be.dist[b]);
+    for (const c of cand) { const ks = kids(c).map(k => ({ k, L: branchLen(k, 90) })).sort((a, b) => b.L - a.L);
+      if (ks.length >= 2 && ks[0].L >= 55 && ks[1].L >= 40) { E = e; J = c; const ta = deepest(ks[0].k, ks[0].L, ks[0].L + 2), tb = deepest(ks[1].k, Math.min(ks[1].L, 70), 72);
+        const pa = pathTo(be.par, ta), pb = pathTo(be.par, tb); A = pa.slice(pa.indexOf(J)); B = pb.slice(pb.indexOf(J)); break search; } } }
+  if (J < 0) { E = ends[0]; be = bfs(E); J = E; A = [E]; B = [E]; console.warn('no junction'); } }
+const P2 = pathTo(be.par, J);                                   // gate → junction
+// P1: the "berikhtiar" walk of the hook (and scene 5)
+let P1 = null;
+{ const x0 = E % MW, y0 = (E / MW) | 0; let best = -1, bd = -1;
+  for (let y = y0 - 4; y <= y0 + 52; y++) for (let x = x0 - 46; x <= x0 + 46; x++) { const c = idx(x, y), dd = be.dist[c]; if (dd < 90 || dd > 175 || dd <= bd) continue;
+    const p = pathTo(be.par, c); if (p.every(q => Math.abs(q % MW - x0) <= 46 && ((q / MW) | 0) - y0 >= -4 && ((q / MW) | 0) - y0 <= 52)) { best = c; bd = dd; } }
+  P1 = pathTo(be.par, best >= 0 ? best : J); }
+const bbox = cells => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const q of cells) { const x = cX(q), y = cY(q); a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return { x: (a + c) / 2, y: (b + d) / 2, w: c - a, h: d - b }; };
+const B1 = bbox(P1.concat([E]));
+const s1 = clamp(Math.min(880 / (B1.w + 6), 600 / (B1.h + 6)), 7, 12);
+const AB = bbox(A.slice(0, 28).concat(B.slice(0, 28)));
+const sAB = clamp(Math.min(860 / (AB.w + 4), 520 / (AB.h + 4)), 14, 40);
+// scenarios radiating from Q (scene 4)
+const QI = Math.min(30, A.length - 1), Q = A[QI];
+const bq = bfs(Q); const SCEN = [];
+{ const x0 = Q % MW, y0 = (Q / MW) | 0, bins = 26, best = new Array(bins).fill(null);
+  for (let y = y0 - 150; y <= y0 + 150; y += 2) for (let x = x0 - 170; x <= x0 + 170; x += 2) { if (x < 1 || y < 1 || x >= MW - 1 || y >= MH - 1) continue;
+    const c = idx(x, y), dd = bq.dist[c]; if (dd < 70 || dd > 420) continue; const dx = x - x0, dy = y - y0, e = Math.hypot(dx, dy); if (e > 165 || e < 40) continue;
+    const b = Math.floor(((Math.atan2(dy, dx) + Math.PI) / TAU) * bins) % bins; const sc = e + dd * .05; if (!best[b] || sc > best[b].sc) best[b] = { c, sc }; }
+  best.forEach((b, k) => { if (b) SCEN.push(pathTo(bq.par, b.c)); }); }
+// the last gate and every road reaching it (scene 9)
+const G = near(idx(E % MW + 18, ((E / MW) | 0) + 150), c => deg(c) === 1);
+const bg = bfs(G); const CONV = [];
+{ const rnd = mulberry(777); const mx = (cX(E) + cX(G)) / 2, my = (cY(E) + cY(G)) / 2;
+  const starts = [E, A[A.length - 1], B[B.length - 1], P1[P1.length - 1], Q];
+  for (let k = 0; k < 44; k++) { const a = rnd() * TAU, r = 60 + rnd() * 140; const x = Math.round(mx + Math.cos(a) * r * 1.1), y = Math.round(my + Math.sin(a) * r * 1.3); if (x > 2 && y > 2 && x < MW - 2 && y < MH - 2) starts.push(idx(x, y)); }
+  for (const s0 of starts) if (bg.dist[s0] > 0) CONV.push(pathTo(bg.par, s0).reverse()); }
+// obstacles
+const OBS = [{ c: A[Math.min(5, A.length - 1)], type: 'batu', t: () => at(3, 'percabangan') + .2 }, { c: B[Math.min(6, B.length - 1)], type: 'duri', t: () => at(3, 'rintangannya') + .1 }];
+{ // a third one in a side corridor next to the gate→junction walk (scene 2 "rintangan"), and one on P1 (scene 5)
+  let side = -1; for (let i = 2; i < P2.length - 1 && side < 0; i++) for (let d = 0; d < 4; d++) { const o = nbr(P2[i], d); if (o >= 0 && !P2.includes(o) && o !== A[1] && o !== B[1]) { side = o; break; } }
+  if (side >= 0) OBS.push({ c: side, type: 'air', t: () => at(2, 'rintangan') });
+  OBS.push({ c: P1[Math.floor(P1.length * .55)], type: 'batu', t: () => at(5, 'rintangan') - .3, only: [S5.t0, S5.t1] }); }
+
+// ------------------------------------------------------------------ camera: keys {t, x, y, s, sy}; (x,y) world point placed at screen (540, sy)
+const KEYS = [];
+const K = (t, x, y, s, sy = 900) => KEYS.push({ t, x, y, s, sy });
+const ev = (v, t) => typeof v === 'function' ? v(t) : v;
+// figure schedule (declared below) is used by follow keys
+const fx = t => FIG(t).x, fy = t => FIG(t).y;
+function buildCam() {
+  // 1 hook: wide over the two walkers, already drifting at frame 0
+  K(0, B1.x - .8, B1.y + 1, s1, 965); K(S1.t1 - .2, B1.x + .8, B1.y + 1, s1 * 1.1, 965);
+  // 2 into the maze
+  const us = at(2, 'usaha'), bay = at(2, 'bayangkan'), bes = at(2, 'besar'), kit = at(2, 'kita', 2), kel = at(2, 'kelahiran'), sej = at(2, 'sejak');
+  K(us - .2, B1.x + .8, B1.y + 1, s1 * 1.1, 965); K(us + .9, cX(E), cY(E) + 3, 26, 860);
+  K(bay, cX(E), cY(E) + 3, 26, 860); K(bes + .5, cX(E), cY(E) + 30, 4.6, 900);
+  K(kit, cX(E), cY(E) + 30, 4.6, 900); K(kel + .4, cX(E), cY(E), 96, 820);
+  K(sej, cX(E), cY(E), 96, 820); K(sej + 1.0, fx, fy, 118, 880);
+  // 3 the junction: pray, branches, takdir mu'allaq, Umar
+  const doa = at(3, 'doa'), mem = at(3, 'meminta'), pc = at(3, 'percabangan'), ini = at(3, 'inilah'), um = at(3, 'seperti', 2);
+  K(doa, fx, fy, 118, 880); K(mem + .4, cX(J), cY(J), 74, 800); K(pc, cX(J), cY(J), 74, 800); K(pc + .9, cX(J), cY(J), 44, 760);
+  K(ini, cX(J), cY(J), 44, 760); K(ini + .9, cX(J), cY(J), 36, 640);
+  K(um, cX(J), cY(J), 36, 640); K(um + 1.2, AB.x, AB.y, sAB * .92, 760);
+  K(S3.t1, AB.x, AB.y, sAB * .92, 760);
+  // 4 god view: rise, predicted path, the scenarios
+  const dik = at(4, 'diketahui'), ap2 = at(4, 'apa', 2), mes = at(4, 'meskipun'), bya = at(4, 'bayangkan');
+  K(S4.t0 + .1, AB.x, AB.y, sAB * .92, 760); K(dik + .2, AB.x, AB.y + 6, 6.5, 880);
+  K(ap2 - .3, AB.x, AB.y + 6, 6.5, 880); K(ap2 + .6, fx, fy, 12, 880);
+  K(mes, fx, fy, 12, 880); K(bya + .6, cX(Q), cY(Q), 2.75, 900); K(S4.t1, cX(Q) + 4, cY(Q), 2.85, 900);
+  // 5 the two walkers again → one maze
+  const di = at(5, 'diam'), sem = at(5, 'semuanya'), lab = at(5, 'labirin'), jad = at(5, 'jadi');
+  K(S5.t0 + .1, cX(Q) + 4, cY(Q), 2.85, 900); K(di + .5, B1.x, B1.y, s1, 900);
+  K(sem, B1.x, B1.y, s1, 900); K(lab + .5, B1.x, B1.y, s1 * .5, 900);
+  K(jad, B1.x, B1.y, s1 * .5, 900); K(jad + 1.2, B1.x, B1.y - 10, s1 * .32, 930); K(S5.t1, B1.x, B1.y - 10, s1 * .32, 930);
+  // 6 A / B
+  K(S6.t0 + .1, B1.x, B1.y - 10, s1 * .32, 930); K(S6.t0 + 1.4, AB.x, AB.y, sAB, 860); K(S6.t1, AB.x, AB.y, sAB, 860);
+  // 7 B in the fog, then the map without B
+  const fA3 = [cX(A[3]), cY(A[3])], fB = [cX(B[Math.min(5, B.length - 1)]), cY(B[Math.min(5, B.length - 1)])];
+  const jal = at(7, 'jalan');
+  K(S7.t0 + .1, AB.x, AB.y, sAB, 860); K(S7.t0 + 1.2, (fA3[0] + fB[0]) / 2, (fA3[1] + fB[1]) / 2, 64, 880);
+  K(jal, (fA3[0] + fB[0]) / 2, (fA3[1] + fB[1]) / 2, 64, 880); K(jal + 1.3, AB.x, AB.y, sAB, 860); K(S7.t1, AB.x, AB.y, sAB, 860);
+  // 8 looking back
+  K(S8.t0 + .1, AB.x, AB.y, sAB, 860); K(S8.t0 + 1.1, fA3[0], fA3[1], 84, 1010); K(S8.t1, fA3[0], fA3[1], 84, 1010);
+  // 9 walk on, rise to the last gate, the straight path, back to the hook (loop)
+  const sel = at(9, 'seluas'), ger = at(9, 'gerbang'), wal = at(9, 'wallahu');
+  const mx = (cX(E) + cX(G)) / 2, my = (cY(E) + cY(G)) / 2;
+  K(S9.t0 + .1, fA3[0], fA3[1], 84, 1010); K(S9.t0 + 1.2, fx, fy, 50, 820);
+  K(sel, fx, fy, 50, 820); K(ger + .3, mx, my, 2.7, 930);
+  K(wal, mx, my + 4, 2.8, 930); K(T - .15, B1.x - .8, B1.y + 1, s1, 965);
+  KEYS.sort((a, b) => a.t - b.t);
+}
+let CAM = { x: 0, y: 0, s: 10 };
+function camAt(t) {
+  let a = KEYS[0], b = KEYS[KEYS.length - 1];
+  if (t <= a.t) b = a; else if (t >= b.t) a = b; else for (let i = 0; i < KEYS.length - 1; i++) if (t >= KEYS[i].t && t <= KEYS[i + 1].t) { a = KEYS[i]; b = KEYS[i + 1]; break; }
+  const u = a === b ? 0 : eio((t - a.t) / (b.t - a.t || 1));
+  const s = Math.exp(lerp(Math.log(ev(a.s, t)), Math.log(ev(b.s, t)), u));
+  // keep the zoom anchored: interpolate the anchor point, then place it at sy
+  const x = lerp(ev(a.x, t), ev(b.x, t), u), y = lerp(ev(a.y, t), ev(b.y, t), u), sy = lerp(a.sy, b.sy, u);
+  return { s, x: x + Math.sin(t * .35) * 5 / s, y: y - (sy - 900) / s + Math.cos(t * .27) * 4 / s };
+}
+const sp = (wx, wy) => [540 + (wx - CAM.x) * CAM.s, 900 + (wy - CAM.y) * CAM.s];
+const spc = c => sp(cX(c), cY(c));
+
+// ------------------------------------------------------------------ figure schedule: where "kita" is, and how
+function along(cells, f) { f = clamp(f, 0, cells.length - 1); const i = Math.floor(f), u = f - i, c0 = cells[i], c1 = cells[Math.min(cells.length - 1, i + 1)]; return { x: lerp(cX(c0), cX(c1), u), y: lerp(cY(c0), cY(c1), u), dx: cX(c1) - cX(c0), dy: cY(c1) - cY(c0) }; }
+let LASTDIR = 1;
+const TF = {};
+function FIG(t) {
+  const o = { vis: 0, x: cX(E), y: cY(E), pose: 'stand', ph: 0, dir: 1, glow: 0, fitrah: 0 };
+  const walk = (cells, f0, f1, ta, tb, ease = x => x) => { const u = ease(seg(t, ta, tb)), f = lerp(f0, f1, u), p = along(cells, f); o.x = p.x; o.y = p.y; o.ph = f * 2.6; if (t > ta && t < tb) { o.pose = 'walk'; if (Math.abs(p.dx) > .01) o.dir = Math.sign(p.dx) * Math.sign(f1 - f0 || 1); } return f; };
+  if (t >= TF.spawn && t < S4.t1) {
+    o.vis = seg(t, TF.spawn, TF.spawn + .5); o.fitrah = seg(t, TF.fit, TF.fit + .6);
+    o.glow = fade(t, TF.spawn, TF.sej, .5);
+    if (t < TF.sej) { o.x = cX(E); o.y = lerp(cY(E) - .55, cY(E), eo(seg(t, TF.spawn + .3, TF.spawn + 1.6))); if (t < TF.spawn + 1.6) o.pose = 'walk'; o.ph = t * 5; }
+    else if (t < TF.doa + .01) walk(P2, 0, P2.length - 1, TF.sej + .2, TF.doa);
+    else { o.x = cX(J); o.y = cY(J); if (t > TF.prayA && t < TF.prayB) o.pose = 'pray'; }
+    if (t >= TF.um) walk(A, 0, 8, TF.um + .4, S3.t1 - .3);
+    if (t >= S4.t0) { o.x = cX(A[8]); o.y = cY(A[8]); o.dir = Math.sign(cX(A[9]) - cX(A[8])) || 1; walk(A, 8, QI, TF.seb, TF.sken); }
+    o.vis *= 1 - seg(t, S4.t1 - .5, S4.t1 - .05);
+  }
+  if (t >= S6.t0 && t < T) {
+    o.vis = seg(t, S6.t0 + .8, S6.t0 + 1.3); o.fitrah = 1; o.x = cX(J); o.y = cY(J); o.dir = Math.sign(cX(A[1]) - cX(J)) || 1;
+    if (t >= TF.pilih) walk(A, 0, 3, TF.pilih, TF.pilihEnd);
+    if (t >= S7.t0) { o.x = cX(A[3]); o.y = cY(A[3]); o.pose = 'look'; o.dir = Math.sign(cX(B[3]) - cX(A[3])) || -1; }
+    if (t >= S9.t0 + .3) { o.pose = 'stand'; o.dir = Math.sign(cX(A[4]) - cX(A[3])) || 1; walk(A, 3, Math.min(A.length - 1, 46), S9.t0 + .6, TF.sel + 1.5); }
+    if (t > TF.wal) o.vis *= 1 - seg(t, TF.wal, TF.wal + .8);
+  }
+  return o;
+}
+
+// ------------------------------------------------------------------ paper, walls
+const GRID = 42;
+const DOTT = (() => { const c = document.createElement('canvas'); c.width = c.height = GRID; const g = c.getContext('2d'); g.fillStyle = '#d5d7de'; g.beginPath(); g.arc(GRID / 2, GRID / 2, 2.2, 0, TAU); g.fill(); return c; })();
+let DOTP = null;
+function paper() { X.fillStyle = PAPER; X.fillRect(0, 0, W, H); if (!DOTP) DOTP = X.createPattern(DOTT, 'repeat');
+  const ox = ((-CAM.x * CAM.s) % GRID + GRID) % GRID, oy = ((-CAM.y * CAM.s) % GRID + GRID) % GRID; X.save(); X.translate(ox, oy); X.fillStyle = DOTP; X.fillRect(-GRID, -GRID, W + 2 * GRID, H + 2 * GRID); X.restore(); }
+const jv = (vx, vy, sd) => hash(vx * 7 + sd, vy * 13 + sd) - .5;
+function wallPath(g, x0, x1, y0, y1, s, ox, oy, amp, sd) {   // strokes in batches: one huge path is very slow to stroke in software
+  let n = 0; g.beginPath();
+  for (let y = y0; y <= y1; y++) { for (let x = x0; x <= x1; x++) { const c = y * MW + x;
+    if (R[c] && x < MW - 1) { seg2(g, x + 1, y, x + 1, y + 1, s, ox, oy, amp, sd, c * 2); n++; }
+    if (D[c] && y < MH - 1) { seg2(g, x, y + 1, x + 1, y + 1, s, ox, oy, amp, sd, c * 2 + 1); n++; } }
+    if (n > 1500) { g.stroke(); g.beginPath(); n = 0; } }
+  g.stroke();
+}
+function seg2(g, ax, ay, bx, by, s, ox, oy, amp, sd, id) {
+  let x1 = ox + ax * s, y1 = oy + ay * s, x2 = ox + bx * s, y2 = oy + by * s;
+  if (amp > 0) { x1 += jv(ax, ay, sd) * amp; y1 += jv(ay, ax, sd + 3) * amp; x2 += jv(bx, by, sd) * amp; y2 += jv(by, bx, sd + 3) * amp;
+    const k = (hash(id, sd) - .5) * amp * 1.4, mx = (x1 + x2) / 2 + (ay === by ? 0 : k), my = (y1 + y2) / 2 + (ay === by ? k : 0);
+    g.moveTo(x1, y1); g.quadraticCurveTo(mx, my, x2, y2); }
+  else { g.moveTo(x1, y1); g.lineTo(x2, y2); }
+}
+const TEXS = 4;
+const TEX = (() => { const c = document.createElement('canvas'); c.width = MW * TEXS; c.height = MH * TEXS; const g = c.getContext('2d');
+  g.strokeStyle = INK; g.lineWidth = .95; g.lineCap = 'square'; wallPath(g, 0, MW - 1, 0, MH - 1, TEXS, 0, 0, 0, 0); return c; })();
+function walls() {
+  const s = CAM.s;
+  if (s < 5.4) { X.save(); X.imageSmoothingEnabled = true; X.imageSmoothingQuality = 'high'; X.globalAlpha = .92; const k = s / TEXS;
+    X.drawImage(TEX, 540 - CAM.x * s, 900 - CAM.y * s, TEX.width * k, TEX.height * k); X.restore(); return; }
+  const x0 = Math.max(0, Math.floor(CAM.x - 540 / s) - 1), x1 = Math.min(MW - 1, Math.ceil(CAM.x + 540 / s) + 1);
+  const y0 = Math.max(0, Math.floor(CAM.y - 900 / s) - 1), y1 = Math.min(MH - 1, Math.ceil(CAM.y + 1020 / s) + 1);
+  const ox = 540 - CAM.x * s, oy = 900 - CAM.y * s, amp = s > 20 ? Math.min(3.6, s * .03) : 0, lw = clamp(s * .13, .95, 8);
+  X.save(); X.strokeStyle = INK; X.lineCap = 'round'; X.lineJoin = 'round';
+  X.lineWidth = lw; X.globalAlpha = s < 9 ? .9 : 1; wallPath(X, x0, x1, y0, y1, s, ox, oy, amp, 1);
+  if (s > 40) { X.lineWidth = lw * .45; X.globalAlpha = .5; wallPath(X, x0, x1, y0, y1, s, ox, oy, amp * 1.6, 9); }
+  X.restore();
+}
+
+// ------------------------------------------------------------------ drawing kit
+function pts(cells, f0, f1) { const out = []; f0 = Math.max(0, f0); f1 = Math.min(cells.length - 1, f1); if (f1 <= f0) return out;
+  const p0 = along(cells, f0); out.push(sp(p0.x, p0.y)); for (let i = Math.floor(f0) + 1; i < f1; i++) out.push(spc(cells[i])); const p1 = along(cells, f1); out.push(sp(p1.x, p1.y)); return out; }
+function poly(p, col, w, a = 1, dash = null) { if (p.length < 2 || a <= 0) return; X.save(); X.globalAlpha *= a; X.strokeStyle = col; X.lineWidth = w; X.lineJoin = 'round'; X.lineCap = 'round'; if (dash) X.setLineDash(dash);
+  X.beginPath(); X.moveTo(p[0][0], p[0][1]); for (let k = 1; k < p.length; k++) X.lineTo(p[k][0], p[k][1]); X.stroke(); X.restore(); }
+function trail(cells, u, col, o = {}) {   // progressive path, u = 0..1 of its length, with a head dot
+  if (u <= 0) return null; const f = u * (cells.length - 1), w = o.w ?? clamp(CAM.s * .3, 2.6, 13), a = o.a ?? 1;
+  if (o.glow) poly(pts(cells, o.from || 0, f), col, w * 3.2, a * .18);
+  poly(pts(cells, o.from || 0, f), col, w, a, o.dash ? [w * 1.6, w * 1.9] : null);
+  const h = along(cells, f), q = sp(h.x, h.y); if (o.head !== false) dot(q[0], q[1], o.r ?? Math.max(w * 1.25, 6), col, a); return q;
+}
+function dot(x, y, r, col, a = 1) { X.save(); X.globalAlpha *= a; X.fillStyle = col; X.strokeStyle = INK; X.lineWidth = Math.max(2, r * .28); X.beginPath(); X.arc(x, y, r, 0, TAU); X.fill(); X.stroke(); X.restore(); }
+function font(size, w = 700, f = 'Cav') { return `${w} ${size}px "${f}"`; }
+function txt(s, x, y, size, col, o = {}) { X.save(); X.globalAlpha *= o.a ?? 1; X.font = font(size, o.w ?? 700, o.f || 'Cav'); X.textAlign = o.align || 'center'; X.textBaseline = 'alphabetic';
+  if (o.halo !== false) { X.strokeStyle = 'rgba(255,255,255,.92)'; X.lineWidth = size * .28; X.lineJoin = 'round'; X.strokeText(s, x, y); }
+  X.fillStyle = col; X.fillText(s, x, y); X.restore(); }
+function hand(s, x, y, size, col, p, o = {}) {   // handwriting revealed left → right
+  if (p <= 0) return; X.save(); X.font = font(size, o.w ?? 700, o.f || 'Cav'); const w = X.measureText(s).width, al = o.align || 'center', x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
+  X.beginPath(); X.rect(x0 - 20, y - size * 1.4, (w + 40) * clamp(p), size * 2.1); X.clip(); txt(s, x0, y, size, col, { ...o, align: 'left' }); X.restore(); }
+function wrap(s, size, maxW, w = 700, f = 'Cav') { X.font = font(size, w, f); const words = s.split(' '), out = []; let cur = '';
+  for (const wd of words) { const t2 = cur ? cur + ' ' + wd : wd; if (X.measureText(t2).width > maxW && cur) { out.push(cur); cur = wd; } else cur = t2; } if (cur) out.push(cur); return out; }
+// sticky note (centre x, top y), items: [{s, size, col, f, w, gap}] ; returns height
+function sticky(cx, y, w, items, u, o = {}) {
+  if (u <= 0) return 0; const pad = 26; let h = pad; const lines = [];
+  for (const it of items) { const size = it.size || 40; const ls = it.nowrap ? [it.s] : wrap(it.s, size, w - 2 * pad, it.w ?? 700, it.f || 'Cav'); ls.forEach(l => { lines.push({ ...it, s: l, size, y: h + size * .95 }); h += size * 1.12; }); h += it.gap ?? 6; }
+  h += pad - 6; X.save(); X.translate(cx, y + h / 2); X.rotate(o.rot ?? -.02); const k = .72 + .28 * back(u); X.scale(k, k); X.globalAlpha *= clamp(u * 2.5);
+  X.shadowColor = 'rgba(0,0,0,.16)'; X.shadowBlur = 22; X.shadowOffsetY = 12; X.fillStyle = o.col || NOTE; X.fillRect(-w / 2, -h / 2, w, h); X.shadowColor = 'transparent';
+  if (o.border) { X.strokeStyle = INK; X.lineWidth = 3; X.strokeRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4); }
+  if (o.tape !== false) { X.fillStyle = 'rgba(255,255,255,.65)'; X.save(); X.rotate(.03); X.fillRect(-60, -h / 2 - 16, 120, 30); X.restore(); }
+  for (const l of lines) { X.font = font(l.size, l.w ?? 700, l.f || 'Cav'); X.fillStyle = l.col || INK; X.textAlign = l.align || 'center';
+    if (l.rtl) X.direction = 'rtl'; X.fillText(l.s, l.align === 'left' ? -w / 2 + pad : 0, -h / 2 + l.y); X.direction = 'ltr'; }
+  X.restore(); return h * k;
+}
+function bubble(x, y, s, u, pop, size = 46) {   // thought balloon, tail at (x, y); u = appear 0..1, pop = burst 0..1
+  if (u <= 0 || pop >= 1) return; X.save(); X.font = font(size); const w = X.measureText(s).width + 70, h = size * 1.9; const k = back(u) * (1 + .35 * pop); X.translate(x, y); X.scale(k, k); X.globalAlpha *= clamp(u * 3) * (1 - pop);
+  X.fillStyle = '#fff'; X.strokeStyle = INK; X.lineWidth = 4; X.beginPath(); X.ellipse(30 + w / 2, -h * .9, w / 2, h / 2, 0, 0, TAU); X.fill(); X.stroke();
+  [[18, -18, 9], [6, -2, 6]].forEach(([a, b, r]) => { X.beginPath(); X.arc(a, b, r, 0, TAU); X.fill(); X.stroke(); });
+  X.fillStyle = DIM; X.textAlign = 'center'; X.fillText(s, 30 + w / 2, -h * .9 + size * .33); X.restore();
+}
+function burst(x, y, u) { if (u <= 0 || u >= 1) return; X.save(); X.strokeStyle = RED; X.lineWidth = 5; X.lineCap = 'round'; X.globalAlpha = 1 - u;
+  for (let k = 0; k < 10; k++) { const a = k / 10 * TAU, r0 = 30 + 80 * u, r1 = r0 + 34; X.beginPath(); X.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); X.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); X.stroke(); } X.restore(); }
+// faceless stick figure, feet at (x, y), height h
+function figure(x, y, h, o) {
+  const lw = Math.max(3.2, h * .05), d = o.dir || 1, hr = h * .12, hy = y - h + hr, nk = y - h + 2 * hr + h * .02, hip = y - h * .4;
+  X.save(); X.globalAlpha *= o.vis; X.lineCap = 'round'; X.lineJoin = 'round';
+  if (o.glow > 0 || o.pose === 'pray') { const gA = Math.max(o.glow, o.pose === 'pray' ? .9 : 0); const g = X.createRadialGradient(x, y - h * .6, 0, x, y - h * .6, h * 1.1); g.addColorStop(0, `rgba(255,212,59,${.55 * gA})`); g.addColorStop(1, 'rgba(255,212,59,0)'); X.fillStyle = g; X.fillRect(x - h * 1.2, y - h * 1.8, h * 2.4, h * 2.4); }
+  X.fillStyle = 'rgba(0,0,0,.12)'; X.beginPath(); X.ellipse(x, y + lw * .6, h * .2, h * .05, 0, 0, TAU); X.fill();
+  X.strokeStyle = INK; X.lineWidth = lw; const L = (...q) => { X.beginPath(); X.moveTo(q[0][0], q[0][1]); for (let k = 1; k < q.length; k++) X.lineTo(q[k][0], q[k][1]); X.stroke(); };
+  const sw = o.pose === 'walk' ? Math.sin(o.ph) * h * .15 : 0;
+  L([x, nk], [x + d * h * .02, hip]); L([x + d * h * .02, hip], [x + d * h * .02 + sw, y]); L([x + d * h * .02, hip], [x + d * h * .02 - sw, y]);
+  const sh = [x + d * h * .005, nk + h * .05];
+  if (o.pose === 'pray') { L(sh, [sh[0] + d * h * .16, sh[1] + h * .02], [sh[0] + d * h * .22, sh[1] - h * .14]); L(sh, [sh[0] + d * h * .1, sh[1] + h * .05], [sh[0] + d * h * .14, sh[1] - h * .11]); }
+  else if (o.pose === 'look') { L(sh, [sh[0] + d * h * .18, sh[1] - h * .02], [sh[0] + d * h * .33, sh[1] - h * .05]); L(sh, [sh[0] - d * h * .06, sh[1] + h * .16], [sh[0] - d * h * .05, sh[1] + h * .3]); }
+  else { L(sh, [sh[0] - sw * .6 + h * .07, sh[1] + h * .17], [sh[0] - sw * .8 + h * .08, sh[1] + h * .3]); L(sh, [sh[0] + sw * .6 - h * .07, sh[1] + h * .17], [sh[0] + sw * .8 - h * .08, sh[1] + h * .3]); }
+  X.fillStyle = '#fff'; X.beginPath(); X.arc(x + d * h * .01, hy, hr, 0, TAU); X.fill(); X.stroke();
+  if (o.fitrah > 0) { X.globalAlpha *= o.fitrah; X.fillStyle = '#ffd43b'; X.strokeStyle = GOLD; X.lineWidth = 2; X.beginPath(); X.arc(x + d * h * .012, nk + h * .13, h * .045, 0, TAU); X.fill(); X.stroke(); }
+  X.restore();
+}
+function gate(x, y, w, glow, label, la = 1) {   // arch standing on (x, y)
+  const h = w * 1.2, r = w / 2; X.save();
+  if (glow > 0) { const g = X.createRadialGradient(x, y - h * .5, 0, x, y - h * .5, w * 2.2); g.addColorStop(0, `rgba(255,212,59,${.6 * glow})`); g.addColorStop(1, 'rgba(255,212,59,0)'); X.fillStyle = g; X.fillRect(x - w * 2.4, y - h * 2.2, w * 4.8, h * 3.4);
+    X.strokeStyle = `rgba(240,140,0,${.75 * glow})`; X.lineWidth = Math.max(2, w * .035); for (let k = 0; k < 9; k++) { const a = -Math.PI * (.08 + .84 * k / 8); X.beginPath(); X.moveTo(x + Math.cos(a) * w * .78, y - h + r + Math.sin(a) * w * .78); X.lineTo(x + Math.cos(a) * w * 1.08, y - h + r + Math.sin(a) * w * 1.08); X.stroke(); } }
+  X.beginPath(); X.moveTo(x - r, y); X.lineTo(x - r, y - h + r); X.arc(x, y - h + r, r, Math.PI, 0); X.lineTo(x + r, y); X.closePath();
+  X.fillStyle = glow > 0 ? '#fff3bf' : '#fff'; X.fill(); X.strokeStyle = INK; X.lineWidth = Math.max(2.5, w * .07); X.stroke();
+  X.beginPath(); X.moveTo(x - r * 1.35, y); X.lineTo(x + r * 1.35, y); X.stroke(); X.restore();
+  if (label && la > 0) txt(label, x, y - h - Math.max(14, w * .25), Math.max(30, Math.min(46, w * .42)), GOLD, { a: la });
+}
+function obstacle(x, y, s, type, u) {
+  if (u <= 0) return; const r = s * .36; X.save(); X.translate(x, y); const k = back(u); X.scale(k, k); X.lineWidth = Math.max(2, s * .045); X.strokeStyle = INK;
+  if (s < 14) { X.fillStyle = type === 'air' ? '#a5d8ff' : type === 'duri' ? '#ffc9c9' : '#ced4da'; X.fillRect(-r, -r, 2 * r, 2 * r); X.restore(); return; }
+  if (type === 'batu') { [[-.35, .2, .5], [.3, .25, .42], [0, -.25, .45]].forEach(([a, b, q], i) => { X.fillStyle = ['#adb5bd', '#ced4da', '#868e96'][i]; X.beginPath(); X.ellipse(a * r, b * r, q * r, q * r * .8, i, 0, TAU); X.fill(); X.stroke(); }); }
+  else if (type === 'duri') { X.strokeStyle = RED; for (let j = 0; j < 3; j++) { X.beginPath(); for (let i = 0; i <= 8; i++) { const px = -r + i * r / 4, py = (j - 1) * r * .6 + (i % 2 ? -1 : 1) * r * .18; i ? X.lineTo(px, py) : X.moveTo(px, py); } X.stroke(); } }
+  else { X.fillStyle = 'rgba(165,216,255,.75)'; X.fillRect(-r, -r, 2 * r, 2 * r); X.strokeStyle = BLUE; for (let j = 0; j < 3; j++) { X.beginPath(); for (let i = 0; i <= 12; i++) { const px = -r + i * r / 6, py = (j - 1) * r * .6 + Math.sin(i * 1.3) * r * .1; i ? X.lineTo(px, py) : X.moveTo(px, py); } X.stroke(); } }
+  X.restore();
+}
+function hatchCell(c, a) {   // fog hatching over one maze cell
+  if (a <= 0) return; const [x, y] = spc(c), s = CAM.s; X.save(); X.beginPath(); X.rect(x - s / 2, y - s / 2, s, s); X.clip(); X.globalAlpha *= a;
+  X.fillStyle = 'rgba(233,236,239,.85)'; X.fillRect(x - s / 2, y - s / 2, s, s); X.strokeStyle = '#adb5bd'; X.lineWidth = 2.2;
+  for (let k = -s; k < s; k += 11) { X.beginPath(); X.moveTo(x - s / 2 + k, y + s / 2); X.lineTo(x - s / 2 + k + s, y - s / 2); X.stroke(); } X.restore(); }
+function roughEllipse(cx, cy, rx, ry, p, col, w) { if (p <= 0) return; X.save(); X.strokeStyle = col; X.lineWidth = w; X.lineCap = 'round'; X.beginPath();
+  const n = 80, end = Math.floor(n * 1.08 * clamp(p)); for (let i = 0; i <= end; i++) { const a = -Math.PI * .6 + i / n * TAU, j = 1 + (hash(i, 5) - .5) * .03; const px = cx + Math.cos(a) * rx * j, py = cy + Math.sin(a) * ry * j; i ? X.lineTo(px, py) : X.moveTo(px, py); } X.stroke(); X.restore(); }
+
+// ------------------------------------------------------------------ titles (top) & notes (bottom)
+let TITLES = [];
+function buildTitles() {
+  const hook = { eb: '2 PERTANYAAN NETIZEN', lines: ['DOA & USAHA = TAKDIR?', 'TAKDIR ADA *DUA*?'], size: 96, sub: 'simulasi labirin takdir', hook: true };
+  TITLES = [
+    { t: -9, ...hook },
+    { t: S2.t0, eb: '① DOA & USAHA = TAKDIR?', lines: ['Labirin *tanpa peta*'] },
+    { t: S3.t0, eb: '① JAWABAN', lines: ['Usaha = *langkah*', { s: 'Doa = *minta petunjuk*', t: at(3, 'doa') }] },
+    { t: at(3, 'inilah'), eb: '① JAWABAN', lines: ["Takdir *mu'allaq*"] },
+    { t: S4.t0, eb: '① JAWABAN', lines: ['Dari atas,', '*semua diketahui*'] },
+    { t: at(4, 'pertanyaan'), eb: '② TAKDIR ADA DUA?', lines: ['Allah tahu *sebelum*', 'kita melangkah'] },
+    { t: at(4, 'meskipun'), eb: '② TAKDIR ADA DUA?', lines: ['Skenarionya', '*tak terhitung*'] },
+    { t: S5.t0, eb: '② JAWABAN', lines: ['Diam atau bergerak,', '*satu labirin*'] },
+    { t: at(5, 'jadi'), eb: '② JAWABAN', lines: ['Bukan *dua takdir*'] },
+    { t: S6.t0, eb: 'JALAN A · JALAN B', lines: ['Allah tahu *keduanya*'] },
+    { t: S7.t0, eb: 'JALAN B', lines: ['Lebih baik?', '*Tak ada yang tahu*'] },
+    { t: S8.t0, eb: 'HR. MUSLIM 2664', lines: ['Jangan *"seandainya…"*'] },
+    { t: S9.t0, eb: 'TUGAS KITA', lines: ['Pilih, minta petunjuk,', '*terima & perbaiki*'] },
+    { t: at(9, 'gerbang'), eb: 'SELUAS APA PUN LABIRINNYA', lines: ['Satu *gerbang terakhir*'] },
+    { t: at(9, 'menentukan'), eb: 'YANG MENENTUKAN', lines: ['Jalan *yang lurus*'] },
+    { t: T - .9, ...hook, quick: true },
+  ];
+}
+const parts = s => s.split('*').map((p, i) => ({ p, hl: i % 2 === 1 })).filter(x => x.p);
+function titleLayout(e) {
+  const base = e.size || 84; X.font = font(base, 800, 'Brico'); let mw = 0;
+  e.lines.forEach(l => { const s = (typeof l === 'string' ? l : l.s).replace(/\*/g, ''); mw = Math.max(mw, X.measureText(s).width); });
+  const fs = base * Math.min(1, 950 / mw), top = e.eb ? 262 : 200; const lh = fs * 1.08;
+  return { fs, top, lh, bottom: top + lh * e.lines.length + (e.sub ? 62 : 0) };
+}
+function drawTop(t) {
+  let e = TITLES[0]; for (const x of TITLES) if (t >= x.t) e = x; const lt = t - e.t, L = titleLayout(e);
+  // paper fade behind the title
+  const fb = L.bottom + 10; const g = X.createLinearGradient(0, 0, 0, fb + 120); g.addColorStop(0, 'rgba(255,255,255,.97)'); g.addColorStop(fb / (fb + 120), 'rgba(255,255,255,.94)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  X.fillStyle = g; X.fillRect(0, 0, W, fb + 120);
+  const rv = (d) => e.t < 0 || e.quick ? 1 : eo(seg(lt, d, d + .45));
+  if (e.eb) { const k = e.t < 0 || e.quick ? 1 : back(seg(lt, 0, .35)); X.save(); X.font = font(40, 600); const w = X.measureText(e.eb).width + 40; X.translate(70, 208); X.scale(k, k);
+    X.fillStyle = '#e7f1fd'; X.strokeStyle = BLUE; X.lineWidth = 3; X.beginPath(); X.roundRect(0, -28, w, 56, 12); X.fill(); X.stroke(); X.fillStyle = BLUE; X.textBaseline = 'middle'; X.fillText(e.eb, 20, 2); X.restore(); }
+  e.lines.forEach((l, i) => {
+    const s = typeof l === 'string' ? l : l.s, d = typeof l === 'string' ? .12 + i * .16 : l.t - e.t, p = rv(d); if (p <= 0) return;
+    const y = L.top + L.fs * .84 + i * L.lh; X.save(); X.font = font(L.fs, 800, 'Brico'); X.textBaseline = 'alphabetic';
+    const full = s.replace(/\*/g, ''), w = X.measureText(full).width, x0 = 540 - w / 2;
+    X.beginPath(); X.rect(x0 - 30, y - L.fs, (w + 60) * p, L.fs * 1.4); X.clip();
+    // hook: line highlight when the question is read
+    if (e.hook) { const hu = i === 0 ? eo(seg(t, at(1, 'pertama'), at(1, 'pertama') + .6)) : eo(seg(t, at(1, 'kedua'), at(1, 'kedua') + .6)); const fadeH = e.quick ? 0 : 1 - seg(t, S1.t1 - .6, S1.t1);
+      if (hu > 0 && fadeH > 0 && t < S1.t1) { X.fillStyle = `rgba(255,236,153,${.85 * fadeH})`; X.fillRect(x0 - 10, y - L.fs * .42, (w + 20) * hu, L.fs * .5); } }
+    let x = x0; for (const q of parts(s)) { const qw = X.measureText(q.p).width;
+      if (q.hl) { const hp = e.t < 0 || e.quick ? 1 : eo(seg(lt, d + .3, d + .8)); X.fillStyle = YEL; X.fillRect(x - 6, y - L.fs * .42, (qw + 12) * hp, L.fs * .5); }
+      X.fillStyle = q.hl && e.hook ? RED : INK; X.fillText(q.p, x, y); x += qw; }
+    X.restore();
+  });
+  if (e.sub) txt(e.sub, 540, L.top + L.lh * e.lines.length + 34, 46, DIM, { w: 600, halo: false });
+}
+function drawBottom(t) {
+  const g = X.createLinearGradient(0, 1250, 0, 1680); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.17, 'rgba(255,255,255,.93)'); g.addColorStop(.8, 'rgba(255,255,255,.93)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  X.fillStyle = g; X.fillRect(0, 1250, W, 430);
+  const note = '*Perumpamaan. Allah tidak serupa dengan makhluk-Nya (QS. Asy-Syura: 11)';
+  const a = Math.max(fade(t, at(3, 'sang') - .2, at(3, 'inilah')), fade(t, S4.t0, at(4, 'kedua') + 1.2), fade(t, at(9, 'menentukan'), at(9, 'wallahu')));
+  if (a > 0) txt(note, 540, 1318, 30, DIM, { a, w: 600, halo: false });
+}
+function vignette() {
+  const k = clamp((14 - CAM.s) / 10) * .85 + .15; const g = X.createRadialGradient(540, 900, 380, 540, 900, 1150); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(255,255,255,${k})`);
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+}
+function fog(cx, cy, a, r0, r1) { if (a <= 0) return; const g = X.createRadialGradient(cx, cy, r0, cx, cy, r1); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(255,255,255,${.985 * a})`); X.fillStyle = g; X.fillRect(0, 0, W, H); }
+
+// ------------------------------------------------------------------ the world, per moment
+function world(t) {
+  const s = CAM.s, F = FIG(t), fsP = sp(F.x, F.y);
+  const pw = clamp(s * .3, 2.6, 13);
+  // birth gate (always part of the maze), glowing in scene 2
+  { const [x, y] = sp(cX(E), cY(E) - .5); const glow = Math.max(fade(t, at(2, 'pintu') - .3, at(2, 'sejak') + 1.5, .6), .25 * fade(t, S1.t0 - 1, S2.t0)); const w = Math.max(s * .78, 16);
+    if (s > 3.5) gate(x, y, w, glow, s > 30 ? 'pintu kelahiran' : '', fade(t, at(2, 'pintu'), at(2, 'luasnya'))); }
+  // obstacles (appear when named, stay)
+  for (const o of OBS) { if (o.only && (t < o.only[0] || t > o.only[1])) continue; const u = seg(t, o.t(), o.t() + .5); const [x, y] = spc(o.c); obstacle(x, y, s, o.type, u); }
+
+  // ---- 1 hook: grey stays at the gate, gold keeps walking (also 5, and the loop at the end)
+  const hookA = Math.max(1 - seg(t, S1.t1 - .5, S1.t1 + .4), seg(t, T - 1.6, T - .6));
+  const walkA = Math.max(hookA, fade(t, S5.t0 + .3, S5.t1 - .2));
+  if (walkA > 0) {
+    let u; if (t < S2.t0) u = lerp(.34, 1, seg(t, 0, S1.t1 - 1)); else if (t < S6.t0) u = lerp(.05, 1, eio(seg(t, at(5, 'atau'), at(5, 'semuanya')))); else u = .34;
+    const ob = OBS[OBS.length - 1], oi = P1.indexOf(ob.c) / (P1.length - 1);   // scene 5: a stumble at the obstacle
+    if (t > S5.t0 && t < S6.t0) { const tr = at(5, 'rintangan'); if (u > oi) u = Math.max(oi, u - .06 * (1 - seg(t, tr, tr + .9))); }
+    const big = s < 20 ? 1 : 0, hw = big ? 7 : Math.max(pw, 4);
+    const head = trail(P1, u, GOLD, { a: walkA, w: hw, glow: big, r: big ? 17 : undefined });
+    const [gx, gy] = spc(E); if (big) { X.save(); X.globalAlpha = walkA * .35; X.fillStyle = MUTE; X.beginPath(); X.arc(gx, gy + s * .1, 30, 0, TAU); X.fill(); X.restore(); } dot(gx, gy + s * .1, big ? 17 : Math.max(pw * 1.3, 8), MUTE, walkA);
+    const la = walkA * (t < S2.t0 || t > T - 1.6 ? 1 : seg(t, at(5, 'diam'), at(5, 'diam') + .4));
+    txt(t > S5.t0 && t < S6.t0 ? 'diam menunggu' : 'menunggu', gx - 30, gy - 22, 52, DIM, { a: la, align: 'right' });
+    const lb = walkA * (t < S2.t0 || t > T - 1.6 ? 1 : seg(t, at(5, 'bergerak'), at(5, 'bergerak') + .4));
+    if (head) txt('berikhtiar', head[0] + 26, head[1] - 22, 52, GOLD, { a: lb, align: head[0] > 700 ? 'right' : 'left' });
+  }
+  // ---- 2 the walk in the fog: question marks at side openings, "jalan keluar?"
+  const fogA = Math.max(fade(t, at(2, 'sejak') + .4, at(3, 'meminta') + .6, .8), 0);
+  if (fogA > 0 && t < S3.t0 + 8) {
+    const qa = fade(t, at(2, 'percabangannya') - .4, at(3, 'doa'), .5);
+    for (let i = 0; i < P2.length; i++) for (let d = 0; d < 4; d++) { const o = nbr(P2[i], d); if (o < 0 || P2.includes(o)) continue; const [x, y] = spc(o); const dd = Math.hypot(x - fsP[0], y - fsP[1]);
+      const a = qa * clamp(1.4 - dd / (s * 3.2)); if (a > 0) txt('?', x, y + s * .16, s * .5, MUTE, { a, halo: false }); }
+    const ka = fade(t, at(2, 'jalan') - .2, at(3, 'usaha') + 1.2, .4); if (ka > 0) { hand('jalan keluar?', 540, 1180, 54, BLUE, seg(t, at(2, 'jalan') - .2, at(2, 'jalan') + .8), { a: ka }); }
+  }
+  // fitrah note
+  sticky(800, 520, 400, [{ s: 'Setiap anak lahir di atas fitrah', size: 42 }, { s: 'HR. Bukhari 1385 · Muslim 2658', size: 32, col: BLUE }], fade(t, at(2, 'fitrah') - .1, at(2, 'luasnya'), .4), { rot: .03 });
+  if (fogA > 0) fog(fsP[0], fsP[1] - s * .3, fogA, s * 1.25, s * 3.4);
+
+  // ---- 3 footprints, the prayer's light on A, branches, mu'allaq, Umar
+  if (t > S3.t0 - .5 && t < S3.t1) { const fa = 1 - seg(t, at(3, 'doa') + 1, at(3, 'doa') + 2.2); const n = P2.length - 1; for (let i = 1; i <= n; i++) { const f = i - .5, ti = lerp(TF.sej + .2, TF.doa, f / n); if (t < ti) break; const p = along(P2, f), q = sp(p.x, p.y), side = i % 2 ? 1 : -1;
+      X.save(); X.globalAlpha = fa * .55; X.fillStyle = DIM; X.beginPath(); X.ellipse(q[0] + side * s * .07, q[1] + s * .1, s * .045, s * .07, 0, 0, TAU); X.fill(); X.restore(); } }
+  const lightA = fade(t, at(3, 'petunjuk') - .3, at(3, 'inilah') + .3, .6);
+  if (lightA > 0) { const p = pts(A, 0, Math.min(A.length - 1, 1 + 9 * eo(seg(t, at(3, 'petunjuk'), at(3, 'petunjuk') + 1.6)))); poly(p, '#ffd43b', s * .62, lightA * .55); poly(p, GOLD, Math.max(3, s * .06), lightA * .8, [10, 12]);
+    const [jx, jy] = spc(J); const g = X.createRadialGradient(jx, jy, 0, jx, jy, s * 1.6); g.addColorStop(0, `rgba(255,212,59,${.45 * lightA})`); g.addColorStop(1, 'rgba(255,212,59,0)'); X.fillStyle = g; X.fillRect(jx - s * 2, jy - s * 2, s * 4, s * 4); }
+  if (t > at(3, 'petunjuk') - .3 && t < at(3, 'inilah') + .3) { const [jx, jy] = spc(J); hand('doa: minta petunjuk', jx, jy - s * 1.25, 46, GOLD, seg(t, at(3, 'petunjuk'), at(3, 'petunjuk') + .8), { a: lightA });
+    txt('(doa istikharah · HR. Bukhari 1162)', jx, jy - s * 1.25 + 40, 30, DIM, { a: lightA * seg(t, at(3, 'jalan') - .2, at(3, 'jalan') + .3) }); }
+  if (t > at(3, 'percabangan') - .2 && t < at(3, 'inilah') + .4) { const a = fade(t, at(3, 'percabangan'), at(3, 'inilah') + .4);
+    OBS.slice(0, 2).forEach((o, i) => { const [x, y] = spc(o.c); txt(['rintangan ①', 'rintangan ②'][i], x, y - s * .55, 36, RED, { a }); }); }
+  // A & B both "takdir Allah" (Umar)
+  const um = at(3, 'seperti', 2), abA = fade(t, um + .3, S4.t0 + .8, .6);
+  if (abA > 0) { trail(A, eo(seg(t, um + .5, um + 2.6)) * .99, BLUE, { a: abA, head: false, w: pw }); trail(B, eo(seg(t, um + .5, um + 2.6)) * .99, BLUE, { a: abA, head: false, w: pw, dash: true });
+    const ea = A[Math.min(A.length - 1, 26)], eb = B[Math.min(B.length - 1, 26)]; const [ax, ay] = spc(ea), [bx, by] = spc(eb);
+    hand('takdir Allah', CL(ax), ay - 22, 44, BLUE, seg(t, at(3, 'takdir', 4), at(3, 'takdir', 4) + .7), { a: abA }); hand('takdir Allah', CL(bx), by - 22, 44, BLUE, seg(t, at(3, 'takdir', 5), at(3, 'takdir', 5) + .7), { a: abA }); }
+
+  // ---- 4 known before the step; the scenarios
+  const ap2 = at(4, 'apa', 2), seb = at(4, 'sebelum'), sken = at(4, 'skenarionya');
+  const predA = fade(t, ap2, S5.t0, .5);
+  if (predA > 0) { const f1 = lerp(8, Math.min(A.length - 1, QI + 14), eo(seg(t, ap2 + .2, seb))); poly(pts(A, 8, f1), BLUE, Math.max(3, pw * .8), predA, [pw * 1.4, pw * 1.6]);
+    const [x, y] = spc(A[Math.min(A.length - 1, QI + 6)]); if (s > 8) { hand('sudah diketahui', x, y - 30, 42, BLUE, seg(t, seb - .3, seb + .5), { a: predA * (1 - seg(t, sken, sken + .6)) }); txt('QS. Al-Hadid: 22', x, y + 10, 30, DIM, { a: predA * seg(t, seb, seb + .5) * (1 - seg(t, sken, sken + .6)) }); } }
+  if (t > sken - .2 && t < S5.t0 + .8) { const a = 1 - seg(t, S5.t0, S5.t0 + .8);
+    SCEN.forEach((p, k) => { const t0 = sken + (k % 9) * .16, u = eo(seg(t, t0, t0 + 2.6)); trail(p, u, PAL[k % PAL.length], { a: a * .9, w: 2.6, r: 5 }); });
+    const n = Math.floor(lerp(1, 999, Math.pow(seg(t, sken, at(4, 'bayangkan') + .3), 2))); const inf = t > at(4, 'bayangkan') + .3;
+    sticky(780, 1040, 400, [{ s: 'kemungkinan jalan:', size: 40 }, { s: inf ? '∞' : String(n), size: inf ? 96 : 76, f: inf ? 'Brico' : 'Cav', w: inf ? 800 : 700, col: RED }], a * seg(t, sken, sken + .4), { rot: .03 }); }
+  sticky(300, 1000, 470, [{ s: 'bebas memilih ✓', size: 46 }, { s: 'tetap di bawah kehendak Allah', size: 42, col: RED }, { s: 'QS. Al-Insan: 3 · QS. At-Takwir: 29', size: 30, col: BLUE }], fade(t, at(4, 'manusia') - .1, S4.t1 - .1, .4), { rot: -.03 });
+  if (F.vis > 0 && t < S5.t0) { if (s >= 26) figure(fsP[0], fsP[1] + s * .36, Math.min(s * .9, 150), F); else dot(fsP[0], fsP[1], Math.max(9, pw * 1.5), GOLD, F.vis); }
+
+  // ---- 5 one maze
+  const sem = at(5, 'semuanya'), lab = at(5, 'labirin');
+  const oneA = fade(t, sem, S5.t1 - .2, .4);
+  if (oneA > 0) { const [cx, cy] = sp(B1.x, B1.y); roughEllipse(cx, cy, (B1.w + 14) * s * .62, (B1.h + 14) * s * .62, eo(seg(t, sem, sem + 1.2)), RED, 6);
+    hand('SATU LABIRIN', cx, cy - (B1.h + 14) * s * .62 - 18, 64, RED, seg(t, lab - .1, lab + .6), { a: oneA, f: 'Brico', w: 800 });
+    txt('QS. Al-An\'am: 59', cx, cy + (B1.h + 14) * s * .62 + 44, 32, DIM, { a: oneA * seg(t, at(5, 'diketahui'), at(5, 'diketahui') + .5) }); }
+  { const jd = at(5, 'jadi'), u = fade(t, jd, S5.t1, .4); if (u > 0) { const hh = sticky(540, 760, 640, [{ s: 'BUKAN 2', size: 74, f: 'Brico', w: 800, nowrap: true, gap: 0 }, { s: 'TAKDIR', size: 74, f: 'Brico', w: 800, nowrap: true }, { s: '1 labirin, banyak jalan', size: 58, col: GREEN }], u, { rot: -.02, col: '#fff', border: true });
+      const sx = seg(t, at(5, 'dua') - .1, at(5, 'dua') + .4); if (sx > 0) { X.save(); X.font = font(74, 800, 'Brico'); const wf = X.measureText('BUKAN 2').width, w0 = X.measureText('BUKAN ').width, w2 = X.measureText('2').width;
+        const x2 = 540 - wf / 2 + w0 - 8, y2 = 760 + 26 + 74 * .95 - 8; X.globalAlpha = u; X.strokeStyle = RED; X.lineWidth = 10; X.lineCap = 'round'; X.beginPath(); X.moveTo(x2, y2 + 6); X.lineTo(x2 + (w2 + 16) * sx, y2 + 6 - 62 * sx); X.stroke(); X.restore(); } } }
+
+  // ---- 6–9 A and B
+  const s6 = S6.t0, aA = t >= s6 ? 1 - seg(t, at(9, 'seluas') + .5, at(9, 'gerbang') + .5) : 0;
+  if (aA > 0) {
+    const ua = t < S7.t0 ? eo(seg(t, at(6, 'memilih'), at(6, 'a', 1, true) + .3)) * .99 : .99; const showB = t < S7.t0 ? eo(seg(t, at(6, 'bukan', 2), at(6, 'b', 1, true) + .5)) : 1;
+    const bFull = t < S7.t0 ? lerp(.25, .99, eo(seg(t, at(6, 'seandainya'), at(6, 'seandainya') + 1.4))) : .99;
+    const bFade = t >= S7.t0 ? lerp(1, .22, eo(seg(t, at(7, 'tapi', 2) - .2, at(7, 'tapi', 2) + 1.2))) : 1;
+    trail(B, bFull * showB, VIO, { a: aA * bFade * (t < S9.t0 ? 1 : .5), dash: true, head: showB > .3, w: pw * .85 });
+    trail(A, Math.max(ua, .02), GREEN, { a: aA, head: false, glow: t >= at(6, 'tahu') && t < S7.t0 });
+    const [ax, ay] = spc(A[Math.min(A.length - 1, 24)]), [bx, by] = spc(B[Math.min(B.length - 1, 24)]);
+    if (t < S9.t0 + 1) { txt('A', ax + 10, ay - 26, 78, GREEN, { a: aA * seg(t, at(6, 'a', 1, true), at(6, 'a', 1, true) + .3), f: 'Brico', w: 800 }); txt('B', bx + 10, by - 26, 78, VIO, { a: aA * bFade * seg(t, at(6, 'b', 1, true), at(6, 'b', 1, true) + .3), f: 'Brico', w: 800 }); }
+    if (t < S7.t0) { hand('dijalani', CL(ax), ay + 58, 42, GREEN, seg(t, at(6, 'tahu') + .3, at(6, 'tahu') + 1), {}); hand('seandainya B: Allah juga tahu', CL(bx, 250), by + 58, 42, VIO, seg(t, at(6, 'seandainya'), at(6, 'seandainya') + 1.2));
+      txt("QS. Al-An'am: 28", CL(bx, 250), by + 100, 30, DIM, { a: seg(t, at(6, 'seandainya') + .8, at(6, 'seandainya') + 1.3) }); }
+  }
+  // 7: fog over B, two question marks, then "ilmu Allah ✓ / kejadian hidupmu ✗"
+  if (t >= S7.t0 && t < S9.t0 + .6) { const fa = fade(t, S7.t0 + .2, at(7, 'jalan') + .6, .8) + .45 * fade(t, at(7, 'jalan') + .6, S9.t0 + .6, .5);
+    for (let i = 2; i < Math.min(B.length, 30); i++) hatchCell(B[i], fa * clamp((i - 1) / 3));
+    const [bx, by] = spc(B[Math.min(B.length - 1, 6)]);
+    const q1 = fade(t, at(7, 'baik') - .3, at(7, 'jalan') + .3), q2 = fade(t, at(7, 'buruk') - .3, at(7, 'jalan') + .3);
+    sticky(bx - 120 < 200 ? 300 : Math.min(bx - 90, 800), Math.min(1120, Math.max(500, by - 260)), 280, [{ s: 'lebih baik?', size: 50, col: GREEN }], q1, { rot: -.05, col: NOTE2 });
+    sticky(bx + 160 > 880 ? 780 : Math.max(bx + 120, 280), Math.min(1150, Math.max(560, by - 120)), 280, [{ s: 'lebih buruk?', size: 50, col: RED }], q2, { rot: .05, col: '#ffe3e3' });
+    const [ax, ay] = spc(A[Math.min(A.length - 1, 24)]), [b2x, b2y] = spc(B[Math.min(B.length - 1, 24)]);
+    hand('ada dalam ilmu Allah ✓', CL(b2x, 260), b2y + 66, 52, VIO, seg(t, at(7, 'ilmu') - .2, at(7, 'ilmu') + .9), { a: fade(t, at(7, 'ilmu') - .2, S8.t0 + .3) });
+    hand('bukan kejadian hidupmu ✗', CL(b2x, 280), b2y + 126, 52, RED, seg(t, at(7, 'bagian') - .3, at(7, 'bagian') + .9), { a: fade(t, at(7, 'bagian') - .3, S8.t0 + .3) });
+    hand('peta hidupmu', CL(ax), ay + 66, 52, GREEN, seg(t, at(7, 'bagian') - .3, at(7, 'bagian') + .9), { a: fade(t, at(7, 'bagian') - .3, S8.t0 + .3) }); }
+  // figure (6–9)
+  if (F.vis > 0 && t >= S6.t0) { if (s >= 26) figure(fsP[0], fsP[1] + s * .36, Math.min(s * .9, 150), F); else dot(fsP[0], fsP[1], Math.max(9, pw * 1.5), GOLD, F.vis); }
+  // 8: "seandainya…" balloons that pop
+  if (t >= S8.t0 && t < S9.t0) { const hx = fsP[0], hy = fsP[1] + s * .36 - Math.min(s * .9, 150) - 10, pop = at(8, 'kita', 2) - .05;
+    bubble(Math.min(hx + 20, 560), hy - 10, 'seandainya dulu…', seg(t, at(8, 'seandainya') - .2, at(8, 'seandainya') + .3), seg(t, pop, pop + .3), 48);
+    bubble(Math.max(hx - 360, 90), hy - 175, 'mungkin hidupku beda…', seg(t, at(8, 'mungkin') - .2, at(8, 'mungkin') + .3), seg(t, pop + .1, pop + .4), 44);
+    burst(Math.min(hx + 20, 560) + 220, hy - 100, seg(t, pop, pop + .5)); burst(Math.max(hx - 360, 90) + 230, hy - 260, seg(t, pop + .1, pop + .6));
+    sticky(540, 470, 860, [{ s: '"Jangan katakan ‘seandainya…’, katakan: Qaddarallahu wa maa syaa-a fa\'al."', size: 40 }, { s: 'HR. Muslim no. 2664', size: 32, col: BLUE }], fade(t, pop + .2, S9.t0, .4), { rot: -.015 }); }
+  // 9: the checklist, then Al-Baqarah 216
+  if (t >= S9.t0 && t < at(9, 'seluas') + .5) { const ck = (w, d) => ({ s: (t > at(9, w) + .3 ? '✓ ' : ' ') + d, size: 44, align: 'left', col: t > at(9, w) ? INK : '#ced4da' });
+    const u1 = fade(t, S9.t0 + .3, at(9, 'jangan') + .2, .4); sticky(540, 1020, 700, [ck('berusaha', 'berusaha memilih yang terbaik'), ck('meminta', 'meminta petunjuk Allah'), ck('menerima', 'menerima & memperbaiki')], u1, { rot: -.02 });
+    sticky(540, 1030, 820, [{ s: '"Boleh jadi kamu menyukai sesuatu, padahal itu buruk bagimu."', size: 42 }, { s: 'QS. Al-Baqarah: 216', size: 32, col: BLUE }], fade(t, at(9, 'jangan') + .2, at(9, 'seluas') + .4, .4), { rot: .02 }); }
+  // 9: every road reaches the one gate; the straight path
+  const ger = at(9, 'gerbang'), men = at(9, 'menentukan');
+  const convA = fade(t, ger - .6, T - .7, .6);
+  if (convA > 0) { const dim = 1 - .6 * seg(t, men, men + .8);
+    CONV.forEach((p, k) => { const t0 = ger - .4 + (k % 11) * .1; trail(p, eo(seg(t, t0, t0 + 2.2)), PAL[k % PAL.length], { a: convA * dim * .9, w: 2.4, r: 4.5 }); });
+    const [gx, gy] = spc(G); gate(gx, gy + 30, 92, convA * (.7 + .3 * Math.sin(t * 3)), 'gerbang terakhir', convA);
+    txt("setiap yang bernyawa pasti merasakan mati · QS. Ali 'Imran: 185", 540, Math.min(1240, gy + 92), 30, DIM, { a: convA * seg(t, ger + .8, ger + 1.3) * (1 - seg(t, men - .2, men + .3)) });
+    txt('setelahnya hanya dua tempat · QS. Asy-Syura: 7', 540, Math.min(1240, gy + 92) + 38, 30, DIM, { a: convA * seg(t, ger + 1.4, ger + 1.9) * (1 - seg(t, men - .2, men + .3)) }); }
+  if (t > men - .2) { const la = 1 - seg(t, T - 1.4, T - .7); const [ax, ay] = spc(A[Math.min(A.length - 1, 46)]), [gx, gy] = spc(G); const u = eo(seg(t, men, men + 1.6));
+    const ex = lerp(ax, gx, u), ey = lerp(ay, gy, u); X.save(); X.globalAlpha = la; X.strokeStyle = '#ffd43b'; X.lineWidth = 22; X.lineCap = 'round'; X.globalAlpha *= .45; X.beginPath(); X.moveTo(ax, ay); X.lineTo(ex, ey); X.stroke(); X.globalAlpha = la; X.strokeStyle = GOLD; X.lineWidth = 8; X.beginPath(); X.moveTo(ax, ay); X.lineTo(ex, ey); X.stroke();
+    const ang = Math.atan2(gy - ay, gx - ax); X.strokeStyle = MUTE; X.lineWidth = 3.5;
+    for (let k = 1; k <= 6; k++) { const f = k / 7, v = seg(t, men + .6 + k * .12, men + 1.3 + k * .12); if (v <= 0) continue; const px = lerp(ax, gx, f), py = lerp(ay, gy, f); for (const sd of [-1, 1]) { const a2 = ang + sd * .75, L = 120 * v; X.beginPath(); X.moveTo(px, py); X.lineTo(px + Math.cos(a2) * L, py + Math.sin(a2) * L); X.stroke(); } }
+    X.restore(); const mx = lerp(ax, gx, .45), my = lerp(ay, gy, .45), lx = mx > 540 ? mx - 60 : mx + 60, al = mx > 540 ? 'right' : 'left';
+    hand('jalan yang lurus', lx, my, 52, GOLD, seg(t, at(9, 'lurus') - .6, at(9, 'lurus') + .3), { a: la, f: 'Cav', align: al });
+    txt("QS. Al-An'am: 153 · HR. Ahmad 4142", lx, my + 40, 30, DIM, { a: la * seg(t, at(9, 'lurus'), at(9, 'lurus') + .5), align: al });
+    sticky(540, 470, 760, [{ s: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', size: 62, f: 'Amiri', rtl: true }, { s: 'Tunjukilah kami jalan yang lurus · QS. Al-Fatihah: 6', size: 34, col: BLUE }], fade(t, at(9, 'berjalan') - .2, T - 1, .4), { rot: -.015, col: '#fff', border: true });
+    hand("Wallahu a'lam", 540, 960, 64, INK, seg(t, at(9, 'wallahu'), at(9, 'wallahu') + .9), { a: 1 - seg(t, T - 1.2, T - .7) }); }
+}
+// scene 3 overlay cards (screen space)
+function cards(t) {
+  const ini = at(3, 'inilah'), mu = at(3, 'muallaq'), um = at(3, 'seperti', 2);
+  sticky(780, 860, 420, [{ s: 'USAHA = langkah', size: 46 }, { s: 'DOA = minta petunjuk', size: 46, col: BLUE }], fade(t, at(3, 'doa') + .3, at(3, 'inilah'), .4), { rot: .03 });
+  const ca = fade(t, mu + .2, um, .4);
+  if (ca > 0) sticky(540, 900, 900, [{ s: 'يَمْحُو اللَّهُ مَا يَشَاءُ وَيُثْبِتُ ۖ وَعِنْدَهُ أُمُّ الْكِتَابِ', size: 52, f: 'Amiri', rtl: true, gap: 10 },
+    { s: 'Allah menghapus dan menetapkan apa yang Dia kehendaki; di sisi-Nya Ummul Kitab.', size: 38 }, { s: "QS. Ar-Ra'd: 39", size: 32, col: BLUE, gap: 12 },
+    ...(t > at(3, 'doa', 2) - .2 ? [{ s: '"Tidak ada yang menolak qadha kecuali doa" (HR. Tirmidzi 2139; hasan menurut al-Albani, sebagian ulama menilai dhaif)', size: 28, col: DIM }] : [])], ca, { rot: -.012, col: '#fff', border: true });
+  const ka = fade(t, at(3, 'sebab') - .2, um, .4); if (ka > 0) { const [jx, jy] = spc(J); hand('sebab = usaha + doa', jx, jy - CAM.s * 1.1, 46, GOLD, seg(t, at(3, 'sebab') - .2, at(3, 'sebab') + .7), { a: ka }); }
+  sticky(540, 1040, 860, [{ s: '"Kita lari dari takdir Allah menuju takdir Allah."', size: 44 }, { s: 'Umar bin Khattab · HR. Bukhari 5729, Muslim 2219', size: 32, col: BLUE }], fade(t, um + .3, S3.t1 - .1, .4), { rot: .015 });
+}
+
+// ------------------------------------------------------------------ build + driver
+function buildTimes() {
+  TF.spawn = at(2, 'kelahiran') - .3; TF.fit = at(2, 'fitrah') - .2; TF.sej = at(2, 'sejak'); TF.doa = at(3, 'doa'); TF.prayA = at(3, 'permohonan') - .2; TF.prayB = at(3, 'percabangan') + .6;
+  TF.um = at(3, 'seperti', 2); TF.seb = at(4, 'sebelum'); TF.sken = at(4, 'skenarionya') + .2; TF.pilih = at(6, 'memilih'); TF.pilihEnd = at(6, 'a', 1, true) + .4;
+  TF.sel = at(9, 'seluas'); TF.wal = at(9, 'wallahu');
+}
+buildTimes(); buildCam(); buildTitles();
+const drv = { t: 0, at(v) { if (v === undefined) return this.t; this.t = v; draw(); } };
+function draw() {
+  const t = drv.t; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.direction = 'ltr';
+  CAM = camAt(t); paper(); walls(); world(t); vignette(); cards(t); drawTop(t); drawBottom(t);
+}
+tl.fromTo(drv, { at: 0 }, { at: T, duration: T, ease: 'none' }, 0);
+draw();
+BM.captions(tl, document.getElementById('caps'), P.words, { accent: RED, text: INK, maxWords: 3 });
+window.__timelines = window.__timelines || {}; window.__timelines["root"] = tl;
+window.__LAB = { E, J, A, B, P1, P2, G, Q, SCEN: SCEN.length, CONV: CONV.length, s1, sAB };
+Promise.all([document.fonts.load('700 60px "Cav"'), document.fonts.load('600 60px "Cav"'), document.fonts.load('800 60px "Brico"'), document.fonts.load('700 60px "Amiri"', 'اهدنا')]).catch(() => {}).then(() => { draw(); tl.progress(tl.progress()); });
+// fonts may finish after the first seek: redraw whenever a face arrives
+document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => draw());
+})();
+</script></body></html>
