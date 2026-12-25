@@ -8,6 +8,7 @@ Repo ini berisi pipeline untuk generate TikTok motion graphic dengan voiceover B
 - `/camera-story-edit` (`.claude/skills/camera-story-edit/`) — mode render/editing 9:16 dengan kamera virtual kontinu yang mengikuti timestamp kata VO, caption 1–2 kata di tengah (~70% tinggi), narasi rapat tanpa jeda panjang, dan transisi hemat (`dissolve`, `cut`, `whip`, `zoom`, `split`).
 - `/hud-explainer-edit` (`.claude/skills/hud-explainer-edit/`) — mode render/editing 9:16 infografis bercerita dengan HUD jam & penghitung menetap, tema latar per lokasi/mode, caption karaoke kata demi kata, elemen cue (`pill`, `title`, `number`, `card`, `dots`, `image`), dan transisi `dissolve`/`cut`/`blink`.
 - `/gaya-edit-narasi-vertikal` (`.claude/skills/gaya-edit-narasi-vertikal/`) — mode render/editing 9:16 narasi vertikal dengan judul hook 2 warna di frame 0, caption karaoke 1 baris tanpa kotak latar (putih/kuning + outline navy), gerak kamera halus di tiap shot (`push_in`/`pull_out`/`tilt`/`pan`), hard cut + dissolve 0,4 dtk.
+- `/sculta` (`.claude/skills/sculta/`) — pembuatan aset/model 3D & CAD watertight tanpa GPU via `npx -y sculta-3d` (bahasa `Sculta-Pipe` → `.glb`/`.obj`/`.stl`/`.usdz`/`.step`, render studio PNG `quad`/`iso`/`section`/`wire`, blueprint SVG). Untuk video 3D, hasil `.glb` dapat dimuat ke scene Three.js (`lib3d/`) atau dianimasikan ke MP4. Lisensi engine: GPL-3.0 (`wrong-nebula/sculta`).
 
 ## Setup otomatis (jalankan sekali per sesi baru)
 
