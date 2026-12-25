@@ -244,5 +244,13 @@
   "name": "Camera Story Edit (kamera virtual + caption 1–2 kata)",
   "themes": "narasi bercerita, explainer dari gambar/klip, faceless story, gaya kamera bercerita",
   "image": "docs/styles/camera-story-edit.jpg"
+ },
+ {
+  "id": "hud-explainer-edit",
+  "engine": "hud-explainer-edit",
+  "style": "hud-explainer-edit",
+  "name": "HUD Explainer Edit (jam & penghitung + karaoke)",
+  "themes": "infografis bercerita, explainer edukasi, jam & penghitung taruhan, data & daftar bertahap",
+  "image": "docs/styles/hud-explainer-edit.jpg"
  }
 ]

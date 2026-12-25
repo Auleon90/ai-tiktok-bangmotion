@@ -365,7 +365,7 @@ After the storyboard is approved (shown IN FULL: every scene's on-screen text, t
 style, duration — never summarised), do NOT ask "mode 1/2/3/4". Instead show EVERY available style as a numbered list from
 `docs/styles/index.json` (no., name, engine, cocok untuk, render time; mark the 1–2 that fit this storyboard with ★ and say why), send
 `docs/styles/gallery.jpg` (all previews, numbered like the list) with SendUserFile, plus a final row "Opuscar (99 gaya) — galeri
-https://lemomo-ai.github.io/lemo-opuscar/" and "Auto — Claude memilih". Also list **Camera Story Edit** (`.claude/skills/camera-story-edit/SKILL.md`) when the video uses supplied/prepared scene images or clips with continuous virtual camera moves and 1–2 word centered captions. The owner answers with a number/name; then QA and render with that
+https://lemomo-ai.github.io/lemo-opuscar/" and "Auto — Claude memilih". Also list **Camera Story Edit** (#24, `.claude/skills/camera-story-edit/SKILL.md`) when the video uses supplied/prepared scene images or clips with continuous virtual camera moves and 1–2 word centered captions, and **HUD Explainer Edit** (#25, `.claude/skills/hud-explainer-edit/SKILL.md`) for infographic-story explainers with persistent clock/counter HUD and word-by-word karaoke captions. The owner answers with a number/name; then QA and render with that
 style's engine. The preview images are committed and are NOT generated at question time; when a style is added, run
 `python3 scripts/style_previews.py <id>` (one 2-frame still per style + index + gallery) and commit the result.
 The old mode question below stays only as reference for what each engine does.
@@ -652,6 +652,16 @@ Use when the owner picks **Camera Story Edit** ("gaya kamera bercerita", narrate
 - **Render:** `python3 .claude/skills/camera-story-edit/scripts/render.py output/project.json output/final.mp4` (deps: `ffmpeg`, `numpy`, `pillow`, `opencv-python`; see `.claude/skills/camera-story-edit/scripts/requirements.txt`).
 - **Check:** extract a contact sheet (`ffmpeg -i output/final.mp4 -vf "fps=2,scale=216:-1,tile=6x3" output/sheet_%02d.png`) and inspect framing, caption placement, and motion before delivery.
 - **Repo rules:** when publishing for `@valsyz7`, keep the mandatory `@valsyz7` watermark visible throughout, follow the caption format (3 parts + `📚 Sumber` + hashtags), and respect Islamic visual rules (no AI images of the Prophet ﷺ/sahabat, no faces for Islamic content).
+
+## Mode 6 — HUD Explainer Edit (`.claude/skills/hud-explainer-edit/`, Style #25)
+
+Use when the owner picks **#25 HUD Explainer Edit** ("gaya infografis bercerita", "explainer dengan jam dan penghitung", educational or story explainer with persistent stakes HUD and karaoke captions). Read `.claude/skills/hud-explainer-edit/SKILL.md` and `references/style-analysis.md` before building `project.json`.
+
+- **Core look:** 1080×1920, persistent top HUD (clock left, smoothly interpolated counter right, source note below; green border when `resolved`), word-by-word karaoke captions (2–6 word phrase in a dark rounded box at `y ≈ 1480`, active word highlighted yellow), 7 color-coded background themes (`home`, `anatomy`, `cells`, `alert`, `clinic`, `vessel`, `night`), cued elements (`pill`, `title`, `number`, `card`, `dots`, `image`), and transitions (`dissolve`, `cut`, `blink`).
+- **Input:** `output/project.json` (example: `.claude/skills/hud-explainer-edit/examples/project.json`). Requires `scenes[]` (`dur`, `theme`, optional `bg`, `keys`, `transition`, `elements[]`), `hud` (`start`, `end`, `label`, `note`, `unit`, `resolved`, `keys`), `words[]`, `voice`, optional `music`, `sfx[]`, `font`, `lufs`.
+- **Render:** `python3 .claude/skills/hud-explainer-edit/scripts/render.py output/project.json output/final.mp4` (deps: `ffmpeg`, `numpy`, `pillow`, `opencv-python`).
+- **Check:** extract a contact sheet (`ffmpeg -i output/final.mp4 -vf "fps=1,scale=216:-1,tile=6x3" output/cek_%02d.png`) and inspect for overlaps and clear HUD (`y < 270`) / caption (`y > 1420`) zones.
+- **Repo rules:** factual numbers must cite a source on screen; keep the `@valsyz7` watermark visible throughout, follow the 3-part caption + `📚 Sumber` format, and respect Islamic visual rules.
 
 ## Error handling
 

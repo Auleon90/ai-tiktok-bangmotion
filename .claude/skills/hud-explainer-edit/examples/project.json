@@ -1,0 +1,32 @@
+{
+  "scenes": [
+    {"dur": 2.0, "theme": "home", "elements": [
+      {"type": "pill", "text": "NAMA SERI #1", "color": "yellow", "x": 540, "y": 420},
+      {"type": "title", "text": "Judul hook\nbaris kedua\nkata kunci?", "highlight": [2], "x": 540, "y": 660}]},
+    {"dur": 3.0, "theme": "anatomy",
+     "keys": [[0, 0.5, 0.4, 1.35], [1.2, 0.5, 0.4, 1.37], [2.2, 0.5, 0.6, 1.35]],
+     "elements": [
+      {"type": "pill", "text": "titik A", "color": "red", "x": 640, "y": 620, "t": 0.2, "world": true},
+      {"type": "pill", "text": "titik B", "color": "yellow", "x": 420, "y": 1250, "t": 2.0, "world": true}]},
+    {"dur": 3.0, "theme": "alert", "elements": [
+      {"type": "title", "text": "Daftar periksa", "size": 72, "x": 540, "y": 370},
+      {"type": "card", "text": "Butir pertama", "x": 540, "y": 540, "t": 0.3, "end": 1.5, "active": true},
+      {"type": "card", "text": "Butir pertama", "x": 540, "y": 540, "t": 1.5},
+      {"type": "card", "text": "Butir kedua yang sedang dibahas", "x": 540, "y": 700, "t": 1.5, "active": true}]},
+    {"dur": 3.0, "theme": "cells", "transition": {"type": "blink", "dur": 0.4}, "elements": [
+      {"type": "number", "value": 25, "count": 1.2, "label": "satuan contoh", "x": 540, "y": 850}]},
+    {"dur": 3.0, "theme": "anatomy", "elements": [
+      {"type": "dots", "filled": 40, "color": "green", "label": "pilihan A", "x": 320, "y": 850},
+      {"type": "dots", "filled": 20, "color": "yellow", "label": "pilihan B", "x": 760, "y": 850, "t": 1.0},
+      {"type": "pill", "text": "Sumber: isi sumber data", "color": "dark", "size": 28, "x": 540, "y": 1280}]}
+  ],
+  "hud": {"start": 2.0, "label": "label penghitung", "note": "data contoh", "unit": "unit",
+          "resolved": 11.0, "keys": [[2.0, "07.00", 0], [11.0, "07.30", 25]]},
+  "words": [
+    {"word": "Ini", "start": 0.0, "end": 0.3}, {"word": "contoh", "start": 0.3, "end": 0.8},
+    {"word": "kalimat", "start": 0.8, "end": 1.3}, {"word": "pembuka.", "start": 1.3, "end": 1.9},
+    {"word": "Ganti", "start": 2.1, "end": 2.6}, {"word": "dengan", "start": 2.6, "end": 3.0},
+    {"word": "timestamp", "start": 3.0, "end": 3.8}, {"word": "narasimu", "start": 3.8, "end": 4.5},
+    {"word": "sendiri.", "start": 4.5, "end": 5.0}
+  ]
+}

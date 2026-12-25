@@ -6,6 +6,7 @@ Repo ini berisi pipeline untuk generate TikTok motion graphic dengan voiceover B
 
 - `/bang-motion [prompt]` — generate TikTok MP4 ~60 detik dengan Cartesia TTS (sonic-3, timestamp per kata) + subtitle per kata.
 - `/camera-story-edit` (`.claude/skills/camera-story-edit/`) — mode render/editing 9:16 dengan kamera virtual kontinu yang mengikuti timestamp kata VO, caption 1–2 kata di tengah (~70% tinggi), narasi rapat tanpa jeda panjang, dan transisi hemat (`dissolve`, `cut`, `whip`, `zoom`, `split`).
+- `/hud-explainer-edit` (`.claude/skills/hud-explainer-edit/`) — mode render/editing 9:16 infografis bercerita dengan HUD jam & penghitung menetap, tema latar per lokasi/mode, caption karaoke kata demi kata, elemen cue (`pill`, `title`, `number`, `card`, `dots`, `image`), dan transisi `dissolve`/`cut`/`blink`.
 
 ## Setup otomatis (jalankan sekali per sesi baru)
 
@@ -38,6 +39,7 @@ bash scripts/setup.sh   # requests/fonttools, npm install (remotion, hyperframes
       `output/custom/<nama>.js`, tetap memakai gaya kit) — JANGAN menambal kit untuk kebutuhan satu video.
    5. **Auto** — Claude memilih sesuai topik & storyboard (aturan di skill)
    6. **Camera Story Edit** (`.claude/skills/camera-story-edit/`) — render/edit 9:16 dari aset gambar/klip per adegan + VO bertimestamp per kata (`project.json` → `python3 .claude/skills/camera-story-edit/scripts/render.py project.json output/final.mp4`). Kamera virtual bergerak mengikuti kata VO, caption 1–2 kata di tengah (~70% tinggi, ganti langsung tanpa pop/karaoke), transisi hemat (`dissolve`/`cut`/`whip`/`zoom`/`split`). Cocok untuk *"gaya kamera bercerita"*, narrated explainer, dan faceless story. Untuk video `@valsyz7`, watermark `@valsyz7` & QA tetap wajib.
+   7. **HUD Explainer Edit** (`.claude/skills/hud-explainer-edit/`) — render/edit 9:16 infografis bercerita (`project.json` → `python3 .claude/skills/hud-explainer-edit/scripts/render.py project.json output/final.mp4`): HUD jam & penghitung menetap di atas (bingkai hijau saat selesai), caption karaoke kata demi kata (kata aktif kuning dalam kotak gelap y≈1480), 7 tema latar berkode warna, elemen muncul sesuai cue (`pill`, `title`, `number`, `card`, `dots`, `image`), transisi `dissolve`/`cut`/`blink`. Cocok untuk *"gaya infografis bercerita"* & *"explainer dengan jam dan penghitung"*. Untuk video `@valsyz7`, watermark `@valsyz7` & QA tetap wajib.
 3. Gambar AI: DEFAULT TIDAK DIPAKAI (aturan pemilik 22 Nov 2026: tanpa gambar tempel, lihat "Visual @valsyz7"). Bila pemilik memintanya — Gambar AI (Cloudflare FLUX) untuk TEMA APA PUN: nilai tiap scene — kalau adegannya punya sesuatu yang bisa dilihat
    (tempat, benda, alam, hewan, peristiwa, proses, suasana) dan gambar membuatnya lebih menarik, pakai gambar. Biasanya 3–6 gambar per video,
    dicampur scene yang digambar kode. Angka/grafik/rumus/teks tetap digambar kode (boleh di atas gambar).
