@@ -236,5 +236,13 @@
   "name": "Manim",
   "themes": "matematika, fisika, rumus, grafik",
   "image": "docs/styles/manim.jpg"
+ },
+ {
+  "id": "camera-story-edit",
+  "engine": "camera-story-edit",
+  "style": "camera-story-edit",
+  "name": "Camera Story Edit (kamera virtual + caption 1–2 kata)",
+  "themes": "narasi bercerita, explainer dari gambar/klip, faceless story, gaya kamera bercerita",
+  "image": "docs/styles/camera-story-edit.jpg"
  }
 ]

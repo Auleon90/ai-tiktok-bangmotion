@@ -27,6 +27,7 @@ def styles():
                       themes=(v.get("use") or v.get("themes") or v.get("desc") or "") if isinstance(v, dict) else ""))
     L.append(dict(id="remotion", engine="remotion", style="", name="Remotion + Lottie", themes="kualitas tertinggi, sirah dengan peta"))
     L.append(dict(id="manim", engine="manim", style="", name="Manim", themes="matematika, fisika, rumus, grafik"))
+    L.append(dict(id="camera-story-edit", engine="camera-story-edit", style="camera-story-edit", name="Camera Story Edit (kamera virtual + caption 1–2 kata)", themes="narasi bercerita, explainer dari gambar/klip, faceless story, gaya kamera bercerita"))
     return L
 
 def render(s):
@@ -51,7 +52,9 @@ def render(s):
 if __name__ == "__main__":
     only = set(sys.argv[1:]); idx = []
     for s in styles():
-        if not only or s["id"] in only:
+        if s["engine"] == "camera-story-edit":
+            s["ok"] = os.path.exists(os.path.join(OUT, s["id"] + ".jpg"))
+        elif not only or s["id"] in only:
             print("STYLE", s["id"], flush=True); s["ok"] = render(s)
         s["image"] = f"docs/styles/{s['id']}.jpg"; idx.append(s)
     idx = [s for s in idx if os.path.exists(os.path.join(R, s["image"]))]
