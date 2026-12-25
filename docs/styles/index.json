@@ -252,5 +252,13 @@
   "name": "HUD Explainer Edit (jam & penghitung + karaoke)",
   "themes": "infografis bercerita, explainer edukasi, jam & penghitung taruhan, data & daftar bertahap",
   "image": "docs/styles/hud-explainer-edit.jpg"
+ },
+ {
+  "id": "gaya-edit-narasi-vertikal",
+  "engine": "gaya-edit-narasi-vertikal",
+  "style": "gaya-edit-narasi-vertikal",
+  "name": "Gaya Edit Narasi Vertikal (hook 2 warna + karaoke)",
+  "themes": "narasi vertikal, storytelling, edukasi & renungan, gerak kamera halus + hard cut",
+  "image": "docs/styles/gaya-edit-narasi-vertikal.jpg"
  }
 ]

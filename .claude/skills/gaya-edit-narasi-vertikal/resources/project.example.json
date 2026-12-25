@@ -1,0 +1,20 @@
+{
+  "font": "resources/Baloo2-ExtraBold.ttf",
+  "output": "hasil.mp4",
+  "shots": [
+    {"file": "aset/s01.mp4", "duration": 3.5, "motion": "pull_out", "caption_y": 0.45},
+    {"file": "aset/s02.png", "duration": 1.9, "motion": "push_in",  "caption_y": 0.45},
+    {"file": "aset/s03.png", "duration": 3.1, "motion": "pull_out", "caption_y": 0.77, "transition": "dissolve"}
+  ],
+  "hook": {"line1": "Teks baris satu,", "line2": "baris dua", "end": 2.8},
+  "captions": [
+    [["Contoh", 0.30, 0.75], ["frasa", 0.75, 1.10], ["pertama", 1.10, 1.60]],
+    [["lalu", 1.80, 2.10], ["frasa", 2.10, 2.55], ["berikutnya.", 2.55, 3.10]]
+  ],
+  "voiceover": "aset/vo.wav",
+  "music": {"file": "aset/musik.mp3", "volume": 0.18},
+  "ambience": [{"file": "aset/malam.wav", "start": 5.4, "end": 8.5, "volume": 0.12}],
+  "sfx": [{"file": "aset/pop.wav", "at": 3.5, "volume": 0.5}],
+  "watermark": "aset/ikon.png",
+  "logo": {"file": "aset/logo.png", "duration": 2.2}
+}

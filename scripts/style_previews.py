@@ -29,6 +29,7 @@ def styles():
     L.append(dict(id="manim", engine="manim", style="", name="Manim", themes="matematika, fisika, rumus, grafik"))
     L.append(dict(id="camera-story-edit", engine="camera-story-edit", style="camera-story-edit", name="Camera Story Edit (kamera virtual + caption 1–2 kata)", themes="narasi bercerita, explainer dari gambar/klip, faceless story, gaya kamera bercerita"))
     L.append(dict(id="hud-explainer-edit", engine="hud-explainer-edit", style="hud-explainer-edit", name="HUD Explainer Edit (jam & penghitung + karaoke)", themes="infografis bercerita, explainer edukasi, jam & penghitung taruhan, data & daftar bertahap"))
+    L.append(dict(id="gaya-edit-narasi-vertikal", engine="gaya-edit-narasi-vertikal", style="gaya-edit-narasi-vertikal", name="Gaya Edit Narasi Vertikal (hook 2 warna + karaoke)", themes="narasi vertikal, storytelling, edukasi & renungan, gerak kamera halus + hard cut"))
     return L
 
 def render(s):
@@ -53,7 +54,7 @@ def render(s):
 if __name__ == "__main__":
     only = set(sys.argv[1:]); idx = []
     for s in styles():
-        if s["engine"] in ("camera-story-edit", "hud-explainer-edit"):
+        if s["engine"] in ("camera-story-edit", "hud-explainer-edit", "gaya-edit-narasi-vertikal"):
             s["ok"] = os.path.exists(os.path.join(OUT, s["id"] + ".jpg"))
         elif not only or s["id"] in only:
             print("STYLE", s["id"], flush=True); s["ok"] = render(s)

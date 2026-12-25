@@ -365,7 +365,7 @@ After the storyboard is approved (shown IN FULL: every scene's on-screen text, t
 style, duration — never summarised), do NOT ask "mode 1/2/3/4". Instead show EVERY available style as a numbered list from
 `docs/styles/index.json` (no., name, engine, cocok untuk, render time; mark the 1–2 that fit this storyboard with ★ and say why), send
 `docs/styles/gallery.jpg` (all previews, numbered like the list) with SendUserFile, plus a final row "Opuscar (99 gaya) — galeri
-https://lemomo-ai.github.io/lemo-opuscar/" and "Auto — Claude memilih". Also list **Camera Story Edit** (#24, `.claude/skills/camera-story-edit/SKILL.md`) when the video uses supplied/prepared scene images or clips with continuous virtual camera moves and 1–2 word centered captions, and **HUD Explainer Edit** (#25, `.claude/skills/hud-explainer-edit/SKILL.md`) for infographic-story explainers with persistent clock/counter HUD and word-by-word karaoke captions. The owner answers with a number/name; then QA and render with that
+https://lemomo-ai.github.io/lemo-opuscar/" and "Auto — Claude memilih". Also list **Camera Story Edit** (#24, `.claude/skills/camera-story-edit/SKILL.md`) when the video uses supplied/prepared scene images or clips with continuous virtual camera moves and 1–2 word centered captions, **HUD Explainer Edit** (#25, `.claude/skills/hud-explainer-edit/SKILL.md`) for infographic-story explainers with persistent clock/counter HUD and word-by-word karaoke captions, and **Gaya Edit Narasi Vertikal** (#26, `.claude/skills/gaya-edit-narasi-vertikal/SKILL.md`) for vertical narrated storytelling with a two-color frame-0 hook, boxless karaoke captions, smooth camera motion per shot, and hard-cut rhythm. The owner answers with a number/name; then QA and render with that
 style's engine. The preview images are committed and are NOT generated at question time; when a style is added, run
 `python3 scripts/style_previews.py <id>` (one 2-frame still per style + index + gallery) and commit the result.
 The old mode question below stays only as reference for what each engine does.
@@ -662,6 +662,15 @@ Use when the owner picks **#25 HUD Explainer Edit** ("gaya infografis bercerita"
 - **Render:** `python3 .claude/skills/hud-explainer-edit/scripts/render.py output/project.json output/final.mp4` (deps: `ffmpeg`, `numpy`, `pillow`, `opencv-python`).
 - **Check:** extract a contact sheet (`ffmpeg -i output/final.mp4 -vf "fps=1,scale=216:-1,tile=6x3" output/cek_%02d.png`) and inspect for overlaps and clear HUD (`y < 270`) / caption (`y > 1420`) zones.
 - **Repo rules:** factual numbers must cite a source on screen; keep the `@valsyz7` watermark visible throughout, follow the 3-part caption + `📚 Sumber` format, and respect Islamic visual rules.
+
+## Mode 7 — Gaya Edit Narasi Vertikal (`.claude/skills/gaya-edit-narasi-vertikal/`, Style #26)
+
+Use when the owner picks **#26 Gaya Edit Narasi Vertikal** (vertical narrated storytelling with a 2-color frame-0 hook, boxless single-line karaoke captions, smooth camera motion on every shot, and hard-cut rhythm with sparse 0.4 s dissolves). Read `.claude/skills/gaya-edit-narasi-vertikal/SKILL.md` and `references/analisa.md` before building `project.json`.
+
+- **Core look:** 1080×1920, 30 fps; two-line frame-0 hook (line 1 white at `y=15.6%`, line 2 `#F9C461` yellow at `y=21.8%`, dark navy `#17162F` 7 px stroke); single-line karaoke captions without background box (`#FFFFFF` / active `#F9C461`, `y=0.15/0.45/0.77`, no pop/bounce); continuous subtle motion per shot (`push_in`/`pull_out`/`tilt_up`/`tilt_down`/`pan_left`/`pan_right`, zoom 1.00–1.12); default hard cut + sparse 0.4 s `dissolve`.
+- **Input:** `output/project.json` (example: `.claude/skills/gaya-edit-narasi-vertikal/resources/project.example.json`). Requires `shots[]` (`file`, `duration`, `motion`, `caption_y`, optional `transition`), `captions[]` (phrases of `[word, start, end]`), `voiceover`, optional `hook`, `music`, `ambience[]`, `sfx[]`, `watermark`, `logo`, `font`, `output`.
+- **Render:** `python3 .claude/skills/gaya-edit-narasi-vertikal/scripts/render.py output/project.json` (deps: `ffmpeg`, `pillow`).
+- **Repo rules:** default to VO + SFX without music/ambience unless requested; keep the `@valsyz7` watermark visible throughout, follow the 3-part caption + `📚 Sumber` format, and respect Islamic visual rules.
 
 ## Error handling
 
