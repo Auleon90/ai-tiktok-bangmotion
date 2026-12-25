@@ -26,9 +26,12 @@ Angka detail dan bukti pengukuran: `references/style-analysis.md`.
 6. Cek: `ffmpeg -i output.mp4 -vf "fps=2,scale=216:-1,tile=6x3" sheet_%02d.png`, lalu lihat: subjek tidak terpotong, caption tidak menutupi wajah, tidak ada frame statis panjang. Perbaiki lalu render ulang.
 
 ## Format project.json
-- `scenes[]`: `src` (gambar/video), `dur` (detik), `keys` = `[t, cx, cy, zoom]` (t relatif ke adegan; cx/cy 0-1; zoom >= 1), `transition` = `{"type": "cut|dissolve|whip|zoom|split", "dur": 0.2}` (cara MASUK ke adegan), opsional `grade` = `warm|night`.
+- `scenes[]`: `src` (gambar/video/`.sculta`), **atau** `sculta` (`{"file"|"code", "size", "view", "frames", "orbit", "dark_bg", "scale", "y_offset", "export_glb", "strict"}`), `dur` (detik), `keys` = `[t, cx, cy, zoom]` (t relatif ke adegan; cx/cy 0-1; zoom >= 1), `transition` = `{"type": "cut|dissolve|whip|zoom|split", "dur": 0.2}` (cara MASUK ke adegan), opsional `grade` = `warm|night`.
 - `words[]`: `{"word","start","end"}`; script mengelompokkannya jadi caption. Atau isi `captions[]` = `{"text","start","end"}` manual.
 - `voice`, `music`, `sfx[]` = `{"src","t","gain"}`, opsional `font` (path), `lufs`.
 - Total `dur` harus sama dengan panjang voice-over.
+
+## Dukungan 3D Sculta (tanpa GPU)
+Scene dapat memakai `"src": "models/objek.sculta"` atau field `"sculta": { ... }` (engine bersama `scripts/sculta_helper.py`). Mendukung template animasi `{T}`, `{ANGLE}`, `{FRAME}`, `{FRAMES}`, `orbit: [awal, akhir]`, latar radial sesuai `grade`, dan opsi `export_glb`. Gerak kamera virtual (`keys`) dan semua transisi tetap berjalan di atas frame 3D.
 
 Untuk gambar diam, siapkan resolusi minimal 1,6x output (1728x3072) agar close-up tidak pecah.

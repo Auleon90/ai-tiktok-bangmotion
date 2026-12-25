@@ -70,3 +70,6 @@ Untuk durasi lain, skalakan proporsional.
 ## Watermark & penutup (opsional, milik pengguna)
 - Ikon kecil semi-transparan di kiri bawah (x 9,5%, y 77,6%).
 - Logo penutup di tengah (y 41%, lebar ~54%), fade-in 0,4 dtk di atas shot terakhir yang masih bergerak.
+
+## Dukungan 3D Sculta (tanpa GPU)
+Setiap shot di `shots[]` dapat memakai `"file": "models/objek.sculta"` atau field `"sculta": {"file"|"code", "size", "view", "frames", "orbit", "dark_bg", "scale", "y_offset", "export_glb", "strict"}` (engine bersama `scripts/sculta_helper.py`). Render otomatis menjadi klip intermediate MP4 lalu masuk ke pipeline `motion` (`push_in`/`pull_out`/`tilt_up`/`tilt_down`/`pan_left`/`pan_right`) dan transisi `cut`/`dissolve`. Mendukung `{T}`, `{ANGLE}`, `{FRAME}`, `{FRAMES}`, `orbit`, latar radial sesuai `grade` (default `night`), dan `export_glb`.

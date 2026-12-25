@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Render project.json -> mp4 (1080x1920). Usage: render.py project.json out.mp4"""
+"""Render project.json -> mp4 (1080x1920, with optional 3D Sculta scenes/elements). Usage: render.py project.json out.mp4"""
 import json, os, subprocess, sys, tempfile
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", "..", ".."))
+if os.path.join(REPO_ROOT, "scripts") not in sys.path:
+    sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
+import sculta_helper  # noqa: E402
 
 W, H = 1080, 1920
 IMG = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
@@ -154,18 +160,47 @@ def paste(canvas, layer, cx, cy, alpha=1.0, scale=1.0):
     canvas.alpha_composite(full)
 
 class Scene:
-    def __init__(s, c, base):
-        s.c, s.base, s.dur = c, base, c["dur"]
+    def __init__(s, c, base, tmp_dir=None, idx=0):
+        s.c, s.base, s.dur, s.tmp_dir, s.idx = c, base, c["dur"], tmp_dir, idx
         s.keys = c.get("keys") or [[0, .5, .5, 1.0], [s.dur, .5, .5, 1.04]]
         s.bg = background(c.get("theme", "anatomy"))
         s.cap, s.img, s.i, s.cache = None, None, -1, {}
-        if c.get("bg"):
+        s.sculta_bg_frames, s.sculta_bg_cfg, s.sculta_elem_frames = None, None, {}
+        if sculta_helper.is_sculta_scene(c, src_keys=("bg",)):
+            pngs, scfg = sculta_helper.render_sculta_pngs(
+                c, base, tmp_dir, idx=idx, src_keys=("bg",), label="scene"
+            )
+            s.sculta_bg_cfg = scfg
+            dark_bg = bool(scfg.get("dark_bg", True))
+            scale = float(scfg.get("scale", 0.88))
+            target = int(W * scale)
+            if dark_bg:
+                s.sculta_bg_frames = [
+                    np.asarray(sculta_helper.keyed_sculta_rgba(p, target_w=target, crop=False), dtype=np.uint8)
+                    for p in pngs
+                ]
+            else:
+                s.sculta_bg_frames = [
+                    np.asarray(Image.open(p).convert("RGBA").resize((target, target), Image.LANCZOS), dtype=np.uint8)
+                    for p in pngs
+                ]
+        elif c.get("bg"):
             path = os.path.join(base, c["bg"])
             if not os.path.isfile(path): sys.exit("File tidak ada: " + path)
             if os.path.splitext(path)[1].lower() in IMG: s.img = s.cover(Image.open(path))
             else:
                 s.cap = cv2.VideoCapture(path)
                 s.fps = s.cap.get(cv2.CAP_PROP_FPS) or 30
+        for n, e in enumerate(c.get("elements", [])):
+            if e.get("type") == "sculta":
+                pngs, ecfg = sculta_helper.render_sculta_pngs(
+                    e, base, tmp_dir, idx=idx * 100 + n, src_keys=("src", "file"), label="element"
+                )
+                tw = e.get("w") or round(W * float(ecfg.get("scale", 0.65)))
+                s.sculta_elem_frames[n] = [
+                    np.asarray(sculta_helper.keyed_sculta_rgba(p, target_w=tw, crop=True), dtype=np.uint8)
+                    for p in pngs
+                ]
 
     def cover(s, im):
         im = im.convert("RGBA")
@@ -178,18 +213,29 @@ class Scene:
         for n, e in enumerate(s.c.get("elements", [])):
             if bool(e.get("world")) != world: continue
             age = t - e.get("t", 0)
-            if age < 0 or t >= e.get("end", 1e9): continue
-            animated = e.get("count") or e["type"] == "dots"
-            if animated: layer = draw_element(e, age, s.base)
+            end_t = e.get("end", 1e9)
+            if age < 0 or t >= end_t: continue
+            if e["type"] == "sculta":
+                span = max(min(s.dur, end_t) - e.get("t", 0), 1e-6)
+                arr = sculta_helper.sample_frame(s.sculta_elem_frames[n], age / span)
+                layer = Image.fromarray(arr, mode="RGBA")
             else:
-                if n not in s.cache: s.cache[n] = draw_element(e, age, s.base)
-                layer = s.cache[n]
+                animated = e.get("count") or e["type"] == "dots"
+                if animated: layer = draw_element(e, age, s.base)
+                else:
+                    if n not in s.cache: s.cache[n] = draw_element(e, age, s.base)
+                    layer = s.cache[n]
             k = ease(age / .3)
             paste(canvas, layer, e.get("x", W / 2), e.get("y", H / 2), k, .9 + .1 * k)
 
     def frame(s, t):
         canvas = s.bg.copy()
-        if s.cap is not None:
+        if s.sculta_bg_frames is not None:
+            arr = sculta_helper.sample_frame(s.sculta_bg_frames, t / max(s.dur, 1e-6))
+            fg = Image.fromarray(arr, mode="RGBA")
+            y_off = float(s.sculta_bg_cfg.get("y_offset", 0.45))
+            paste(canvas, fg, W / 2, H * y_off)
+        elif s.cap is not None:
             want = int(t * s.fps)
             while s.i < want:
                 ok, f = s.cap.read()
@@ -311,7 +357,8 @@ def main(spec, out):
     base = os.path.dirname(os.path.abspath(spec))
     FONT_PATH = os.path.join(base, c["font"]) if c.get("font") else None
     fps = c.get("fps", 30)
-    scenes = [Scene(s, base) for s in c["scenes"]]
+    with tempfile.TemporaryDirectory() as sculta_tmp:
+        scenes = [Scene(s, base, tmp_dir=sculta_tmp, idx=idx) for idx, s in enumerate(c["scenes"])]
     starts = np.cumsum([0] + [s.dur for s in scenes])
     total = float(starts[-1])
     caps = phrases(c.get("words", []))

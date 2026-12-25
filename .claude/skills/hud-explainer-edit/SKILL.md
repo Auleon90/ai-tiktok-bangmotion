@@ -30,9 +30,10 @@ Spesifikasi terukur: `references/style-analysis.md`.
 6. Cek dengan `ffmpeg -i output.mp4 -vf "fps=1,scale=216:-1,tile=6x3" cek_%02d.png`: tidak ada elemen bertumpuk, teks terpotong, atau area HUD (y<270) dan caption (y>1420) tertimpa.
 
 ## Format project.json (kanvas 1080x1920)
-- `scenes[]`: `dur`, `theme` (`home, anatomy, cells, alert, clinic, vessel, night`), opsional `bg` (gambar/video), `keys` `[t,cx,cy,zoom]`, `transition` `{type: cut|dissolve|blink, dur}`, `elements[]`.
+- `scenes[]`: `dur`, `theme` (`home, anatomy, cells, alert, clinic, vessel, night`), opsional `bg` (gambar/video/`.sculta`), opsional `sculta` (`{"file"|"code", "size", "view", "frames", "orbit", "dark_bg", "scale", "y_offset", "export_glb", "strict"}`), `keys` `[t,cx,cy,zoom]`, `transition` `{type: cut|dissolve|blink, dur}`, `elements[]`.
 - Elemen: `t` muncul, `end` hilang (relatif ke adegan), `x`,`y` = titik tengah, `world: true` bila ikut digerakkan kamera.
   - `image`: `src`, `w`
+  - `sculta`: `src`/`file`/`code`, `w`, opsional `size`, `view`, `frames`, `orbit`, `export_glb`, `strict` (latar putih Sculta otomatis di-key transparan di atas `theme` scene)
   - `pill`: `text`, `color`, opsional `size`
   - `title`: `text` (pakai `\n`), `size`, `highlight` (indeks baris kuning)
   - `number`: `value`, `label`, `color`, `count` (detik hitung naik)
@@ -40,5 +41,8 @@ Spesifikasi terukur: `references/style-analysis.md`.
   - `dots`: `filled` (0-100), `color`, `label`
 - `hud`: `start`, `end`, `label`, `note`, `unit`, `resolved` (detik bingkai hijau), `keys` `[[t,"07.00",0], ...]` (waktu global; jam dan angka diinterpolasi).
 - `words[]` `{word,start,end}`; `voice`, `music`, `sfx[]` `{src,t,gain}`, `font`, `lufs`.
+
+## Dukungan 3D Sculta (tanpa GPU)
+Memakai engine bersama `scripts/sculta_helper.py` (membutuhkan `sculta` atau `npx -y sculta-3d`). Bisa dipakai sebagai latar scene (`"bg": "model.sculta"` atau `"sculta": {...}`) maupun sebagai elemen cue (`"type": "sculta"`). Latar putih studio otomatis dihilangkan sehingga objek 3D menyatu langsung dengan `theme` radial/grid scene. Mendukung `{T}`, `{ANGLE}`, `{FRAME}`, `{FRAMES}`, `orbit`, dan `export_glb`.
 
 Font referensi mirip **Nunito ExtraBold**; unduh dari Google Fonts dan isi `font` dengan path `.ttf`-nya.

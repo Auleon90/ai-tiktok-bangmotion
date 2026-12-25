@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Render video vertikal sesuai SKILL.md.  Pakai: python3 render.py project.json
+"""Render video vertikal sesuai SKILL.md (dengan dukungan 3D Sculta).  Pakai: python3 render.py project.json
 Path di project.json relatif terhadap lokasi project.json."""
-import json, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", "..", ".."))
+if os.path.join(REPO_ROOT, "scripts") not in sys.path:
+    sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
+import sculta_helper  # noqa: E402
 
 W, H, FPS, XF = 1080, 1920, 30, 0.4
 YELLOW, WHITE, NAVY = "#F9C461", "#FFFFFF", "#17162F"
@@ -107,8 +113,25 @@ def main():
             nxt = shots[i+1] if i+1 < len(shots) else {}
             dur = s["duration"] + (XF if nxt.get("transition") == "dissolve" else 0)
             n = round(dur * FPS); out = tmp / f"c{i:03d}.mp4"
-            src = P(s["file"])
-            pre = ["-loop", "1", "-framerate", FPS] if Path(src).suffix.lower() in IMAGES else []
+            if sculta_helper.is_sculta_scene(s, src_keys=("file",)):
+                sculta_mp4 = tmp / f"sculta_{i:03d}.mp4"
+                sculta_helper.write_sculta_mp4(
+                    s,
+                    str(root),
+                    str(tmp),
+                    sculta_mp4,
+                    dur=dur,
+                    fps=FPS,
+                    idx=i,
+                    W=W,
+                    H=H,
+                    grade_name=s.get("grade", "night"),
+                    src_keys=("file",),
+                )
+                src, pre = str(sculta_mp4), []
+            else:
+                src = P(s["file"])
+                pre = ["-loop", "1", "-framerate", FPS] if Path(src).suffix.lower() in IMAGES else []
             vf = motion_filter(s.get("motion", "push_in"), n)
             if not pre: vf = f"tpad=stop_mode=clone:stop_duration={dur}," + vf
             ff(*pre, "-i", src, "-vf", vf, "-frames:v", n, "-an", "-c:v", "libx264", "-crf", 16, "-preset", "fast", out)

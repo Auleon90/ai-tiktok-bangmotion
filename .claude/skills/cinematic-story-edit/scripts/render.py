@@ -10,12 +10,10 @@ Optional (for 3D scenes): sculta binary or `npx -y sculta-3d`.
 Paths in project.json are relative to project.json.
 """
 import argparse
-import glob
 import json
 import os
-import re
-import shutil
 import subprocess
+import sys
 import tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -26,6 +24,9 @@ CREAM, GOLD, DIM = (241, 227, 212), (232, 197, 142), (184, 145, 95)
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 SKILL_DIR = os.path.dirname(SCRIPT_DIR)
 REPO_ROOT = os.path.abspath(os.path.join(SKILL_DIR, "..", "..", ".."))
+if os.path.join(REPO_ROOT, "scripts") not in sys.path:
+    sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
+import sculta_helper  # noqa: E402
 
 FONT_DIRS = [
     os.path.join(SKILL_DIR, "resources", "fonts"),
@@ -302,183 +303,25 @@ def hblur(a, k):
     return ((c[:, k:] - c[:, :-k]) // k).astype(np.uint8)
 
 
-# ---- 3D Sculta support ----------------------------------------------------
+# ---- 3D Sculta support (delegated to scripts/sculta_helper.py) ------------
 
-_SCULTA_CMD = None
-
-
-def find_sculta_cmd():
-    global _SCULTA_CMD
-    if _SCULTA_CMD is not None:
-        return _SCULTA_CMD
-    if shutil.which("sculta"):
-        _SCULTA_CMD = ["sculta"]
-        return _SCULTA_CMD
-    npx_matches = sorted(glob.glob(os.path.expanduser("~/.npm/_npx/*/node_modules/sculta-3d/bin/sculta.mjs")))
-    if npx_matches and shutil.which("node"):
-        _SCULTA_CMD = ["node", npx_matches[-1]]
-        return _SCULTA_CMD
-    _SCULTA_CMD = ["npx", "-y", "sculta-3d"]
-    return _SCULTA_CMD
-
-
-def _studio_backdrop(grade_name):
-    outer, inner = SCULTA_BG.get(grade_name, SCULTA_BG["neutral"])
-    outer = np.array(outer, np.float32)
-    inner = np.array(inner, np.float32)
-    dist = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H * 0.43) / (H * 0.34)) ** 2)
-    mix = np.clip(1.0 - dist, 0.0, 1.0) ** 1.45
-    bg = outer + (inner - outer) * mix[..., None]
-    return bg.astype(np.uint8)
-
-
-def _key_sculta_bg(rgb_arr, tol=28):
-    """Remove Sculta's flat light studio backdrop (including inside hollow rings)
-    and suppress its tiny top-left corner axis/scale gizmo."""
-    h, w, _ = rgb_arr.shape
-    arr = rgb_arr.astype(np.float32)
-    corners = np.stack([arr[0, 0], arr[0, -1], arr[-1, 0], arr[-1, -1]])
-    bg_col = np.median(corners, axis=0)
-    dist = np.linalg.norm(arr - bg_col, axis=2)
-
-    # Low-saturation pixels near the studio backdrop color (clears interior ring holes too)
-    max_c = arr.max(axis=2)
-    min_c = arr.min(axis=2)
-    sat = max_c - min_c
-    bg_mask = (dist <= tol) | ((dist <= tol * 1.45) & (sat <= 16) & (max_c >= 218))
-
-    # Suppress Sculta's small corner gizmo/text in top-left corner
-    gy, gx = int(h * 0.08), int(w * 0.14)
-    bg_mask[:gy, :gx] = True
-
-    alpha = np.where(bg_mask, 0, 255).astype(np.uint8)
-    alpha_img = Image.fromarray(alpha, mode="L").filter(ImageFilter.GaussianBlur(radius=1.0))
-
-    # Remove residual bright halo on anti-aliased silhouettes
-    a_f = np.asarray(alpha_img, np.float32) / 255.0
-    fg_rgb = arr.copy()
-    fringe = (a_f > 0.02) & (a_f < 0.96) & (dist < tol * 2.5)
-    fg_rgb[fringe] *= a_f[fringe, None] * 0.78 + 0.22
-    return np.clip(fg_rgb, 0, 255).astype(np.uint8), alpha_img
-
-
-def _composite_sculta(png_path, grade_name, dark_bg=True, scale=0.92, y_offset=0.43):
-    im = Image.open(png_path).convert("RGB")
-    if dark_bg:
-        canvas = Image.fromarray(_studio_backdrop(grade_name), mode="RGB").convert("RGBA")
-        rgb, alpha = _key_sculta_bg(np.asarray(im))
-        fg = Image.fromarray(rgb, mode="RGB").convert("RGBA")
-        fg.putalpha(alpha)
-        target = int(W * scale)
-        fg = fg.resize((target, target), Image.LANCZOS)
-        px = (W - target) // 2
-        py = int(H * y_offset - target / 2)
-        # Soft contact glow beneath the 3D subject
-        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        gd = ImageDraw.Draw(glow)
-        gc = (210, 165, 95, 34) if grade_name == "warm" else ((125, 165, 220, 28) if grade_name == "cold" else (195, 175, 145, 26))
-        gd.ellipse([W * 0.18, py + target * 0.72, W * 0.82, py + target * 0.98], fill=gc)
-        glow = glow.filter(ImageFilter.GaussianBlur(radius=42))
-        canvas.alpha_composite(glow)
-        canvas.alpha_composite(fg, (px, py))
-        return np.asarray(canvas.convert("RGB"), dtype=np.uint8)
-    else:
-        bg = Image.new("RGB", (W, H), (246, 248, 252))
-        target = int(W * scale)
-        fg = im.resize((target, target), Image.LANCZOS)
-        bg.paste(fg, ((W - target) // 2, int(H * y_offset - target / 2)))
-        return np.asarray(bg, dtype=np.uint8)
-
-
-def _inject_orbit(code, angle_deg):
-    if abs(angle_deg) < 1e-6:
-        return code
-    names = []
-    for line in code.splitlines():
-        m = re.match(r"^\s*([A-Za-z][A-Za-z0-9_]*)\s*=", line)
-        if m:
-            name = m.group(1)
-            if name not in names and name not in ("units", "def"):
-                # Heuristic: skip simple numeric/tuple/string assignments
-                rhs = line.split("=", 1)[1].strip()
-                if re.match(r"^-?[\d.]+$", rhs) or rhs.startswith(('"', "'", "[", "(")):
-                    continue
-                names.append(name)
-    if not names:
-        return code
-    lines = [code, "", f"# auto-orbit {angle_deg:.3f} deg"]
-    for nm in names:
-        lines.append(f"{nm} = {nm} | rot(0, 0, {angle_deg:.3f})")
-    return "\n".join(lines) + "\n"
+find_sculta_cmd = sculta_helper.find_sculta_cmd
+_inject_orbit = sculta_helper.inject_orbit
 
 
 def sculta_frames(sc, base, tmp, n_video, idx):
-    cfg = sc.get("sculta") or {}
-    if isinstance(cfg, str):
-        cfg = {"file": cfg}
-    src_path = cfg.get("file") or (sc.get("src") if str(sc.get("src", "")).lower().endswith(".sculta") else None)
-    if cfg.get("code"):
-        template = cfg["code"]
-    elif src_path:
-        template = open(os.path.join(base, src_path), encoding="utf-8").read()
-    else:
-        raise SystemExit(f"Scene {idx + 1}: sculta requires 'file' or 'code'")
-
-    size = int(cfg.get("size", 768))
-    view = cfg.get("view", "iso")
-    n_sculta = max(1, int(cfg.get("frames", 1)))
-    orbit = cfg.get("orbit") or [0.0, 0.0]
-    a0, a1 = float(orbit[0]), float(orbit[1])
-    dark_bg = bool(cfg.get("dark_bg", True))
-    scale = float(cfg.get("scale", 0.92))
-    y_offset = float(cfg.get("y_offset", 0.43))
-    strict = bool(cfg.get("strict", True))
-    export_glb = cfg.get("export_glb")
-    cmd_base = find_sculta_cmd()
-    grade_name = sc.get("grade", "neutral")
-
-    rendered = []
-    for k in range(n_sculta):
-        u = 0.0 if n_sculta == 1 else k / (n_sculta - 1)
-        angle = a0 + (a1 - a0) * u
-        has_angle_tpl = "{ANGLE}" in template
-        code = (
-            template.replace("{T}", f"{u:.4f}")
-            .replace("{ANGLE}", f"{angle:.3f}")
-            .replace("{FRAME}", str(k))
-            .replace("{FRAMES}", str(n_sculta))
-        )
-        if not has_angle_tpl and abs(a1 - a0) > 1e-6:
-            code = _inject_orbit(code, angle)
-
-        png_out = os.path.join(tmp, f"sculta_{idx}_{k:04d}.png")
-        cmd = [*cmd_base, "eval", "--strict" if strict else "--no-strict", "--scene", "--view", view, "--size", str(size), "--render", png_out]
-        if export_glb and k == 0:
-            glb_abs = os.path.join(base, export_glb)
-            os.makedirs(os.path.dirname(glb_abs), exist_ok=True)
-            cmd += ["--out", glb_abs]
-        cmd.append("-")
-        res = subprocess.run(cmd, input=code, text=True, capture_output=True)
-        if res.returncode != 0 or not os.path.exists(png_out):
-            raise SystemExit(f"Sculta render failed on scene {idx + 1} frame {k}:\n{res.stderr}\n{res.stdout}")
-        rendered.append(_composite_sculta(png_out, grade_name, dark_bg=dark_bg, scale=scale, y_offset=y_offset))
-        if n_sculta > 1 and (k == 0 or k == n_sculta - 1 or (k + 1) % 6 == 0):
-            print(f"  sculta scene {idx + 1}: {k + 1}/{n_sculta}", flush=True)
-
-    # Smoothly map n_sculta frames to n_video output frames
-    for j in range(n_video):
-        if len(rendered) == 1:
-            yield rendered[0]
-        else:
-            pos = (j / max(n_video - 1, 1)) * (len(rendered) - 1)
-            lo = int(pos)
-            hi = min(lo + 1, len(rendered) - 1)
-            frac = pos - lo
-            if frac < 1e-3 or lo == hi:
-                yield rendered[lo]
-            else:
-                blend = rendered[lo].astype(np.float32) * (1.0 - frac) + rendered[hi].astype(np.float32) * frac
-                yield np.clip(blend, 0, 255).astype(np.uint8)
+    yield from sculta_helper.sculta_video_frames(
+        sc,
+        base,
+        tmp,
+        n_video,
+        idx=idx,
+        W=W,
+        H=H,
+        grade_name=sc.get("grade", "neutral"),
+        backdrop=SCULTA_BG.get(sc.get("grade", "neutral"), SCULTA_BG["neutral"]),
+        src_keys=("src",),
+    )
 
 
 # ---- Standard image/video support -----------------------------------------

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Render project.json -> mp4. Usage: render.py project.json out.mp4"""
+"""Render project.json -> mp4 (with optional 3D Sculta scenes). Usage: render.py project.json out.mp4"""
 import json, os, subprocess, sys, tempfile
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", "..", ".."))
+if os.path.join(REPO_ROOT, "scripts") not in sys.path:
+    sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
+import sculta_helper  # noqa: E402
 
 IMG = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 FONTS = ["C:/Windows/Fonts/frahv.ttf", "C:/Windows/Fonts/ariblk.ttf",
@@ -24,10 +30,26 @@ def camera(keys, t):
     return keys[-1][1:]
 
 class Scene:
-    def __init__(s, c, base, W, H):
+    def __init__(s, c, base, W, H, tmp_dir=None, idx=0):
         s.c, s.W, s.H = c, W, H
         s.dur = c["dur"]
         s.keys = c.get("keys") or [[0, .5, .5, 1.0], [s.dur, .5, .5, 1.06]]
+        s.sculta_frames = None
+        if sculta_helper.is_sculta_scene(c, src_keys=("src",)):
+            s.still = True
+            pngs, scfg = sculta_helper.render_sculta_pngs(c, base, tmp_dir, idx=idx, src_keys=("src",))
+            grade_name = c.get("grade") or "neutral"
+            dark_bg = bool(scfg.get("dark_bg", True))
+            scale = float(scfg.get("scale", 0.92))
+            y_offset = float(scfg.get("y_offset", 0.43))
+            s.sculta_frames = [
+                sculta_helper.composite_sculta_rgb(
+                    p, W=W, H=H, grade_name=grade_name, dark_bg=dark_bg, scale=scale, y_offset=y_offset
+                )[:, :, ::-1].copy()
+                for p in pngs
+            ]
+            s.img = s.sculta_frames[0]
+            return
         path = os.path.join(base, c["src"])
         if not os.path.isfile(path): sys.exit("File tidak ada: " + path)
         s.still = os.path.splitext(path)[1].lower() in IMG
@@ -38,7 +60,9 @@ class Scene:
             s.fps = s.cap.get(cv2.CAP_PROP_FPS) or 30
             s.i, s.img = -1, None
     def frame(s, t):
-        if not s.still:
+        if s.sculta_frames is not None:
+            s.img = sculta_helper.sample_frame(s.sculta_frames, t / max(s.dur, 1e-6))
+        elif not s.still:
             want = int(t * s.fps)
             while s.i < want:
                 ok, f = s.cap.read()
@@ -151,7 +175,8 @@ def main(spec, out):
     base = os.path.dirname(os.path.abspath(spec))
     W, H = c.get("size", [1080, 1920])
     fps = c.get("fps", 30)
-    scenes = [Scene(s, base, W, H) for s in c["scenes"]]
+    with tempfile.TemporaryDirectory() as sculta_tmp:
+        scenes = [Scene(s, base, W, H, tmp_dir=sculta_tmp, idx=idx) for idx, s in enumerate(c["scenes"])]
     starts = np.cumsum([0] + [s.dur for s in scenes])
     total = float(starts[-1])
     caps = c.get("captions") or group(c.get("words", []))
