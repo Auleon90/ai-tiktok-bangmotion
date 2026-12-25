@@ -13,43 +13,62 @@ Note: sonic-2 rejects language "id"; sonic-3 supports Indonesian and timestamps.
 import sys, os, json, base64, subprocess, requests
 
 API_KEY  = os.environ.get("CARTESIA_API_KEY", "")
+API_KEY_2 = os.environ.get("CARTESIA_API_KEY_2", "")
 ENDPOINT = "https://api.cartesia.ai/tts/sse"
-VERSION  = os.environ.get("CARTESIA_VERSION", "2025-04-16")
-MODEL    = os.environ.get("CARTESIA_MODEL", "sonic-3")
+VERSION  = os.environ.get("CARTESIA_VERSION", "2026-08-14")
+MODEL    = os.environ.get("CARTESIA_MODEL", "sonic-3.6")
 RATE     = 44100
 BYTES_PER_SAMPLE = 2  # pcm_s16le mono
 LEAD_PAD_S  = 0.12    # silence kept before first word
 TRAIL_PAD_S = 0.25    # silence kept after last word
 
-DEFAULT_VOICE = os.environ.get("CARTESIA_VOICE_ID", "694f9389-aac1-45b6-b726-9d9369183238")
+DEFAULT_VOICE   = os.environ.get("CARTESIA_VOICE_ID", "04b567df-2923-4b0c-896b-4b7df0a07e1a")  # Galang - Serene Communicator (id-ID)
+DEFAULT_SPEED   = float(os.environ.get("CARTESIA_SPEED", "1.0"))
+DEFAULT_VOLUME  = float(os.environ.get("CARTESIA_VOLUME", "1.0"))
+DEFAULT_EMOTION = os.environ.get("CARTESIA_EMOTION", "excited")
+
+
+def _api_keys():
+    return [k for k in (API_KEY, API_KEY_2) if k]
 
 
 def tts(text: str, out_file: str, voice_id: str = DEFAULT_VOICE):
-    if not API_KEY:
+    keys = _api_keys()
+    if not keys:
         sys.exit("ERROR: CARTESIA_API_KEY not set.")
 
     payload = {
         "model_id": MODEL,
         "transcript": text,
-        "voice": {"mode": "id", "id": voice_id},
+        "voice": {"mode": "id", "id": voice_id or DEFAULT_VOICE},
         "language": "id",
         "add_timestamps": True,
         "output_format": {"container": "raw", "encoding": "pcm_s16le", "sample_rate": RATE},
+        "generation_config": {
+            "speed": DEFAULT_SPEED,
+            "volume": DEFAULT_VOLUME,
+            "emotion": DEFAULT_EMOTION,
+        },
     }
-    gc = {k: v for k, v in {
-        "speed": os.environ.get("CARTESIA_SPEED"), "volume": os.environ.get("CARTESIA_VOLUME"),
-        "emotion": os.environ.get("CARTESIA_EMOTION")}.items() if v}
-    if gc:
-        for k in ("speed", "volume"):
-            if k in gc: gc[k] = float(gc[k])
-        payload["generation_config"] = gc
-    r = requests.post(
-        ENDPOINT,
-        headers={"X-API-Key": API_KEY, "Cartesia-Version": VERSION, "Content-Type": "application/json"},
-        json=payload, stream=True, timeout=120,
-    )
-    if r.status_code != 200:
+
+    r = None
+    for idx, key in enumerate(keys):
+        r = requests.post(
+            ENDPOINT,
+            headers={
+                "Authorization": f"Bearer {key}",
+                "Cartesia-Version": VERSION,
+                "Content-Type": "application/json",
+            },
+            json=payload, stream=True, timeout=120,
+        )
+        if r.status_code == 200:
+            break
+        if r.status_code in (401, 402) and idx + 1 < len(keys):
+            continue
         sys.exit(f"ERROR Cartesia {r.status_code}: {r.text[:300]}")
+    if r is None or r.status_code != 200:
+        sys.exit("ERROR Cartesia: no working API key.")
 
     pcm = bytearray()
     words = []
