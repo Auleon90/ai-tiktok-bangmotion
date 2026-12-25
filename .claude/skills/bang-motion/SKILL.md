@@ -365,7 +365,7 @@ After the storyboard is approved (shown IN FULL: every scene's on-screen text, t
 style, duration — never summarised), do NOT ask "mode 1/2/3/4". Instead show EVERY available style as a numbered list from
 `docs/styles/index.json` (no., name, engine, cocok untuk, render time; mark the 1–2 that fit this storyboard with ★ and say why), send
 `docs/styles/gallery.jpg` (all previews, numbered like the list) with SendUserFile, plus a final row "Opuscar (99 gaya) — galeri
-https://lemomo-ai.github.io/lemo-opuscar/" and "Auto — Claude memilih". The owner answers with a number/name; then QA and render with that
+https://lemomo-ai.github.io/lemo-opuscar/" and "Auto — Claude memilih". Also list **Camera Story Edit** (`.claude/skills/camera-story-edit/SKILL.md`) when the video uses supplied/prepared scene images or clips with continuous virtual camera moves and 1–2 word centered captions. The owner answers with a number/name; then QA and render with that
 style's engine. The preview images are committed and are NOT generated at question time; when a style is added, run
 `python3 scripts/style_previews.py <id>` (one 2-frame still per style + index + gallery) and commit the result.
 The old mode question below stays only as reference for what each engine does.
@@ -642,6 +642,16 @@ When the owner supplies footage to cut as A-roll and a voice (from the same or a
 - `python3 scripts/aroll_produce.py output/storyboard.json output/final.mp4 --html=<page> [--check-only|--track-only|--draft]`
   (track → subtitles/cues → `source_audio_produce.py`). Then `npx hyperframes snapshot output/hf --at ...` to look at the canvas.
   Example: `examples/tujuan-nikah.aroll.*`. Credit the speaker on screen and in the caption; footage owned by others may be claimed.
+
+## Mode 5 — Camera Story Edit (`.claude/skills/camera-story-edit/`)
+
+Use when the owner picks **Camera Story Edit** ("gaya kamera bercerita", narrated explainer, faceless story, or editing supplied scene images/clips with a continuous virtual camera locked to word timestamps). Read `.claude/skills/camera-story-edit/SKILL.md` and `references/style-analysis.md` before building `project.json`.
+
+- **Core look:** full 9:16 canvas, virtual camera keyframes `[t, cx, cy, zoom]` synced to spoken words (ease in-out 0.4–0.8 s + slow drift, never completely static), 1–2 word centered captions at ~70% height (hard swap, white with black outline + soft shadow, no pop/karaoke/highlight/emoji), gapless narration (~3.5–4 words/s), sparse motivated transitions (`dissolve`, `cut`, `whip`, `zoom`, `split`).
+- **Input:** `output/project.json` (example: `.claude/skills/camera-story-edit/examples/project.json`). Requires `scenes[]` (`src`, `dur`, `keys`, optional `transition`, `grade`: `warm|night`), `words[]` (or manual `captions[]`), `voice`, optional `music`, `sfx[]`, `font`, `lufs`. Still images should be ≥ 1.6× output resolution (1728×3072) so close-ups stay sharp.
+- **Render:** `python3 .claude/skills/camera-story-edit/scripts/render.py output/project.json output/final.mp4` (deps: `ffmpeg`, `numpy`, `pillow`, `opencv-python`; see `.claude/skills/camera-story-edit/scripts/requirements.txt`).
+- **Check:** extract a contact sheet (`ffmpeg -i output/final.mp4 -vf "fps=2,scale=216:-1,tile=6x3" output/sheet_%02d.png`) and inspect framing, caption placement, and motion before delivery.
+- **Repo rules:** when publishing for `@valsyz7`, keep the mandatory `@valsyz7` watermark visible throughout, follow the caption format (3 parts + `📚 Sumber` + hashtags), and respect Islamic visual rules (no AI images of the Prophet ﷺ/sahabat, no faces for Islamic content).
 
 ## Error handling
 
