@@ -8,6 +8,7 @@ description: Edits vertical 9:16 videos in a cinematic storytelling serial style
 Skill ini mengatur **gaya editing sinematik 9:16** sekaligus mendukung **render aset/animasi 3D Sculta tanpa GPU** (`sculta-3d`, bahasa `Sculta-Pipe` → PNG studio multi-part & opsional `.glb`). Topik, naskah, karakter, nama akun, dan materi tetap diambil dari pengguna.
 
 Ukuran, warna, posisi, dan waktu lengkap ada di `resources/style-guide.md`. Baca sebelum mengedit.
+Arahan visual 2D anime/novel grafis & pemakaian Sculta 3D yang tepat (diekstrak dari `#27.mp4`): `resources/visual-style-spec.md`.
 
 ## Alur kerja
 

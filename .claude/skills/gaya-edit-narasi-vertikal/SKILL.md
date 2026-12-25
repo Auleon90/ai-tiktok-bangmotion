@@ -7,6 +7,7 @@ description: Mengedit video vertikal bernarasi (TikTok/Reels/Shorts) dengan gaya
 
 Skill ini hanya mengatur CARA MENGEDIT. Topik, naskah, karakter, gaya gambar, dan merek berasal dari pengguna.
 Jangan menyalin logo, watermark, atau aset dari video referensi.
+Arahan visual 3D *cel-shaded* & pipeline Sculta→Three.js (diekstrak dari `#26.mp4`): `references/visual-style-spec.md`.
 
 ## Format
 - 1080x1920, 30 fps, H.264 + AAC, durasi ideal 45-75 detik.

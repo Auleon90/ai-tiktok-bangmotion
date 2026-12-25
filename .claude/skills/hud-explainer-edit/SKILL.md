@@ -7,6 +7,7 @@ description: Edits vertical 9:16 narrated explainer videos in a motion-graphics 
 
 Meniru **gaya editing** video referensi, bukan isi, tema, karakter, maskot, atau watermark-nya. Gunakan aset dan data milik user.
 Spesifikasi terukur: `references/style-analysis.md`.
+Arahan visual ilustrasi vektor datar (diekstrak dari `#25.mp4`): `references/visual-style-spec.md`.
 
 ## Aturan inti
 1. **Cold open:** 1,5 dtk pertama kartu hook (badge kecil + judul 2-3 baris, baris kunci kuning) di atas adegan paling menarik, lalu 3-6 dtk kilasan taruhannya. Kartu judul seri (opsional) baru muncul setelah cerita pembuka (~30 dtk pada video 10 menit).

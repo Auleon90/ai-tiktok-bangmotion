@@ -7,6 +7,7 @@ description: Edits vertical 9:16 narrated short videos with a continuous virtual
 
 Meniru **gaya editing** video referensi, bukan isi, tema, karakter, atau artwork-nya. Gunakan aset milik user.
 Angka detail dan bukti pengukuran: `references/style-analysis.md`.
+Arahan visual 2.5D/3D (diekstrak dari `#24.mp4`): `references/visual-style-spec.md`.
 
 ## Aturan inti
 1. **Narasi adalah timeline.** Voice-over tanpa jeda panjang (~3,5-4 kata/detik). Semua gerak dikunci ke timestamp kata.

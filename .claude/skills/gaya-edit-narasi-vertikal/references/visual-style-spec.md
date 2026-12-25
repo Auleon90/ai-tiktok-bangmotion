@@ -1,0 +1,28 @@
+# Spesifikasi Visual Identik — Mode #26 (`gaya-edit-narasi-vertikal`)
+
+*Diekstrak langsung dari video referensi `#26.mp4` (72 dtk, 576×1024, 30 fps).*
+
+## 1. Identitas Visual (Stylized Cel-Shaded 3D Animation)
+- **Medium:** **Animasi 3D bergaya *cel-shaded* / *toon-shaded*** dengan pencahayaan sinematik dramatis, **bukan** model CAD kaku di atas latar polos.
+- **Ciri khas visual utama:**
+  1. **Siluet & *rim light* kuat:** subjek 3D utama dipisahkan dari latar oleh cahaya tepi (*rim light*) biru-ungu/emas yang tajam.
+  2. **Depth of Field (DoF) & bokeh lembut:** latar depan/belakang dibuat kabur lembut sehingga fokus penonton terkunci pada subjek.
+  3. **Atmosfer nyata:** kabut tipis, tekstur permukaan tanah/pasir/kayu realistis bergaya stilasi, langit malam ungu-biru dengan **galaksi Bima Sakti / bintang bercahaya**.
+  4. **Variasi sudut kamera berani:** *low-angle hero shot* (dari permukaan tanah menatap subjek ke atas), *top-down tracking shot* (mengikuti jejak/lintasan dari atas), *extreme close-up* tekstur/mata/detail, dan *wide establishing shot* menunjukkan skala kecil vs besar.
+  5. **Komedi/analogi visual singkat:** properti sederhana yang ikonik (mis. topi kertas, bola tanah, lingkaran arena) langsung terbaca dalam 0,5 detik.
+
+## 2. Hook & Caption
+- **Hook Frame 0 (2 warna, tanpa kotak):**
+  - Baris 1 putih (`y ≈ 15.6%`) + baris 2 kuning emas `#F9C461` (`y ≈ 21.8%`), *outline* navy gelap `#17162F`.
+- **Caption Karaoke Dinamis (tanpa kotak latar):**
+  - 1 baris putih dengan kata aktif kuning emas `#F9C461` + *outline* navy tebal.
+  - **Posisi vertikal (`caption_y`) berpindah sesuai shot** (`0.15` atas, `0.45` tengah, `0.77` bawah) supaya **tidak pernah menutupi subjek utama**.
+- **Ritme:** rata-rata `3,4 dtk/shot` (rentang `1,6–7 dtk`), mayoritas **hard cut**, *dissolve* 0,4 dtk hemat (hanya 3× per menit), gerak kamera halus kontinu (`push_in`/`pull_out`/`tilt`/`pan`, zoom `1.00–1.12`).
+
+## 3. Pipeline Produksi 3D di Repo Ini (Kualitas Halus, Bukan Patah-Patah!)
+- **Geometri Properti/Aset 3D:** Bangun mesh *watertight* dengan **Sculta** (`.claude/skills/sculta/`, v0.5.1) → **wajib ekspor `.glb`** (bukan hanya 5 frame PNG statis!).
+- **Shading, Kamera, DoF & Animasi 30 fps:** Muat `.glb` ke **Three.js** (`lib3d/`, panduan `.claude/skills/threejs-materials`, `threejs-lighting`, `threejs-postprocessing`) dengan:
+  - `MeshToonMaterial` / *cel-shaded shader* + *rim light* + `FogExp2` atmosferik
+  - Gerak kamera kontinu 30 fps + partikel/langit nebula prosedural
+- **Komposit akhir:** `python3 .claude/skills/gaya-edit-narasi-vertikal/scripts/render.py output/project.json`.
+- **Aturan Islami `@valsyz7`:** tanpa wajah manusia / Nabi ﷺ / sahabat pada aset 3D maupun gambar AI (subjek = benda, hewan/alam, mekanisme, atau siluet *faceless*).
