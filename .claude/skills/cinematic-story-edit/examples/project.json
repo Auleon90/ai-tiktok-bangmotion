@@ -1,0 +1,59 @@
+{
+  "handle": "@valsyz7",
+  "music": null,
+  "scenes": [
+    {
+      "src": "clips/01.mp4",
+      "start": 0,
+      "duration": 2.2,
+      "grade": "cold",
+      "badge": "EPISODE 1 DARI 4",
+      "hook": ["KALIMAT PERTAMA", "YANG BIKIN", "PENASARAN?!"],
+      "tag": {"text": "LOKASI A", "variant": "red"}
+    },
+    {
+      "src": "clips/02.mp4",
+      "duration": 3.4,
+      "grade": "cold",
+      "transition": "whip",
+      "badge": "EPISODE 1 DARI 4",
+      "hook": ["KALIMAT", "PEMBALIK?!"],
+      "tag": {"text": "LOKASI B", "variant": "black"}
+    },
+    {
+      "src": "clips/03.mp4",
+      "duration": 6,
+      "grade": "neutral",
+      "transition": "whip",
+      "time_tag": "KOTA - 05.40 PAGI",
+      "push_in": 0.04,
+      "captions": [
+        {"speaker": "NAMA", "text": "Contoh dialog yang muncul kata demi kata.", "start": 0.5, "end": 3.0}
+      ]
+    },
+    {
+      "src": "clips/04.mp4",
+      "duration": 5,
+      "grade": "neutral",
+      "transition": "whip",
+      "title": {"eyebrow": "ARC 1 - EPISODE 1 DARI 4", "text": "Judul Episode", "sub": "SUBJUDUL"}
+    },
+    {
+      "src": "clips/05.mp4",
+      "duration": 5,
+      "grade": "warm",
+      "transition": "blink",
+      "captions": [
+        {"text": "Momen sadarnya di sini.", "start": 0.4, "end": 2.2}
+      ]
+    }
+  ],
+  "end_card": {
+    "duration": 2.8,
+    "eyebrow": "EPISODE 2 SEGERA",
+    "headline": ["Pertanyaan yang", "menggantung?"],
+    "note": ["Serial original @valsyz7", "cerita ini dramatisasi"],
+    "button": "Follow @valsyz7",
+    "cta": "Follow biar nggak ketinggalan"
+  }
+}

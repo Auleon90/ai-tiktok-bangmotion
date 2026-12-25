@@ -260,5 +260,13 @@
   "name": "Gaya Edit Narasi Vertikal (hook 2 warna + karaoke)",
   "themes": "narasi vertikal, storytelling, edukasi & renungan, gerak kamera halus + hard cut",
   "image": "docs/styles/gaya-edit-narasi-vertikal.jpg"
+ },
+ {
+  "id": "cinematic-story-edit",
+  "engine": "cinematic-story-edit",
+  "style": "cinematic-story-edit",
+  "name": "Cinematic Story Edit (3D Sculta + whip/blink)",
+  "themes": "storytelling sinematik, serial drama, 3D Sculta tanpa GPU, hook kutipan + end card cliffhanger",
+  "image": "docs/styles/cinematic-story-edit.jpg"
  }
 ]

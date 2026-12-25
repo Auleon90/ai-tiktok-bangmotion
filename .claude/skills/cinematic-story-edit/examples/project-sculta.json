@@ -1,0 +1,82 @@
+{
+  "handle": "@valsyz7",
+  "vo": "../../../../output/vo_sample/vo_full.mp3",
+  "music": null,
+  "scenes": [
+    {
+      "duration": 3.80,
+      "grade": "cold",
+      "push_in": 0.03,
+      "sculta": {
+        "file": "astrolabe.sculta",
+        "size": 768,
+        "view": "iso",
+        "frames": 10,
+        "orbit": [0, 36],
+        "dark_bg": true,
+        "scale": 0.92,
+        "y_offset": 0.40,
+        "export_glb": "../../../../output/models/astrolabe.glb"
+      },
+      "badge": "GAYA #27 · 3D SCULTA",
+      "tag": {"text": "OBSERVATORIUM", "variant": "red"},
+      "hook": ["KITA SIBUK MENCARI ARAH,", "LUPA SIAPA YANG", "MENGATURNYA."]
+    },
+    {
+      "duration": 3.20,
+      "grade": "neutral",
+      "transition": "whip",
+      "push_in": 0.04,
+      "sculta": {
+        "file": "astrolabe.sculta",
+        "size": 768,
+        "view": "iso",
+        "frames": 12,
+        "orbit": [36, 90],
+        "dark_bg": true,
+        "scale": 0.96,
+        "y_offset": 0.46
+      },
+      "title": {
+        "eyebrow": "CINEMATIC STORY EDIT · 04.50 FAJAR",
+        "text": "Kompas Langit",
+        "sub": "RENDER 3D SCULTA TANPA GPU"
+      }
+    },
+    {
+      "duration": 4.10,
+      "grade": "warm",
+      "transition": "blink",
+      "push_in": 0.04,
+      "sculta": {
+        "file": "astrolabe.sculta",
+        "size": 768,
+        "view": "iso",
+        "frames": 10,
+        "orbit": [90, 144],
+        "dark_bg": true,
+        "scale": 0.94,
+        "y_offset": 0.43
+      },
+      "time_tag": "04.50 FAJAR · TANPA GPU",
+      "captions": [
+        {
+          "speaker": "NARASI",
+          "text": "Setiap garis orbitnya terukur presisi tanpa meleset.",
+          "start": 0.12,
+          "end": 3.88,
+          "hold": 4.05,
+          "word_times": [0.12, 0.60, 0.92, 1.824, 2.28, 3.08, 3.40]
+        }
+      ]
+    }
+  ],
+  "end_card": {
+    "duration": 2.4,
+    "eyebrow": "MODE RENDER #27 · SELESAI",
+    "headline": ["Masih ragu sama", "arah hidupmu?"],
+    "note": ["Render 3D Sculta · VO Cartesia", "Sample @valsyz7"],
+    "button": "Follow @valsyz7",
+    "cta": "Simpan & kirim ke yang lagi butuh arah"
+  }
+}
