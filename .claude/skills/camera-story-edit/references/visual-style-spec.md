@@ -24,6 +24,6 @@
 - Caption: **1–2 kata**, putih sans tebal, *outline* hitam tegas + *drop shadow*, pusat `y ≈ 68–70%`, ganti langsung (*hard swap*), tanpa kotak latar.
 
 ## 4. Pipeline Produksi 3D / 2D di Repo Ini
-- **Latar & Properti 3D:** Bangun properti solid (*watertight*) memakai **Sculta** (`.claude/skills/sculta/`, v0.5.1) → ekspor `.glb` → render di **Three.js** (`lib3d/`) dengan pencahayaan atmosferik, **atau** siapkan gambar/klip *2.5D layered diorama* resolusi tinggi (≥ 1728×3072 untuk *close-up* tajam).
-- **Karakter:** Untuk konten Islami `@valsyz7`, gunakan karakter **2D *faceless*** (tanpa fitur wajah manusia) dengan gestur tubuh yang jelas.
+- **Latar & Properti 3D (Sculta-Max):** Bangun minimal 4 aset solid multi-part *watertight* memakai **Sculta** (`.claude/skills/sculta/`, v0.5.1) → ekspor `.glb` (**Y-up**, tanpa `rotation.x = -Math.PI/2`) → render di **Three.js** (`lib3d/`) dengan **garis tepi tinta (`EdgesGeometry` `#120d0c`)**, bayangan arah lembut (`PCFSoftShadowMap`), `FogExp2`, dan pencahayaan siang→malam (`PointLight` amber).
+- **Karakter:** Untuk konten Islami `@valsyz7`, gunakan karakter **2D/3D *faceless*** berproporsi bahu–kepala jelas (tanpa fitur wajah manusia) yang menjatuhkan bayangan nyata di dalam ruang 3D.
 - **Render akhir:** `python3 .claude/skills/camera-story-edit/scripts/render.py output/project.json output/final.mp4`.

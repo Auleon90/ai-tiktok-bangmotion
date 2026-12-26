@@ -19,10 +19,10 @@
   - **Posisi vertikal (`caption_y`) berpindah sesuai shot** (`0.15` atas, `0.45` tengah, `0.77` bawah) supaya **tidak pernah menutupi subjek utama**.
 - **Ritme:** rata-rata `3,4 dtk/shot` (rentang `1,6–7 dtk`), mayoritas **hard cut**, *dissolve* 0,4 dtk hemat (hanya 3× per menit), gerak kamera halus kontinu (`push_in`/`pull_out`/`tilt`/`pan`, zoom `1.00–1.12`).
 
-## 3. Pipeline Produksi 3D di Repo Ini (Kualitas Halus, Bukan Patah-Patah!)
-- **Geometri Properti/Aset 3D:** Bangun mesh *watertight* dengan **Sculta** (`.claude/skills/sculta/`, v0.5.1) → **wajib ekspor `.glb`** (bukan hanya 5 frame PNG statis!).
-- **Shading, Kamera, DoF & Animasi 30 fps:** Muat `.glb` ke **Three.js** (`lib3d/`, panduan `.claude/skills/threejs-materials`, `threejs-lighting`, `threejs-postprocessing`) dengan:
-  - `MeshToonMaterial` / *cel-shaded shader* + *rim light* + `FogExp2` atmosferik
-  - Gerak kamera kontinu 30 fps + partikel/langit nebula prosedural
+## 3. Pipeline Produksi 3D (Sculta-Max) di Repo Ini
+- **Geometri Properti/Aset 3D:** Bangun mesh multi-part *watertight* dengan **Sculta** (`.claude/skills/sculta/`, v0.5.1) → **wajib ekspor `.glb` (Y-up)** (bukan PNG turntable statis!).
+- **Shading, Outline, Kamera & Animasi 30 fps:** Muat `.glb` ke **Three.js** (`lib3d/`, panduan `.claude/skills/threejs-materials`, `threejs-lighting`, `threejs-postprocessing`) dengan:
+  - `MeshToonMaterial` + **`THREE.EdgesGeometry` comic ink outline** + *rim light* + `FogExp2` atmosferik
+  - Gerak kamera kontinu 30 fps (*low-angle*, *top-down tracking*, *wide reveal*) + jejak partikel/langit nebula prosedural
 - **Komposit akhir:** `python3 .claude/skills/gaya-edit-narasi-vertikal/scripts/render.py output/project.json`.
 - **Aturan Islami `@valsyz7`:** tanpa wajah manusia / Nabi ﷺ / sahabat pada aset 3D maupun gambar AI (subjek = benda, hewan/alam, mekanisme, atau siluet *faceless*).

@@ -1,24 +1,30 @@
-# Spesifikasi Visual Identik — Mode #27 (`cinematic-story-edit`)
+# Spesifikasi Visual Identik & Sculta-Max — Mode #27 (`cinematic-story-edit`)
 
-*Diekstrak langsung dari video referensi `#27.mp4` (60,8 dtk, 576×1024, 30 fps).*
+*Diperbarui dari inspeksi frame resolusi penuh `#27.mp4` (`@arsipjam12`, `t_1`, `t_8`, `t_15`, `t_24`, `t_34`, `t_45`, `t_52`) + pipeline **Sculta v0.5.1 → Three.js 0.170.0**.*
 
-## 1. Identitas Visual (Cinematic 2D Anime / Illustrated Graphic-Novel Serial)
-- **Medium:** **Ilustrasi sinematik *full-bleed* bernuansa anime / novel grafis** (berwarna hangat-gelap, garis tinta halus, pencahayaan dramatis), **bukan** objek CAD 3D yang mengambang di tengah latar hitam kosong.
-- **Kunci yang membuat `#27` terasa dramatis & menyentuh hati:**
-  1. **Lingkungan penuh (*full-bleed environment*):** setiap shot memiliki dunia utuh (jembatan penyeberangan/stasiun, warung/kamar, papan reklame/TV berita, langit berawan berlapis, kerumunan kota).
-  2. **Blocking kamera ala film:** bergantian *wide establishing shot* → *medium over-the-shoulder* → *close-up* ekspresi/reaksi → *reverse angle* arah kontras (barat vs timur!).
-  3. **Kontras cahaya Barat vs Timur:** langit oranye-merah pekat untuk ketegangan/anomali (`ARAH BARAT`) vs cahaya langit dingin/pucat-emas untuk kebingungan & perbandingan (`ARAH TIMUR`).
-  4. **Grade & Vignette:** *vignette* kuat, luma rata-rata rendah (±65/255), gradasi warna mengikuti emosi (`cold` → `neutral` → `warm`).
-  5. **Transisi naratif hemat:** *whip-pan* horizontal (motion blur 0,3–0,45 dtk) untuk pindah sudut/lokasi, *eye-blink* (kelopak hitam melengkung ±0,25 dtk) untuk momen sadar/kaget, *fade* ke hitam menuju *end card cliffhanger*.
+## 1. Identitas Visual Asli `#27.mp4`
+- **Medium:** Animasi **3D *cel-shaded / toon-shaded*** dengan **garis tepi tinta komik (*ink outline*)** di setiap objek 3D (pagar, tiang, atap seng, kulkas, TV, gedung, karakter).
+- **Kunci kesan 3D nyata (WAJIB diterapkan — jangan buat set frontal datar!):**
+  1. **Perspektif 1-titik lenyap (*vanishing point*):** koridor jembatan penyeberangan (JPO) memanjang jauh ke dalam layar, pagar pipa berlapis mengarah ke cakrawala.
+  2. **Kamera *3/4 angle* & *POV foreground*:** hindari menempel dinding/TV/gedung lurus tegak ke kamera. Gunakan sudut miring 3/4, *low-angle*, dan *over-the-shoulder*.
+  3. **Garis tepi tinta (`THREE.EdgesGeometry`):** setiap mesh `.glb` Sculta WAJIB diberi *edge outline* gelap (`#120d0c`, threshold `20°–26°`) agar terasa seperti ilustrasi 3D komik/novel grafis.
+  4. **Pencahayaan & pantulan:** *rim light* hangat jingga pada karakter & pagar, *PointLight* lampu jalan/warung, **genangan air reflektif** di lantai beton JPO, serta kontras dramatis **Barat merah membara** vs **Timur biru dingin-emas**.
+  5. **Kepadatan prop dunia nyata:** atap seng bergelombang, rentengan sachet (`KOPI/TEH/JAHE/COKLAT/SUSU`), kulkas kaca berlabel harga (`ES SEGAR`), TV layar datar (`BREAKING NEWS`), kabel listrik, papan ruko, baliho berkerangka baja.
 
-## 2. Catatan Penting Tentang 3D Sculta di Mode #27
-- **Jangan** merender Sculta hanya `5 frame/scene` di atas latar polos untuk cerita dramatis — itu membuat visual terlihat kaku, patah-patah, dan kehilangan emosi film.
-- **Gunakan Sculta dengan tepat (2 cara):**
-  1. **Hero Prop / Insert Shot:** gunakan `.sculta` untuk properti mekanis/arsitektur penting (kompas, jam, gerbang, astrolabe, globe) lalu **ekspor `.glb`** ke **Three.js** (`lib3d/`) untuk pencahayaan dramatis, kabut atmosfer, dan gerak kamera halus **30 fps**.
-  2. **Latar 2D Sinematik / Animasi Canvas2D 30 fps:** untuk adegan bercerita emosional (siluet *faceless* ibu & anak, jendela berkibar, langit barat membara, kota panik, kaligrafi Arab emas), gunakan ilustrasi 2D penuh *full-bleed* atau animasi Canvas2D/HyperFrames 30 fps yang hidup.
+## 2. Pipeline Sculta-Max (100% Kode, Tanpa GPU)
+1. **Aset arsitektur & prop multi-part `.sculta` → `.glb` (Y-up! Jangan tambah `rotation.x = -Math.PI/2`):**
+   - `jpo_corridor.glb`: dek JPO, *curb*, pagar pipa ganda berulang + tiang, atap seng, tiang lampu jalan, palang kabel listrik.
+   - `warung_kiosk.glb`: meja kayu, dinding rak, bingkai TV ber-*bezel*, bodi kulkas `ES SEGAR` dengan pintu & kaki, bangku kayu, atap miring bergelombang.
+   - `city_station.glb`: gedung bertingkat *stepped massing*, rangka baliho baja, kanopi pintu masuk, tangki air atap.
+   - `human_silhouette.glb`: figur manusia **berproporsi anatomis** (bahu, leher, lengan, kaki, tas/ransel) — **tanpa fitur wajah** untuk konten Islami `@valsyz7` (dilihat dari belakang bahu / siluet *faceless*).
+2. **Rendering di Three.js `0.170.0` (WebGL SwiftShader `1080×1920 @ 30 fps`):**
+   - `EdgesGeometry` *ink outline* di semua mesh Sculta.
+   - `MeshToonMaterial` / PBR + `PCFSoftShadowMap` + `FogExp2` + tekstur prosedural (`CanvasTexture`) untuk jendela, beton, kayu, layar TV, kulkas, dan signage `STASIUN`.
+   - Transisi: *whip-pan* horizontal (motion blur ±0,3 s), *eye-blink* kelopak melengkung (±0,25 s), *fade* ke hitam menuju *end card cliffhanger*.
 
-## 3. Elemen Grafis & Tipografi
-- **Frame 0 (Thumbnail):** kutipan hook besar 2–3 baris (putih krem `#F1E3D4` + baris terakhir emas `#E8C58E`), badge merah (`EPISODE 1 DARI 4` / seri), tag lokasi (`ARAH BARAT`).
-- **Judul Seri/Episode:** serif rata kiri (`Playfair Display`), *wipe* kiri→kanan `0,6 dtk`.
-- **Caption Dialog:** italic bold dalam kotak gelap 65%, kata muncul mengikuti suara, nama pembicara kapital emas kecil di atasnya.
-- **End Card:** latar hitam pekat, eyebrow emas, headline pertanyaan serif 2 baris, tombol pil outline `Follow @valsyz7`, watermark `@valsyz7` tetap tampil di seluruh video.
+## 3. Tipografi & Aturan Repo
+- **Frame 0 (Thumbnail):** kutipan hook besar 2–3 baris (`#F1E3D4` + baris akhir emas `#E8C58E`), badge merah `EPISODE 1 DARI 4`, tag lokasi `ARAH BARAT`.
+- **Judul Seri:** serif rata kiri (`Playfair Display`), *wipe* kiri→kanan.
+- **Caption Dialog:** italic bold dalam kotak gelap 68–72%, kata muncul mengikuti suara.
+- **Watermark:** `@valsyz7` selalu tampil dari frame 0 sampai akhir `end card`.
+- **Audio default `@valsyz7`:** VO Cartesia tanpa musik & tanpa ambience.
