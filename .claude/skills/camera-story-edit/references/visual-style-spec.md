@@ -25,5 +25,6 @@
 
 ## 4. Pipeline Produksi 3D / 2D di Repo Ini
 - **Latar & Properti 3D (Sculta-Max):** Bangun minimal 4 aset solid multi-part *watertight* memakai **Sculta** (`.claude/skills/sculta/`, v0.5.1) → ekspor `.glb` (**Y-up**, tanpa `rotation.x = -Math.PI/2`) → render di **Three.js** (`lib3d/`) dengan **garis tepi tinta (`EdgesGeometry` `#120d0c`)**, bayangan arah lembut (`PCFSoftShadowMap`), `FogExp2`, dan pencahayaan siang→malam (`PointLight` amber).
+  - **Orientasi sumbu glTF (penting!):** Sculta Z-up `(x, y, z)` diekspor ke glTF Y-up sebagai `(x, z, -y)` (`+y` Sculta → `-z` Three.js, `-y` Sculta → `+z` Three.js). Untuk koridor/bangunan/kios yang dibangun memanjang ke `-y` atau menghadap `+y` Sculta, putar **`obj.rotation.y = Math.PI`** di Three.js agar bagian depan menghadap kamera `+z` dan koridor memanjang ke titik lenyap `-z` (ingat koordinat `x` dan `z` ikut berbalik tanda). Selalu verifikasi `min/max` *bounding box* `.glb` dan cek *still* sebelum render penuh.
 - **Karakter:** Untuk konten Islami `@valsyz7`, gunakan karakter **2D/3D *faceless*** berproporsi bahu–kepala jelas (tanpa fitur wajah manusia) yang menjatuhkan bayangan nyata di dalam ruang 3D.
 - **Render akhir:** `python3 .claude/skills/camera-story-edit/scripts/render.py output/project.json output/final.mp4`.

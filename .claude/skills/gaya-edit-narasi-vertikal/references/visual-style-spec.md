@@ -21,6 +21,7 @@
 
 ## 3. Pipeline Produksi 3D (Sculta-Max) di Repo Ini
 - **Geometri Properti/Aset 3D:** Bangun mesh multi-part *watertight* dengan **Sculta** (`.claude/skills/sculta/`, v0.5.1) → **wajib ekspor `.glb` (Y-up)** (bukan PNG turntable statis!).
+  - **Orientasi sumbu glTF:** Sculta Z-up `(x, y, z)` → glTF Y-up `(x, z, -y)` (tanpa `rotation.x = -Math.PI/2`). Putar **`obj.rotation.y = Math.PI`** bila sisi depan/lintasan di Sculta dibangun ke `+y`/`-y` terbalik dari arah kamera Three.js (`x` dan `z` ikut berbalik tanda). Cek *bounding box* `.glb` dan *still* sebelum render penuh.
 - **Shading, Outline, Kamera & Animasi 30 fps:** Muat `.glb` ke **Three.js** (`lib3d/`, panduan `.claude/skills/threejs-materials`, `threejs-lighting`, `threejs-postprocessing`) dengan:
   - `MeshToonMaterial` + **`THREE.EdgesGeometry` comic ink outline** + *rim light* + `FogExp2` atmosferik
   - Gerak kamera kontinu 30 fps (*low-angle*, *top-down tracking*, *wide reveal*) + jejak partikel/langit nebula prosedural

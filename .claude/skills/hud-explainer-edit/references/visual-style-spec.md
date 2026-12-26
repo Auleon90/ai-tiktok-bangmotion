@@ -30,4 +30,5 @@
 
 ## 4. Pipeline Produksi (Sculta-Max) di Repo Ini
 - Bangun model organ/mekanisme/penampang **multi-part *watertight*** di **Sculta** (`v0.5.1`, gunakan `cut`/`section` untuk *cutaway*) → ekspor `.glb` (**Y-up**) → render di **Three.js** (`1080×1920 @ 30 fps`) dengan grid medis gelap, partikel aliran animasi, `EdgesGeometry` halus, serta overlay HUD jam/penghitung menetap & karaoke kotak gelap.
+  - **Orientasi sumbu glTF:** Sculta Z-up `(x, y, z)` diekspor ke glTF Y-up sebagai `(x, z, -y)` (jangan tambah `rotation.x = -Math.PI/2`). Putar **`obj.rotation.y = Math.PI`** bila sisi depan/penampang menghadap `+y` di Sculta agar menghadap kamera `+z` (`x` dan `z` ikut berbalik tanda). Selalu verifikasi *bounding box* `.glb` sebelum render penuh.
 - **Render akhir:** `python3 .claude/skills/hud-explainer-edit/scripts/render.py output/project.json output/final.mp4`.

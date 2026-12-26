@@ -13,6 +13,7 @@
 
 ## 2. Pipeline Sculta-Max (100% Kode, Tanpa GPU)
 1. **Aset arsitektur & prop multi-part `.sculta` → `.glb` (Y-up! Jangan tambah `rotation.x = -Math.PI/2`):**
+   - **Aturan orientasi sumbu glTF (WAJIB dicek):** Sculta Z-up `(x, y, z)` diekspor ke glTF Y-up sebagai **`(x, z, -y)`** (`+y` Sculta → `-z` Three.js, `-y` Sculta → `+z` Three.js). Untuk `jpo_corridor` (memanjang ke `-y`), `warung_kiosk` (`back_wall` di `-y`), dan `city_station` (kanopi & papan di `+y`), putar **`obj.rotation.y = Math.PI`** di Three.js agar interior/kanopi terbuka menghadap kamera `+z` dan koridor JPO memanjang ke titik lenyap `-z` (ingat posisi `x` dan `z` panel tambahan ikut berbalik tanda, mis. kulkas di `-x` → `+x`). Selalu periksa `min/max` *bounding box* `.glb` dan render *stills* dulu sebelum render video penuh.
    - `jpo_corridor.glb`: dek JPO, *curb*, pagar pipa ganda berulang + tiang, atap seng, tiang lampu jalan, palang kabel listrik.
    - `warung_kiosk.glb`: meja kayu, dinding rak, bingkai TV ber-*bezel*, bodi kulkas `ES SEGAR` dengan pintu & kaki, bangku kayu, atap miring bergelombang.
    - `city_station.glb`: gedung bertingkat *stepped massing*, rangka baliho baja, kanopi pintu masuk, tangki air atap.
