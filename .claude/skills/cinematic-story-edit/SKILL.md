@@ -9,6 +9,8 @@ Skill ini mengatur **gaya editing sinematik 9:16** sekaligus mendukung **render 
 
 Ukuran, warna, posisi, dan waktu lengkap ada di `resources/style-guide.md`. Baca sebelum mengedit.
 Arahan visual 2D anime/novel grafis & pemakaian Sculta 3D yang tepat (diekstrak dari `#27.mp4`): `resources/visual-style-spec.md`.
+Sub-profil **`urban-cinema`** (diekstrak dari `medic.mp4`, clean soft-PBR + kendaraan/kota Indonesia + *real-time rear-view mirror* + chibi *faceless* + caption 1 kata putih/kuning tanpa kotak): `resources/medic-style-analysis.md`, helper `lib3d/urban3d.js`, dan aset Sculta `.glb` di `models/glb/` (`ambulance.glb`, `suv_black.glb`, `fire_truck.glb`, `ruko_block.glb`).
+Semua profil 3D/2.5D **wajib** memakai guard-rail anti-overlap `lib3d/stage25d.js` (`createSkyWorld3D`, `createWorldLayout`, `swapStage`, `renderSplitViewports`, `auditFrame`).
 
 ## Alur kerja
 

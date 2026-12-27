@@ -1,0 +1,54 @@
+# Black Boxy Urban SUV (front faces -y in Sculta -> +z in Three.js Y-up)
+body_low = box(2.02, 4.46, 0.82, z0=0.40)
+  | bevel(vertical, 0.08, segs=2)
+  | mat("suv_black", color=(0.09, 0.10, 0.12), metallic=0.58, roughness=0.28)
+
+roof = box(1.94, 2.86, 0.16, z0=1.98) | move(0, 0.36, 0)
+  | bevel(vertical, 0.08, segs=2)
+  | mat("suv_black", color=(0.09, 0.10, 0.12), metallic=0.58, roughness=0.28)
+
+# Cabin pillars
+p_fl = box(0.12, 0.12, 0.88, z0=1.18) | rot(-10, 0, 0) | move(-0.90, -1.04, 0) | mat("suv_black", color=(0.08, 0.09, 0.11), metallic=0.55, roughness=0.30)
+p_fr = box(0.12, 0.12, 0.88, z0=1.18) | rot(-10, 0, 0) | move(0.90, -1.04, 0) | mat("suv_black", color=(0.08, 0.09, 0.11), metallic=0.55, roughness=0.30)
+p_ml = box(0.14, 0.14, 0.84, z0=1.18) | move(-0.92, 0.32, 0) | mat("suv_black", color=(0.08, 0.09, 0.11), metallic=0.55, roughness=0.30)
+p_mr = box(0.14, 0.14, 0.84, z0=1.18) | move(0.92, 0.32, 0) | mat("suv_black", color=(0.08, 0.09, 0.11), metallic=0.55, roughness=0.30)
+p_bl = box(0.16, 0.18, 0.84, z0=1.18) | move(-0.90, 1.66, 0) | mat("suv_black", color=(0.08, 0.09, 0.11), metallic=0.55, roughness=0.30)
+p_br = box(0.16, 0.18, 0.84, z0=1.18) | move(0.90, 1.66, 0) | mat("suv_black", color=(0.08, 0.09, 0.11), metallic=0.55, roughness=0.30)
+
+# Tinted windshield & sunroof
+windshield = box(1.74, 0.05, 0.80, z0=1.22) | rot(-10, 0, 0) | move(0, -1.02, 0) | mat("glass_tint", color=(0.45, 0.56, 0.68), metallic=0.25, roughness=0.14)
+rear_glass = box(1.72, 0.05, 0.78, z0=1.22) | move(0, 1.72, 0) | mat("glass_tint", color=(0.35, 0.44, 0.55), metallic=0.25, roughness=0.14)
+sunroof = box(1.02, 0.96, 0.06, z0=2.12) | move(0, -0.05, 0) | mat("glass_tint", color=(0.24, 0.32, 0.42), metallic=0.3, roughness=0.12)
+
+# Prominent side mirrors (housing for real-time WebGLRenderTarget reflection!)
+mirror_arm_l = box(0.28, 0.08, 0.08, z0=1.28) | move(-1.12, -0.82, 0) | mat("suv_black", color=(0.10, 0.11, 0.13), metallic=0.5, roughness=0.32)
+mirror_l = box(0.32, 0.14, 0.24, z0=1.22) | move(-1.32, -0.82, 0) | mat("suv_black", color=(0.10, 0.11, 0.13), metallic=0.5, roughness=0.32)
+mirror_arm_r = box(0.28, 0.08, 0.08, z0=1.28) | move(1.12, -0.82, 0) | mat("suv_black", color=(0.10, 0.11, 0.13), metallic=0.5, roughness=0.32)
+mirror_r = box(0.32, 0.14, 0.24, z0=1.22) | move(1.32, -0.82, 0) | mat("suv_black", color=(0.10, 0.11, 0.13), metallic=0.5, roughness=0.32)
+
+# Chrome vertical-bar SUV grille + headlights + taillights
+grille_bg = box(1.16, 0.10, 0.44, z0=0.68) | move(0, -2.23, 0) | mat("grille_dark", color=(0.14, 0.14, 0.16), metallic=0.3, roughness=0.6)
+g_bar1 = box(0.06, 0.13, 0.40, z0=0.70) | move(-0.36, -2.24, 0) | mat("chrome", color=(0.86, 0.88, 0.92), metallic=0.88, roughness=0.22)
+g_bar2 = box(0.06, 0.13, 0.40, z0=0.70) | move(-0.18, -2.24, 0) | mat("chrome", color=(0.86, 0.88, 0.92), metallic=0.88, roughness=0.22)
+g_bar3 = box(0.06, 0.13, 0.40, z0=0.70) | move(0.0, -2.24, 0) | mat("chrome", color=(0.86, 0.88, 0.92), metallic=0.88, roughness=0.22)
+g_bar4 = box(0.06, 0.13, 0.40, z0=0.70) | move(0.18, -2.24, 0) | mat("chrome", color=(0.86, 0.88, 0.92), metallic=0.88, roughness=0.22)
+g_bar5 = box(0.06, 0.13, 0.40, z0=0.70) | move(0.36, -2.24, 0) | mat("chrome", color=(0.86, 0.88, 0.92), metallic=0.88, roughness=0.22)
+hl_l = box(0.34, 0.10, 0.24, z0=0.80) | move(-0.78, -2.23, 0) | mat("headlight", color=(0.98, 0.96, 0.82), metallic=0.1, roughness=0.18)
+hl_r = box(0.34, 0.10, 0.24, z0=0.80) | move(0.78, -2.23, 0) | mat("headlight", color=(0.98, 0.96, 0.82), metallic=0.1, roughness=0.18)
+tl_l = box(0.38, 0.08, 0.22, z0=0.82) | move(-0.72, 2.23, 0) | mat("taillight", color=(0.94, 0.12, 0.12), metallic=0.1, roughness=0.22)
+tl_r = box(0.38, 0.08, 0.22, z0=0.82) | move(0.72, 2.23, 0) | mat("taillight", color=(0.94, 0.12, 0.12), metallic=0.1, roughness=0.22)
+plate_b = box(0.54, 0.06, 0.16, z0=0.52) | move(0, 2.24, 0) | mat("plate_white", color=(0.95, 0.95, 0.95), metallic=0.05, roughness=0.5)
+
+# Roof rails
+rail_l = box(0.08, 2.40, 0.08, z0=2.12) | move(-0.82, 0.36, 0) | mat("chrome", color=(0.82, 0.84, 0.88), metallic=0.85, roughness=0.25)
+rail_r = box(0.08, 2.40, 0.08, z0=2.12) | move(0.82, 0.36, 0) | mat("chrome", color=(0.82, 0.84, 0.88), metallic=0.85, roughness=0.25)
+
+# 4 wheels
+w_fl = cyl(0.40, 0.30, segs=18) | rot(0, 90, 0) | move(-0.98, -1.42, 0.40) | mat("tire", color=(0.14, 0.14, 0.16), metallic=0.0, roughness=0.88)
+w_fr = cyl(0.40, 0.30, segs=18) | rot(0, 90, 0) | move(0.98, -1.42, 0.40) | mat("tire", color=(0.14, 0.14, 0.16), metallic=0.0, roughness=0.88)
+w_bl = cyl(0.40, 0.30, segs=18) | rot(0, 90, 0) | move(-0.98, 1.42, 0.40) | mat("tire", color=(0.14, 0.14, 0.16), metallic=0.0, roughness=0.88)
+w_br = cyl(0.40, 0.30, segs=18) | rot(0, 90, 0) | move(0.98, 1.42, 0.40) | mat("tire", color=(0.14, 0.14, 0.16), metallic=0.0, roughness=0.88)
+rm_fl = cyl(0.24, 0.34, segs=14) | rot(0, 90, 0) | move(-0.98, -1.42, 0.40) | mat("chrome", color=(0.86, 0.88, 0.92), metallic=0.88, roughness=0.22)
+rm_fr = cyl(0.24, 0.34, segs=14) | rot(0, 90, 0) | move(0.98, -1.42, 0.40) | mat("chrome", color=(0.86, 0.88, 0.92), metallic=0.88, roughness=0.22)
+rm_bl = cyl(0.24, 0.34, segs=14) | rot(0, 90, 0) | move(-0.98, 1.42, 0.40) | mat("chrome", color=(0.86, 0.88, 0.92), metallic=0.88, roughness=0.22)
+rm_br = cyl(0.24, 0.34, segs=14) | rot(0, 90, 0) | move(0.98, 1.42, 0.40) | mat("chrome", color=(0.86, 0.88, 0.92), metallic=0.88, roughness=0.22)

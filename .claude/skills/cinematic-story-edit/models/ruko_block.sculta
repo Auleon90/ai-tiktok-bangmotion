@@ -1,0 +1,25 @@
+# Indonesian 2-Story Shophouse (Ruko) — front faces -y in Sculta -> +z in Three.js Y-up
+body = box(5.40, 5.80, 6.80, z0=0.0)
+  | mat("ruko_cream", color=(0.94, 0.89, 0.78), metallic=0.0, roughness=0.84)
+
+parapet = box(5.62, 6.02, 0.42, z0=6.78)
+  | mat("ruko_trim", color=(0.82, 0.78, 0.72), metallic=0.0, roughness=0.82)
+
+# Slanted front shop awning canopy
+_awn = [(-2.90, 3.12), (-4.05, 2.55), (-4.05, 2.38), (-2.90, 2.94)]
+awning = extrude2d(_awn, -2.68, 2.68, plane="yz")
+  | mat("awning_color", color=(0.14, 0.48, 0.78), metallic=0.08, roughness=0.58)
+
+# Shop front sign fascia board above awning
+sign_board = box(5.10, 0.16, 0.72, z0=3.14) | move(0, -2.96, 0)
+  | mat("sign_panel", color=(0.18, 0.56, 0.42), metallic=0.05, roughness=0.55)
+
+# Ground floor shop shutter & doorway
+shop_open = box(3.80, 0.14, 2.30, z0=0.02) | move(0, -2.92, 0)
+  | mat("shutter_grey", color=(0.30, 0.34, 0.40), metallic=0.35, roughness=0.58)
+
+# Upper floor twin windows with crisp frames
+w1_f = box(1.38, 0.14, 1.38, z0=4.48) | move(-1.35, -2.92, 0) | mat("ruko_trim", color=(0.96, 0.96, 0.96), metallic=0.0, roughness=0.6)
+w1_g = box(1.12, 0.16, 1.12, z0=4.61) | move(-1.35, -2.94, 0) | mat("glass_tint", color=(0.56, 0.74, 0.88), metallic=0.2, roughness=0.14)
+w2_f = box(1.38, 0.14, 1.38, z0=4.48) | move(1.35, -2.92, 0) | mat("ruko_trim", color=(0.96, 0.96, 0.96), metallic=0.0, roughness=0.6)
+w2_g = box(1.12, 0.16, 1.12, z0=4.61) | move(1.35, -2.94, 0) | mat("glass_tint", color=(0.56, 0.74, 0.88), metallic=0.2, roughness=0.14)

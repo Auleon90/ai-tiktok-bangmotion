@@ -1,0 +1,34 @@
+# Indonesian Fire Truck (DAMKAR 113, front faces -y in Sculta -> +z in Three.js Y-up)
+chassis = box(2.26, 6.20, 0.46, z0=0.40)
+  | bevel(vertical, 0.06, segs=1)
+  | mat("bumper_dark", color=(0.20, 0.21, 0.24), metallic=0.35, roughness=0.6)
+
+cab = box(2.30, 1.95, 1.95, z0=0.78) | move(0, -2.02, 0)
+  | bevel(vertical, 0.08, segs=2)
+  | mat("damkar_red", color=(0.86, 0.12, 0.12), metallic=0.18, roughness=0.36)
+
+rear_body = box(2.30, 3.82, 1.88, z0=0.78) | move(0, 1.04, 0)
+  | bevel(vertical, 0.06, segs=1)
+  | mat("damkar_red", color=(0.82, 0.11, 0.11), metallic=0.18, roughness=0.38)
+
+# Silver side equipment shutters
+shutter_l = box(0.08, 2.86, 1.05, z0=0.98) | move(-1.14, 1.04, 0) | mat("chrome", color=(0.84, 0.86, 0.89), metallic=0.72, roughness=0.30)
+shutter_r = box(0.08, 2.86, 1.05, z0=0.98) | move(1.14, 1.04, 0) | mat("chrome", color=(0.84, 0.86, 0.89), metallic=0.72, roughness=0.30)
+
+# White trim band & front bumper
+bumper = box(2.34, 0.26, 0.42, z0=0.52) | move(0, -3.02, 0) | mat("plate_white", color=(0.95, 0.96, 0.97), metallic=0.1, roughness=0.40)
+stripe_l = box(0.07, 5.75, 0.16, z0=1.32) | move(-1.15, -0.05, 0) | mat("plate_white", color=(0.95, 0.96, 0.97), metallic=0.05, roughness=0.42)
+stripe_r = box(0.07, 5.75, 0.16, z0=1.32) | move(1.15, -0.05, 0) | mat("plate_white", color=(0.95, 0.96, 0.97), metallic=0.05, roughness=0.42)
+grille = box(1.22, 0.10, 0.46, z0=0.92) | move(0, -3.01, 0) | mat("chrome", color=(0.88, 0.90, 0.92), metallic=0.85, roughness=0.24)
+windshield = box(1.98, 0.06, 0.86, z0=1.72) | move(0, -3.00, 0) | mat("glass_tint", color=(0.52, 0.68, 0.80), metallic=0.2, roughness=0.14)
+
+# Siren bar & roof ladder
+siren_r = box(1.48, 0.26, 0.20, z0=2.72) | move(0, -2.02, 0) | mat("siren_red", color=(1.0, 0.18, 0.14), metallic=0.1, roughness=0.18)
+ladder_l = box(0.08, 3.30, 0.10, z0=2.72) | move(-0.34, 1.04, 0) | mat("chrome", color=(0.86, 0.88, 0.91), metallic=0.82, roughness=0.26)
+ladder_r = box(0.08, 3.30, 0.10, z0=2.72) | move(0.34, 1.04, 0) | mat("chrome", color=(0.86, 0.88, 0.91), metallic=0.82, roughness=0.26)
+
+# 6 wheels (dual rear axle!)
+wheels_l = union([cyl(0.44, 0.30, segs=18) | rot(0, 90, 0) | move(-1.12, wy, 0.44) for wy in [-2.05, 1.05, 2.02]]) | mat("tire", color=(0.14, 0.14, 0.16), metallic=0.0, roughness=0.88)
+wheels_r = union([cyl(0.44, 0.30, segs=18) | rot(0, 90, 0) | move(1.12, wy, 0.44) for wy in [-2.05, 1.05, 2.02]]) | mat("tire", color=(0.14, 0.14, 0.16), metallic=0.0, roughness=0.88)
+rims_l = union([cyl(0.24, 0.34, segs=12) | rot(0, 90, 0) | move(-1.12, wy, 0.44) for wy in [-2.05, 1.05, 2.02]]) | mat("chrome", color=(0.86, 0.88, 0.90), metallic=0.85, roughness=0.24)
+rims_r = union([cyl(0.24, 0.34, segs=12) | rot(0, 90, 0) | move(1.12, wy, 0.44) for wy in [-2.05, 1.05, 2.02]]) | mat("chrome", color=(0.86, 0.88, 0.90), metallic=0.85, roughness=0.24)

@@ -35,3 +35,19 @@
 2. **`WorldLayout` + `Y_LAYER`:** daftarkan JPO, warung, stasiun, tiang, prop, dan jalur karakter `human_silhouette` dengan `createWorldLayout()` (validasi AABB XZ & partikel bebas *exclusion zone*).
 3. **`swapStage()` & `renderSplitViewports()`:** hindari dua state visual aktif di satu slot; adegan *split-screen*/paralel memakai dual scissor viewport.
 4. **Audit otomatis (`auditFrame()` / `window.__AUDIT()`):** wajib 0 error tabrakan AABB/partikel dan cek `projectBox2D()` subjek utama terhadap kotak caption/judul sebelum render panjang.
+
+## 5. Sub-Profil Baru: `urban-cinema` *(Identik `medic.mp4` — Detail di `medic-style-analysis.md`)*
+Gunakan sub-profil **`urban-cinema`** ketika cerita berupa drama urban modern, medis/ambulans, lalu lintas kota, penyelamatan, atau keseharian dengan banyak kendaraan & lokasi:
+- **Shading & atmosfer:** *clean soft-PBR* (`MeshStandardMaterial`, **tanpa outline hitam tebal** pada bangunan/mobil), `PCFSoftShadowMap`, `FogExp2` siang (`#cfe6f5`) → senja peach hangat (`#efd5ae`), kaca transparan ber-refleksi diagonal (`createGlassSheenMaterial()`), sirine merah-biru *additive bloom* (`createGlowSprite()`).
+- **Library bersama (`lib3d/urban3d.js`, kompatibel vanilla Three.js & `@remotion/three`/R3F):**
+  - `createRoadTexture()` (aspal 4 lajur, marka putih, kerb hitam-putih, median hijau)
+  - `createHighriseTexture()`, `createShopSignTexture()` (plang ruko Indonesia: `KONTER CELL`, `APOTEK SEHAT`, `WARUNG KOPI`, dll.), `createVehicleDecalTexture()` (teks `AMBULANCE` *mirrored*, `PEMADAM KEBAKARAN`, pelat nomor), `createChevronTexture()`, & `createPoliceLineTexture()`
+  - `createStreetEnvMap()` (PMREM sky/ground prosedural agar cat mobil hitam metalik & kaca memantulkan langit cerah, tidak *crushed black*)
+  - `createGlassSheenMaterial()` & `createGlowSprite()` (kilau diagonal kaca & sirine *additive*)
+  - **`createRearViewMirror()`** (*real-time* `THREE.WebGLRenderTarget` dengan *horizontal UV flip* layaknya cermin asli!)
+  - **`createChibiFaceless()`** (chibi 3D berkepala bulat, **100% *faceless*** sesuai aturan `@valsyz7`, mendukung mode duduk/berdiri, helm, dan garis reflektif rompi)
+  - **`drawMedicWordCaption()`** (**1 kata tebal**, putih `#FFFFFF` / kuning penekanan `#F9D142`, outline `#111111`, **tanpa kotak**, `y ≈ 72–76%`)
+- **Aset Sculta `.glb` siap pakai** (`.claude/skills/cinematic-story-edit/models/glb/`): `ambulance.glb`, `suv_black.glb`, `fire_truck.glb`, `ruko_block.glb` (semua `WT=ok NM=0 B=0`, Y-up menghadap `+z` di Three.js).
+- **6 sudut kamera wajib dirotasi cepat (~2,5–3,2 dtk/shot):** *aerial 3/4* → *low front tracking* → *top-down bird's eye* → ***mirror POV* (`WebGLRenderTarget`)** → *windshield close-up* → *golden-hour flyover*.
+- **Remotion + Three.js:** arsitektur `lib3d/urban3d.js` + `lib3d/stage25d.js` dirancang dapat dipakai langsung di dalam `@remotion/three` + React Three Fiber (`useCurrentFrame()`) maupun renderer headless Playwright SwiftShader (lebih ringan untuk render tanpa GPU di cloud).
+

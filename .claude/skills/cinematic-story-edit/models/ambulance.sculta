@@ -1,0 +1,74 @@
+# Indonesian Urban Ambulance (front faces -y in Sculta -> +z in Three.js Y-up)
+# Lower chassis & wheels base
+chassis = box(2.04, 4.90, 0.42, z0=0.38)
+  | bevel(vertical, 0.08, segs=2)
+  | mat("amb_white", color=(0.95, 0.96, 0.97), metallic=0.08, roughness=0.38)
+
+# 4 wheels (dark rubber + silver rim)
+wheel_fl = cyl(0.38, 0.28, segs=18) | rot(0, 90, 0) | move(-0.98, -1.48, 0.38) | mat("tire", color=(0.14, 0.14, 0.16), metallic=0.0, roughness=0.88)
+wheel_fr = cyl(0.38, 0.28, segs=18) | rot(0, 90, 0) | move(0.98, -1.48, 0.38) | mat("tire", color=(0.14, 0.14, 0.16), metallic=0.0, roughness=0.88)
+wheel_bl = cyl(0.38, 0.28, segs=18) | rot(0, 90, 0) | move(-0.98, 1.48, 0.38) | mat("tire", color=(0.14, 0.14, 0.16), metallic=0.0, roughness=0.88)
+wheel_br = cyl(0.38, 0.28, segs=18) | rot(0, 90, 0) | move(0.98, 1.48, 0.38) | mat("tire", color=(0.14, 0.14, 0.16), metallic=0.0, roughness=0.88)
+rim_fl = cyl(0.22, 0.32, segs=14) | rot(0, 90, 0) | move(-0.98, -1.48, 0.38) | mat("rim_silver", color=(0.82, 0.85, 0.88), metallic=0.75, roughness=0.28)
+rim_fr = cyl(0.22, 0.32, segs=14) | rot(0, 90, 0) | move(0.98, -1.48, 0.38) | mat("rim_silver", color=(0.82, 0.85, 0.88), metallic=0.75, roughness=0.28)
+rim_bl = cyl(0.22, 0.32, segs=14) | rot(0, 90, 0) | move(-0.98, 1.48, 0.38) | mat("rim_silver", color=(0.82, 0.85, 0.88), metallic=0.75, roughness=0.28)
+rim_br = cyl(0.22, 0.32, segs=14) | rot(0, 90, 0) | move(0.98, 1.48, 0.38) | mat("rim_silver", color=(0.82, 0.85, 0.88), metallic=0.75, roughness=0.28)
+
+# Rear patient compartment (clean tall box with subtle bevel)
+rear_box = box(2.08, 3.16, 1.72, z0=0.78) | move(0, 0.88, 0)
+  | bevel(vertical, 0.08, segs=2)
+  | mat("amb_white", color=(0.95, 0.96, 0.97), metallic=0.08, roughness=0.38)
+
+# Roof AC / vent unit
+roof_vent = box(1.08, 1.12, 0.18, z0=2.48) | move(0, 1.15, 0)
+  | bevel(vertical, 0.05, segs=1)
+  | mat("roof_grey", color=(0.88, 0.90, 0.92), metallic=0.1, roughness=0.45)
+
+# Front hood & sloped nose
+hood = box(2.02, 0.86, 0.64, z0=0.76) | move(0, -2.02, 0)
+  | bevel(vertical, 0.08, segs=2)
+  | mat("amb_white", color=(0.95, 0.96, 0.97), metallic=0.08, roughness=0.38)
+
+# Open cabin pillars (so faceless chibi driver & medic are clearly visible through windshield!)
+cab_roof = box(2.02, 1.18, 0.16, z0=2.28) | move(0, -1.26, 0)
+  | mat("amb_white", color=(0.95, 0.96, 0.97), metallic=0.08, roughness=0.38)
+pillar_fl = box(0.12, 0.12, 1.02, z0=1.32) | rot(-14, 0, 0) | move(-0.92, -1.86, 0) | mat("amb_white", color=(0.92, 0.94, 0.96), metallic=0.08, roughness=0.4)
+pillar_fr = box(0.12, 0.12, 1.02, z0=1.32) | rot(-14, 0, 0) | move(0.92, -1.86, 0) | mat("amb_white", color=(0.92, 0.94, 0.96), metallic=0.08, roughness=0.4)
+pillar_bl = box(0.14, 0.16, 0.98, z0=1.34) | move(-0.93, -0.78, 0) | mat("amb_white", color=(0.92, 0.94, 0.96), metallic=0.08, roughness=0.4)
+pillar_br = box(0.14, 0.16, 0.98, z0=1.34) | move(0.93, -0.78, 0) | mat("amb_white", color=(0.92, 0.94, 0.96), metallic=0.08, roughness=0.4)
+
+# Windshield glass pane (named separate so Three.js swaps to reflective sheen glass!)
+windshield = box(1.78, 0.05, 0.94, z0=1.36) | rot(-14, 0, 0) | move(0, -1.86, 0)
+  | mat("glass_tint", color=(0.68, 0.84, 0.94), metallic=0.2, roughness=0.12)
+
+# Red-orange Indonesian ambulance side stripes
+stripe_l_r = box(0.06, 3.12, 0.18, z0=1.18) | move(-1.05, 0.88, 0) | mat("stripe_red", color=(0.88, 0.18, 0.16), metallic=0.05, roughness=0.42)
+stripe_r_r = box(0.06, 3.12, 0.18, z0=1.18) | move(1.05, 0.88, 0) | mat("stripe_red", color=(0.88, 0.18, 0.16), metallic=0.05, roughness=0.42)
+stripe_l_o = box(0.06, 3.12, 0.12, z0=1.02) | move(-1.05, 0.88, 0) | mat("stripe_orange", color=(0.96, 0.56, 0.14), metallic=0.05, roughness=0.44)
+stripe_r_o = box(0.06, 3.12, 0.12, z0=1.02) | move(1.05, 0.88, 0) | mat("stripe_orange", color=(0.96, 0.56, 0.14), metallic=0.05, roughness=0.44)
+
+# Front grille, bumper, headlights & plate
+bumper_f = box(2.10, 0.24, 0.28, z0=0.44) | move(0, -2.42, 0) | mat("bumper_grey", color=(0.24, 0.25, 0.28), metallic=0.2, roughness=0.65)
+grille_f = box(1.12, 0.10, 0.34, z0=0.78) | move(0, -2.44, 0) | mat("grille_dark", color=(0.15, 0.16, 0.18), metallic=0.4, roughness=0.55)
+headlight_l = box(0.36, 0.10, 0.22, z0=0.86) | move(-0.74, -2.44, 0) | mat("headlight", color=(0.98, 0.96, 0.82), metallic=0.1, roughness=0.18)
+headlight_r = box(0.36, 0.10, 0.22, z0=0.86) | move(0.74, -2.44, 0) | mat("headlight", color=(0.98, 0.96, 0.82), metallic=0.1, roughness=0.18)
+plate_f = box(0.58, 0.08, 0.18, z0=0.50) | move(0, -2.54, 0) | mat("plate_white", color=(0.96, 0.96, 0.96), metallic=0.05, roughness=0.5)
+
+# Rear door seam + red/yellow warning chevron bar + tail lights
+rear_door_seam = box(0.05, 0.06, 1.56, z0=0.86) | move(0, 2.45, 0) | mat("grille_dark", color=(0.24, 0.25, 0.28), metallic=0.2, roughness=0.6)
+rear_warn = box(1.94, 0.08, 0.24, z0=0.82) | move(0, 2.44, 0) | mat("stripe_orange", color=(0.95, 0.62, 0.14), metallic=0.05, roughness=0.42)
+tail_l = box(0.24, 0.08, 0.34, z0=0.92) | move(-0.84, 2.44, 0) | mat("taillight", color=(0.92, 0.14, 0.14), metallic=0.1, roughness=0.25)
+tail_r = box(0.24, 0.08, 0.34, z0=0.92) | move(0.84, 2.44, 0) | mat("taillight", color=(0.92, 0.14, 0.14), metallic=0.1, roughness=0.25)
+
+# Lightbar siren on cab roof (separate red & blue emissive materials for flashing!)
+siren_base = box(1.38, 0.30, 0.08, z0=2.44) | move(0, -1.26, 0) | mat("bumper_grey", color=(0.22, 0.22, 0.26), metallic=0.4, roughness=0.45)
+siren_red = box(0.56, 0.26, 0.18, z0=2.50) | move(-0.36, -1.26, 0) | mat("siren_red", color=(0.98, 0.14, 0.14), metallic=0.05, roughness=0.18)
+siren_blue = box(0.56, 0.26, 0.18, z0=2.50) | move(0.36, -1.26, 0) | mat("siren_blue", color=(0.12, 0.45, 0.98), metallic=0.05, roughness=0.18)
+
+# Cross emblem on roof & sides
+cross_h = box(0.76, 0.22, 0.05, z0=2.66) | move(0, 1.15, 0) | mat("stripe_red", color=(0.88, 0.18, 0.16), metallic=0.05, roughness=0.4)
+cross_v = box(0.22, 0.76, 0.05, z0=2.66) | move(0, 1.15, 0) | mat("stripe_red", color=(0.88, 0.18, 0.16), metallic=0.05, roughness=0.4)
+side_cross_l_h = box(0.06, 0.56, 0.18, z0=1.68) | move(-1.05, 0.88, 0) | mat("stripe_red", color=(0.88, 0.18, 0.16), metallic=0.05, roughness=0.4)
+side_cross_l_v = box(0.06, 0.18, 0.56, z0=1.49) | move(-1.05, 0.88, 0) | mat("stripe_red", color=(0.88, 0.18, 0.16), metallic=0.05, roughness=0.4)
+side_cross_r_h = box(0.06, 0.56, 0.18, z0=1.68) | move(1.05, 0.88, 0) | mat("stripe_red", color=(0.88, 0.18, 0.16), metallic=0.05, roughness=0.4)
+side_cross_r_v = box(0.06, 0.18, 0.56, z0=1.49) | move(1.05, 0.88, 0) | mat("stripe_red", color=(0.88, 0.18, 0.16), metallic=0.05, roughness=0.4)

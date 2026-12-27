@@ -12,3 +12,12 @@ licence: `.claude/skills/LICENSE-threejs-skills-MIT.txt`). Usage: `.claude/skill
 - `swapStage()` (mutually-exclusive evolution state machine)
 - `renderSplitViewports()` (dual WebGL scissor viewports for split-screen/cutaway scenes)
 - `auditFrame()` / `projectBox2D()` (pre-render automated overlap & UI safe-zone audit)
+
+`urban3d.js`: reusable soft-PBR urban Indonesian cinema helpers for Style `#27` (`urban-cinema` sub-profile, compatible with vanilla Three.js & `@remotion/three` / R3F):
+- `createRoadTexture()`, `createHighriseTexture()`, `createChevronTexture()`, `createPoliceLineTexture()`, `createShopSignTexture()`, `createVehicleDecalTexture()` (procedural urban textures & mirrored `AMBULANCE` decals)
+- `createStreetEnvMap()` (lightweight procedural PMREM sky/ground environment map for glossy vehicle paint & windshields)
+- `createGlassSheenMaterial()`, `createGlowSprite()` (diagonal windshield reflection & additive siren glow)
+- `createRearViewMirror()` (real-time `THREE.WebGLRenderTarget` side mirror with horizontal flip)
+- `createChibiFaceless()` (strictly faceless chibi 3D characters — zero eyes/nose/mouth per `@valsyz7` Islamic rules — supporting seated & standing poses, helmets, reflective vest stripes)
+- `drawMedicWordCaption()` (1-word bold boxless subtitle, white / `#F9D142` emphasis with `#111111` stroke)
+
