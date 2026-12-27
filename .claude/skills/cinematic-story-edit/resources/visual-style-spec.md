@@ -29,3 +29,9 @@
 - **Caption Dialog:** italic bold dalam kotak gelap 68–72%, kata muncul mengikuti suara.
 - **Watermark:** `@valsyz7` selalu tampil dari frame 0 sampai akhir `end card`.
 - **Audio default `@valsyz7`:** VO Cartesia tanpa musik & tanpa ambience.
+
+## 4. Kontrak Anti-Overlap 2.5D/3D (WAJIB — `lib3d/stage25d.js`)
+1. **Diegetik 3D vs Non-Diegetik 2D:** langit gradien, bintang, matahari/bulan (Barat merah / Timur biru-emas), awan, dan burung **WAJIB di `THREE.Scene`** (`createSkyWorld3D()`, `depthTest: true`) sehingga tertutup gedung/JPO/atap secara alami. Overlay 2D hanya untuk hook kutipan, tag lokasi/episode, judul serif, caption dialog, vignette, blink/whip-pan, dan watermark `@valsyz7`.
+2. **`WorldLayout` + `Y_LAYER`:** daftarkan JPO, warung, stasiun, tiang, prop, dan jalur karakter `human_silhouette` dengan `createWorldLayout()` (validasi AABB XZ & partikel bebas *exclusion zone*).
+3. **`swapStage()` & `renderSplitViewports()`:** hindari dua state visual aktif di satu slot; adegan *split-screen*/paralel memakai dual scissor viewport.
+4. **Audit otomatis (`auditFrame()` / `window.__AUDIT()`):** wajib 0 error tabrakan AABB/partikel dan cek `projectBox2D()` subjek utama terhadap kotak caption/judul sebelum render panjang.

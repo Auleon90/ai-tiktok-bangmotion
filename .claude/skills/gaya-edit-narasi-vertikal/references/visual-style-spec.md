@@ -27,3 +27,9 @@
   - Gerak kamera kontinu 30 fps (*low-angle*, *top-down tracking*, *wide reveal*) + jejak partikel/langit nebula prosedural
 - **Komposit akhir:** `python3 .claude/skills/gaya-edit-narasi-vertikal/scripts/render.py output/project.json`.
 - **Aturan Islami `@valsyz7`:** tanpa wajah manusia / Nabi ﷺ / sahabat pada aset 3D maupun gambar AI (subjek = benda, hewan/alam, mekanisme, atau siluet *faceless*).
+
+## 4. Kontrak Anti-Overlap 2.5D/3D (WAJIB — `lib3d/stage25d.js`)
+1. **Diegetik 3D vs Non-Diegetik 2D:** langit malam/siang, bintang/Bima Sakti, bulan, matahari, awan, dan burung **WAJIB berada di `THREE.Scene`** (`createSkyWorld3D()`, `depthTest: true`). Overlay 2D hanya untuk hook frame 0, caption karaoke, watermark `@valsyz7`, vignette, dan transisi.
+2. **`WorldLayout` + `Y_LAYER`:** daftarkan seluruh aset 3D/karakter *faceless* lewat `createWorldLayout()` (validasi bebas tabrakan AABB XZ + karakter tetap di `walkLane`).
+3. **`swapStage()` & `renderSplitViewports()`:** evolusi objek saling eksklusif (1 tahap aktif per slot); *split-screen* memakai dual scissor viewport.
+4. **Audit otomatis (`auditFrame()` / `window.__AUDIT()`):** verifikasi posisi vertikal caption dinamis (`caption_y = 0.15/0.45/0.77`) lewat `projectBox2D()` agar tidak pernah menutupi subjek 3D utama, serta 0 partikel nyasar di dalam bangunan atau dekat lensa.

@@ -32,3 +32,9 @@
 - Bangun model organ/mekanisme/penampang **multi-part *watertight*** di **Sculta** (`v0.5.1`, gunakan `cut`/`section` untuk *cutaway*) → ekspor `.glb` (**Y-up**) → render di **Three.js** (`1080×1920 @ 30 fps`) dengan grid medis gelap, partikel aliran animasi, `EdgesGeometry` halus, serta overlay HUD jam/penghitung menetap & karaoke kotak gelap.
   - **Orientasi sumbu glTF:** Sculta Z-up `(x, y, z)` diekspor ke glTF Y-up sebagai `(x, z, -y)` (jangan tambah `rotation.x = -Math.PI/2`). Putar **`obj.rotation.y = Math.PI`** bila sisi depan/penampang menghadap `+y` di Sculta agar menghadap kamera `+z` (`x` dan `z` ikut berbalik tanda). Selalu verifikasi *bounding box* `.glb` sebelum render penuh.
 - **Render akhir:** `python3 .claude/skills/hud-explainer-edit/scripts/render.py output/project.json output/final.mp4`.
+
+## 5. Kontrak Anti-Overlap 2.5D/3D (WAJIB — `lib3d/stage25d.js`)
+1. **Diegetik 3D vs Non-Diegetik 2D:** objek lingkungan (langit, bintang, awan, matahari/bulan, burung, aliran/penampang) **WAJIB berada di `THREE.Scene`** (`depthTest: true`, `createSkyWorld3D()`). Overlay 2D hanya untuk HUD jam/penghitung, label pil, teks ayat, karaoke caption, dan watermark `@valsyz7`.
+2. **`WorldLayout` + `Y_LAYER`:** daftarkan seluruh organ/mesin/bangunan/prop/karakter dengan `createWorldLayout()` dan validasi bebas tabrakan AABB XZ sebelum render. Gunakan `Y_LAYER` untuk menghindari z-fighting.
+3. **`swapStage()` & `renderSplitViewports()`:** pergantian tahap diagram/benda harus saling eksklusif (tanpa *double-render* di satu slot); adegan *cutaway* split memakai dual scissor viewport.
+4. **Audit otomatis (`auditFrame()` / `window.__AUDIT()`):** pastikan `0` tabrakan AABB, partikel bebas *exclusion zone* & jauh dari lensa, serta subjek 3D tidak menumpuk zona HUD atas (`y < 270`) maupun kotak karaoke bawah (`y > 1420`).
