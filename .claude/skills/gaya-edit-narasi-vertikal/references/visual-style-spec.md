@@ -33,3 +33,7 @@
 2. **`WorldLayout` + `Y_LAYER`:** daftarkan seluruh aset 3D/karakter *faceless* lewat `createWorldLayout()` (validasi bebas tabrakan AABB XZ + karakter tetap di `walkLane`).
 3. **`swapStage()` & `renderSplitViewports()`:** evolusi objek saling eksklusif (1 tahap aktif per slot); *split-screen* memakai dual scissor viewport.
 4. **Audit otomatis (`auditFrame()` / `window.__AUDIT()`):** verifikasi posisi vertikal caption dinamis (`caption_y = 0.15/0.45/0.77`) lewat `projectBox2D()` agar tidak pernah menutupi subjek 3D utama, serta 0 partikel nyasar di dalam bangunan atau dekat lensa.
+
+## 5. 22 Teknik Sinematik Adaptif (`lib3d/cinema3d.js`)
+Seluruh adegan 2.5D/3D di mode **`#26` (`gaya-edit-narasi-vertikal`)** menggunakan `lib3d/cinema3d.js` + `selectLookForStory(context)` agar atmosfer setiap shot menyatu dengan narasi (alam/desert/coastal/golden-hour/storm/night/urban):
+1. Noise Displacement · 2. Procedural Modeling · 3. Instanced Foliage · 4. PBR Materials · 5. Shadow Mapping · 6. Water Shader · 7. Volumetric Light · 8. Golden Hour Sky · 9. Particle System · 10. Bloom + Color Grading · 11. Photo Texture (fallback prosedural) · 12. Normal Map · 13. Roughness Map · 14. Ambient Occlusion (`aoMap` + `createContactAO`) · 15. HDRI Sky · 16. Soft Shadow · 17. Translucency · 18. Wet Reflection · 19. Particles (asap/uap/cipratan/debu/kelopak/kunang-kunang) · 20. Bloom selektif · 21. Motion Blur tepi saat gerak cepat · 22. Color Grade filmis.
