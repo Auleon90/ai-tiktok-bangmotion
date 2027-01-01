@@ -10,6 +10,11 @@ Repo ini berisi pipeline untuk generate TikTok motion graphic dengan voiceover B
 - `/gaya-edit-narasi-vertikal` (`.claude/skills/gaya-edit-narasi-vertikal/`) — mode render/editing 9:16 narasi vertikal dengan judul hook 2 warna di frame 0, **dukungan render 3D Sculta tanpa GPU** (per shot via `scripts/sculta_helper.py`), caption karaoke 1 baris tanpa kotak latar (putih/kuning + outline navy), gerak kamera halus di tiap shot (`push_in`/`pull_out`/`tilt`/`pan`), hard cut + dissolve 0,4 dtk.
 - `/cinematic-story-edit` (`.claude/skills/cinematic-story-edit/`) — mode render/editing 9:16 sinematik bercerita dengan **dukungan render 3D Sculta tanpa GPU** (`scripts/sculta_helper.py`, `.sculta`/`Sculta-Pipe` → PNG/GLB, latar gelap radial otomatis), hook kutipan besar, tag lokasi/waktu, badge episode, judul serif wipe, caption dialog kata demi kata, transisi whip-pan & blink, grade cold→neutral→warm, dan end card cliffhanger.
 - `/sculta` (`.claude/skills/sculta/`) — pembuatan aset/model 3D & CAD watertight tanpa GPU via `npx -y sculta-3d` (bahasa `Sculta-Pipe` → `.glb`/`.obj`/`.stl`/`.usdz`/`.step`, render studio PNG `quad`/`iso`/`section`/`wire`, blueprint SVG). Untuk video 3D, hasil `.glb` dapat dimuat ke scene Three.js (`lib3d/`) atau dianimasikan ke MP4. Lisensi engine: GPL-3.0 (`wrong-nebula/sculta`).
+- **Three.js Skills** (`.claude/skills/threejs-*/`, 18 skill, MIT, `CloudAI-X/threejs-skills`) — panduan lengkap Three.js (fundamentals, geometry, materials, lighting, shaders, textures, animation, postprocessing, loaders, exporters, audio, labels, physics, interaction, performance, asset-pipeline, react-three-fiber, webxr).
+- `/watch` (`.claude/skills/watch/`, MIT, `bradautomates/claude-video`) — menonton & menganalisis video/URL dengan ekstraksi frame & transkrip (lokal via `ffmpeg` + `yt-dlp`, atau Gemini bila dikonfigurasi).
+- `/rea-video` (`.claude/skills/rea-video/`, Apache-2.0, `JuneYaooo/rea-video`) — reverse-engineer video per shot (real footage/AI/3D/2D/kode, overlay, audio, dan rencana remake dalam format `VIDEO.md`).
+- `/shot-director` (`.claude/skills/shot-director/`, MIT, `AustinZ21/cinematic-skills`) — merencanakan, menulis, dan mereview shot sinematik (22 gerakan kamera, spesifikasi 6 lapisan, template prompt, dan checklist review).
+- `/webapp-testing` (`.claude/skills/webapp-testing/`, Apache-2.0, `anthropics/skills`) — menguji aplikasi web lokal & animasi HTML/WebGL menggunakan Playwright untuk verifikasi UI dan debugging.
 
 ## Setup otomatis (jalankan sekali per sesi baru)
 
@@ -63,7 +68,7 @@ bash scripts/setup.sh   # requests/fonttools, npm install (remotion, hyperframes
 6. QA lokal & gratis SEBELUM render: jalankan dulu `produce.py ... --check-only` (VO + `hyperframes check` / cek komposisi 9:16 Lemo native / still per scene Remotion
    → `output/qa_precheck.md`, `output/qa_prerender.jpg`). Render otomatis DIHENTIKAN kalau ada masalah nyata; tumpukan yang disengaja
    masuk `"qa_allow"` di storyboard. Setelah render: QA file akhir (`output/qa_report.md`, `output/qa_sheet.jpg`). Baca sebelum kirim.
-7. Animasi 3D (three.js, `lib3d/bm3d.js`, panduan skill `threejs-*` dari cloudai-x/threejs-skills): 1–2 scene 🧊 per video bila kedalaman membantu
+7. Animasi 3D (three.js, `lib3d/bm3d.js`, panduan 18 skill `threejs-*` dari cloudai-x/threejs-skills): 1–2 scene 🧊 per video bila kedalaman membantu
    (kosmos, bumi, perjalanan, benda berputar, data). Mode 1 HyperFrames: field `"three": {"preset": ...}` di scene mana pun; mode 4 Lemo native:
    scene `custom` dengan `"code": "lib3d/lemo-scene.js"`; mode Auto memilihnya sesuai topik. Preset: terrain, globe, crystal, galaxy, bars, water.
 8. Caption setiap video (aturan pemilik, 2026-11-26): ditulis dengan 3 bagian, tidak boleh datar/sekadar ringkasan judul —
@@ -79,6 +84,10 @@ bash scripts/setup.sh   # requests/fonttools, npm install (remotion, hyperframes
    SIAP COPY di chat (satu blok kode, tanpa label [Hook]/[Penjelasan]/[CTA], lengkap dengan 📚 Sumber + hashtag) dan simpan juga di
    `content/captions/<tanggal>-<slug>.md`; lalu commit storyboard/kode custom/caption/`content/topics_used.md` dan push ke `main`.
 10. Semua mode berakhir di `output/final.mp4` dengan VO Cartesia — tidak pernah berhenti di halaman HTML.
+11. **Pemakaian skill sinematik & referensi (aturan pemilik, 2027-01-01):**
+    - **`/shot-director` (`.claude/skills/shot-director/`)**: WAJIB digunakan saat menyusun spesifikasi shot, sudut & gerakan kamera di storyboard serta video 3D/mode `#24`–`#27` (spesifikasi 6 lapisan, satu gerakan utama per shot, `start → end` & hold, serta checklist review).
+    - **`/watch` (`.claude/skills/watch/`) + `/rea-video` (`.claude/skills/rea-video/`)**: WAJIB digunakan saat pemilik mengirim link/file video referensi untuk dianalisis, dibedah per shot, atau dijadikan acuan gaya/remake.
+    - **`/webapp-testing` (`.claude/skills/webapp-testing/`)**: digunakan saat perlu menguji/debugging halaman HTML/WebGL interaktif secara lokal dengan Playwright.
 
 Detail lengkap: `.claude/skills/bang-motion/SKILL.md`. Semua mode dijalankan lewat `scripts/produce.py`.
 Contoh: `examples/uhud.storyboard.json` (sirah, mode 1/2), `examples/angsa-emas.storyboard.json` (fabel + gambar AI), `examples/kopi-riso.storyboard.json` + `examples/kopi-riso.hf.html` (gaya Risograph), `examples/pythagoras.storyboard.json` + `examples/pythagoras_manim.py` (mode 3), `examples/insyirah.lemo.storyboard.json` (mode 4).
