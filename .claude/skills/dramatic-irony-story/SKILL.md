@@ -7,13 +7,15 @@ description: Formula narasi dan pengarahan visual bergaya ironi dramatis orang k
 
 Skill ini menangkap **pola bercerita, ritme jeda, dan teknik *visual pattern interrupt*** yang terbukti menjaga retensi (diadaptasi dari analisis `/rea-video` terhadap video referensi *Miko*, detail lengkap di `references/miko-ninja-breakdown.md`). Jangan menyalin karakter, dialog, atau aset referensi — ambil **struktur dan bahasa visualnya** saja.
 
-## Kapan dipakai
+## Kapan dipakai (**ditentukan otomatis oleh agen**)
 
-Pakai skill ini ketika ide/narasi memiliki salah satu unsur berikut:
+Pemilik tidak perlu menyebut nama skill ini secara eksplisit. **Agen wajib menilai sendiri** setiap ide/narasi yang masuk dan otomatis mengaktifkan skill 2.5D bergaya *Miko* ini apabila cocok dengan salah satu unsur berikut:
 - Premis **"ternyata selama ini…"** (sesuatu yang tampak biasa, sial, atau ceroboh ternyata punya maksud/pelatihan/hikmah tersembunyi).
 - Kisah/analogi **orang kedua ("kamu")** yang dekat dengan pengalaman sehari-hari penonton.
 - Perlu **memadukan cerita hangat/komedi + satu bukti sains/fakta nyata** tanpa terasa seperti kuliah.
-- Cocok untuk format **TikTok/Reels 9:16 (60–90 detik)** maupun **cerita panjang YouTube (10–25 menit)**.
+- Cocok untuk format **TikTok/Reels 9:16 (60–90 detik)** maupun **cerita panjang YouTube (10–25 menit)** dengan rasa visual berlapis **2.5D** + sisipan layar hitam garis putih.
+
+Saat otomatis memilihnya, tuliskan satu baris alasan di ringkasan storyboard (mis. *"Skill: `/dramatic-irony-story` (dipilih otomatis karena…)"*).
 
 ## 1. Struktur Beat (Adaptasi 9:16 · 60–90 detik)
 
