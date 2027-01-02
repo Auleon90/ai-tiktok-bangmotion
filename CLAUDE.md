@@ -15,6 +15,7 @@ Repo ini berisi pipeline untuk generate TikTok motion graphic dengan voiceover B
 - `/rea-video` (`.claude/skills/rea-video/`, Apache-2.0, `JuneYaooo/rea-video`) — reverse-engineer video per shot (real footage/AI/3D/2D/kode, overlay, audio, dan rencana remake dalam format `VIDEO.md`).
 - `/shot-director` (`.claude/skills/shot-director/`, MIT, `AustinZ21/cinematic-skills`) — merencanakan, menulis, dan mereview shot sinematik (22 gerakan kamera, spesifikasi 6 lapisan, template prompt, dan checklist review).
 - `/webapp-testing` (`.claude/skills/webapp-testing/`, Apache-2.0, `anthropics/skills`) — menguji aplikasi web lokal & animasi HTML/WebGL menggunakan Playwright untuk verifikasi UI dan debugging.
+- `/dramatic-irony-story` (`.claude/skills/dramatic-irony-story/`) — formula narasi & visual bergaya ironi dramatis orang kedua ("kamu"): hook datar, reveal rahasia lebih awal ke penonton, teks diegetik dua kolom, jeda dramatis, sisipan layar hitam garis putih (*schematic cutaway*) untuk bukti sains/mekanisme, serta ending *callback loop*. Diekstrak dari bedah `/rea-video` video *Miko* (`Y6WU-Iv1Di4`).
 
 ## Setup otomatis (jalankan sekali per sesi baru)
 
